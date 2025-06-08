@@ -1,0 +1,140 @@
+[project]
+name = "library-management-app"
+description = "Full-stack library management application with Next.js, PostgreSQL, and Docker"
+
+[variables]
+main_domain = "${domain}"
+postgres_password = "${password:32}"
+nextauth_secret = "${password:64}"
+server_encryption_key = "${password:64}"
+cloudinary_api_secret = "${secret:32}"
+cloudinary_api_key = "${input:Cloudinary API Key}"
+cloudinary_cloud_name = "${input:Cloudinary Cloud Name}"
+google_client_secret = "${input:Google OAuth Client Secret}"
+google_client_id = "${input:Google OAuth Client ID}"
+gemini_api_key = "${input:Gemini API Key}"
+
+[config]
+env = [
+  # Database Configuration
+  "POSTGRES_DB=neondb",
+  "POSTGRES_USER=neondb_owner",
+  "POSTGRES_PASSWORD=${postgres_password}",
+  "DATABASE_URL=postgresql://neondb_owner:${postgres_password}@postgres:5432/neondb?sslmode=disable",
+  
+  # NextAuth Configuration
+  "NEXTAUTH_SECRET=${nextauth_secret}",
+  "NEXTAUTH_URL=https://${main_domain}",
+  
+  # Cloudinary Configuration
+  "CLOUDINARY_API_SECRET=${cloudinary_api_secret}",
+  "CLOUDINARY_API_KEY=${cloudinary_api_key}",
+  "CLOUDINARY_CLOUD_NAME=${cloudinary_cloud_name}",
+  
+  # Google OAuth Configuration
+  "GOOGLE_CLIENT_SECRET=${google_client_secret}",
+  "GOOGLE_CLIENT_ID=${google_client_id}",
+  
+  # API Configuration
+  "NEXT_PUBLIC_API_URL=https://${main_domain}/",
+  "GeminiApiKey=${gemini_api_key}",
+  
+  # Server Configuration
+  "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY=${server_encryption_key}",
+  "NODE_ENV=production",
+]
+
+mounts = [
+  "uploads:/app/uploads",
+]
+
+[[config.domains]]
+serviceName = "app"
+port = 3000
+host = "${main_domain}"
+
+[[config.domains]]
+serviceName = "adminer"
+port = 8080
+host = "admin.${main_domain}"
+
+[services.postgres]
+image = "postgres:15-alpine"
+env = [
+  "POSTGRES_DB=neondb",
+  "POSTGRES_USER=neondb_owner",
+  "POSTGRES_PASSWORD=${postgres_password}",
+  "PGDATA=/var/lib/postgresql/data/pgdata",
+]
+volumes = ["postgres_data:/var/lib/postgresql/data"]
+command = ""
+healthcheck = """
+test: ["CMD-SHELL", "pg_isready -U neondb_owner -d neondb || exit 1"]
+interval: 10s
+timeout: 5s
+retries: 5
+start_period: 30s
+"""
+
+[services.migrate]
+image = "c4lord/library-app:latest"
+env = [
+  "POSTGRES_DB=neondb",
+  "POSTGRES_USER=neondb_owner", 
+  "POSTGRES_PASSWORD=${postgres_password}",
+  "DATABASE_URL=postgresql://neondb_owner:${postgres_password}@postgres:5432/neondb?sslmode=disable",
+  "NEXTAUTH_SECRET=${nextauth_secret}",
+  "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY=${server_encryption_key}",
+  "NODE_ENV=production",
+]
+volumes = [
+  "migrate_node_modules:/app/node_modules",
+]
+depends_on = ["postgres"]
+command = """
+sh -c "
+sleep 10 && 
+echo 'Installing dependencies...' &&
+npm ci --include=dev &&
+echo 'Creating drizzle directory...' &&
+mkdir -p /app/drizzle &&
+echo 'Generating migrations...' &&
+./node_modules/.bin/drizzle-kit generate &&
+echo 'Running migrations...' &&
+./node_modules/.bin/drizzle-kit migrate &&
+echo 'Migration completed successfully!'
+"
+"""
+
+[services.app]
+image = "c4lord/library-app:latest"
+ports = ["3000:3000"]
+env = [
+  "POSTGRES_DB=neondb",
+  "POSTGRES_USER=neondb_owner",
+  "POSTGRES_PASSWORD=${postgres_password}",
+  "DATABASE_URL=postgresql://neondb_owner:${postgres_password}@postgres:5432/neondb?sslmode=disable",
+  "NEXTAUTH_SECRET=${nextauth_secret}",
+  "NEXTAUTH_URL=https://${main_domain}",
+  "CLOUDINARY_API_SECRET=${cloudinary_api_secret}",
+  "CLOUDINARY_API_KEY=${cloudinary_api_key}",
+  "CLOUDINARY_CLOUD_NAME=${cloudinary_cloud_name}",
+  "GOOGLE_CLIENT_SECRET=${google_client_secret}",
+  "GOOGLE_CLIENT_ID=${google_client_id}",
+  "NEXT_PUBLIC_API_URL=https://${main_domain}/",
+  "GeminiApiKey=${gemini_api_key}",
+  "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY=${server_encryption_key}",
+  "NODE_ENV=production",
+]
+volumes = ["uploads:/app/uploads"]
+depends_on = ["postgres", "migrate"]
+
+[services.adminer]
+image = "adminer:latest"
+ports = ["8080:8080"]
+depends_on = ["postgres"]
+
+[volumes]
+postgres_data = {}
+migrate_node_modules = {}
+uploads = {}
