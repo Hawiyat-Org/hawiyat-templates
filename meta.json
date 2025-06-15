@@ -57,7 +57,8 @@
     "version": "1.0.0",
     "description": "Estin bib is a free and open source bibliographic management software that allows you to manage your bibliographic references.",
     "links": {
-
+      "github": "https://github.com/Kadacheahmedrami/",
+      "docs": "https://github.com/Kadacheahmedrami/",
       "website": "https://hawiyat.org"
     },
     "logo": "EstinBib.svg",
