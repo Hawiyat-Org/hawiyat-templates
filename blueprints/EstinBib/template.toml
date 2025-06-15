@@ -1,5 +1,5 @@
 [project]
-name = "library-management-app"
+name = "Estin bib"
 description = "Full-stack library management application with Next.js, PostgreSQL, and Docker"
 
 [variables]

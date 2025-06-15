@@ -52,6 +52,19 @@
     "tags": ["database", "firebase", "postgres"]
   },
   {
+    "id": "EstinBib",
+    "name": "EstinBib",
+    "version": "1.0.0",
+    "description": "Estin bib is a free and open source bibliographic management software that allows you to manage your bibliographic references.",
+    "links": {
+
+      "website": "https://hawiyat.org"
+    },
+    "logo": "EstinBib.svg",
+    "tags": ["CRM", "postgres","ai"]
+  },
+
+  {
     "id": "outline",
     "name": "Outline",
     "version": "0.82.0",
