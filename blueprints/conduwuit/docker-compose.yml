@@ -11,7 +11,7 @@ services:
       - db:/var/lib/conduwuit
       #- ./conduwuit.toml:/etc/conduwuit.toml
     environment:
-      # Edit this in your Dokploy Environment
+      # Edit this in your Hawiyat Environment
       CONDUWUIT_SERVER_NAME: ${CONDUWUIT_SERVER_NAME}
 
       CONDUWUIT_DATABASE_PATH: /var/lib/conduwuit

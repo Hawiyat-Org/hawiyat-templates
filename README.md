@@ -1,6 +1,6 @@
-# Dokploy Open Source Templates
+# Hawiyat Open Source Templates
 
-This is the official repository for the Dokploy Open Source Templates.
+This is the official repository for the Hawiyat Open Source Templates.
 
 ### How to add a new template
 
@@ -12,7 +12,7 @@ This is the official repository for the Dokploy Open Source Templates.
 5. Add the logo to the template folder
 6. Commit and push your changes
 7. Create a pull request (PR)
-8. Every PR will automatically deploy a preview of the template to Dokploy.
+8. Every PR will automatically deploy a preview of the template to Hawiyat.
 9. if anyone want to test the template before merging it, you can enter to the preview URL in the PR description, and search the template, click on the Template Card, scroll down and then copy the BASE64 value, and paste in the advanced section of your compose service, in the Import section or optional you can use the preview URL and paste in the
 BASE URL when creating a template. 
 
@@ -87,7 +87,7 @@ host = "${main_domain}"
 
 ### Template.toml structure
 
-Dokploy use a defined structure for the `template.toml` file, we have 4 sections available:
+Hawiyat use a defined structure for the `template.toml` file, we have 4 sections available:
 
 1. `variables`: This is where we define the variables that will be used in the `domains`, `env` and `mounts` sections.
 2. `domains`: This is where we define the configuration for the template.

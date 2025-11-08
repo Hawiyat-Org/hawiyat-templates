@@ -49,7 +49,7 @@ services:
 
 
 networks:
-  dokploy-network:
+  core-network:
     external: true
 
 volumes:

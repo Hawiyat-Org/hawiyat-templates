@@ -15,15 +15,15 @@
 # ## NETWORK INSTRUCTIONS
 #
 # If you want to connect superset with other internal databases managed by
-# Dokploy (on dokploy-network) using internal hostnames, you will need to
+# Hawiyat (on core-network) using internal hostnames, you will need to
 # uncomment the `networks` section, both for the superset container and
 # at the very bottom of this docker-compose template.
 #
 # Note that the `superset` service name/hostname will not be unique on the
-# global `dokploy-network`. If you plan to:
+# global `core-network`. If you plan to:
 #
-# 1. deploy a second instance of superset on dokploy-network, and
-# 2. have other containers on dokploy-network utilise the second instance's
+# 1. deploy a second instance of superset on core-network, and
+# 2. have other containers on core-network utilise the second instance's
 #    Superset API (https://superset.apache.org/docs/api)
 #
 # Please change the service name of the second instance.
@@ -33,12 +33,12 @@ services:
     image: amancevice/superset
     restart: always
     #networks:
-    #  - dokploy-network
+    #  - core-network
     depends_on:
       - superset_postgres
       - superset_redis
     volumes:
-      # This superset_config.py can be edited in Dokploy's UI Advanced -> Volume Mount
+      # This superset_config.py can be edited in Hawiyat's UI Advanced -> Volume Mount
       - ../files/superset/superset_config.py:/etc/superset/superset_config.py
     environment:
       SECRET_KEY: ${SECRET_KEY}
@@ -79,7 +79,7 @@ services:
       retries: 3
 
 #networks:
-#  dokploy-network:
+#  core-network:
 #    external: true
 
 volumes:

@@ -35,7 +35,7 @@ services:
       - redis_docmost_data:/data
 
 networks:
-  dokploy-network:
+  core-network:
     external: true
 
 volumes:

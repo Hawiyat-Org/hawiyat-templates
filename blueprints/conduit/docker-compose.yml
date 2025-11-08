@@ -8,7 +8,7 @@ services:
         volumes:
             - db:/var/lib/matrix-conduit/
         networks:
-            - dokploy-network
+            - core-network
         environment:
             CONDUIT_SERVER_NAME: ${MATRIX_SUBDOMAIN}
             CONDUIT_DATABASE_PATH: /var/lib/matrix-conduit/
@@ -27,5 +27,5 @@ volumes:
     db:
 
 networks:
-  dokploy-network:
+  core-network:
     external: true

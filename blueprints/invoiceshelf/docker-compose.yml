@@ -17,7 +17,7 @@ services:
       retries: 5
 
   invoiceshelf-app:
-    image: invoiceshelf/invoiceshelf:latest
+    image: invoiceshelf/invoiceshelf:nightly
 
     volumes:
       - invoiceshelf-app-data:/data
@@ -48,7 +48,7 @@ services:
         condition: service_healthy
 
 networks:
-  dokploy-network:
+  core-network:
     external: true
 
 volumes:

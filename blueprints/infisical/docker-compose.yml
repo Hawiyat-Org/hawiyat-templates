@@ -78,6 +78,6 @@ volumes:
   redis_infisical_data:
 
 networks:
-  dokploy-network:
+  core-network:
     external: true
 

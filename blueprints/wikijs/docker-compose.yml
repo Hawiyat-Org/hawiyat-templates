@@ -25,7 +25,7 @@ services:
     volumes:
       - wiki-db-data:/var/lib/postgresql/data
 networks:
-  dokploy-network:
+  core-network:
     external: true
 volumes:
   wiki-db-data:

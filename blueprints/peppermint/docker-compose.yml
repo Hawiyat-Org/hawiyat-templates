@@ -31,7 +31,7 @@ services:
       SECRET: ${SECRET}
 
 networks:
-  dokploy-network:
+  core-network:
     external: true
 
 volumes:

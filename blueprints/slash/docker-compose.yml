@@ -31,7 +31,7 @@ services:
     restart: unless-stopped
 
 networks:
-  dokploy-network:
+  core-network:
     external: true
 
 volumes:

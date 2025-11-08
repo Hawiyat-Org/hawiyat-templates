@@ -1,64 +1,179 @@
 [variables]
 main_domain = "${domain}"
 postgres_password = "${password:32}"
-jwt_secret = "${base64:32}"
 dashboard_password = "${password:32}"
 logflare_api_key = "${password:32}"
-anon_key = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.ewogICJyb2xlIjogImFub24iLAogICJpc3MiOiAic3VwYWJhc2UiLAogICJpYXQiOiAxNzQxNTAwMDAwLAogICJleHAiOiAxODk5MjY2NDAwCn0.muKe0Nrvkf5bMyLoFqAuFypRu3jHAcTYU08SYKrgRQo"
-service_role_key = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.ewogICJyb2xlIjogInNlcnZpY2Vfcm9sZSIsCiAgImlzcyI6ICJzdXBhYmFzZSIsCiAgImlhdCI6IDE3NDE1MDAwMDAsCiAgImV4cCI6IDE4OTkyNjY0MDAKfQ.1KoSiJVueKJNkF59uc84BLqk7h8VdAoVp6Gozqr_vGc"
+secret_key_base = "${password:64}"
+vault_enc_key = "${password:32}"
+jwt_secret = "${password:32}"
+container_name_prefix = "${APP_NAME}-supabase"
+anon_key_payload = """{
+  "role": "anon",
+  "iss": "supabase",
+  "exp": ${timestamps:2030-01-01T00:00:00Z}
+}
+"""
+service_role_key_payload = """{
+  "role": "service_role",
+  "iss": "supabase",
+  "exp": ${timestamps:2030-01-01T00:00:00Z}
+}
+"""
 
 [[config.domains]]
 serviceName = "kong"
 port = 8_000
 host = "${main_domain}"
 
-[config.env]
-SUPABASE_HOST = "${main_domain}"
-POSTGRES_PASSWORD = "${postgres_password}"
-JWT_SECRET = "${jwt_secret}"
-ANON_KEY = "${anon_key}"
-SERVICE_ROLE_KEY = "${service_role_key}"
-DASHBOARD_USERNAME = "supabase"
-DASHBOARD_PASSWORD = "${dashboard_password}"
-POSTGRES_HOSTNAME = "db"
-POSTGRES_DB = "postgres"
-POSTGRES_PORT = "5432"
-KONG_HTTP_PORT = "8000"
-KONG_HTTPS_PORT = "8443"
-PGRST_DB_SCHEMAS = "public,storage,graphql_public"
-ADDITIONAL_REDIRECT_URLS = ""
-JWT_EXPIRY = "3600"
-DISABLE_SIGNUP = "false"
-MAILER_URLPATHS_CONFIRMATION = '"/auth/v1/verify"'
-MAILER_URLPATHS_INVITE = '"/auth/v1/verify"'
-MAILER_URLPATHS_RECOVERY = '"/auth/v1/verify"'
-MAILER_URLPATHS_EMAIL_CHANGE = '"/auth/v1/verify"'
-ENABLE_EMAIL_SIGNUP = "true"
-ENABLE_EMAIL_AUTOCONFIRM = "false"
-SMTP_ADMIN_EMAIL = "admin@example.com"
-SMTP_HOSTNAME = "supabase-mail"
-SMTP_PORT = "2500"
-SMTP_USER = "fake_mail_user"
-SMTP_PASS = "fake_mail_password"
-SMTP_SENDER_NAME = "fake_sender"
-ENABLE_ANONYMOUS_USERS = "false"
-ENABLE_PHONE_SIGNUP = "true"
-ENABLE_PHONE_AUTOCONFIRM = "true"
-STUDIO_DEFAULT_ORGANIZATION = "Default Organization"
-STUDIO_DEFAULT_PROJECT = "Default Project"
-STUDIO_PORT = "3000"
-IMGPROXY_ENABLE_WEBP_DETECTION = "true"
-FUNCTIONS_VERIFY_JWT = "false"
-LOGFLARE_LOGGER_BACKEND_API_KEY = "${logflare_api_key}"
-LOGFLARE_API_KEY = "${logflare_api_key}"
-DOCKER_SOCKET_LOCATION = "/var/run/docker.sock"
-GOOGLE_PROJECT_ID = "GOOGLE_PROJECT_ID"
-GOOGLE_PROJECT_NUMBER = "GOOGLE_PROJECT_NUMBER"
+[config]
+env = [
+'############',
+'# To get a proper working configuration you should at least take a look at:',
+'# - SUPABASE_PUBLIC_URL, API_EXTERNAL_URL should point to your supabase domain with correct http/https scheme',
+'# - SMTP_* are required for auth mail sending',
+'# - ADDITIONAL_REDIRECT_URLS, SITE_URL should point to application using supabase for authentication',
+'#   They are used for redirecting after login/signup and gotrue will check them before sending emails',
+'# - POSTGRES_PORT, POOLER_PROXY_PORT_TRANSACTION should be changed if you are already running other instances of supabase',
+'#',
+'# Supabase uses container names in part of its configuration so it is important to keep them',
+'# This template generates a random prefix for the container names to avoid conflicts',
+'# If you change it you will need to update routes in the vector.yml file in advanced->mounts section',
+'############',
+'CONTAINER_PREFIX=${container_name_prefix}',
+'',
+'############',
+'# Secrets',
+'# YOU MUST CHANGE THESE BEFORE GOING INTO PRODUCTION',
+'# https://supabase.com/docs/guides/self-hosting/docker#securing-your-services',
+'# In this version of the template they are generated randomly by hawiyat helpers',
+'# so you do not need to change them manually',
+'# Go to https://supabase.com/docs/guides/self-hosting for more information',
+'############',
+'',
+'SUPABASE_HOST=${main_domain}',
+'POSTGRES_PASSWORD=${postgres_password}',
+'JWT_SECRET=${jwt_secret}',
+'ANON_KEY=${jwt:jwt_secret:anon_key_payload}',
+'SERVICE_ROLE_KEY=${jwt:jwt_secret:service_role_key_payload}',
+'DASHBOARD_USERNAME=supabase',
+'DASHBOARD_PASSWORD=${dashboard_password}',
+'SECRET_KEY_BASE=${secret_key_base}',
+'VAULT_ENC_KEY=${vault_enc_key}',
+'',
+'',
+'############',
+'# Database - You can change these to any PostgreSQL database that has logical replication enabled.',
+'############',
+'',
+'POSTGRES_HOST=db',
+'POSTGRES_DB=postgres',
+'POSTGRES_PORT=5432',
+'# default user is postgres',
+'',
+'',
+'############',
+'# Supavisor -- Database pooler',
+'############',
+'POOLER_PROXY_PORT_TRANSACTION=6543',
+'POOLER_DEFAULT_POOL_SIZE=20',
+'POOLER_MAX_CLIENT_CONN=100',
+'POOLER_TENANT_ID=your-tenant-id',
+'',
+'',
+'############',
+'# API Proxy - Configuration for the Kong Reverse proxy.',
+'# Following ports should not be changed for a hawiyat config unless you know what you are doing.',
+'############',
+'',
+'KONG_HTTP_PORT=8000',
+'KONG_HTTPS_PORT=8443',
+'',
+'',
+'############',
+'# API - Configuration for PostgREST.',
+'############',
+'',
+'PGRST_DB_SCHEMAS=public,storage,graphql_public',
+'',
+'',
+'############',
+'# Auth - Configuration for the GoTrue authentication server.',
+'############',
+'',
+'## General',
+'SITE_URL=http://localhost:3000',
+'ADDITIONAL_REDIRECT_URLS=http://${main_domain}/*,http://localhost:3000/*',
+'JWT_EXPIRY=3600',
+'DISABLE_SIGNUP=false',
+'API_EXTERNAL_URL=http://${main_domain}',
+'',
+'## Mailer Config',
+'MAILER_URLPATHS_CONFIRMATION="/auth/v1/verify"',
+'MAILER_URLPATHS_INVITE="/auth/v1/verify"',
+'MAILER_URLPATHS_RECOVERY="/auth/v1/verify"',
+'MAILER_URLPATHS_EMAIL_CHANGE="/auth/v1/verify"',
+'',
+'## Email auth',
+'ENABLE_EMAIL_SIGNUP=true',
+'ENABLE_EMAIL_AUTOCONFIRM=false',
+'SMTP_ADMIN_EMAIL=admin@example.com',
+'SMTP_HOST=supabase-mail',
+'SMTP_PORT=2500',
+'SMTP_USER=fake_mail_user',
+'SMTP_PASS=fake_mail_password',
+'SMTP_SENDER_NAME=fake_sender',
+'ENABLE_ANONYMOUS_USERS=false',
+'',
+'## Phone auth',
+'ENABLE_PHONE_SIGNUP=true',
+'ENABLE_PHONE_AUTOCONFIRM=true',
+'',
+'',
+'############',
+'# Studio - Configuration for the Dashboard',
+'############',
+'',
+'STUDIO_DEFAULT_ORGANIZATION=Default Organization',
+'STUDIO_DEFAULT_PROJECT=Default Project',
+'',
+'STUDIO_PORT=3000',
+'# replace if you intend to use Studio outside of localhost',
+'SUPABASE_PUBLIC_URL=http://${main_domain}',
+'',
+'# Enable webp support',
+'IMGPROXY_ENABLE_WEBP_DETECTION=true',
+'',
+'# Add your OpenAI API key to enable SQL Editor Assistant',
+'OPENAI_API_KEY=',
+'',
+'',
+'############',
+'# Functions - Configuration for Functions',
+'############',
+'# NOTE: VERIFY_JWT applies to all functions. Per-function VERIFY_JWT is not supported yet.',
+'FUNCTIONS_VERIFY_JWT=false',
+'',
+'',
+'############',
+'# Logs - Configuration for Logflare',
+'# Please refer to https://supabase.com/docs/reference/self-hosting-analytics/introduction',
+'############',
+'',
+'LOGFLARE_LOGGER_BACKEND_API_KEY=your-super-secret-and-long-logflare-key',
+'',
+'# Change vector.toml sinks to reflect this change',
+'LOGFLARE_API_KEY=${logflare_api_key}',
+'',
+'# Docker socket location - this value will differ depending on your OS',
+'DOCKER_SOCKET_LOCATION=/var/run/docker.sock',
+'',
+'# Google Cloud Project details',
+'GOOGLE_PROJECT_ID=GOOGLE_PROJECT_ID',
+'GOOGLE_PROJECT_NUMBER=GOOGLE_PROJECT_NUMBER']
 
 [[config.mounts]]
 filePath = "/volumes/api/kong.yml"
-content = """
-_format_version: '2.1'
+content = """_format_version: '2.1'
 _transform: true
 
 ###
@@ -298,12 +413,19 @@ services:
       - name: cors
       - name: basic-auth
         config:
-          hide_credentials: true 
+          hide_credentials: true
 """
 
 [[config.mounts]]
 filePath = "/volumes/db/init/data.sql"
 content = ""
+
+[[config.mounts]]
+filePath = "/volumes/db/_supabase.sql"
+content = """\\set pguser `echo "$POSTGRES_USER"`
+
+CREATE DATABASE _supabase WITH OWNER :pguser;
+"""
 
 [[config.mounts]]
 filePath = "/volumes/db/jwt.sql"
@@ -320,8 +442,21 @@ filePath = "/volumes/db/logs.sql"
 content = """
 \\set pguser `echo "$POSTGRES_USER"`
 
+\\c _supabase
 create schema if not exists _analytics;
 alter schema _analytics owner to :pguser;
+\\c postgres
+"""
+
+[[config.mounts]]
+filePath = "/volumes/db/pooler.sql"
+content = """
+\\set pguser `echo "$POSTGRES_USER"`
+
+\\c _supabase
+create schema if not exists _supavisor;
+alter schema _supavisor owner to :pguser;
+\\c postgres
 """
 
 [[config.mounts]]
@@ -571,19 +706,18 @@ import { serve } from "https://deno.land/std@0.177.1/http/server.ts"
 serve(async () => {
   return new Response(
     `"Hello from Edge Functions!"`,
-    { headers: { "Content-Type": "application/json" } }
+    { headers: { "Content-Type": "application/json" } },
   )
 })
 
 // To invoke:
-// curl 'http://localhost:<KONG_HTTP_PORT>/functions/v1/hello' \\
+// curl 'http://localhost:<KONG_HTTP_PORT>/functions/v1/hello' \
 //   --header 'Authorization: Bearer <anon/service_role API key>'
 """
 
 [[config.mounts]]
 filePath = "/volumes/functions/main/index.ts"
-content = """
-import { serve } from 'https://deno.land/std@0.131.0/http/server.ts'
+content = """import { serve } from 'https://deno.land/std@0.131.0/http/server.ts'
 import * as jose from 'https://deno.land/x/jose@v4.14.4/index.ts'
 
 console.log('main function started')
@@ -681,9 +815,7 @@ serve(async (req: Request) => {
 
 [[config.mounts]]
 filePath = "/volumes/logs/vector.yml"
-content = """
-
-api:
+content = """api:
   enabled: true
   address: 0.0.0.0:9001
 
@@ -691,7 +823,7 @@ sources:
   docker_host:
     type: docker_logs
     exclude_containers:
-      - supabase-vector
+      - ${container_name_prefix}-vector
 
 transforms:
   project_logs:
@@ -701,7 +833,7 @@ transforms:
     source: |-
       .project = "default"
       .event_message = del(.message)
-      .appname = del(.container_name)
+      .appname = replace!(del(.container_name), "${container_name_prefix}", "supabase")
       del(.container_created_at)
       del(.container_id)
       del(.source_type)
@@ -718,9 +850,9 @@ transforms:
       kong: '.appname == "supabase-kong"'
       auth: '.appname == "supabase-auth"'
       rest: '.appname == "supabase-rest"'
-      realtime: '.appname == "supabase-realtime"'
+      realtime: '.appname == "realtime-dev.supabase-realtime"'
       storage: '.appname == "supabase-storage"'
-      functions: '.appname == "supabase-functions"'
+      functions: '.appname == "supabase-edge-functions"'
       db: '.appname == "supabase-db"'
   # Ignores non nginx errors since they are related with kong booting up
   kong_logs:
@@ -833,7 +965,7 @@ transforms:
         .metadata.parsed.error_severity = "info"
       }
       if parsed != null {
-      .metadata.parsed.error_severity = parsed.level
+       .metadata.parsed.error_severity = parsed.level
       }
       if .metadata.parsed.error_severity == "info" {
           .metadata.parsed.error_severity = "log"
@@ -915,7 +1047,38 @@ sinks:
     request:
       retry_max_duration_secs: 10
     uri: 'http://analytics:4000/api/logs?source_name=cloudflare.logs.prod&api_key=${LOGFLARE_API_KEY?LOGFLARE_API_KEY is required}'
-    
+"""
 
- 
+[[config.mounts]]
+filePath = "/volumes/pooler/pooler.exs"
+content = """{:ok, _} = Application.ensure_all_started(:supavisor)
+
+{:ok, version} =
+  case Supavisor.Repo.query!("select version()") do
+    %{rows: [[ver]]} -> Supavisor.Helpers.parse_pg_version(ver)
+    _ -> nil
+  end
+
+params = %{
+  "external_id" => System.get_env("POOLER_TENANT_ID"),
+  "db_host" => "db",
+  "db_port" => System.get_env("POSTGRES_PORT"),
+  "db_database" => System.get_env("POSTGRES_DB"),
+  "require_user" => false,
+  "auth_query" => "SELECT * FROM pgbouncer.get_auth($1)",
+  "default_max_clients" => System.get_env("POOLER_MAX_CLIENT_CONN"),
+  "default_pool_size" => System.get_env("POOLER_DEFAULT_POOL_SIZE"),
+  "default_parameter_status" => %{"server_version" => version},
+  "users" => [%{
+    "db_user" => "pgbouncer",
+    "db_password" => System.get_env("POSTGRES_PASSWORD"),
+    "mode_type" => System.get_env("POOLER_POOL_MODE"),
+    "pool_size" => System.get_env("POOLER_DEFAULT_POOL_SIZE"),
+    "is_manager" => true
+  }]
+}
+
+if !Supavisor.Tenants.get_tenant_by_external_id(params["external_id"]) do
+  {:ok, _} = Supavisor.Tenants.create_tenant(params)
+end
 """

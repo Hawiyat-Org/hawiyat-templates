@@ -9,12 +9,12 @@ x-logging: &x-logging
 
 services:
   appwrite:
-    image: appwrite/appwrite:1.6.0
+    image: appwrite/appwrite:1.6.1
     container_name: appwrite
     <<: *x-logging
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     labels:
       - traefik.enable=true
       - traefik.constraint-label-stack=appwrite
@@ -127,7 +127,7 @@ services:
     <<: *x-logging
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     labels:
       - "traefik.enable=true"
       - "traefik.constraint-label-stack=appwrite"
@@ -195,13 +195,13 @@ services:
       - _APP_STORAGE_WASABI_BUCKET
 
   appwrite-realtime:
-    image: appwrite/appwrite:1.6.0
+    image: appwrite/appwrite:1.6.1
     entrypoint: realtime
     container_name: appwrite-realtime
     <<: *x-logging
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     depends_on:
       - mariadb
       - redis
@@ -227,13 +227,13 @@ services:
       - _APP_LOGGING_CONFIG
 
   appwrite-worker-audits:
-    image: appwrite/appwrite:1.6.0
+    image: appwrite/appwrite:1.6.1
     entrypoint: worker-audits
     <<: *x-logging
     container_name: appwrite-worker-audits
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     depends_on:
       - redis
       - mariadb
@@ -253,13 +253,13 @@ services:
       - _APP_LOGGING_CONFIG
 
   appwrite-worker-webhooks:
-    image: appwrite/appwrite:1.6.0
+    image: appwrite/appwrite:1.6.1
     entrypoint: worker-webhooks
     <<: *x-logging
     container_name: appwrite-worker-webhooks
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     depends_on:
       - redis
       - mariadb
@@ -281,13 +281,13 @@ services:
       - _APP_LOGGING_CONFIG
 
   appwrite-worker-deletes:
-    image: appwrite/appwrite:1.6.0
+    image: appwrite/appwrite:1.6.1
     entrypoint: worker-deletes
     <<: *x-logging
     container_name: appwrite-worker-deletes
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     depends_on:
       - redis
       - mariadb
@@ -339,13 +339,13 @@ services:
       - _APP_MAINTENANCE_RETENTION_EXECUTION
 
   appwrite-worker-databases:
-    image: appwrite/appwrite:1.6.0
+    image: appwrite/appwrite:1.6.1
     entrypoint: worker-databases
     <<: *x-logging
     container_name: appwrite-worker-databases
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     depends_on:
       - redis
       - mariadb
@@ -365,13 +365,13 @@ services:
       - _APP_LOGGING_CONFIG
 
   appwrite-worker-builds:
-    image: appwrite/appwrite:1.6.0
+    image: appwrite/appwrite:1.6.1
     entrypoint: worker-builds
     <<: *x-logging
     container_name: appwrite-worker-builds
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     depends_on:
       - redis
       - mariadb
@@ -428,13 +428,13 @@ services:
       - _APP_STORAGE_WASABI_BUCKET
 
   appwrite-worker-certificates:
-    image: appwrite/appwrite:1.6.0
+    image: appwrite/appwrite:1.6.1
     entrypoint: worker-certificates
     <<: *x-logging
     container_name: appwrite-worker-certificates
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     depends_on:
       - redis
       - mariadb
@@ -461,13 +461,13 @@ services:
       - _APP_LOGGING_CONFIG
 
   appwrite-worker-functions:
-    image: appwrite/appwrite:1.6.0
+    image: appwrite/appwrite:1.6.1
     entrypoint: worker-functions
     <<: *x-logging
     container_name: appwrite-worker-functions
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     depends_on:
       - redis
       - mariadb
@@ -499,13 +499,13 @@ services:
       - _APP_LOGGING_CONFIG
 
   appwrite-worker-mails:
-    image: appwrite/appwrite:1.6.0
+    image: appwrite/appwrite:1.6.1
     entrypoint: worker-mails
     <<: *x-logging
     container_name: appwrite-worker-mails
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     depends_on:
       - redis
     environment:
@@ -531,13 +531,13 @@ services:
       - _APP_LOGGING_CONFIG
 
   appwrite-worker-messaging:
-    image: appwrite/appwrite:1.6.0
+    image: appwrite/appwrite:1.6.1
     entrypoint: worker-messaging
     container_name: appwrite-worker-messaging
     <<: *x-logging
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     volumes:
       - appwrite-uploads:/storage/uploads:rw
     depends_on:
@@ -581,13 +581,13 @@ services:
       - _APP_STORAGE_WASABI_BUCKET
 
   appwrite-worker-migrations:
-    image: appwrite/appwrite:1.6.0
+    image: appwrite/appwrite:1.6.1
     entrypoint: worker-migrations
     <<: *x-logging
     container_name: appwrite-worker-migrations
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     depends_on:
       - mariadb
     environment:
@@ -611,13 +611,13 @@ services:
       - _APP_MIGRATIONS_FIREBASE_CLIENT_SECRET
 
   appwrite-task-maintenance:
-    image: appwrite/appwrite:1.6.0
+    image: appwrite/appwrite:1.6.1
     entrypoint: maintenance
     <<: *x-logging
     container_name: appwrite-task-maintenance
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     depends_on:
       - redis
     environment:
@@ -645,13 +645,13 @@ services:
       - _APP_MAINTENANCE_RETENTION_SCHEDULES
 
   appwrite-worker-usage:
-    image: appwrite/appwrite:1.6.0
+    image: appwrite/appwrite:1.6.1
     entrypoint: worker-usage
     container_name: appwrite-worker-usage
     <<: *x-logging
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     depends_on:
       - redis
       - mariadb
@@ -673,12 +673,12 @@ services:
       - _APP_USAGE_AGGREGATION_INTERVAL
 
   appwrite-worker-usage-dump:
-    image: appwrite/appwrite:1.6.0
+    image: appwrite/appwrite:1.6.1
     entrypoint: worker-usage-dump
     container_name: appwrite-worker-usage-dump
     <<: *x-logging
     networks:
-      - dokploy-network
+      - core-network
     depends_on:
       - redis
       - mariadb
@@ -700,13 +700,13 @@ services:
       - _APP_USAGE_AGGREGATION_INTERVAL
 
   appwrite-task-scheduler-functions:
-    image: appwrite/appwrite:1.6.0
+    image: appwrite/appwrite:1.6.1
     entrypoint: schedule-functions
     container_name: appwrite-task-scheduler-functions
     <<: *x-logging
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     depends_on:
       - mariadb
       - redis
@@ -725,13 +725,13 @@ services:
       - _APP_DB_PASS
 
   appwrite-task-scheduler-executions:
-    image: appwrite/appwrite:1.6.0
+    image: appwrite/appwrite:1.6.1
     entrypoint: schedule-executions
     container_name: appwrite-task-scheduler-executions
     <<: *x-logging
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     depends_on:
       - mariadb
       - redis
@@ -750,13 +750,13 @@ services:
       - _APP_DB_PASS
 
   appwrite-task-scheduler-messages:
-    image: appwrite/appwrite:1.6.0
+    image: appwrite/appwrite:1.6.1
     entrypoint: schedule-messages
     container_name: appwrite-task-scheduler-messages
     <<: *x-logging
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     depends_on:
       - mariadb
       - redis
@@ -780,7 +780,7 @@ services:
     <<: *x-logging
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     environment:
       - _APP_ASSISTANT_OPENAI_API_KEY
 
@@ -792,7 +792,7 @@ services:
     stop_signal: SIGINT
     image: openruntimes/executor:0.6.11
     networks:
-      - dokploy-network
+      - core-network
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - appwrite-builds:/storage/builds:rw
@@ -836,7 +836,7 @@ services:
     <<: *x-logging
     restart: unless-stopped
     networks:
-      - dokploy-network
+      - core-network
     volumes:
       - appwrite-mariadb:/var/lib/mysql:rw
     environment:
@@ -858,7 +858,7 @@ services:
       --maxmemory-policy allkeys-lru
       --maxmemory-samples 5
     networks:
-      - dokploy-network
+      - core-network
     volumes:
       - appwrite-redis:/data:rw
 
@@ -868,7 +868,7 @@ services:
 #    container_name: appwrite-clamav
 #    restart: unless-stopped
 #    networks:
-#      - dokploy-network
+#      - core-network
 #    volumes:
 #      - appwrite-uploads:/storage/uploads
 
@@ -883,5 +883,5 @@ volumes:
   appwrite-config:
 
 networks:
-  dokploy-network:
+  core-network:
     external: true

@@ -52,7 +52,7 @@ services:
       DRAWIO_GITLAB_URL: ${DRAWIO_GITLAB_URL}
       DRAWIO_CLOUD_CONVERT_APIKEY: ${DRAWIO_CLOUD_CONVERT_APIKEY}
 networks:
-  dokploy-network:
+  core-network:
     external: true
 
 volumes:

@@ -46,7 +46,7 @@ services:
       SUPER: ${SUPER_USERS}
 
 networks:
-  dokploy-network:
+  core-network:
     external: true
 
 volumes:
