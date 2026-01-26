@@ -1,0 +1,30 @@
+[variables]
+main_domain = "${domain}"
+
+[config]
+env = [
+  "CLAWDBOT_GATEWAY_TOKEN=${random_string:64}",
+  "CLAWDBOT_GATEWAY_PORT=18789",
+  "CLAWDBOT_BRIDGE_PORT=18790",
+  "CLAWDBOT_GATEWAY_BIND=lan",
+  "IMAGE_REPOSITORY=clawdbot",
+  "IMAGE_TAG=latest",
+  "GOG_KEYRING_PASSWORD=${random_string:32}",
+  "XDG_CONFIG_HOME=/home/node/.clawdbot",
+  "NODE_ENV=production"
+]
+
+[[config.domains]]
+serviceName = "clawdbot-gateway"
+port = 18789
+host = "${main_domain}"
+
+[[config.ports]]
+containerPort = 18789
+hostPort = 18789
+protocol = "tcp"
+
+[[config.ports]]
+containerPort = 18790
+hostPort = 18790
+protocol = "tcp"

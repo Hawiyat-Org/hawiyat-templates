@@ -1155,6 +1155,25 @@
     ]
   },
   {
+    "id": "clawdbot",
+    "name": "ClawDBot",
+    "version": "2026.1.25",
+     "description": "WhatsApp gateway CLI with Pi RPC agent. A personal AI assistant you run on your own devices that answers on channels you already use (WhatsApp, Telegram, Slack, Discord, etc.)",
+     "logo": "logo.svg",
+     "links": {
+      "github": "https://github.com/clawdbot/clawdbot",
+      "website": "https://clawdbot.com",
+      "docs": "https://docs.clawd.bot"
+    },
+    "tags": [
+      "ai",
+      "assistant",
+      "messaging",
+      "whatsapp",
+      "self-hosted"
+    ]
+  },
+  {
     "id": "cloud9",
     "name": "Cloud9",
     "version": "1.29.2",
