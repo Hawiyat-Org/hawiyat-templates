@@ -10,13 +10,13 @@ port = 18789
 host = "${main_domain}"
 
 [config.env]
-CLAWDBOT_GATEWAY_TOKEN = "${random_string:64}"
+CLAWDBOT_GATEWAY_TOKEN = "${base64:64}"
 CLAWDBOT_GATEWAY_PORT = "18789"
 CLAWDBOT_BRIDGE_PORT = "18790"
 CLAWDBOT_GATEWAY_BIND = "lan"
 IMAGE_REPOSITORY = "clawdbot"
 IMAGE_TAG = "latest"
-GOG_KEYRING_PASSWORD = "${random_string:32}"
+GOG_KEYRING_PASSWORD = "${password:32}"
 XDG_CONFIG_HOME = "/home/node/.clawdbot"
 NODE_ENV = "production"
 GROQ_API_KEY = ""
