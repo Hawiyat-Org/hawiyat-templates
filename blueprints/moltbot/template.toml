@@ -10,6 +10,7 @@ host = "${domain}"
 
 [config.env]
 CLAWDBOT_GATEWAY_TOKEN = "${gateway_token}"
+OPENCLAW_GATEWAY_TOKEN= "${gateway_token}"
 CLAWDBOT_GATEWAY_PORT = 18789
 CLAWDBOT_BRIDGE_PORT = 18790
 CLAWDBOT_GATEWAY_BIND="lan"

@@ -1,35 +1,72 @@
+version: '3.8'
+
 services:
+  # Init container to set up permissions and directories
+  moltbot-init:
+    image: ghcr.io/openclaw/openclaw:2026.1.29
+    container_name: moltbot-init
+    user: "0:0"
+    volumes:
+      - moltbot-data:/home/node/.openclaw
+      - moltbot-workspace:/home/node/.openclaw/workspace
+    command:
+      - /bin/sh
+      - -c
+      - |
+        echo "🔧 Initializing OpenClaw volumes..."
+        mkdir -p /home/node/.openclaw/canvas
+        mkdir -p /home/node/.openclaw/cron
+        mkdir -p /home/node/.openclaw/workspace
+        chown -R 1000:1000 /home/node/.openclaw
+        chmod -R 755 /home/node/.openclaw
+        echo "✅ Initialization complete"
+        touch /home/node/.openclaw/.initialized
+    restart: "no"
+
+  # Main gateway service
   moltbot-gateway:
-    image: ghcr.io/moltbot/clawdbot:2026.1.24-1
+    image: ghcr.io/openclaw/openclaw:2026.1.29
+    container_name: moltbot-gateway
+    depends_on:
+      moltbot-init:
+        condition: service_completed_successfully
+    user: "1000:1000"
+    
+
     environment:
       HOME: /home/node
       TERM: xterm-256color
-      CLAWDBOT_GATEWAY_TOKEN: ${CLAWDBOT_GATEWAY_TOKEN}
-      CLAUDE_AI_SESSION_KEY: ${CLAUDE_AI_SESSION_KEY}
-      CLAUDE_WEB_SESSION_KEY: ${CLAUDE_WEB_SESSION_KEY}
-      CLAUDE_WEB_COOKIE: ${CLAUDE_WEB_COOKIE}
-      CLAWDBOT_GATEWAY_URL: ws://0.0.0.0:18789
-      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      CLAWDBOT_GATEWAY_TOKEN: ${CLAWDBOT_GATEWAY_TOKEN:-changeme-please-set-this}
+      OPENCLAW_GATEWAY_TOKEN: ${OPENCLAW_GATEWAY_TOKEN:-${CLAWDBOT_GATEWAY_TOKEN:-changeme-please-set-this}}
+      CLAUDE_AI_SESSION_KEY: ${CLAUDE_AI_SESSION_KEY:-}
+      CLAUDE_WEB_SESSION_KEY: ${CLAUDE_WEB_SESSION_KEY:-}
+      CLAUDE_WEB_COOKIE: ${CLAUDE_WEB_COOKIE:-}
+      CLAWDBOT_GATEWAY_URL: ${CLAWDBOT_GATEWAY_URL:-ws://0.0.0.0:18789}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
     volumes:
-      - moltbot-config:/home/node/.clawdbot
-      - moltbot-workspace:/home/node/clawd
-    ports:
-      - "18789"
-      - "18790"
+      - moltbot-data:/home/node/.openclaw
+      - moltbot-workspace:/home/node/.openclaw/workspace
+    
     init: true
     restart: unless-stopped
     command:
-      [
-        "node",
-        "dist/index.js",
-        "gateway",
-        "--bind",
-        "auto",
-        "--port",
-        "18789",
-        "--allow-unconfigured"
-      ]
+      - node
+      - dist/index.js
+      - gateway
+      - --bind
+      - lan
+      - --port
+      - "18789"
+      - --allow-unconfigured
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:18789 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
 
 volumes:
-  moltbot-config:
+  moltbot-data:
+    name: ${COMPOSE_PROJECT_NAME:-moltbot}_data
   moltbot-workspace:
+    name: ${COMPOSE_PROJECT_NAME:-moltbot}_workspace
