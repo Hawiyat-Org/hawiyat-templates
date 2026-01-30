@@ -1158,9 +1158,9 @@
     "id": "clawdbot",
     "name": "ClawDBot",
     "version": "2026.1.25",
-     "description": "WhatsApp gateway CLI with Pi RPC agent. A personal AI assistant you run on your own devices that answers on channels you already use (WhatsApp, Telegram, Slack, Discord, etc.)",
-     "logo": "logo.svg",
-     "links": {
+    "description": "WhatsApp gateway CLI with Pi RPC agent. A personal AI assistant you run on your own devices that answers on channels you already use (WhatsApp, Telegram, Slack, Discord, etc.)",
+    "logo": "logo.svg",
+    "links": {
       "github": "https://github.com/clawdbot/clawdbot",
       "website": "https://clawdbot.com",
       "docs": "https://docs.clawd.bot"
@@ -3556,6 +3556,27 @@
       "social-media",
       "management",
       "scheduling"
+    ]
+  },
+  {
+    "id": "moltbot",
+    "name": "Moltbot",
+    "version": "2026.1.25",
+    "description": "WhatsApp gateway CLI with Pi RPC agent - self-hosted AI-powered messaging platform",
+    "logo": "moltbot.svg",
+    "links": {
+      "github": "https://github.com/moltbot/moltbot",
+      "website": "https://molt.bot",
+      "docs": "https://docs.molt.bot"
+    },
+    "tags": [
+      "whatsapp",
+      "ai",
+      "messaging",
+      "chatbot",
+      "gateway",
+      "self-hosted",
+      "automation"
     ]
   },
   {
