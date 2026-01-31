@@ -3561,11 +3561,11 @@
   {
     "id": "moltbot",
     "name": "Moltbot",
-    "version": "2026.1.25",
+    "version": "2026.1.29",
     "description": "WhatsApp gateway CLI with Pi RPC agent - self-hosted AI-powered messaging platform",
     "logo": "moltbot.svg",
     "links": {
-      "github": "https://github.com/moltbot/moltbot",
+      "github": "https://github.com/openclaw/openclaw",
       "website": "https://molt.bot",
       "docs": "https://docs.molt.bot"
     },
@@ -3575,6 +3575,48 @@
       "messaging",
       "chatbot",
       "gateway",
+      "self-hosted",
+      "automation"
+    ]
+  },
+  {
+    "id": "openclaw-railway",
+    "name": "Openclaw (Railway)",
+    "version": "2026.1.29",
+    "description": "Self-hosted AI assistant for WhatsApp, Telegram, and other platforms - Railway deployment optimized",
+    "logo": "openclaw-railway.svg",
+    "links": {
+      "github": "https://github.com/openclaw/openclaw",
+      "website": "https://openclaw.ai",
+      "docs": "https://docs.openclaw.ai"
+    },
+    "tags": [
+      "ai",
+      "messaging",
+      "whatsapp",
+      "telegram",
+      "railway",
+      "self-hosted",
+      "automation"
+    ]
+  },
+  {
+    "id": "openclaw-ver-2",
+    "name": "Openclaw",
+    "version": "2026.1.29",
+    "description": "Self-hosted AI assistant for WhatsApp, Telegram, and other platforms - Render deployment optimized",
+    "logo": "openclaw-ver-2.svg",
+    "links": {
+      "github": "https://github.com/openclaw/openclaw",
+      "website": "https://openclaw.ai",
+      "docs": "https://docs.openclaw.ai"
+    },
+    "tags": [
+      "ai",
+      "messaging",
+      "whatsapp",
+      "telegram",
+      "render",
       "self-hosted",
       "automation"
     ]

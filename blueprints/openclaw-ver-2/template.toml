@@ -1,0 +1,25 @@
+[variables]
+setup_password = "${password:16}"
+gateway_token = "${password:32}"
+
+[config]
+[[config.domains]]
+serviceName = "openclaw"
+port = 8080
+host = "${domain}"
+
+[config.env]
+SETUP_PASSWORD = "${setup_password}"
+OPENCLAW_GATEWAY_TOKEN = "${gateway_token}"
+OPENCLAW_GATEWAY_BIND = "0.0.0.0"
+OPENCLAW_GATEWAY_PORT = "8080"
+OPENCLAW_STATE_DIR = "/data/.openclaw"
+OPENCLAW_WORKSPACE_DIR = "/data/workspace"
+# Model providers (optional)
+OPENAI_API_KEY = ""
+ANTHROPIC_API_KEY = ""
+OPENROUTER_API_KEY = ""
+# Claude integration (optional)
+CLAUDE_AI_SESSION_KEY = ""
+CLAUDE_WEB_SESSION_KEY = ""
+CLAUDE_WEB_COOKIE = ""
