@@ -1,0 +1,18 @@
+[variables]
+gateway_token = "${password:32}"
+
+[config]
+[[config.domains]]
+serviceName = "openclaw-qwen"
+port = 8080
+host = "${domain}"
+
+[config.env]
+GEMINI_API_KEY="AIzaSyB-Your-Actual-Key-Goes-Here"
+QWEN_ACCESS_TOKEN=${QWEN_ACCESS_TOKEN}
+QWEN_REFRESH_TOKEN=${QWEN_REFRESH_TOKEN}
+AUTH_USERNAME="admin"
+AUTH_PASSWORD="admin"
+OPENCLAW_GATEWAY_TOKEN = "${gateway_token}"
+OPENCLAW_PRIMARY_MODEL="qwen-portal/coder-model"
+BROWSER_CDP_URL="http://browser:9223"
