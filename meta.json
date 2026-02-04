@@ -1155,25 +1155,6 @@
     ]
   },
   {
-    "id": "clawdbot",
-    "name": "ClawDBot",
-    "version": "2026.1.25",
-    "description": "WhatsApp gateway CLI with Pi RPC agent. A personal AI assistant you run on your own devices that answers on channels you already use (WhatsApp, Telegram, Slack, Discord, etc.)",
-    "logo": "logo.svg",
-    "links": {
-      "github": "https://github.com/clawdbot/clawdbot",
-      "website": "https://clawdbot.com",
-      "docs": "https://docs.clawd.bot"
-    },
-    "tags": [
-      "ai",
-      "assistant",
-      "messaging",
-      "whatsapp",
-      "self-hosted"
-    ]
-  },
-  {
     "id": "cloud9",
     "name": "Cloud9",
     "version": "1.29.2",
@@ -3559,27 +3540,6 @@
     ]
   },
   {
-    "id": "moltbot",
-    "name": "Moltbot",
-    "version": "2026.1.29",
-    "description": "WhatsApp gateway CLI with Pi RPC agent - self-hosted AI-powered messaging platform",
-    "logo": "moltbot.svg",
-    "links": {
-      "github": "https://github.com/openclaw/openclaw",
-      "website": "https://molt.bot",
-      "docs": "https://docs.molt.bot"
-    },
-    "tags": [
-      "whatsapp",
-      "ai",
-      "messaging",
-      "chatbot",
-      "gateway",
-      "self-hosted",
-      "automation"
-    ]
-  },
-  {
     "id": "morphos",
     "name": "Morphos",
     "version": "latest",
@@ -4018,23 +3978,22 @@
     ]
   },
   {
-    "id": "openclaw-ver-2",
-    "name": "Openclaw",
-    "version": "2026.1.29",
-    "description": "Self-hosted AI assistant for WhatsApp, Telegram, and other platforms - Render deployment optimized",
-    "logo": "openclaw-ver-2.svg",
+    "id": "openclaw-qwen",
+    "name": "Openclaw Qwen",
+    "version": "latest",
+    "description": "Self-hosted AI assistant powered by Qwen model with Gemini integration. Supports WhatsApp, Telegram, and web automation.",
+    "logo": "openclaw.svg",
     "links": {
-      "github": "https://github.com/openclaw/openclaw",
-      "website": "https://openclaw.ai",
-      "docs": "https://docs.openclaw.ai"
+      "github": "https://github.com/chamso2004/openclaw-qwen",
+      "website": "https://github.com/chamso2004/openclaw-qwen",
+      "docs": "https://github.com/chamso2004/openclaw-qwen#readme"
     },
     "tags": [
       "ai",
       "messaging",
       "whatsapp",
       "telegram",
-      "render",
-      "self-hosted",
+      "qwen",
       "automation"
     ]
   },
