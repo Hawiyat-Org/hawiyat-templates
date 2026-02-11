@@ -1,5 +1,4 @@
 # Hawiyat Open Source Templates
-
 This is the official repository for the Hawiyat Open Source Templates.
 
 ### How to add a new template
