@@ -3978,15 +3978,34 @@
     ]
   },
   {
+    "id": "openclaw",
+    "name": "Openclaw",
+    "version": "latest",
+    "description": "Self-hosted, extensible AI assistant platform with pluggable LLM backends. Supports messaging integrations (WhatsApp, Telegram), web automation, and multiple AI providers including Claude and Gemini.",
+    "logo": "openclaw.svg",
+    "links": {
+      "github": "https://github.com/coollabsio/openclaw",
+      "website": "https://github.com/coollabsio/openclaw",
+      "docs": "https://github.com/coollabsio/openclaw"
+    },
+    "tags": [
+      "ai",
+      "messaging",
+      "whatsapp",
+      "telegram",
+      "automation"
+    ]
+  },
+  {
     "id": "openclaw-qwen",
     "name": "Openclaw Qwen",
     "version": "latest",
-    "description": "Self-hosted AI assistant powered by Qwen model with Gemini integration. Supports WhatsApp, Telegram, and web automation.",
+    "description": "Self-hosted AI assistant powered by Qwen model with Gemini integration. Supports WhatsApp, Telegram, and web automation. Based on coollabsio/openclaw image.",
     "logo": "openclaw.svg",
     "links": {
-      "github": "https://github.com/chamso2004/openclaw-qwen",
-      "website": "https://github.com/chamso2004/openclaw-qwen",
-      "docs": "https://github.com/chamso2004/openclaw-qwen#readme"
+      "github": "https://github.com/coollabsio/openclaw",
+      "website": "https://github.com/coollabsio/openclaw",
+      "docs": "https://github.com/coollabsio/openclaw"
     },
     "tags": [
       "ai",

@@ -17,6 +17,7 @@ services:
       - OPENCLAW_PRIMARY_MODEL=${OPENCLAW_PRIMARY_MODEL}
       # Browser sidecar
       - BROWSER_CDP_URL=${BROWSER_CDP_URL}
+      - BROWSER_DEFAULT_PROFILE=openclaw
       - BROWSER_EVALUATE_ENABLED=true
     volumes:
       - openclaw-data:/data
