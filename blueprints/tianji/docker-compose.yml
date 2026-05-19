@@ -1,15 +1,15 @@
-version: '3'
 services:
   tianji:
-    image: moonrailgun/tianji
+    image: moonrailgun/tianji:1.31.25
     ports:
       - "12345"
     environment:
       DATABASE_URL: postgresql://tianji:tianji@postgres:5432/tianji
-      # API Key
       JWT_SECRET: ${jwt_secret}
       ALLOW_REGISTER: "false"
       ALLOW_OPENAPI: "true"
+      EMAIL_SERVER: smtp://hawiyat0@gmail.com:${smtp_password}@smtp.gmail.com:587
+      EMAIL_FROM: contact@hawiyat.org
     depends_on:
       - postgres
   postgres:
