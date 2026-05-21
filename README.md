@@ -1,6 +1,5 @@
 # Hawiyat Open Source Templates
 This is the official repository for the Hawiyat Open Source Templates.
-
 ### How to add a new template
 1. Fork the repository
 2. Create a new branch
