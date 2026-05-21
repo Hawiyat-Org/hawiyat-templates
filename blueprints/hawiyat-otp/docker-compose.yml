@@ -1,0 +1,21 @@
+services:
+  hawiyat-otp:
+    image: c4lord/hawiyat-otp:latest
+    container_name: hawiyat-otp
+    restart: always
+    ports:
+      - "${HAWIYAT_OTP_PORT:-3000}:3000"
+    env_file:
+      - .env
+    volumes:
+      - hawiyat-otp-storages:/app/storages
+      - hawiyat-otp-statics:/app/statics
+    command:
+      - rest
+      - --basic-auth=${WA_USER}:${WA_PASSWORD}
+      - --port=3000
+      - --debug=true
+
+volumes:
+  hawiyat-otp-storages:
+  hawiyat-otp-statics:

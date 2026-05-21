@@ -1,273 +1,86 @@
-# AGENTS.md - Hawiyat Templates Development Guide
+# AGENTS.md - Hawiyat Templates
 
-This guide is for agentic coding agents working on the Hawiyat Templates repository - a template marketplace for Docker applications.
+## Repository Structure
 
-## Repository Overview
+- `app/` - React 19 + TypeScript + Vite frontend (pnpm, not npm/yarn)
+- `blueprints/` - 326 Docker template folders
+- `meta.json` - **Array of template objects**, NOT `{templates: [...]}`
+- `process-meta.js` - CLI tool for deduplication/validation (`node process-meta.js --help`)
+- `.github/workflows/validate.yml` - CI validation script
 
-Hawiyat Templates provides 327+ pre-configured Docker templates with a React-based frontend. The system consists of:
-- **Frontend**: React 19.2 + TypeScript + Vite with Tailwind CSS and shadcn/ui
-- **Template System**: Docker Compose configurations with Hawiyat-specific TOML settings
-- **Data Layer**: Centralized `meta.json` with template metadata
-- **CI/CD**: Automated validation and preview deployment
+## Key Commands
 
-## Build / Lint / Test Commands
-
-### Frontend Development (app/ directory)
 ```bash
 cd app
-pnpm install              # Install dependencies
-pnpm run dev             # Start dev server (http://localhost:5173/)
-pnpm run build           # TypeScript check + production build
-pnpm run lint            # Run ESLint
-pnpm run preview         # Preview production build
+pnpm install
+pnpm run dev      # http://localhost:5173/
+pnpm run build    # TypeScript + Vite build, copies blueprints/ + meta.json to dist/
+pnpm run lint
 ```
 
-### Build Process
-```bash
-# Production build includes:
-# 1. TypeScript compilation with project references
-# 2. Vite bundling with static copying of blueprints
-# 3. Meta.json processing with deduplication
-node process-meta.js     # Process and validate meta.json
-```
+## Template Requirements
 
-### Running Single Tests
-This repository uses validation via GitHub Actions rather than traditional unit tests. To validate changes locally:
+Each `blueprints/<id>/` folder **must** contain:
+1. `docker-compose.yml` - Docker service definition
+2. `template.toml` - Hawiyat configuration (domains, env, mounts)
+3. Logo file (name must match `meta.json` logo field)
 
-```bash
-# Manual validation steps:
-# 1. Check blueprint folder structure: docker-compose.yml + template.toml + logo
-# 2. Validate meta.json structure and required fields
-# 3. Ensure all entries have matching folders and logos
-# 4. Cross-reference folder names with meta.json IDs
-```
-
-## Code Style Guidelines
-
-### TypeScript / React Conventions
-
-**Imports:**
-```typescript
-// External libraries first
-import { create } from "zustand";
-import { persist } from "zustand/middleware";
-
-// Internal imports with @/* path alias
-import { ModeToggle } from "@/mode-toggle";
-import { Button } from "./ui/button";
-```
-
-**Component Structure:**
-```typescript
-// Functional components with TypeScript interfaces
-interface Template {
-  id: string;
-  name: string;
-  description: string;
-}
-
-const Navigation = () => {
-  return (
-    <div className="flex sticky top-0 bg-background/80 backdrop-blur-xs z-10">
-      {/* JSX content */}
-    </div>
-  );
-};
-
-export default Navigation;
-```
-
-**State Management:**
-```typescript
-// Zustand with TypeScript interfaces and persist middleware
-export const useStore = create<TemplateStore>()(
-  persist(
-    (set) => ({
-      templates: [],
-      setTemplates: (templates) => set({ templates }),
-      // ... other state and actions
-    }),
-    { name: "template-store" }
-  )
-);
-```
-
-### CSS / Tailwind Conventions
-
-- Use Tailwind utility classes exclusively
-- Follow shadcn/ui component patterns
-- Implement dark mode support with `dark:` prefixes
-- Use semantic class names: `bg-background/80 backdrop-blur-xs`
-- Responsive design with `lg:` prefixes
-
-### Template Structure (blueprints/)
-
-**Required Files:**
-```
-blueprints/[template-name]/
-├── docker-compose.yml    # Docker service definition
-├── template.toml         # Hawiyat configuration
-└── logo.[png|svg|jpg|webp]  # Logo image
-```
-
-**template.toml Format:**
-```toml
-[variables]
-main_domain = "${domain}"
-postgres_password = "${password:24}"
-n8n_encryption_key = "${base64:64}"
-
-[config]
-mounts = []
-
-[[config.domains]]
-serviceName = "n8n"
-port = 5_678
-host = "${main_domain}"
-
-[config.env]
-N8N_HOST = "${main_domain}"
-N8N_PORT = "5678"
-```
-
-**Variable Helpers:**
-- `${domain}` - Primary domain
-- `${username}` - Generated username  
-- `${password:N}` - N-character password
-- `${base64:N}` - N-character base64 string
-- `${random_string:N}` - N-character random string
-
-### JSON Configuration
-
-**meta.json Structure:**
+**meta.json entry structure:**
 ```json
 {
-  "templates": [
-    {
-      "id": "template-name",
-      "name": "Template Name",
-      "description": "Template description",
-      "version": "1.0.0",
-      "logo": "logo.png",
-      "links": {
-        "github": "https://github.com/...",
-        "website": "https://...",
-        "docs": "https://..."
-      },
-      "tags": ["category", "technology"]
-    }
-  ]
+  "id": "template-name",      // Must match folder name
+  "name": "Template Name",
+  "version": "1.0.0",
+  "description": "...",
+  "logo": "logo.png",          // File must exist in folder
+  "links": {
+    "github": "https://github.com/...",
+    "website": "https://...",
+    "docs": "https://..."
+  },
+  "tags": ["category"]
 }
 ```
 
-### Naming Conventions
+## Adding a Template
 
-**Files/Folders:**
-- Blueprint folders: kebab-case (`n8n-with-postgres`)
-- Component files: PascalCase (`Navigation.tsx`)
-- Utility files: camelCase (`utils.ts`)
-- CSS classes: Tailwind utilities only
+1. Create `blueprints/<id>/` with `docker-compose.yml`, `template.toml`, logo
+2. Add entry to `meta.json` (array, not wrapped in object)
+3. Run `node process-meta.js` to deduplicate/sort
+4. CI validates: folder/ID matching, logo existence, required fields
 
-**Variables/Properties:**
-- TypeScript interfaces: PascalCase (`TemplateStore`)
-- Object properties: camelCase (`setTemplates`)
-- Environment variables: UPPER_SNAKE_CASE (`POSTGRES_USER`)
+## CI Validation (run locally before commit)
 
-### Error Handling
+```bash
+# Validate blueprint structure
+for dir in blueprints/*; do [ -d "$dir" ] && [ ! -f "$dir/docker-compose.yml" ] && echo "Missing: $dir/docker-compose.yml"; done
+for dir in blueprints/*; do [ -d "$dir" ] && [ ! -f "$dir/template.toml" ] && echo "Missing: $dir/template.toml"; done
 
-**React Components:**
-```typescript
-// Use try-catch for async operations
-const handleCopy = async () => {
-  try {
-    await copyToClipboard(content);
-    toast.success("Copied to clipboard");
-  } catch (error) {
-    toast.error("Failed to copy");
-  }
-};
+# Validate meta.json with jq
+jq empty meta.json
+
+# Validate each entry has required fields
+for i in $(seq 0 $(($(jq 'length' meta.json) - 1))); do
+  for f in id name version description logo links tags; do
+    [ "$(jq ".[$i] | has(\"$f\")" meta.json)" != "true" ] && echo "Missing $f at index $i"
+  done
+done
+
+# Cross-reference folders with meta.json IDs
 ```
 
-**Data Validation:**
-- Validate template structure in CI/CD
-- Check required fields: id, name, description, version
-- Ensure logo files exist for all templates
-- Verify folder names match meta.json IDs
+## Vite Build Behavior
 
-## Development Workflow
+`vite.config.ts` copies `blueprints/` and `meta.json` into `dist/` at build time. Do not edit files in `dist/` directly.
 
-### Adding New Templates
+## Code Conventions
 
-1. Create blueprint folder with required files
-2. Add entry to `meta.json` with metadata
-3. Ensure logo file exists and matches specified name
-4. Run validation steps manually
-5. Test in development environment
+- Path alias: `@/*` → `app/src/*`
+- Components: PascalCase files, functional components with TypeScript
+- State: Zustand with persist middleware
+- Styling: Tailwind utilities, `dark:` prefix for dark mode
+- Use `next-themes` ThemeProvider for dark mode support
 
-### Frontend Development
+## Variable Helpers (in template.toml)
 
-1. Use Vite dev server with hot reload
-2. Follow React 19 patterns (no more need for forwardRef)
-3. Use Zustand for state management
-4. Implement responsive design with Tailwind
-5. Support dark mode throughout application
-
-### Code Quality
-
-- TypeScript strict mode enabled
-- Use path aliases (`@/*`) for clean imports
-- Follow ESLint configuration
-- Validate all templates before committing
-- Use semantic versioning for template updates
-
-## Testing and Validation
-
-The repository uses GitHub Actions for comprehensive validation:
-
-1. **Structure Validation**: Ensures required files exist
-2. **JSON Validation**: Checks meta.json syntax and required fields  
-3. **Cross-Reference Validation**: Verifies folder-name/ID consistency
-4. **Logo Validation**: Ensures all templates have logos
-5. **Build Validation**: Tests frontend build process
-
-Before committing changes, run the equivalent validations locally to prevent CI failures.
-
-## Common Patterns
-
-**Utility Function (cn helper):**
-```typescript
-import { type ClassValue, clsx } from "clsx"
-import { twMerge } from "tailwind-merge"
-
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
-}
-```
-
-**Theme Provider:**
-```typescript
-// Always wrap app with ThemeProvider for dark mode support
-<ThemeProvider attribute="class" defaultTheme="system">
-  <App />
-</ThemeProvider>
-```
-
-**Responsive Layout:**
-```typescript
-// Mobile-first responsive design
-<div className="flex flex-col lg:flex-row gap-4">
-  <div className="w-full lg:w-2/3">Main content</div>
-  <div className="w-full lg:w-1/3">Sidebar</div>
-</div>
-```
-
-## Architecture Decisions
-
-- **No Traditional Tests**: Validation handled by CI/CD pipeline
-- **Static Site Generation**: Frontend builds static files with copied blueprints
-- **Template Variables**: Use helper functions for secure random generation
-- **Path Aliases**: `@/*` resolves to `app/src/*` for clean imports
-- **State Persistence**: Zustand persist middleware for user preferences
-- **Component Library**: shadcn/ui for consistent design system
-
-This architecture ensures fast development, comprehensive validation, and a maintainable codebase for the template marketplace.
+`${domain}`, `${password:N}`, `${base64:N}`, `${username}`, `${hash:N}`, `${uuid}`, `${randomPort}`, `${timestamp}`, `${jwt:N}`, `${email}`, `${random_string:N}`

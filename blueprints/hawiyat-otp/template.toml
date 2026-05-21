@@ -1,0 +1,19 @@
+[variables]
+HAWIYAT_OTP_PORT = "${randomPort}"
+WA_USER = "${username}"
+WA_PASSWORD = "${password:16}"
+
+[config]
+[[config.domains]]
+serviceName = "hawiyat-otp"
+port = 3000
+host = "${domain}"
+
+[config.env]
+WA_USER = "${WA_USER}"
+WA_PASSWORD = "${WA_PASSWORD}"
+
+[[config.mounts]]
+filePath = ".env"
+content = """
+"""

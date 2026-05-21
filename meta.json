@@ -2609,6 +2609,22 @@
     ]
   },
   {
+    "id": "hawiyat-otp",
+    "name": "Hawiyat OTP",
+    "version": "latest",
+    "description": "Hawiyat OTP is a secure one-time password service for authentication and verification workflows.",
+    "logo": "hawiyat-otp.png",
+    "links": {
+      "github": "https://github.com/hawiyat/hawiyat-otp",
+      "website": "https://hawiyat.dev",
+      "docs": "https://docs.hawiyat.dev"
+    },
+    "tags": [
+      "authentication",
+      "security"
+    ]
+  },
+  {
     "id": "heyform",
     "name": "HeyForm",
     "version": "latest",
