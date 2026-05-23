@@ -1,6 +1,6 @@
 services:
   hawiyat-otp:
-    image: c4lord/hawiyat-otp:latest
+    image: c4lord/hawiyat-otp:v1.0.1
     container_name: hawiyat-otp
     restart: always
     ports:
