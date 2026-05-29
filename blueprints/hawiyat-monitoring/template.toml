@@ -1,0 +1,16 @@
+[variables]
+main_domain = "${domain}"
+jwt_secret = "${password:32}"
+smtp_password = "${password:20}"
+
+[config]
+[[config.domains]]
+serviceName = "hawiyat"
+port = 12345
+host = "${main_domain}"
+
+[[config.mounts]]
+serviceName = "postgres"
+type = "volume"
+source = "hawiyat-db-data"
+target = "/var/lib/postgresql/data"

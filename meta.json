@@ -2609,6 +2609,24 @@
     ]
   },
   {
+    "id": "hawiyat-monitoring",
+    "name": "Hawiyat Monitoring",
+    "version": "1.1.0",
+    "description": "A self-hosted monitoring and analytics platform.",
+    "logo": "logo.png",
+    "links": {
+      "github": "",
+      "website": "",
+      "docs": ""
+    },
+    "tags": [
+      "monitoring",
+      "analytics",
+      "uptime",
+      "self-hosted"
+    ]
+  },
+  {
     "id": "hawiyat-otp",
     "name": "Hawiyat OTP",
     "version": "latest",
