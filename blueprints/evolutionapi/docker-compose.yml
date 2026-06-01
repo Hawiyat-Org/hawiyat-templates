@@ -1,10 +1,9 @@
 services:
   evolution-api:
-    image: atendai/evolution-api:v2.1.2
+    image: evoapicloud/evolution-api:v2.3.6
     restart: always
     volumes:
       - evolution-instances:/evolution/instances
-
     environment:
       - SERVER_URL=${SERVER_URL}
       - AUTHENTICATION_TYPE=${AUTHENTICATION_TYPE}
@@ -29,29 +28,23 @@ services:
       - CACHE_REDIS_URI=${CACHE_REDIS_URI}
       - CACHE_REDIS_PREFIX_KEY=${CACHE_REDIS_PREFIX_KEY}
       - CACHE_REDIS_SAVE_INSTANCES=${CACHE_REDIS_SAVE_INSTANCES}
-
   evolution-postgres:
     image: postgres:16-alpine
     restart: always
     volumes:
       - evolution-postgres-data:/var/lib/postgresql/data
-
     environment:
       - POSTGRES_DB=${POSTGRES_DATABASE}
       - POSTGRES_USER=${POSTGRES_USERNAME}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-
   evolution-redis:
     image: redis:alpine
     restart: always
     volumes:
       - evolution-redis-data:/data
-
-
 networks:
   core-network:
     external: true
-
 volumes:
   evolution-instances:
   evolution-postgres-data:
