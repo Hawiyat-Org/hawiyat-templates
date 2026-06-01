@@ -74,7 +74,6 @@ done
 `vite.config.ts` copies `blueprints/` and `meta.json` into `dist/` at build time. Do not edit files in `dist/` directly.
 
 ## Code Conventions
-
 - Path alias: `@/*` → `app/src/*`
 - Components: PascalCase files, functional components with TypeScript
 - State: Zustand with persist middleware
