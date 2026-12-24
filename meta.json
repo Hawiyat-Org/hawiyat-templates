@@ -10159,6 +10159,46 @@
     ]
   },
   {
+    "id": "oryx",
+    "name": "Oryx",
+    "version": "5.15.20",
+    "description": "Oryx (formerly SRS Stack) is an all-in-one, open-source video streaming server with a web console. It ingests RTMP, WebRTC (WHIP) and SRT streams and plays them back over HLS, HTTP-FLV and WebRTC (WHEP), with built-in recording, forwarding, transcoding and virtual live streaming.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/ossrs/oryx",
+      "website": "https://ossrs.io/",
+      "docs": "https://ossrs.io/lts/en-us/docs/v6/doc/getting-started-oryx"
+    },
+    "tags": [
+      "streaming",
+      "video",
+      "rtmp",
+      "webrtc",
+      "srt",
+      "hls",
+      "media-server"
+    ]
+  },
+  {
+    "id": "osync",
+    "name": "Osync",
+    "version": "2.6.0",
+    "description": "Osync is a self-hosted, end-to-end encrypted vault sync server for Obsidian. Notes are encrypted on-device (AES-256-GCM) before upload, so the server only stores encrypted blobs. This template runs the API with PostgreSQL and S3 storage (Silo, a MinIO fork) on a second domain for presigned blob transfers. After deploy, sign in at /admin/ with the generated admin credentials, create an invite code, then sign up at /signup/ and point the Obsidian plugin at your domain. The Obsidian mobile apps need HTTPS: enable it on both domains and switch the four URL variables (PUBLIC_URL, CORS_ORIGIN, S3_PUBLIC_ENDPOINT, MINIO_PUBLIC_URL) to https://.",
+    "logo": "osync.svg",
+    "links": {
+      "github": "https://github.com/KORThomasJeong/Osync-p",
+      "website": "https://github.com/KORThomasJeong/Osync-p",
+      "docs": "https://github.com/KORThomasJeong/Osync-p#self-hosting"
+    },
+    "tags": [
+      "obsidian",
+      "sync",
+      "notes",
+      "self-hosted",
+      "encryption"
+    ]
+  },
+  {
     "id": "otterwiki",
     "name": "Otter Wiki",
     "version": "2",
@@ -10214,6 +10254,59 @@
     ]
   },
   {
+    "id": "owncloud-infinite-scale",
+    "name": "ownCloud Infinite Scale",
+    "version": "8.0.3",
+    "description": "ownCloud Infinite Scale is a modern file sync and share platform with WebDAV and ownCloud client support.",
+    "logo": "owncloud-infinite-scale.svg",
+    "links": {
+      "github": "https://github.com/owncloud/ocis",
+      "website": "https://owncloud.com/infinite-scale/",
+      "docs": "https://doc.owncloud.com/ocis/latest/"
+    },
+    "tags": [
+      "storage",
+      "files",
+      "sync",
+      "webdav",
+      "collaboration"
+    ]
+  },
+  {
+    "id": "pairdrop",
+    "name": "PairDrop",
+    "version": "latest",
+    "description": "PairDrop is a self-hosted local file sharing web app for sending files and text between nearby devices.",
+    "logo": "pairdrop.svg",
+    "links": {
+      "github": "https://github.com/schlagmichdoch/PairDrop",
+      "website": "https://pairdrop.net/",
+      "docs": "https://github.com/schlagmichdoch/PairDrop/blob/master/docs/host-your-own.md"
+    },
+    "tags": [
+      "file-sharing",
+      "p2p",
+      "web-app",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "paisa",
+    "name": "Paisa",
+    "version": "0.8.1",
+    "description": "Personal finance manager built on the plain-text ledger format, with dashboards, budgets and reports for your accounts and investments.",
+    "logo": "paisa.svg",
+    "links": {
+      "github": "https://github.com/ananthakumaran/paisa",
+      "website": "https://paisa.fyi",
+      "docs": "https://paisa.fyi"
+    },
+    "tags": [
+      "finance",
+      "ledger"
+    ]
+  },
+  {
     "id": "palmr",
     "name": "Palmr",
     "version": "latest",
@@ -10228,6 +10321,94 @@
       "file-sharing",
       "self-hosted",
       "open-source"
+    ]
+  },
+  {
+    "id": "palworld",
+    "name": "Palworld",
+    "version": "2.8.1",
+    "description": "A Palworld dedicated server in Docker: host a persistent multiplayer world for up to 32 players, with automatic game updates on boot, scheduled backups, RCON and a REST API for administration. Self-host it with Dokploy using the thijsvanloef palworld-server-docker image.",
+    "logo": "palworld.png",
+    "links": {
+      "github": "https://github.com/thijsvanloef/palworld-server-docker",
+      "website": "https://www.pocketpair.jp/palworld",
+      "docs": "https://palworld-server-docker.loef.dev/"
+    },
+    "tags": [
+      "gaming",
+      "game-server",
+      "multiplayer",
+      "survival"
+    ]
+  },
+  {
+    "id": "paperclip",
+    "name": "Paperclip",
+    "version": "latest",
+    "description": "Paperclip is an open-source control plane for managing teams of AI agents, goals, budgets, tickets, and recurring work.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/paperclipai/paperclip",
+      "website": "https://paperclip.ing/",
+      "docs": "https://docs.paperclip.ing/"
+    },
+    "tags": [
+      "ai",
+      "agents",
+      "automation",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "paperless-ngx",
+    "name": "Paperless-ngx",
+    "version": "2.20.15",
+    "description": "Paperless-ngx is a document management system that turns scanned paperwork into a searchable archive. Self-host it on your own server with Dokploy, which deploys Paperless-ngx as a Docker Compose service in a few clicks.",
+    "logo": "paperless-ngx.svg",
+    "links": {
+      "github": "https://github.com/paperless-ngx/paperless-ngx",
+      "website": "https://paperless-ngx.com/",
+      "docs": "https://docs.paperless-ngx.com/"
+    },
+    "tags": [
+      "documents",
+      "ocr",
+      "productivity",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "papra",
+    "name": "Papra",
+    "version": "26.7.1",
+    "description": "Papra is a self-hosted document archiving and sharing platform - store, organize, tag and search your documents and share them through secure links.",
+    "logo": "papra.png",
+    "links": {
+      "github": "https://github.com/papra-hq/papra",
+      "website": "https://papra.app/",
+      "docs": "https://docs.papra.app/"
+    },
+    "tags": [
+      "documents",
+      "archiving",
+      "files"
+    ]
+  },
+  {
+    "id": "parca",
+    "name": "Parca",
+    "version": "0.30.1",
+    "description": "Continuous profiling for analysis of CPU and memory usage over time, down to the line number.",
+    "logo": "parca.svg",
+    "links": {
+      "github": "https://github.com/parca-dev/parca",
+      "website": "https://www.parca.dev",
+      "docs": "https://www.parca.dev/docs"
+    },
+    "tags": [
+      "profiling",
+      "observability",
+      "monitoring"
     ]
   },
   {
