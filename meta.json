@@ -14065,7 +14065,7 @@
   {
     "id": "unleash",
     "name": "Unleash",
-    "version": "7.4.0",
+    "version": "8.4.0",
     "description": "Open-source feature management platform",
     "logo": "unleash.png",
     "links": {
@@ -14101,7 +14101,7 @@
   {
     "id": "upsnap",
     "name": "Upsnap",
-    "version": "5",
+    "version": "5.7.7",
     "description": "Upsnap is a simple network device monitor and dashboard built on PocketBase.",
     "logo": "upsnap.svg",
     "links": {
@@ -14119,7 +14119,7 @@
   {
     "id": "uptime-kotlin",
     "name": "Uptime Kotlin",
-    "version": "1.5.0",
+    "version": "1.7.0",
     "description": "Uptime Kotlin is an open-source monitoring tool that tracks the uptime of your websites and services. Self-host it on your own server with Dokploy, which deploys Uptime Kotlin as a Docker Compose service in a few clicks.",
     "logo": "uptime-kotlin.png",
     "links": {
@@ -14134,7 +14134,7 @@
   {
     "id": "uptime-kuma",
     "name": "Uptime Kuma",
-    "version": "2.5.8",
+    "version": "2.5.13",
     "description": "Uptime Kuma is an open-source monitoring tool that tracks the uptime of your websites and services. Self-host it on your own server with Dokploy, which deploys Uptime Kuma as a Docker Compose service in a few clicks.",
     "logo": "uptime-kuma.png",
     "links": {
@@ -14149,7 +14149,7 @@
   {
     "id": "uptimekit",
     "name": "Uptimekit",
-    "version": "5.2.1",
+    "version": "5.3.0",
     "description": "The modern open-source status page and monitoring solution.",
     "logo": "uptimekit.svg",
     "links": {
@@ -14167,7 +14167,7 @@
   {
     "id": "uptimy-agent",
     "name": "Uptimy Agent",
-    "version": "0.3.2",
+    "version": "0.5.1",
     "description": "Uptimy Agent is a lightweight, open-source uptime monitor with a status page: HTTP, TCP, ping, DNS, TLS and database checks, heartbeats for cron jobs, and alerts to Slack, Discord, Telegram, email and more. A single Go binary that idles at a few MiB of memory.",
     "logo": "uptimy-agent.svg",
     "links": {
@@ -14185,7 +14185,7 @@
   {
     "id": "usesend",
     "name": "useSend",
-    "version": "latest",
+    "version": "1.11.1",
     "description": "Open source alternative to Resend, Sendgrid, Postmark etc.",
     "logo": "usesend.png",
     "links": {

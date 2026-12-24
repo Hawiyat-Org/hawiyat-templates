@@ -5,7 +5,7 @@
 # More info: https://github.com/Unleash/unleash?tab=readme-ov-file#unleash-open-source
 services:
   unleash:
-    image: unleashorg/unleash-server:7.4.0
+    image: unleashorg/unleash-server:8.4.0@sha256:f618b247ef7d85ba7fc3ea93ae0dd34ef44bf6cb574c7e3e7e58c6c975781b5e
     restart: unless-stopped
     environment:
       DATABASE_URL: "postgres://${DB_USER}:${DB_PASSWORD}@db/${DB_NAME}"
@@ -21,7 +21,7 @@ services:
       retries: 5
       start_period: 15s
   db:
-    image: postgres:15
+    image: postgres:15.20@sha256:dc4093953f104054d485ef4829eb20b7e72d7aec8851de75408333d4002f9dcd
     restart: unless-stopped
     environment:
       POSTGRES_DB: "${DB_NAME}"

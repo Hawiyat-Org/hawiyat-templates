@@ -1,6 +1,6 @@
 services:
   valkey:
-    image: valkey/valkey:8.1.4
+    image: valkey/valkey:8.1.13@sha256:77155c89fcd7fd7a2c129f308630ca0807dc152b913897c7b03e5cfc29197dc0
     restart: unless-stopped
     volumes:
       - ../files/valkey.conf:/etc/valkey/valkey.conf

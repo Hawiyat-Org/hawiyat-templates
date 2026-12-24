@@ -2,7 +2,7 @@ name: usesend-prod
 
 services:
   usesend-db-prod:
-    image: postgres:16
+    image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
 
     restart: always
     environment:
@@ -20,7 +20,7 @@ services:
       - database:/var/lib/postgresql/data
 
   usesend-redis-prod:
-    image: redis:7
+    image: redis:7.4.12@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
 
     restart: always
     # ports:
@@ -30,7 +30,7 @@ services:
     command: ["redis-server", "--maxmemory-policy", "noeviction"]
 
   usesend-storage-prod:
-    image: minio/minio:latest
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372
 
     expose:
       - 9002
@@ -44,7 +44,7 @@ services:
     command: -c 'mkdir -p /data/usesend && minio server /data --console-address ":9001" --address ":9002"'
 
   usesend:
-    image: usesend/usesend:latest
+    image: usesend/usesend:v1.11.1@sha256:33cd8b1d44bc449795c17f78d5d22541f3916ea77a55f491e7612e975dbbab7e
     restart: always
     expose:
       - ${PORT:-3000}
