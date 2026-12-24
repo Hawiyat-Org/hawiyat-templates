@@ -1,6 +1,6 @@
 services:
   glances:
-    image: nicolargo/glances:4.3.0.8-full
+    image: nicolargo/glances:ubuntu-5.0.0.1-full@sha256:198a05592658414c5a75a43301b5b1a373de1f133ca551a4abdb74b076ca0277
     restart: unless-stopped
     # pid:host is required so Glances can see host-level processes
     pid: host

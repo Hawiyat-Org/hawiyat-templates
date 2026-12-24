@@ -17,17 +17,17 @@ x-depends_on: &default-depends_on
 
 services:
   postgres:
-    image: postgres:18
+    image: postgres:18.7@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
     environment:
       POSTGRES_HOST_AUTH_METHOD: "trust"
     restart: unless-stopped
     volumes:
       - pg-data:/var/lib/postgresql
   valkey:
-    image: valkey/valkey:9
+    image: valkey/valkey:9.2.2@sha256:4f4df4329a2987d49cc51196136f523cbba2f8bd331cca23a7d85ca058e2d28d
     restart: unless-stopped
   web:
-    image: glitchtip/glitchtip:7.0
+    image: glitchtip/glitchtip:7.0.3@sha256:c25e1eb4cfdab78e58a9a32e6a91e2ba883151c3424ae82673b275318436150a
     depends_on: *default-depends_on
     expose:
       - ${GLITCHTIP_PORT}
@@ -36,7 +36,7 @@ services:
     volumes:
       - uploads:/code/uploads
   migrate:
-    image: glitchtip/glitchtip:7.0
+    image: glitchtip/glitchtip:7.0.3@sha256:c25e1eb4cfdab78e58a9a32e6a91e2ba883151c3424ae82673b275318436150a
     depends_on: *default-depends_on
     command: ./bin/run-migrate.sh
     environment: *default-environment

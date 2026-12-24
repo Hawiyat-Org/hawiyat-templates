@@ -4912,7 +4912,7 @@
   {
     "id": "gitea-sqlite",
     "name": "Gitea (SQLite)",
-    "version": "1.24.4",
+    "version": "28.5.0",
     "description": "Self-hosted Git service using SQLite for a simple one-container setup.",
     "logo": "gitea.png",
     "links": {
@@ -4930,7 +4930,7 @@
   {
     "id": "gitingest",
     "name": "Gitingest",
-    "version": "latest",
+    "version": "0.1.5",
     "description": "Gitingest is an application that supports Prometheus metrics, Sentry integration, and S3-backed storage.",
     "logo": "image.png",
     "links": {
@@ -4949,7 +4949,7 @@
   {
     "id": "gitlab-ce",
     "name": "GitLab CE",
-    "version": "19.1.2",
+    "version": "19.7.0",
     "description": "GitLab CE is a platform for Git repositories, CI/CD, and project management. Self-host it on your own server with Dokploy, which deploys GitLab CE as a Docker Compose service in a few clicks.",
     "logo": "gitlab-ce.svg",
     "links": {
@@ -4967,7 +4967,7 @@
   {
     "id": "glance",
     "name": "Glance",
-    "version": "latest",
+    "version": "0.8.8",
     "description": "A self-hosted dashboard that puts all your feeds in one place. Features RSS feeds, weather, bookmarks, site monitoring, and more in a minimal, fast interface.",
     "logo": "glance.png",
     "links": {
@@ -4985,7 +4985,7 @@
   {
     "id": "glances",
     "name": "Glances",
-    "version": "4.3.0.8",
+    "version": "5.0.0.1",
     "description": "Glances is a cross-platform system monitoring tool. Self-host it on your own server with Dokploy, which deploys Glances as a Docker Compose service in a few clicks.",
     "logo": "glances.svg",
     "links": {
@@ -5000,7 +5000,7 @@
   {
     "id": "glitchtip",
     "name": "Glitchtip",
-    "version": "7.0",
+    "version": "7.0.3",
     "description": "Glitchtip is simple, open source error tracking",
     "logo": "glitchtip.png",
     "links": {
@@ -5015,7 +5015,7 @@
   {
     "id": "glpi",
     "name": "GLPI Project",
-    "version": "10.0.16",
+    "version": "12.0.3",
     "description": "The most complete open source service management software",
     "logo": "glpi.webp",
     "links": {
@@ -5032,7 +5032,7 @@
   {
     "id": "go-whatsapp-web-multidevice",
     "name": "WhatsApp API Multi Device Version",
-    "version": "latest",
+    "version": "10.9.0",
     "description": "WhatsApp API Multi Device Version the open-source, self-hosted whatsapp api. Send a chat, image and voice note with your own server.",
     "logo": "go-whatsapp-web-multidevice.svg",
     "links": {
@@ -5050,7 +5050,7 @@
   {
     "id": "go2rtc",
     "name": "go2rtc",
-    "version": "latest",
+    "version": "1.11.0",
     "description": "Ultimate camera streaming application with support for dozens formats and protocols.",
     "logo": "go2rtc.png",
     "links": {
