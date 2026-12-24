@@ -17,7 +17,7 @@
 
 services:
   seafile-db:
-    image: mariadb:10.11
+    image: mariadb:10.11.20@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
     restart: unless-stopped
     environment:
       - MYSQL_ROOT_PASSWORD=${INIT_SEAFILE_MYSQL_ROOT_PASSWORD:-}
@@ -40,7 +40,7 @@ services:
       retries: 10
 
   redis:
-    image: redis:8.8
+    image: redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
     restart: unless-stopped
     command:
       - /bin/sh
@@ -50,7 +50,7 @@ services:
       - REDIS_PASSWORD=${REDIS_PASSWORD:?Variable is not set or empty}
 
   seafile:
-    image: seafileltd/seafile-mc:14.0.9
+    image: seafileltd/seafile-mc:14.0.12@sha256:5d3d6609812ea2341a133507e4ab05227eb0f453aff3a4a2e3ff34ae50d90e24
     restart: unless-stopped
     volumes:
       - seafile-data:/shared
@@ -107,7 +107,7 @@ services:
         condition: service_started
 
   seadoc:
-    image: seafileltd/sdoc-server:2.0.11
+    image: seafileltd/sdoc-server:3.0.11@sha256:5c2a62b0c483d0fef7cd79f7e797f019580978521fefb4988eca521f9083bc84
     restart: unless-stopped
     volumes:
       - seadoc-data:/shared

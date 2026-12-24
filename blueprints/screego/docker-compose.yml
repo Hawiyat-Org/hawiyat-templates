@@ -1,6 +1,6 @@
 services:
   screego:
-    image: screego/server:1.12.6
+    image: screego/server:riscv64-1.12.6@sha256:a0496e1dc45d762d09c3b25114810c97be7d39560c962355560fe98cd7b6475e
     restart: unless-stopped
     expose:
       - "5050"

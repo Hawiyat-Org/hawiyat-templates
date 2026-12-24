@@ -47,7 +47,7 @@ services:
     # this compose file + .env (a copy-paste Dokploy template). It is pulled from
     # GHCR; pin the version via SEMANTIUS_DB_VERSION. The image is built from
     # docker-postgres/ in github.com/semantius/semantius.
-    image: ghcr.io/semantius/postgres:${SEMANTIUS_DB_VERSION:-0.5.0-pg18}
+    image: ghcr.io/semantius/postgres:0.5.0-pg18@sha256:cb017389e46dd007fc23d5db709ad0f522a9bcf23430bf03b13fb8e8beb01608
     # `missing` here, unlike every other service: up.sh/create.sh pull this image
     # explicitly, so that `--no-pull` can run a DB image you built and tagged
     # yourself. The Dokploy variant defaults this to `always`: Dokploy runs only
@@ -108,7 +108,7 @@ services:
   # `[databases]` gets a duplicate key — harmless, the two entries differ only in
   # `auth_user`, which goes unused once both users are in the userlist.
   pgbouncer:
-    image: edoburu/pgbouncer:v1.26.1-p0
+    image: edoburu/pgbouncer:v1.26.2-p0@sha256:001ba8507c02529935f25116d7ca678b95a1112c7b1d8b682f6d986b8c76f28c
     pull_policy: always
     restart: unless-stopped
     depends_on:
@@ -167,7 +167,7 @@ services:
     # `x-` keys, so the local stack does not notice; the variant build removes
     # every node carrying a feature it was told to drop, and strips the key from
     # the ones that stay. See scripts/build.mjs.
-    image: ghcr.io/semantius/semantius-idp:${SEMANTIUS_IDP_VERSION:-0.6.9}
+    image: ghcr.io/semantius/semantius-idp:0.6.9@sha256:41eb42aae93b1cf918c3c4b9e24df70702eda71d44ecd4aa033f996040c472d2
     # `always` keeps a released tag honest — it is re-pulled on every create/up.
     # A LOCALLY BUILT image needs `missing`, or the pull clobbers it with the
     # registry's copy of the same tag (or fails, when the tag was never pushed).
@@ -311,7 +311,7 @@ services:
   # Fail-closed: if the issuer/discovery is unreachable, this exits non-zero and
   # PostgREST won't start (its depends_on service_completed_successfully).
   jwks-fetch:
-    image: curlimages/curl:8.24.0
+    image: curlimages/curl:8.24.0@sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c
     pull_policy: always
     user: "0:0"
     restart: "no"
@@ -368,7 +368,7 @@ services:
 
   # --- PostgREST -------------------------------------------------------------
   postgrest:
-    image: postgrest/postgrest:v16.8
+    image: postgrest/postgrest:v16.8@sha256:ffef8afee67c1496cf617f21720073295ea5cf8809e8b9b9c1adbb58853f68fe
     pull_policy: always
     restart: unless-stopped
     depends_on:
@@ -477,7 +477,7 @@ services:
   # spec, so it does not depend on PostgREST's permissive CORS. No host port —
   # the front door is the only route in.
   scalar:
-    image: scalarapi/api-reference:0.6.38
+    image: scalarapi/api-reference:0.6.41@sha256:a5d306ad810f6aeb76837ac30b57973f39f675216075c94cb9c0135b5fe6cc91
     pull_policy: always
     restart: unless-stopped
     depends_on:
@@ -494,7 +494,7 @@ services:
   # into config.js at container start from the VITE_* env below (the image's
   # gen-config.sh), so one image serves every environment.
   nginx:
-    image: ghcr.io/semantius/semantius-app:${SEMANTIUS_APP_VERSION:-0.3.21}
+    image: ghcr.io/semantius/semantius-app:0.3.22@sha256:1ea99b84e7b1da63c22e536af62a9995a0e4cf622b63b30379a2568f514a55cf
     # Re-pull the tag on every create/up. Without this, compose only
     # pulls when the image is missing locally, so create would keep running a stale
     # cached SPA. `postgres` defaults to `missing` instead: up.sh pulls that one
@@ -618,7 +618,7 @@ services:
   # No depends_on: Caddy re-resolves upstream DNS per request, so an upstream that
   # hasn't started yet is a brief 502 that self-heals — no start-order coupling.
   semantius:
-    image: caddy:2-alpine
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     pull_policy: always
     restart: unless-stopped
     environment:

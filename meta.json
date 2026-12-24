@@ -12168,7 +12168,7 @@
   {
     "id": "satgas",
     "name": "Satgas",
-    "version": "0.1.13",
+    "version": "0.1.15",
     "description": "Your own AI team, self-hosted. Describe what you want, and a lead hires the right agents, runs them in parallel on the model you choose, and puts the results on a shared canvas you can watch and edit.",
     "logo": "satgas.svg",
     "links": {
@@ -12203,7 +12203,7 @@
   {
     "id": "scrutiny",
     "name": "Scrutiny",
-    "version": "v0.8.3-omnibus",
+    "version": "0.11.0",
     "description": "Hard Drive S.M.A.R.T Monitoring, Historical Trends & Real World Failure Thresholds",
     "logo": "scrutiny.png",
     "links": {
@@ -12219,7 +12219,7 @@
   {
     "id": "scrypted",
     "name": "Scrypted",
-    "version": "latest",
+    "version": "16",
     "description": "Scrypted is a home automation platform that integrates with various smart home devices and provides NVR capabilities for video surveillance.",
     "logo": "image.png",
     "links": {
@@ -12237,7 +12237,7 @@
   {
     "id": "seafile",
     "name": "Seafile",
-    "version": "14.0.9",
+    "version": "14.0.12",
     "description": "Seafile is an open-source file sync and sharing platform. Self-host it on your own server with Dokploy, which deploys Seafile as a Docker Compose service in a few clicks.",
     "logo": "seafile.svg",
     "links": {
@@ -12254,7 +12254,7 @@
   {
     "id": "seanime",
     "name": "Seanime",
-    "version": "3.6.1-rootless",
+    "version": "3.10.5",
     "description": "A self-hosted anime streaming platform.",
     "logo": "seanime.png",
     "links": {
@@ -12271,7 +12271,7 @@
   {
     "id": "searxng",
     "name": "SearXNG",
-    "version": "latest",
+    "version": "2026.12.23",
     "description": "SearXNG is a privacy-respecting metasearch engine that combines results from many search engines. Self-host it on your own server with Dokploy, which deploys SearXNG as a Docker Compose service in a few clicks.",
     "logo": "searxng.png",
     "links": {
@@ -12290,7 +12290,7 @@
   {
     "id": "seaweedfs",
     "name": "SeaweedFS",
-    "version": "latest",
+    "version": "digest-99e4fa17c0e5",
     "description": "SeaweedFS is a fast distributed storage system for blobs, objects, and files. Features S3-compatible API, POSIX FUSE mount, and WebDAV support.",
     "logo": "seaweedfs.svg",
     "links": {
@@ -12309,7 +12309,7 @@
   {
     "id": "semantius",
     "name": "Semantius",
-    "version": "0.3.21",
+    "version": "0.6.9",
     "description": "Semantius brings the configurable data model of platforms like Salesforce, Dataverse or ServiceNow into your own PostgreSQL: custom objects, fields, permissions and validation rules, defined at runtime and enforced by Postgres itself.",
     "logo": "semantius.svg",
     "links": {
@@ -12329,7 +12329,7 @@
   {
     "id": "semaphore",
     "name": "Semaphore",
-    "version": "2.20.23",
+    "version": "2.20.26",
     "description": "Modern web UI for running Ansible, Terraform, OpenTofu, PowerShell and Bash tasks with schedules and logs.",
     "logo": "semaphore.svg",
     "links": {

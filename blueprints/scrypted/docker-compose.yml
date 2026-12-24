@@ -1,6 +1,6 @@
 services:
   scrypted:
-    image: ghcr.io/koush/scrypted:latest
+    image: ghcr.io/koush/scrypted:16@sha256:003b9ff5a3f3858473574c189eeb8249be40780dc2246716e077d3f7d9976d64
     environment:
       - SCRYPTED_WEBHOOK_UPDATE_AUTHORIZATION=${SCRYPTED_WEBHOOK_UPDATE_AUTHORIZATION}
       - SCRYPTED_WEBHOOK_UPDATE=http://${main_domain}:10444/v1/update

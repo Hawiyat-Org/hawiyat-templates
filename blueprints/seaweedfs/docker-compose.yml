@@ -1,6 +1,6 @@
 services:
   master:
-    image: chrislusf/seaweedfs:4.02
+    image: chrislusf/seaweedfs:4.59@sha256:99e4fa17c0e5e449e75faa67957a6216b4c342f9c5ab868474c25d5f028c3aef
     command: >
       -v=0
       master
@@ -27,7 +27,7 @@ services:
           memory: 256M
 
   volume:
-    image: chrislusf/seaweedfs:4.02
+    image: chrislusf/seaweedfs:4.59@sha256:99e4fa17c0e5e449e75faa67957a6216b4c342f9c5ab868474c25d5f028c3aef
     command: >
       -v=0
       volume
@@ -51,7 +51,7 @@ services:
           memory: 512M
 
   filer:
-    image: chrislusf/seaweedfs:4.02
+    image: chrislusf/seaweedfs:4.59@sha256:99e4fa17c0e5e449e75faa67957a6216b4c342f9c5ab868474c25d5f028c3aef
     command: >
       -v=0
       filer
@@ -88,7 +88,7 @@ services:
       - 8888
 
   s3:
-    image: chrislusf/seaweedfs:4.02
+    image: chrislusf/seaweedfs:4.59@sha256:99e4fa17c0e5e449e75faa67957a6216b4c342f9c5ab868474c25d5f028c3aef
     command: >
       -v=0
       s3
