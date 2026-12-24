@@ -1,6 +1,6 @@
 services:
   outline:
-    image: outlinewiki/outline:0.82.0
+    image: outlinewiki/outline:1.14.1@sha256:72281a2664d5128729f28c649595a3f32e3910db272b5c97da3389e759958c87
     restart: always
     depends_on:
       - postgres
@@ -32,7 +32,7 @@ services:
       - outline_data-test-outline-khufpx:/var/lib/outline/data
 
   dex:
-    image: nginx:1.27-alpine
+    image: nginx:1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
     restart: always
     depends_on:
       - dex-server
@@ -41,7 +41,7 @@ services:
     expose:
       - 5556
   dex-server:
-    image: ghcr.io/dexidp/dex:v2.37.0
+    image: ghcr.io/dexidp/dex:v2.46.1@sha256:65b72ca0f4b0bf6d4ada84ec21da8851782563404ac7b8f926923d27ceced9ab
     restart: always
     volumes:
       - ../files/etc/dex/config.yaml:/etc/dex/config.yaml
@@ -51,7 +51,7 @@ services:
       - /etc/dex/config.yaml
 
   postgres:
-    image: postgres:15
+    image: postgres:15.20@sha256:dc4093953f104054d485ef4829eb20b7e72d7aec8851de75408333d4002f9dcd
     restart: always
     environment:
       POSTGRES_DB: outline
@@ -61,7 +61,7 @@ services:
       - postgres_data-test-outline-khufpx:/var/lib/postgresql/data
 
   redis:
-    image: redis:latest
+    image: redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
     restart: always
     command: redis-server --appendonly yes
     volumes:

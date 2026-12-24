@@ -1,6 +1,6 @@
 services:
   paperless-ngx:
-    image: ghcr.io/paperless-ngx/paperless-ngx:2.20.15
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.3@sha256:51992fd0d2b070a52c55b389025ee13d80991f05828f3c07b360e15d6a58b517
     restart: unless-stopped
     depends_on:
       paperless-ngx-db:
@@ -26,7 +26,7 @@ services:
       - paperless-consume:/usr/src/paperless/consume
 
   paperless-ngx-db:
-    image: postgres:18-alpine
+    image: postgres:18.7-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
     restart: unless-stopped
     environment:
       POSTGRES_DB: paperless
@@ -41,7 +41,7 @@ services:
       retries: 5
 
   paperless-ngx-broker:
-    image: redis:8-alpine
+    image: redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
     restart: unless-stopped
     volumes:
       - paperless-redis:/data
