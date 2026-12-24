@@ -6115,6 +6115,58 @@
     ]
   },
   {
+    "id": "itemized",
+    "name": "Itemized",
+    "version": "1.2.4",
+    "description": "Self-hosted household inventory management, expiration tracking, barcode scanning, push notifications, and universal QR label printing.",
+    "logo": "itemized.svg",
+    "links": {
+      "github": "https://github.com/itemizedapp/itemized",
+      "website": "https://itemizedapp.com",
+      "docs": "https://itemizedapp.com/docs/"
+    },
+    "tags": [
+      "inventory",
+      "pantry",
+      "household",
+      "barcode",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "itsaplan",
+    "name": "It's a Plan",
+    "version": "1.10.0",
+    "description": "It's a Plan is an open-source project management and issue tracking platform where people and AI agents work together.",
+    "logo": "itsaplan.svg",
+    "links": {
+      "github": "https://github.com/croffasia/itsaplan",
+      "website": "https://itsaplan.dev",
+      "docs": "https://github.com/croffasia/itsaplan/blob/main/docs/self-hosting.md"
+    },
+    "tags": [
+      "project-management",
+      "issue-tracking",
+      "ai"
+    ]
+  },
+  {
+    "id": "jaeger",
+    "name": "Jaeger",
+    "version": "2.23.0",
+    "description": "Distributed tracing platform for monitoring and troubleshooting microservices, with a web UI for searching and visualising traces.",
+    "logo": "jaeger.svg",
+    "links": {
+      "github": "https://github.com/jaegertracing/jaeger",
+      "website": "https://www.jaegertracing.io",
+      "docs": "https://www.jaegertracing.io/docs/"
+    },
+    "tags": [
+      "observability",
+      "tracing"
+    ]
+  },
+  {
     "id": "java",
     "name": "Java Runtime (Multi-Version)",
     "version": "8-21",
@@ -6133,6 +6185,23 @@
     ]
   },
   {
+    "id": "jean",
+    "name": "Jean",
+    "version": "1.0.20",
+    "description": "Jean is an open-source AI coding-agent manager by CoolLabs: a desktop and server app to run, orchestrate and chat with multiple AI coding backends (Claude Code, Codex and others) across your projects, with a built-in terminal and git tooling.",
+    "logo": "jean.png",
+    "links": {
+      "github": "https://github.com/coollabsio/jean",
+      "website": "https://jean.build",
+      "docs": "https://jean.build"
+    },
+    "tags": [
+      "ai",
+      "developer-tools",
+      "agents"
+    ]
+  },
+  {
     "id": "jellyfin",
     "name": "jellyfin",
     "version": "v10.9.7",
@@ -6145,6 +6214,112 @@
     },
     "tags": [
       "media system"
+    ]
+  },
+  {
+    "id": "jellyseerr",
+    "name": "Jellyseerr",
+    "version": "2.7.3",
+    "description": "Jellyseerr is a media request manager for Jellyfin, Emby, and Plex. Self-host it on your own server with Dokploy, which deploys Jellyseerr as a Docker Compose service in a few clicks.",
+    "logo": "jellyseerr.svg",
+    "links": {
+      "github": "https://github.com/Fallenbagel/jellyseerr",
+      "website": "https://docs.jellyseerr.dev/",
+      "docs": "https://docs.jellyseerr.dev/"
+    },
+    "tags": [
+      "media",
+      "requests",
+      "jellyfin"
+    ]
+  },
+  {
+    "id": "jenkins",
+    "name": "jenkins",
+    "version": "latest",
+    "description": "Jenkins is an open-source automation server for building CI/CD pipelines. Self-host it on your own server with Dokploy, which deploys Jenkins as a Docker Compose service in a few clicks.",
+    "logo": "jenkins.svg",
+    "links": {
+      "github": "https://github.com/jenkinsci/jenkins",
+      "website": "https://www.jenkins.io/",
+      "docs": "https://www.jenkins.io/doc/"
+    },
+    "tags": [
+      "ci-cd",
+      "devops",
+      "automation",
+      "pipelines",
+      "open-source"
+    ]
+  },
+  {
+    "id": "jitsi",
+    "name": "Jitsi Meet",
+    "version": "1.0.0",
+    "description": "Jitsi Meet is an open-source video conferencing platform for secure, self-hosted meetings.",
+    "logo": "jitsi.svg",
+    "links": {
+      "github": "https://github.com/jitsi/docker-jitsi-meet",
+      "website": "https://jitsi.org/jitsi-meet/",
+      "docs": "https://jitsi.github.io/handbook/docs/devops-guide/devops-guide-docker"
+    },
+    "tags": [
+      "video-conferencing",
+      "meetings",
+      "self-hosted",
+      "webrtc"
+    ]
+  },
+  {
+    "id": "joomla",
+    "name": "Joomla",
+    "version": "6.1.0-apache",
+    "description": "Joomla is a flexible open-source content management system for building websites, portals, and online applications.",
+    "logo": "joomla.svg",
+    "links": {
+      "github": "https://github.com/joomla/joomla-cms",
+      "website": "https://www.joomla.org/",
+      "docs": "https://manual.joomla.org/"
+    },
+    "tags": [
+      "cms",
+      "website",
+      "php",
+      "mariadb"
+    ]
+  },
+  {
+    "id": "joplin-server",
+    "name": "Joplin Server",
+    "version": "3.7.1",
+    "description": "Joplin Server is the sync backend for the Joplin note-taking app. Self-host it on your own server with Dokploy, which deploys Joplin Server as a Docker Compose service in a few clicks.",
+    "logo": "joplin-server.svg",
+    "links": {
+      "github": "https://github.com/laurent22/joplin",
+      "website": "https://joplinapp.org/",
+      "docs": "https://github.com/laurent22/joplin/tree/dev/packages/server"
+    },
+    "tags": [
+      "notes",
+      "sync",
+      "productivity"
+    ]
+  },
+  {
+    "id": "jotty",
+    "name": "Jotty",
+    "version": "1.31.0",
+    "description": "A minimalist self-hosted notes and checklists app with a clean web editor.",
+    "logo": "jotty.svg",
+    "links": {
+      "github": "https://github.com/fccview/jotty",
+      "website": "https://jotty.page",
+      "docs": ""
+    },
+    "tags": [
+      "notes",
+      "checklists",
+      "productivity"
     ]
   },
   {
