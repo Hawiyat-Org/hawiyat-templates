@@ -3154,6 +3154,57 @@
     ]
   },
   {
+    "id": "domoticz",
+    "name": "Domoticz",
+    "version": "2025.2",
+    "description": "Home automation system to monitor and control devices and sensors from a web dashboard.",
+    "logo": "domoticz.png",
+    "links": {
+      "github": "https://github.com/domoticz/domoticz",
+      "website": "https://www.domoticz.com",
+      "docs": "https://wiki.domoticz.com"
+    },
+    "tags": [
+      "home-automation",
+      "iot",
+      "dashboard"
+    ]
+  },
+  {
+    "id": "donetick",
+    "name": "Donetick",
+    "version": "0.1.79",
+    "description": "A chore and task manager for households with recurring tasks and points.",
+    "logo": "donetick.svg",
+    "links": {
+      "github": "https://github.com/donetick/donetick",
+      "website": "https://donetick.com",
+      "docs": ""
+    },
+    "tags": [
+      "tasks",
+      "chores",
+      "household"
+    ]
+  },
+  {
+    "id": "dossier",
+    "name": "Dossier",
+    "version": "v1.16.0",
+    "description": "Dossier is a personal job search app with a career profile, resume and cover letter drafting, PDF export, and an application tracking board. It supports local and hosted AI providers.",
+    "logo": "dossier.svg",
+    "links": {
+      "github": "https://github.com/AienTech/dossier",
+      "website": "https://github.com/AienTech/dossier",
+      "docs": "https://github.com/AienTech/dossier#self-hosting"
+    },
+    "tags": [
+      "productivity",
+      "job-search",
+      "ai"
+    ]
+  },
+  {
     "id": "doublezero",
     "name": "Double Zero",
     "version": "v0.2.1",
@@ -3250,6 +3301,23 @@
     ]
   },
   {
+    "id": "dufs",
+    "name": "Dufs",
+    "version": "0.47.0",
+    "description": "Dufs is a single-binary file server written in Rust - serve and browse files over HTTP with uploads, downloads, searching, WebDAV, access control and a clean web UI.",
+    "logo": "dufs.svg",
+    "links": {
+      "github": "https://github.com/sigoden/dufs",
+      "website": "",
+      "docs": ""
+    },
+    "tags": [
+      "files",
+      "file-server",
+      "sharing"
+    ]
+  },
+  {
     "id": "dumbassets",
     "name": "DumbAssets",
     "version": "latest",
@@ -3319,6 +3387,57 @@
     ]
   },
   {
+    "id": "duplicati",
+    "name": "Duplicati",
+    "version": "2.3.0",
+    "description": "Duplicati is a free, open-source backup solution that offers zero-trust, fully encrypted backups for your data",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/duplicati/duplicati",
+      "website": "https://duplicati.com/",
+      "docs": "https://docs.duplicati.com/"
+    },
+    "tags": [
+      "backup",
+      "self-hosted",
+      "simple"
+    ]
+  },
+  {
+    "id": "easyappointments",
+    "name": "Easy!Appointments",
+    "version": "1.5.0",
+    "description": "Easy!Appointments is a highly customizable web application that allows customers to book appointments with you via a sophisticated web interface.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/alextselegidis/easyappointments",
+      "website": "https://easyappointments.org",
+      "docs": "https://easyappointments.org/docs"
+    },
+    "tags": [
+      "scheduling",
+      "appointments",
+      "booking"
+    ]
+  },
+  {
+    "id": "ejabberd",
+    "name": "ejabberd",
+    "version": "26.09",
+    "description": "Robust, scalable XMPP instant messaging server with a web admin console, MQTT broker and SIP service.",
+    "logo": "ejabberd.svg",
+    "links": {
+      "github": "https://github.com/processone/ejabberd",
+      "website": "https://www.ejabberd.im",
+      "docs": "https://docs.ejabberd.im"
+    },
+    "tags": [
+      "xmpp",
+      "chat",
+      "messaging"
+    ]
+  },
+  {
     "id": "elastic-search",
     "name": "Elasticsearch",
     "version": "8.10.2",
@@ -3332,6 +3451,57 @@
     "tags": [
       "search",
       "analytics"
+    ]
+  },
+  {
+    "id": "electricsql",
+    "name": "ElectricSQL",
+    "version": "1.8.1",
+    "description": "Electric is the real-time sync engine behind ElectricSQL: it streams changes out of Postgres (via logical replication) to clients over HTTP, so apps can sync data to the edge, browsers and devices with the Shape API.",
+    "logo": "electricsql.png",
+    "links": {
+      "github": "https://github.com/neondatabase/electric",
+      "website": "https://electric-sql.com",
+      "docs": "https://electric-sql.com/docs"
+    },
+    "tags": [
+      "database",
+      "sync",
+      "postgres"
+    ]
+  },
+  {
+    "id": "emaki-video-starter",
+    "name": "Seedance 2.5 Video Generator",
+    "version": "1.0.0",
+    "description": "One-page text-to-video and image-to-video web app on the Seedance 2.5 API from emaki. Set EMAKI_API_KEY; an access password is generated so only people you share it with can spend your credits.",
+    "logo": "emaki-video-starter.png",
+    "links": {
+      "github": "https://github.com/hanshs474/emaki-video-starter",
+      "website": "https://emaki.ai/seedance-2-5",
+      "docs": "https://emaki.readthedocs.io/"
+    },
+    "tags": [
+      "ai",
+      "video-generation",
+      "text-to-video"
+    ]
+  },
+  {
+    "id": "embroidery-converter",
+    "name": "Embroidery File Converter",
+    "version": "1.0.0",
+    "description": "A browser-only viewer and converter for PES, DST, JEF, EXP and VP3 embroidery files. Files never leave the device: the container only serves a static page. A TypeScript port of pystitch (the library Ink/Stitch uses), free and MIT licensed. Made by MavenWright, the team behind StitchKit. SHOW_CREDIT=false removes the footer link.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/mavenwright/embroidery-converter",
+      "website": "https://mavenwright.com/en/stitchkit/tools/embroidery-file-converter",
+      "docs": "https://github.com/mavenwright/embroidery-converter#readme"
+    },
+    "tags": [
+      "utilities",
+      "media",
+      "embroidery"
     ]
   },
   {
