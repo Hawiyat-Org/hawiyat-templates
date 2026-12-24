@@ -8401,7 +8401,7 @@
   {
     "id": "morphos",
     "name": "Morphos",
-    "version": "latest",
+    "version": "0.6.0",
     "description": "Morphos is a lightweight service for distributed operations and orchestration.",
     "logo": "image.png",
     "links": {
@@ -8418,7 +8418,7 @@
   {
     "id": "mosquitto",
     "name": "Eclipse Mosquitto",
-    "version": "2.1.2",
+    "version": "2.1.4",
     "description": "A lightweight, open-source MQTT broker for IoT and home automation with persistent messaging and WebSocket support.",
     "logo": "mosquitto.svg",
     "links": {
@@ -8452,7 +8452,7 @@
   {
     "id": "movary",
     "name": "Movary",
-    "version": "latest",
+    "version": "0.84.2",
     "description": "Movary is a self-hosted platform for tracking and managing your watched movies using TMDB.",
     "logo": "movary.png",
     "links": {
@@ -8480,7 +8480,7 @@
   {
     "id": "mulesoft-esb",
     "name": "MuleSoft ESB Runtime Community Edition",
-    "version": "latest",
+    "version": "digest-4f92e477bba8",
     "description": "MuleSoft ESB Runtime  is a lightweight, Java-based integration platform that allows you to easily integrate applications, data sources, and APIs. It provides powerful connectors and data transformation capabilities for building robust integration solutions.",
     "logo": "mulesoft_logo.png",
     "links": {
@@ -8499,7 +8499,7 @@
   {
     "id": "multica",
     "name": "Multica",
-    "version": "latest",
+    "version": "digest-982950097fbc",
     "description": "Multica is an open-source managed agents platform for teams. Assign tasks to AI coding agents (Claude Code, Codex, OpenClaw and more) that execute autonomously, report progress, and build reusable skills over time.",
     "logo": "multica.svg",
     "links": {
@@ -8520,7 +8520,7 @@
   {
     "id": "mumble",
     "name": "Mumble",
-    "version": "latest",
+    "version": "1.6.1001",
     "description": "Mumble is an open-source, low-latency, high-quality voice chat software primarily intended for use while gaming.",
     "logo": "mumble.png",
     "links": {
@@ -8538,7 +8538,7 @@
   {
     "id": "my-links",
     "name": "MyLinks",
-    "version": "5.3.0",
+    "version": "5.7.1",
     "description": "Self-hostable bookmark manager to organize, search and share your favorite links.",
     "logo": "my-links.svg",
     "links": {
@@ -8554,7 +8554,7 @@
   {
     "id": "n8n",
     "name": "n8n",
-    "version": "1.104.0",
+    "version": "3.4.2",
     "description": "n8n is an open-source, low-code platform for automating workflows and integrations. Self-host it on your own server with Dokploy, which deploys n8n as a Docker Compose service in minutes.",
     "logo": "n8n.png",
     "links": {
@@ -8569,7 +8569,7 @@
   {
     "id": "n8n-queue",
     "name": "n8n Queue Mode",
-    "version": "2.30.4",
+    "version": "3.8.2",
     "description": "n8n running in queue mode for high-throughput production workloads: the main instance handles the editor and webhooks while a scalable pool of workers executes workflows from a Redis (Bull) queue, backed by PostgreSQL.",
     "logo": "n8n.png",
     "links": {

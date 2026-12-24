@@ -2,7 +2,7 @@ name: multica
 
 services:
   postgres:
-    image: pgvector/pgvector:pg17
+    image: pgvector/pgvector:1.0.0-pg19@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
@@ -18,7 +18,7 @@ services:
 
   backend:
     build:
-      context: "https://github.com/multica-ai/multica.git#main"
+      context: "https://github.com/multica-ai/multica.git#ac228b6cf29fb8378267b5dceb7421b9ed141506"
       dockerfile: Dockerfile
     restart: unless-stopped
     depends_on:
@@ -47,7 +47,7 @@ services:
 
   frontend:
     build:
-      context: "https://github.com/multica-ai/multica.git#main"
+      context: "https://github.com/multica-ai/multica.git#ac228b6cf29fb8378267b5dceb7421b9ed141506"
       dockerfile: Dockerfile.web
       args:
         REMOTE_API_URL: http://backend:8080

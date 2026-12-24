@@ -1,6 +1,6 @@
 services:
   mule:
-    image: yogeshmulecraft/mulece-esb:latest
+    image: yogeshmulecraft/mulece-esb@sha256:4f92e477bba84c5141416bdefb24a85dba8d9ae8febab3ad0b6af8b981c990f9
     restart: unless-stopped
     expose:
       - "8081"

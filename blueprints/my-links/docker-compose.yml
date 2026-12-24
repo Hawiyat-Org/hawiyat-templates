@@ -13,7 +13,7 @@ services:
       - NODE_ENV=production
       - LOG_LEVEL=info
     restart: unless-stopped
-    image: sonny93/my-links:5.3.0
+    image: sonny93/my-links:5.7.1@sha256:a33a6e0e04539d733560af2d5b1d255d2b32e935261608c0eb698531eb0045f9
     expose:
       - 3333
     depends_on:
@@ -27,7 +27,7 @@ services:
       timeout: 10s
 
   postgres:
-    image: postgres:18-alpine
+    image: postgres:18.7-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
     restart: unless-stopped
     user: postgres
     environment:
