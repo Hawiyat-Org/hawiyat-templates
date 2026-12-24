@@ -9,7 +9,7 @@
 
 services:
   elasticsearch:
-    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.3
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.3@sha256:f456578fc2a620a8a4f4c21d070fff1f6070345adb2be5e5626b65be72aea350
     restart: unless-stopped
     environment:
       - ELASTIC_PASSWORD=${ELASTIC_PASSWORD}
@@ -34,7 +34,7 @@ services:
       start_period: 120s
 
   kibana:
-    image: docker.elastic.co/kibana/kibana:9.5.3
+    image: docker.elastic.co/kibana/kibana:8.0.0@sha256:245736e3b530b153a51512141821cea5f7741df616818a6e8266c26d841be61c
     restart: unless-stopped
     environment:
       - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
@@ -64,7 +64,7 @@ services:
       start_period: 30s
 
   setup:
-    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.3
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.3@sha256:f456578fc2a620a8a4f4c21d070fff1f6070345adb2be5e5626b65be72aea350
     environment:
       - ELASTIC_PASSWORD=${ELASTIC_PASSWORD}
       - KIBANA_PASSWORD=${KIBANA_PASSWORD}

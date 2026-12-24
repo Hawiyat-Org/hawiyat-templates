@@ -1,6 +1,6 @@
 services:
   emaki-video-starter:
-    image: san8888/emaki-video-starter:1.0.0
+    image: san8888/emaki-video-starter:1.0.0@sha256:527b08679f88fdbdd8f5c06a92d88cd57c82fa8978c9d3b747d3ab39b2642e91
     restart: unless-stopped
     expose:
       - 3000

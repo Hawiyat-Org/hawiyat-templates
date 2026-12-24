@@ -3322,7 +3322,7 @@
   {
     "id": "dumbassets",
     "name": "DumbAssets",
-    "version": "latest",
+    "version": "1.0.11",
     "description": "DumbAssets is a simple, self-hosted asset tracking service with no database or authentication required.",
     "logo": "logo.svg",
     "links": {
@@ -3339,7 +3339,7 @@
   {
     "id": "dumbbudget",
     "name": "DumbBudget",
-    "version": "latest",
+    "version": "digest-e845d989765c",
     "description": "DumbBudget is a simple, self-hosted budget tracking service with PIN protection and no database required.",
     "logo": "logo.svg",
     "links": {
@@ -3357,7 +3357,7 @@
   {
     "id": "dumbdrop",
     "name": "DumbDrop",
-    "version": "latest",
+    "version": "digest-8a377413d4e0",
     "description": "DumbDrop is a simple, self-hosted file sharing service with no database or authentication required.",
     "logo": "logo.svg",
     "links": {
@@ -3374,7 +3374,7 @@
   {
     "id": "dumbpad",
     "name": "DumbPad",
-    "version": "latest",
+    "version": "1.0.5",
     "description": "DumbPad is a simple, self-hosted notepad service with PIN protection and no database required.",
     "logo": "logo.svg",
     "links": {
@@ -3391,7 +3391,7 @@
   {
     "id": "duplicati",
     "name": "Duplicati",
-    "version": "2.3.0",
+    "version": "2.4.1",
     "description": "Duplicati is a free, open-source backup solution that offers zero-trust, fully encrypted backups for your data",
     "logo": "logo.png",
     "links": {
@@ -3408,7 +3408,7 @@
   {
     "id": "easyappointments",
     "name": "Easy!Appointments",
-    "version": "1.5.0",
+    "version": "1.6.1",
     "description": "Easy!Appointments is a highly customizable web application that allows customers to book appointments with you via a sophisticated web interface.",
     "logo": "logo.png",
     "links": {
@@ -3425,7 +3425,7 @@
   {
     "id": "ejabberd",
     "name": "ejabberd",
-    "version": "26.09",
+    "version": "26.12",
     "description": "Robust, scalable XMPP instant messaging server with a web admin console, MQTT broker and SIP service.",
     "logo": "ejabberd.svg",
     "links": {
@@ -3442,7 +3442,7 @@
   {
     "id": "elastic-search",
     "name": "Elasticsearch",
-    "version": "9.5.3",
+    "version": "8.0.0",
     "description": "Elasticsearch is an open-source search and analytics engine, used for full-text search and analytics on structured data such as text, web pages, images, and videos.",
     "logo": "elasticsearch.svg",
     "links": {
