@@ -1,6 +1,6 @@
 services:
   docktail:
-    image: ghcr.io/marvinvr/docktail:1.6.0
+    image: ghcr.io/marvinvr/docktail:1.9.4@sha256:dd433e094b54a15c6791b02f11927bfc707e24e054a4b404ecfdd34aac38484f
     restart: unless-stopped
     depends_on:
       - tailscale
@@ -19,7 +19,7 @@ services:
   # networking avoids /dev/net/tun and extra capabilities; host networking
   # lets it reach container IPs on any Docker network.
   tailscale:
-    image: tailscale/tailscale:v1.102.5
+    image: tailscale/tailscale:v1.106.6@sha256:b6f00ab1c0a8423591e587847c58ac21f64c043fc644a161a7f85791dbd94f45
     restart: unless-stopped
     network_mode: host
     environment:

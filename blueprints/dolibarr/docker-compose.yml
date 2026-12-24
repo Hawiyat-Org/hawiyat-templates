@@ -1,6 +1,6 @@
 services:
   dolibarr:
-    image: dolibarr/dolibarr:21.0.0
+    image: dolibarr/dolibarr:24.0.4@sha256:59b09a17550232765a92c4128dac21204c47d72fbf1a4dd4389d36ddef352fe4
     restart: always
     environment:
       DOLI_DB_HOST: db
@@ -18,7 +18,7 @@ services:
         condition: service_healthy
 
   db:
-    image: mariadb:10.11
+    image: mariadb:10.11.20@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: $DB_ROOT_PASSWORD

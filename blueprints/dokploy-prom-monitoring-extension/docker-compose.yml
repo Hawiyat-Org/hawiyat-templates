@@ -1,6 +1,6 @@
 services:
   dokploy-monitoring:
-    image: dokploy/monitoring:canary
+    image: dokploy/monitoring@sha256:e02e4f9df2995bdf99638ebb51a0d8210bfa41e7c154b94f13e36cf2dc9f1b45
     restart: unless-stopped
     env_file:
       - .env

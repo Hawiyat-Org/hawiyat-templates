@@ -2982,7 +2982,7 @@
   {
     "id": "docktail",
     "name": "DockTail",
-    "version": "1.6.0",
+    "version": "1.9.4",
     "description": "DockTail exposes Docker containers as native Tailscale Services using labels, with no published ports and no per-container Tailscale devices.",
     "logo": "docktail.png",
     "links": {
@@ -3000,7 +3000,7 @@
   {
     "id": "docling-serve",
     "name": "Docling Serve",
-    "version": "latest",
+    "version": "1.43.0",
     "description": "Running Docling as an API service for document processing and conversion with AI-powered capabilities.",
     "logo": "docling-serve.png",
     "links": {
@@ -3020,7 +3020,7 @@
   {
     "id": "docmost",
     "name": "Docmost",
-    "version": "0.4.1",
+    "version": "0.98.2",
     "description": "Docmost is a collaborative wiki and documentation tool. Self-host it on your own server with Dokploy, which deploys Docmost as a Docker Compose service in a few clicks.",
     "logo": "docmost.png",
     "links": {
@@ -3037,7 +3037,7 @@
   {
     "id": "documenso",
     "name": "Documenso",
-    "version": "v1.5.6",
+    "version": "2.23.1",
     "description": "Documenso is the open source alternative to DocuSign for signing documents digitally",
     "logo": "documenso.png",
     "links": {
@@ -3052,7 +3052,7 @@
   {
     "id": "docuseal",
     "name": "Docuseal",
-    "version": "latest",
+    "version": "3.4.4",
     "description": "Docuseal is a self-hosted document management system.",
     "logo": "docuseal.png",
     "links": {
@@ -3067,7 +3067,7 @@
   {
     "id": "dokploy-actions-runner",
     "name": "GitHub Actions Runner",
-    "version": "2.338.2-node24.22.3-ubuntu-noble-r4",
+    "version": "2.338.2",
     "description": "Self-hosted GitHub Actions runner for repositories or organizations, with independent names, labels and runner groups. Runs without privileged mode or Docker socket access.",
     "logo": "logo.svg",
     "links": {
@@ -3104,7 +3104,7 @@
   {
     "id": "dokuwiki",
     "name": "DokuWiki",
-    "version": "2026-07-14c",
+    "version": "2021.11.28",
     "description": "DokuWiki is a simple, lightweight wiki that needs no database: pages are stored as plain text files, with version history, access control and hundreds of plugins — ideal for documentation, knowledge bases and team notes.",
     "logo": "dokuwiki.svg",
     "links": {
@@ -3121,7 +3121,7 @@
   {
     "id": "dolibarr",
     "name": "Dolibarr",
-    "version": "21.0.0",
+    "version": "24.0.4",
     "description": "Dolibarr ERP & CRM is a modern software package that helps manage your organization's activities (contacts, quotes, invoices, orders, stocks, agenda, human resources, ecm, manufacturing).",
     "logo": "logo.svg",
     "links": {
@@ -3140,7 +3140,7 @@
   {
     "id": "domain-locker",
     "name": "Domain Locker",
-    "version": "latest",
+    "version": "0.3.13",
     "description": "Domain Locker is an open-source tool for tracking domain expirations and sending renewal reminders.",
     "logo": "image.png",
     "links": {

@@ -1,6 +1,6 @@
 services:
   docmost:
-    image: docmost/docmost:0.4.1
+    image: docmost/docmost:0.98.2@sha256:a1cb9a3350daeed0929217df75801962f60ad6552f471f03184eb1e5e5a438e5
     depends_on:
       - db
       - redis
@@ -15,7 +15,7 @@ services:
       - docmost:/app/data/storage
 
   db:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     environment:
       - POSTGRES_DB
       - POSTGRES_USER
@@ -26,7 +26,7 @@ services:
       - db_docmost_data:/var/lib/postgresql/data
 
   redis:
-    image: redis:7.2-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
 
     volumes:

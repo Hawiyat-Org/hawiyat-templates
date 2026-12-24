@@ -1,6 +1,6 @@
 services:
   app:
-    image: docuseal/docuseal:latest
+    image: docuseal/docuseal:3.4.4@sha256:50775ac082f1abcea36460c52a88a7bf7fab3624c47cf74acb9754699f65c0dd
     volumes:
       - docuseal:/data/docuseal
     depends_on:
@@ -11,7 +11,7 @@ services:
       - DATABASE_URL=postgresql://${POSTGRES_USER:-docuseal}:${POSTGRES_PASSWORD}@docu-postgres:5432/${POSTGRES_DB:-docuseal}
       
   docu-postgres:
-    image: postgres:18
+    image: postgres:18.7@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
     volumes:
       - docuseal-db:/var/lib/postgresql
     environment:
@@ -27,7 +27,7 @@ services:
       start_period: 30s
       
   docu-redis:
-    image: redis:alpine
+    image: redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
     restart: always
     volumes:
       - docuseal-redis-data:/data
