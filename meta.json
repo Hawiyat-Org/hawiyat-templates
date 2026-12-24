@@ -1,5 +1,56 @@
 [
   {
+    "id": "2fauth",
+    "name": "2FAuth",
+    "version": "9.0.1",
+    "description": "2FAuth is a self-hosted web app for managing two-factor authentication tokens: organize all your 2FA accounts, generate codes in the browser, and sign in with passkeys or WebAuthn.",
+    "logo": "2fauth.svg",
+    "links": {
+      "github": "https://github.com/Bubka/2FAuth",
+      "website": "https://2fauth.app",
+      "docs": "https://docs.2fauth.app"
+    },
+    "tags": [
+      "security",
+      "2fa",
+      "authentication"
+    ]
+  },
+  {
+    "id": "3dokploy",
+    "name": "3Dokploy",
+    "version": "0.1.1",
+    "description": "A live, isometric 3D view of your Dokploy: projects as buildings, services as racks, deploys rolling in on carts, network traffic as packets. Read-only.",
+    "logo": "3dokploy.svg",
+    "links": {
+      "github": "https://github.com/suleyman/3dokploy",
+      "website": "",
+      "docs": "https://github.com/suleyman/3dokploy#readme"
+    },
+    "tags": [
+      "monitoring",
+      "dashboard",
+      "devops"
+    ]
+  },
+  {
+    "id": "9router",
+    "name": "9Router",
+    "version": "0.5.59",
+    "description": "Self-hosted AI model router that rotates requests across 40+ providers with automatic fallback, exposing an OpenAI-compatible endpoint for coding agents.",
+    "logo": "9router.png",
+    "links": {
+      "github": "https://github.com/decolua/9router",
+      "website": "https://9router.com",
+      "docs": "https://github.com/decolua/9router/blob/master/DOCKER.md"
+    },
+    "tags": [
+      "ai",
+      "proxy",
+      "developer-tools"
+    ]
+  },
+  {
     "id": "ackee",
     "name": "Ackee",
     "version": "latest",
@@ -123,6 +174,23 @@
     ]
   },
   {
+    "id": "agent-zero",
+    "name": "Agent Zero",
+    "version": "v1.9",
+    "description": "Agent Zero is an open-source autonomous AI agent framework with memory and tool use capabilities.",
+    "logo": "agent-zero.svg",
+    "links": {
+      "github": "https://github.com/agent0ai/agent-zero",
+      "website": "https://www.agent-zero.ai",
+      "docs": "https://www.agent-zero.ai/p/docs/"
+    },
+    "tags": [
+      "ai",
+      "agent",
+      "automation"
+    ]
+  },
+  {
     "id": "agentdvr",
     "name": "Agent DVR",
     "version": "latest",
@@ -143,6 +211,41 @@
     ]
   },
   {
+    "id": "ai-relay",
+    "name": "AI Relay",
+    "version": "3.3.2",
+    "description": "Lightweight personal multi-relay AI API gateway uniting OpenAI (/v1, /v1/responses), Claude (/v1/messages), and Gemini Native (/v1beta) for Claude Code, Codex, and Antigravity with Tier failover, 429 cooldown, and balance probing.",
+    "logo": "ai-relay.svg",
+    "links": {
+      "github": "https://github.com/MoyuFamily/ai-relay",
+      "website": "https://airelay.moyuday.com/demo",
+      "docs": "https://github.com/MoyuFamily/ai-relay/blob/main/docs/AGENT-OPS.md"
+    },
+    "tags": [
+      "ai",
+      "proxy",
+      "developer-tools"
+    ]
+  },
+  {
+    "id": "airbyte",
+    "name": "Airbyte",
+    "version": "2.2.0",
+    "description": "Open-source data movement for ELT pipelines and AI agents.",
+    "logo": "airbyte.svg",
+    "links": {
+      "github": "https://github.com/airbytehq/airbyte",
+      "website": "https://airbyte.com",
+      "docs": "https://docs.airbyte.com"
+    },
+    "tags": [
+      "analytics",
+      "data",
+      "elt",
+      "pipeline"
+    ]
+  },
+  {
     "id": "akaunting",
     "name": "Akaunting",
     "version": "latest",
@@ -159,6 +262,41 @@
       "php",
       "mariadb",
       "self-hosted"
+    ]
+  },
+  {
+    "id": "alarik",
+    "name": "Alarik",
+    "version": "latest",
+    "description": "Alarik is a high-performance, S3-compatible object storage.",
+    "logo": "alarik.png",
+    "links": {
+      "github": "https://github.com/achtungsoftware/alarik",
+      "website": "https://alarik.io/",
+      "docs": "https://alarik.io/docs"
+    },
+    "tags": [
+      "storage",
+      "s3",
+      "object-storage"
+    ]
+  },
+  {
+    "id": "alexandrie",
+    "name": "Alexandrie",
+    "version": "8.14.4",
+    "description": "Alexandrie is a self-hosted, open-source knowledge base with an extended Markdown editor - organize, search, share and export your notes from any device, even offline, with teams, workspaces and S3 backups.",
+    "logo": "alexandrie.svg",
+    "links": {
+      "github": "https://github.com/Smaug6739/Alexandrie",
+      "website": "https://alexandrie-hub.fr",
+      "docs": "https://alexandrie-hub.fr"
+    },
+    "tags": [
+      "notes",
+      "markdown",
+      "wiki",
+      "documentation"
     ]
   },
   {
@@ -193,6 +331,42 @@
       "media",
       "video",
       "downloader"
+    ]
+  },
+  {
+    "id": "almog-evolution-api",
+    "name": "Evolution API (Almog Cohen fork)",
+    "version": "2.3.7-fork.316448a",
+    "description": "Unofficial Evolution API 2.3.7 fork by Almog Cohen, built from a pinned source commit and including WhatsApp integration improvements. Not endorsed by Evolution Foundation.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/AlmogCohen/evolution-api",
+      "website": "https://evolutionfoundation.com.br/",
+      "docs": "https://docs.evolutionfoundation.com.br/en"
+    },
+    "tags": [
+      "api",
+      "whatsapp",
+      "messaging",
+      "unofficial-fork"
+    ]
+  },
+  {
+    "id": "almyty",
+    "name": "almyty",
+    "version": "0.2.59",
+    "description": "Open platform for building, deploying, and running AI agents. Build your team's AI assistant with the models and tools you choose, then use it in Slack, web chat or your application.",
+    "logo": "almyty.svg",
+    "links": {
+      "github": "https://github.com/almyty-inc/almyty",
+      "website": "https://almyty.com",
+      "docs": "https://docs.almyty.com/self-hosting"
+    },
+    "tags": [
+      "ai",
+      "agents",
+      "self-hosted",
+      "open-source"
     ]
   },
   {
