@@ -5211,6 +5211,25 @@
     ]
   },
   {
+    "id": "grimmory",
+    "name": "Grimmory",
+    "version": "3.5.1",
+    "description": "Grimmory is a self-hosted digital library for your ebooks, comics, and audiobooks, with smart shelves, metadata lookup, a built-in reader, BookDrop imports, and Kobo, KOReader and OPDS sync, backed by a MariaDB database.",
+    "logo": "grimmory.png",
+    "links": {
+      "github": "https://github.com/grimmory-tools/grimmory",
+      "website": "https://grimmory.org",
+      "docs": "https://grimmory.org/docs"
+    },
+    "tags": [
+      "books",
+      "library",
+      "ebooks",
+      "comics",
+      "mariadb"
+    ]
+  },
+  {
     "id": "grimoire",
     "name": "Grimoire",
     "version": "latest",
@@ -5225,6 +5244,58 @@
       "bookmarks",
       "self-hosted",
       "knowledge-management"
+    ]
+  },
+  {
+    "id": "grist",
+    "name": "Grist",
+    "version": "latest",
+    "description": "Grist is an open-source spreadsheet and database alternative that combines the flexibility of spreadsheets with the power of databases.",
+    "logo": "grist.png",
+    "links": {
+      "github": "https://github.com/gristlabs/grist-core",
+      "website": "https://www.getgrist.com/",
+      "docs": "https://support.getgrist.com/self-managed/"
+    },
+    "tags": [
+      "spreadsheet",
+      "database",
+      "productivity",
+      "self-hosted",
+      "data-management"
+    ]
+  },
+  {
+    "id": "grocy",
+    "name": "Grocy",
+    "version": "4.7.1",
+    "description": "Grocy is a web-based self-hosted groceries and household management solution — stock tracking with barcode scanning, meal planning, recipes, chores and battery tracking for your home.",
+    "logo": "grocy.png",
+    "links": {
+      "github": "https://github.com/grocy/grocy",
+      "website": "https://grocy.info",
+      "docs": "https://grocy.info"
+    },
+    "tags": [
+      "home",
+      "groceries",
+      "inventory"
+    ]
+  },
+  {
+    "id": "grovs",
+    "name": "Grovs",
+    "version": "2.3.1",
+    "description": "Self-hosted deep linking, attribution and analytics for mobile and web apps.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/grovs-io/self-host",
+      "website": "https://www.grovs.io",
+      "docs": "https://github.com/grovs-io/self-host/blob/main/deploy/catalogs/dokploy/README.md"
+    },
+    "tags": [
+      "analytics",
+      "developer-tools"
     ]
   },
   {
@@ -5243,6 +5314,40 @@
       "gamification",
       "habits",
       "self-hosted"
+    ]
+  },
+  {
+    "id": "harbor",
+    "name": "Harbor",
+    "version": "2.15.4",
+    "description": "Harbor is an open source container and OCI artifact registry with access control and Trivy vulnerability scanning.",
+    "logo": "harbor.svg",
+    "links": {
+      "github": "https://github.com/goharbor/harbor",
+      "website": "https://goharbor.io/",
+      "docs": "https://goharbor.io/docs/"
+    },
+    "tags": [
+      "registry",
+      "containers",
+      "security"
+    ]
+  },
+  {
+    "id": "hatchet",
+    "name": "Hatchet",
+    "version": "0.120.24",
+    "description": "Hatchet is an open-source orchestration engine for background tasks, AI agents and durable workflows — run fast and reliable background jobs at scale on a high-throughput, fault-tolerant queue, with cron schedules and event-driven triggers.",
+    "logo": "hatchet.svg",
+    "links": {
+      "github": "https://github.com/hatchet-dev/hatchet",
+      "website": "https://hatchet.run",
+      "docs": "https://docs.hatchet.run"
+    },
+    "tags": [
+      "workflow",
+      "queue",
+      "automation"
     ]
   },
   {
@@ -5277,6 +5382,77 @@
     "tags": [
       "authentication",
       "security"
+    ]
+  },
+  {
+    "id": "healthchecks",
+    "name": "Healthchecks",
+    "version": "v4.4",
+    "description": "Healthchecks is an open-source cron job and background task monitoring service that alerts you when your scheduled jobs fail to check in. Registration is closed by default: create the first admin by running ./manage.py createsuperuser in the healthchecks container terminal.",
+    "logo": "healthchecks.svg",
+    "links": {
+      "github": "https://github.com/healthchecks/healthchecks",
+      "website": "https://healthchecks.io/",
+      "docs": "https://healthchecks.io/docs/self_hosted_docker/"
+    },
+    "tags": [
+      "monitoring",
+      "cron",
+      "alerting"
+    ]
+  },
+  {
+    "id": "hedgedoc",
+    "name": "HedgeDoc",
+    "version": "1.10.8",
+    "description": "HedgeDoc is a collaborative Markdown editor for teams that need real-time notes, documentation, and knowledge sharing.",
+    "logo": "hedgedoc.svg",
+    "links": {
+      "github": "https://github.com/hedgedoc/hedgedoc",
+      "website": "https://hedgedoc.org/",
+      "docs": "https://docs.hedgedoc.org/"
+    },
+    "tags": [
+      "markdown",
+      "notes",
+      "documentation",
+      "collaboration",
+      "wiki"
+    ]
+  },
+  {
+    "id": "heimdall",
+    "name": "Heimdall",
+    "version": "2.8.4",
+    "description": "Heimdall is an application dashboard and launcher for your self-hosted services: organise links into a clean start page with icons, categories, search and optional per-app status pings.",
+    "logo": "heimdall.svg",
+    "links": {
+      "github": "https://github.com/linuxserver/Heimdall",
+      "website": "https://heimdall.site",
+      "docs": "https://docs.linuxserver.io/images/docker-heimdall"
+    },
+    "tags": [
+      "dashboard",
+      "homelab",
+      "launcher"
+    ]
+  },
+  {
+    "id": "hermes",
+    "name": "Hermes",
+    "version": "stable",
+    "description": "Hermes is an open agent runtime from Nous Research, exposing an OpenAI-compatible gateway API and a supervised web dashboard for building and running AI agents.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/NousResearch/hermes-agent",
+      "website": "https://hermes-agent.nousresearch.com/",
+      "docs": "https://hermes-agent.nousresearch.com/docs/user-guide/docker"
+    },
+    "tags": [
+      "ai",
+      "agent",
+      "llm",
+      "self-hosted"
     ]
   },
   {
