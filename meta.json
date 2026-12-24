@@ -881,7 +881,7 @@
   {
     "id": "babybuddy",
     "name": "BabyBuddy",
-    "version": "2.7.0",
+    "version": "2.11.0",
     "description": "BabyBuddy is a comprehensive, user-friendly platform designed to help parents and caregivers manage essential details about their child's growth and development. It provides tools for tracking feedings, sleep schedules, diaper changes, and milestones.",
     "logo": "logo.png",
     "links": {
@@ -898,7 +898,7 @@
   {
     "id": "backrest",
     "name": "Backrest",
-    "version": "1.6.0",
+    "version": "1.15.1",
     "description": "Backrest is a web-based backup solution powered by restic, offering an intuitive WebUI for easy repository management, snapshot browsing, and file restoration. It runs in the background, automating snapshot scheduling and repository maintenance. Built with Go, Backrest is a lightweight standalone binary with restic as its only dependency. It provides a secure and user-friendly way to manage backups while still allowing direct access to the restic CLI for advanced operations.",
     "links": {
       "github": "https://github.com/garethgeorge/backrest",
@@ -913,7 +913,7 @@
   {
     "id": "baikal",
     "name": "Baikal",
-    "version": "nginx-php8.2",
+    "version": "8.2",
     "description": "Baikal is a lightweight, self-hosted CalDAV and CardDAV server that enables users to manage calendars and contacts efficiently. It provides a simple and effective solution for syncing and sharing events, tasks, and address books across multiple devices.",
     "logo": "logo.png",
     "links": {
@@ -948,7 +948,7 @@
   {
     "id": "baserow",
     "name": "Baserow",
-    "version": "1.25.2",
+    "version": "3.0.2",
     "description": "Baserow is an open source database management tool that allows you to create and manage databases.",
     "logo": "baserow.webp",
     "links": {
@@ -963,7 +963,7 @@
   {
     "id": "bazarr",
     "name": "Bazarr",
-    "version": "latest",
+    "version": "85572764",
     "description": "Bazarr is a companion application to Sonarr and Radarr that manages and downloads subtitles based on your requirements.",
     "logo": "logo.png",
     "links": {
@@ -980,7 +980,7 @@
   {
     "id": "bdr",
     "name": "BDR Self-Hosted",
-    "version": "v0.33.0",
+    "version": "0.33.0",
     "description": "BDR Self-Hosted is an open source backup and disaster recovery platform: a single control plane with a web panel, agents for Linux, Windows and macOS, and client-side encrypted backups powered by Kopia — files, Proxmox VMs, VMware ESXi/vCenter, SQL Server and PostgreSQL. It ships an OpenAPI 3.1 API with its bdrctl CLI and verifies that restore points are recoverable.",
     "logo": "bdr.svg",
     "links": {
@@ -997,7 +997,7 @@
   {
     "id": "bentopdf",
     "name": "BentoPDF",
-    "version": "latest",
+    "version": "2.8.12",
     "description": "BentoPDF is a lightweight PDF conversion microservice that exposes a simple HTTP API for generating PDFs.",
     "logo": "image.png",
     "links": {
@@ -1015,7 +1015,7 @@
   {
     "id": "beszel",
     "name": "Beszel",
-    "version": "0.10.2",
+    "version": "0.21.2",
     "description": "A lightweight server monitoring hub with historical data, docker stats, and alerts.",
     "logo": "logo.svg",
     "links": {
@@ -1032,7 +1032,7 @@
   {
     "id": "bigcapital",
     "name": "BigCapital",
-    "version": "latest",
+    "version": "0.25.58",
     "description": "BigCapital is a great open source alternative to QuickBooks. A comprehensive accounting and financial management system for businesses.",
     "logo": "logo.svg",
     "links": {

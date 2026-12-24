@@ -1,6 +1,6 @@
 services:
   baikal:
-    image: ckulka/baikal:nginx-php8.2
+    image: ckulka/baikal:nginx-php8.2@sha256:8bd8d3d500668804b919f4065c9ade5263d1dc0733cdc5f9abfc8f55323af28f
     restart: unless-stopped
     expose:
       - 80

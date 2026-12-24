@@ -1,13 +1,13 @@
 services:
   webapp:
-    image: bigcapitalhq/webapp:latest
+    image: bigcapitalhq/webapp:v0.25.58@sha256:3b196f9bad43cbe347b43a3d44ff4e3855d0b4426a8e50233e07a189bf9531a0
     restart: unless-stopped
     depends_on:
       - server
     expose:
       - '80'
   server:
-    image: bigcapitalhq/server:latest
+    image: bigcapitalhq/server:v0.25.58@sha256:5bf61c24b8904c3f72661c603c27f4cceb96307dcc08d903b648a6a3e303c763
     restart: unless-stopped
     depends_on:
       mysql:
@@ -85,7 +85,7 @@ services:
       - S3_BUCKET=${S3_BUCKET}
 
   mysql:
-    image: mariadb:10.11
+    image: mariadb:10.11.20@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
     restart: unless-stopped
     environment:
       - MYSQL_DATABASE=${SYSTEM_DB_NAME}
@@ -104,7 +104,7 @@ services:
       start_period: 30s
 
   mongo:
-    image: mongo:7
+    image: mongo:7.0.50@sha256:2e7d41a1f44c2298ee549ab9be485f1e09fc80864b39d55b2a738d7bd8651208
     restart: unless-stopped
     expose:
       - '27017'
@@ -113,7 +113,7 @@ services:
 
 
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     expose:
       - '6379'
@@ -127,7 +127,7 @@ services:
       retries: 5
 
   gotenberg:
-    image: gotenberg/gotenberg:7
+    image: gotenberg/gotenberg:9.16.0@sha256:bb1516dc41ef6cfdea4a38101db56613d21238c6e7bd4cc0066c054a83634c1d
     restart: unless-stopped
     expose:
       - '9000'

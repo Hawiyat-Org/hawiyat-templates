@@ -1,6 +1,6 @@
 services:
   barrage:
-    image: maulik9898/barrage:0.3.0
+    image: maulik9898/barrage:0.3.0@sha256:62e6074a336f244d9fbc7515979326c3c1df25686562cbf863ba855571b05870
     restart: unless-stopped
     expose:
       - 3000
