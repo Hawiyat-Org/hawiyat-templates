@@ -12317,6 +12317,164 @@
     ]
   },
   {
+    "id": "semaphore",
+    "name": "Semaphore",
+    "version": "2.20.23",
+    "description": "Modern web UI for running Ansible, Terraform, OpenTofu, PowerShell and Bash tasks with schedules and logs.",
+    "logo": "semaphore.svg",
+    "links": {
+      "github": "https://github.com/ansible-semaphore/semaphore",
+      "website": "https://semaphoreui.com",
+      "docs": "https://semaphoreui.com/docs"
+    },
+    "tags": [
+      "automation",
+      "ansible",
+      "devops"
+    ]
+  },
+  {
+    "id": "senddock",
+    "name": "SendDock",
+    "version": "0.8.3",
+    "description": "Open-source, self-hosted email marketing platform with BYO SMTP. Manage subscribers, templates, broadcasts, and scheduled campaigns from one place.",
+    "logo": "senddock.svg",
+    "links": {
+      "github": "https://github.com/SendDock/senddock",
+      "website": "https://senddock.dev",
+      "docs": "https://docs.senddock.dev"
+    },
+    "tags": [
+      "email",
+      "newsletter",
+      "mailing-list",
+      "marketing"
+    ]
+  },
+  {
+    "id": "seq",
+    "name": "Seq",
+    "version": "2025.2",
+    "description": "Seq is a self-hosted search, analysis, and alerting server for structured application logs and events.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/datalust/seq-tickets",
+      "website": "https://datalust.co/seq",
+      "docs": "https://datalust.co/docs"
+    },
+    "tags": [
+      "logging",
+      "observability",
+      "monitoring"
+    ]
+  },
+  {
+    "id": "sequin",
+    "name": "Sequin",
+    "version": "0.14.6",
+    "description": "Sequin is a change data capture (CDC) platform for PostgreSQL: it captures row changes via logical replication and streams them to sinks such as Kafka, SQS, HTTP endpoints and more, with a web console to manage databases and sinks.",
+    "logo": "sequin.png",
+    "links": {
+      "github": "https://github.com/sequinstream/sequin",
+      "website": "https://sequinstream.com",
+      "docs": "https://sequinstream.com/docs"
+    },
+    "tags": [
+      "database",
+      "streaming",
+      "cdc"
+    ]
+  },
+  {
+    "id": "serangkai",
+    "name": "Serangkai",
+    "version": "0.9.0",
+    "description": "Serangkai is a self-hosted workspace where you and your AI agents publish reports, dashboards, diagrams, charts, and small HTML apps. Agents write through MCP with scoped, revocable permissions while you organize, version, and share the results.",
+    "logo": "serangkai.svg",
+    "links": {
+      "github": "https://github.com/sewadahapp/serangkai",
+      "website": "https://sewadahapp.github.io/serangkai/",
+      "docs": "https://github.com/sewadahapp/serangkai#readme"
+    },
+    "tags": [
+      "self-hosted",
+      "ai",
+      "mcp",
+      "productivity"
+    ]
+  },
+  {
+    "id": "sessy",
+    "name": "Sessy",
+    "version": "sha-10e2f64",
+    "description": "Sessy is open-source email observability for Amazon SES. Send through raw SES and still get a beautiful dashboard for what happens after you hit send: deliveries, bounces, complaints, opens and clicks, per recipient.",
+    "logo": "sessy.png",
+    "links": {
+      "github": "https://github.com/marckohlbrugge/sessy",
+      "website": "https://sessy.do",
+      "docs": "https://sessy.do"
+    },
+    "tags": [
+      "email",
+      "aws",
+      "ses",
+      "analytics",
+      "monitoring"
+    ]
+  },
+  {
+    "id": "sftpgo",
+    "name": "SFTPGo",
+    "version": "2.7.3",
+    "description": "SFTPGo is a full-featured and highly configurable SFTP, HTTP/S, FTP/S, and WebDAV server.",
+    "logo": "sftpgo.svg",
+    "links": {
+      "github": "https://github.com/drakkan/sftpgo",
+      "website": "https://sftpgo.com/",
+      "docs": "https://docs.sftpgo.com/"
+    },
+    "tags": [
+      "sftp",
+      "files",
+      "webdav"
+    ]
+  },
+  {
+    "id": "shaarli",
+    "name": "Shaarli",
+    "version": "0.16.11",
+    "description": "Shaarli is a minimalist, database-free bookmarking service and link sharing application - save, organize and share your bookmarks with tags, notes, an RSS feed and a picture wall.",
+    "logo": "shaarli.png",
+    "links": {
+      "github": "https://github.com/shaarli/Shaarli",
+      "website": "https://shaarli.github.io/",
+      "docs": "https://shaarli.readthedocs.io/en/master/"
+    },
+    "tags": [
+      "bookmarks",
+      "links",
+      "notes"
+    ]
+  },
+  {
+    "id": "shiori",
+    "name": "Shiori",
+    "version": "v1.8.0-2-g585ea34",
+    "description": "Shiori is a simple self-hosted bookmark manager with offline archive support and a web interface.",
+    "logo": "shiori.svg",
+    "links": {
+      "github": "https://github.com/go-shiori/shiori",
+      "website": "https://go-shiori.github.io/shiori/",
+      "docs": "https://go-shiori.github.io/shiori/"
+    },
+    "tags": [
+      "bookmarks",
+      "read-it-later",
+      "archiving",
+      "self-hosted"
+    ]
+  },
+  {
     "id": "shlink",
     "name": "Shlink",
     "version": "stable",
@@ -12331,6 +12489,23 @@
       "sharing",
       "shortener",
       "url"
+    ]
+  },
+  {
+    "id": "shopnex",
+    "name": "ShopNex",
+    "version": "v0.13.1",
+    "description": "Open-source ecommerce platform with an admin, hosted checkout, storefront and Stripe payments, all configured from the browser.",
+    "logo": "shopnex.svg",
+    "links": {
+      "github": "https://github.com/shopnex-ai/shopnex",
+      "website": "https://shopnex.ai",
+      "docs": "https://docs.shopnex.ai/docs/self-hosting/dokploy"
+    },
+    "tags": [
+      "ecommerce",
+      "self-hosted",
+      "storefront"
     ]
   },
   {
