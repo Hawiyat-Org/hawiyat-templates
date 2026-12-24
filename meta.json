@@ -13464,6 +13464,144 @@
     ]
   },
   {
+    "id": "technitium",
+    "name": "Technitium DNS Server",
+    "version": "15.6.2",
+    "description": "Technitium DNS Server is a self-hosted, privacy-focused DNS server for your network - an authoritative and recursive resolver with a web console, DNS-over-HTTPS/TLS, blocking and detailed logging.",
+    "logo": "technitium.svg",
+    "links": {
+      "github": "https://github.com/TechnitiumSoftware/DnsServer",
+      "website": "https://technitium.com/",
+      "docs": "https://technitium.com/dns/"
+    },
+    "tags": [
+      "dns",
+      "networking"
+    ]
+  },
+  {
+    "id": "teedy",
+    "name": "Teedy",
+    "version": "1.12",
+    "description": "Lightweight document management system for scanning, organizing and searching files with OCR and a web UI.",
+    "logo": "teedy.png",
+    "links": {
+      "github": "https://github.com/sismics/docs",
+      "website": "https://teedy.io",
+      "docs": "https://github.com/sismics/docs#readme"
+    },
+    "tags": [
+      "documents",
+      "dms",
+      "ocr"
+    ]
+  },
+  {
+    "id": "tela",
+    "name": "tela",
+    "version": "0.7.0",
+    "description": "Self-hostable, markdown-native team wiki with live collaboration, full-text and semantic search, WebDAV sync, public spaces, Slidev decks, PDF export, and a built-in MCP server so AI agents are first-class editors.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/zcag/tela",
+      "website": "https://telawiki.com",
+      "docs": "https://telawiki.com/public/spaces/16"
+    },
+    "tags": [
+      "wiki",
+      "documentation",
+      "knowledge-base",
+      "markdown",
+      "collaboration",
+      "ai"
+    ]
+  },
+  {
+    "id": "terarouter",
+    "name": "Tera Router",
+    "version": "v1.23.0",
+    "description": "Self-hosted AI router: a single OpenAI/Anthropic-compatible gateway in front of all your providers, with a dashboard for accounts, routing, model catalogs, and cost analytics.",
+    "logo": "tera.png",
+    "links": {
+      "github": "https://github.com/montara-project/tera-router",
+      "website": "https://terarouter.xyz",
+      "docs": "https://docs.terarouter.xyz"
+    },
+    "tags": [
+      "ai",
+      "proxy",
+      "developer-tools"
+    ]
+  },
+  {
+    "id": "termix",
+    "name": "Termix",
+    "version": "26.11.1",
+    "description": "Termix is a self-hosted, plugin-based server management platform — SSH terminal, tunneling, file management and host monitoring for all your servers, right from the browser.",
+    "logo": "termix.svg",
+    "links": {
+      "github": "https://github.com/Termix-SSH/Termix",
+      "website": "https://termix.site/",
+      "docs": "https://docs.termix.site"
+    },
+    "tags": [
+      "ssh",
+      "devops",
+      "terminal"
+    ]
+  },
+  {
+    "id": "tessera",
+    "name": "Tessera",
+    "version": "1.0.1",
+    "description": "Self-hosted file and note sharing that cleans up after itself. Expiring links, optional passwords and download limits, with an admin panel built in.",
+    "logo": "tessera.svg",
+    "links": {
+      "github": "https://github.com/Limatura/tessera",
+      "website": "https://github.com/Limatura/tessera",
+      "docs": "https://tessera-docs-three.vercel.app"
+    },
+    "tags": [
+      "file-sharing",
+      "storage"
+    ]
+  },
+  {
+    "id": "thanos",
+    "name": "Thanos",
+    "version": "0.42.5",
+    "description": "Highly available Prometheus setup with long-term storage and a global query view.",
+    "logo": "thanos.svg",
+    "links": {
+      "github": "https://github.com/thanos-io/thanos",
+      "website": "https://thanos.io",
+      "docs": "https://thanos.io/tip/thanos/getting-started.md/"
+    },
+    "tags": [
+      "prometheus",
+      "monitoring",
+      "observability"
+    ]
+  },
+  {
+    "id": "thingsboard",
+    "name": "ThingsBoard",
+    "version": "4.3.1.1",
+    "description": "ThingsBoard is an open-source IoT platform for device management, data collection, processing, visualization, and automation.",
+    "logo": "thingsboard.svg",
+    "links": {
+      "github": "https://github.com/thingsboard/thingsboard",
+      "website": "https://thingsboard.io/",
+      "docs": "https://thingsboard.io/docs/"
+    },
+    "tags": [
+      "iot",
+      "device-management",
+      "monitoring",
+      "visualization"
+    ]
+  },
+  {
     "id": "tianji",
     "name": "Tianji",
     "version": "latest",
@@ -13479,6 +13617,25 @@
       "monitoring",
       "web",
       "uptime"
+    ]
+  },
+  {
+    "id": "timescaledb",
+    "name": "TimescaleDB",
+    "version": "2.26.4-pg17",
+    "description": "TimescaleDB is an open-source time-series database packaged as a PostgreSQL extension, optimized for fast ingest and real-time analytics with standard SQL.",
+    "logo": "timescaledb.svg",
+    "links": {
+      "github": "https://github.com/timescale/timescaledb",
+      "website": "https://www.tigerdata.com/",
+      "docs": "https://docs.timescale.com/"
+    },
+    "tags": [
+      "database",
+      "postgresql",
+      "time-series",
+      "analytics",
+      "sql"
     ]
   },
   {
@@ -13532,6 +13689,23 @@
       "security",
       "browser",
       "tor"
+    ]
+  },
+  {
+    "id": "traccar",
+    "name": "Traccar",
+    "version": "6.17.0",
+    "description": "Traccar is an open-source GPS tracking platform that supports 2,000+ tracker models — live positions, geofences, reports and alerts for vehicles, assets and people on one map.",
+    "logo": "traccar.png",
+    "links": {
+      "github": "https://github.com/traccar/traccar",
+      "website": "https://www.traccar.org",
+      "docs": "https://www.traccar.org/documentation/"
+    },
+    "tags": [
+      "gps",
+      "tracking",
+      "maps"
     ]
   },
   {
