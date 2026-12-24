@@ -8779,7 +8779,7 @@
   {
     "id": "netdata",
     "name": "Netdata",
-    "version": "latest",
+    "version": "2.13.1",
     "description": "Netdata is a real-time monitoring tool for system and application performance. Self-host it on your own server with Dokploy, which deploys Netdata as a Docker Compose service in a few clicks.",
     "logo": "netdata.svg",
     "links": {
@@ -8798,7 +8798,7 @@
   {
     "id": "networking-toolbox",
     "name": "Networking Toolbox",
-    "version": "latest",
+    "version": "1.6.0",
     "description": "A collection of handy networking utilities by Lissy93, packaged as a self-hostable web app.",
     "logo": "networking-toolbox.png",
     "links": {
@@ -8816,7 +8816,7 @@
   {
     "id": "newapi",
     "name": "New API",
-    "version": "0.9.3.0",
+    "version": "0.9.1.1.1",
     "description": "New API is an open-source AI gateway that unifies 40+ AI providers (OpenAI, Claude, Gemini, Azure, Bedrock and more) behind one OpenAI-compatible API, with billing, token management and rate limiting.",
     "logo": "newapi.svg",
     "links": {
@@ -8851,7 +8851,7 @@
   {
     "id": "nextcloud-aio",
     "name": "Nextcloud",
-    "version": "33.0.6",
+    "version": "35.0.4",
     "description": "Nextcloud is a self-hosted file storage and sync platform with powerful collaboration capabilities. It integrates Files, Talk, Groupware, Office, Assistant, and more into a single platform. Self-host it on your own server with Dokploy, which deploys Nextcloud as a Docker Compose service in a few clicks.",
     "logo": "nextcloud-aio.svg",
     "links": {
@@ -8867,7 +8867,7 @@
   {
     "id": "nezha",
     "name": "Nezha",
-    "version": "1.9.10",
+    "version": "2.13.0",
     "description": "Nezha is a lightweight server monitoring and operations tool - a self-hosted dashboard for real-time status, alerts and remote management of all your servers from one place.",
     "logo": "nezha.png",
     "links": {
@@ -8884,7 +8884,7 @@
   {
     "id": "nginx",
     "name": "Nginx",
-    "version": "latest",
+    "version": "digest-83cc137be609",
     "description": "Nginx is a high-performance web server and reverse proxy. Self-host it on your own server with Dokploy, which deploys Nginx as a Docker Compose service in a few clicks.",
     "logo": "nginx.png",
     "links": {
@@ -8899,7 +8899,7 @@
   {
     "id": "nightingale",
     "name": "Nightingale (n9e)",
-    "version": "9.4.0",
+    "version": "9.4.1",
     "description": "Open-Source Alerting for Your Existing Stack. Nightingale (n9e) is an open-source alerting engine. Manage rules across Prometheus, VictoriaMetrics, Elasticsearch and ClickHouse, and send alerts to Slack or PagerDuty. The built-in AI agent helps write and troubleshoot rules.",
     "logo": "nightingale.png",
     "links": {
@@ -8935,7 +8935,7 @@
   {
     "id": "nocobase",
     "name": "NocoBase",
-    "version": "2.2.53",
+    "version": "2.2.65",
     "description": "NocoBase is an open-source no-code / low-code development platform — model your data, then build admin panels, workflows and plugins on top of it, all from the browser.",
     "logo": "nocobase.png",
     "links": {

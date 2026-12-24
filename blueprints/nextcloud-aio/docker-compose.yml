@@ -1,6 +1,6 @@
 services:
   nextcloud:
-    image: nextcloud:33.0.6
+    image: nextcloud:35.0.4@sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc
     restart: always
     volumes:
       - nextcloud_data:/var/www/html
@@ -15,7 +15,7 @@ services:
       - nextcloud_redis
 
   nextcloud_cron:
-    image: nextcloud:33.0.6
+    image: nextcloud:35.0.4@sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc
     restart: always
     volumes:
       - nextcloud_data:/var/www/html
@@ -30,7 +30,7 @@ services:
       - nextcloud_redis
 
   nextcloud_db:
-    image: mariadb:10.11
+    image: mariadb:10.11.20@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
     restart: always
     volumes:
       - nextcloud_db_data:/var/lib/mysql
@@ -41,7 +41,7 @@ services:
       - MYSQL_PASSWORD=${MYSQL_PASSWORD}
 
   nextcloud_redis:
-    image: redis:alpine
+    image: redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
     restart: always
 
 volumes:

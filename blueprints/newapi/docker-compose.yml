@@ -1,6 +1,6 @@
 services:
   newapi:
-    image: calciumion/new-api:v0.9.3.0
+    image: calciumion/new-api:v0.9.1.1.1@sha256:8b6ff1aa2ef0cce2ba60514868f09bb08ce6ac5e2429962b3c343df43dac551d
     restart: unless-stopped
     expose:
       - "3000"
@@ -19,7 +19,7 @@ services:
         condition: service_healthy
 
   postgresql:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     environment:
       - POSTGRES_USER=newapi
@@ -34,7 +34,7 @@ services:
       retries: 20
 
   redis:
-    image: redis:8-alpine
+    image: redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
     restart: unless-stopped
     volumes:
       - redis-data:/data

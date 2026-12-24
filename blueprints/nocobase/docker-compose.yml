@@ -1,6 +1,6 @@
 services:
   nocobase:
-    image: nocobase/nocobase:2.2.53
+    image: nocobase/nocobase:2.2.65@sha256:1e2b31e44161dd95b51d022c25ea69d893a6fc5dd22318936eebd754a56924d2
     restart: unless-stopped
     expose:
       - "13000"
@@ -25,7 +25,7 @@ services:
         condition: service_healthy
 
   postgres:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     environment:
       - POSTGRES_USER=nocobase

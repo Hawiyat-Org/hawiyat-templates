@@ -1,6 +1,6 @@
 services:
   app:
-    image: lissy93/networking-toolbox:latest
+    image: lissy93/networking-toolbox:1.6.0@sha256:4e97330fb310e1a5fbe185b1bf859270902ddef7934b88cecc6b3def98d21eaa
     expose:
       - "3000"
     environment:

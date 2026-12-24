@@ -1,6 +1,6 @@
 services:
   netdata:
-    image: netdata/netdata:latest
+    image: netdata/netdata:v2.13.1@sha256:96e3d6db1ccef717ce4e9e3c1a48b842e548c00ec2d108c05237a429e3eafa64
     restart: unless-stopped
     cap_add:
       - SYS_PTRACE
