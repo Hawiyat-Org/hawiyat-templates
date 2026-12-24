@@ -1,6 +1,6 @@
 services:
   calibre-web:
-    image: lscr.io/linuxserver/calibre-web:latest
+    image: lscr.io/linuxserver/calibre-web:arm64v8-2021.12.16@sha256:2f780e6f265227e7e754d6ce46eeb65bf2bdcc14315e501fc8e66f9e0616e6a1
     restart: unless-stopped
     environment:
       - PUID=1000

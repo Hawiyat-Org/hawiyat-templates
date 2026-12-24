@@ -1403,7 +1403,7 @@
   {
     "id": "bulwarkmail",
     "name": "Bulwark Webmail",
-    "version": "1.21.2",
+    "version": "1.25.1",
     "description": "Bulwark is a self-hosted webmail client for JMAP mail servers such as Stalwart: mail, calendar, contacts, and files behind one login, plus an admin dashboard. You bring your own mail server; Bulwark is the interface.",
     "logo": "bulwarkmail.png",
     "links": {
@@ -1439,7 +1439,7 @@
   {
     "id": "bytebase",
     "name": "Bytebase",
-    "version": "latest",
+    "version": "3.26.0",
     "description": "Bytebase is a database management tool that allows you to manage your databases with ease. It provides a simple and effective solution for managing your databases from anywhere.",
     "logo": "image.png",
     "links": {
@@ -1455,7 +1455,7 @@
   {
     "id": "bytestash",
     "name": "ByteStash",
-    "version": "latest",
+    "version": "1.6.3",
     "description": "ByteStash is a self-hosted web application designed to store, organise, and manage your code snippets efficiently. With support for creating, editing, and filtering snippets, ByteStash helps you keep track of your code in one secure place.",
     "logo": "logo.png",
     "links": {
@@ -1506,7 +1506,7 @@
   {
     "id": "calcom",
     "name": "Calcom",
-    "version": "v6.2.0",
+    "version": "6.2.0",
     "description": "Cal.com is a scheduling and booking tool and an alternative to Calendly. Self-host it on your own server with Dokploy, which deploys Cal.com as a Docker Compose service in a few clicks.",
     "logo": "calcom.jpg",
     "links": {
@@ -1522,7 +1522,7 @@
   {
     "id": "calibre",
     "name": "Calibre",
-    "version": "7.26.0",
+    "version": "9.21.0",
     "description": "Calibre is a comprehensive e-book management tool designed to organize, convert, and read your e-book collection. It supports most of the major e-book formats and is compatible with various e-book reader devices.",
     "logo": "logo.png",
     "links": {
@@ -1538,7 +1538,7 @@
   {
     "id": "calibre-web",
     "name": "Calibre-Web",
-    "version": "latest",
+    "version": "2021.12.16",
     "description": "Calibre-Web is a web interface for browsing, reading, and downloading ebooks from a Calibre library. Self-host it on your own server with Dokploy, which deploys Calibre-Web as a Docker Compose service in a few clicks.",
     "logo": "image.png",
     "links": {
@@ -1556,7 +1556,7 @@
   {
     "id": "calnode",
     "name": "Calnode",
-    "version": "v0.12.0",
+    "version": "0.14.0",
     "description": "Calnode is a Calendly-style booking app — with first-party video meetings, recording, and AI notetaking built in. It's API-first, webhook-native, and built for a world where agents do the booking. Nothing is paywalled.",
     "logo": "calnode.svg",
     "links": {

@@ -1,6 +1,6 @@
 services:
   cakephp:
-    image: ghcr.io/themusicdev/cakephp-hello:1.0.0
+    image: ghcr.io/themusicdev/cakephp-hello:1.0.0@sha256:851511e3d1c4096754f570f22d3f11928948a81d806b7bbdee448c08890ba983
     restart: unless-stopped
     depends_on:
       - mariadb
@@ -14,7 +14,7 @@ services:
       - 80
 
   mariadb:
-    image: mariadb:11
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     restart: unless-stopped
     environment:
       - MARIADB_ROOT_PASSWORD=${MARIADB_ROOT_PASSWORD}

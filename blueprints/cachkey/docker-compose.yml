@@ -1,7 +1,7 @@
 services:
   # Web app (public): named after the template, as Dokploy requires.
   cachkey:
-    image: ghcr.io/joyboy-dy/cachkey-web:0.2.0
+    image: ghcr.io/joyboy-dy/cachkey-web:0.2.0@sha256:cbab9f2f73863fca1c0947c65f90ea26af1b74d2a0aa9ebe54d474cdbb93c96c
     restart: unless-stopped
     expose:
       - 3000
@@ -16,7 +16,7 @@ services:
 
   # Applies pending database migrations at startup, then serves /api.
   cachkey-api:
-    image: ghcr.io/joyboy-dy/cachkey-api:0.2.0
+    image: ghcr.io/joyboy-dy/cachkey-api:0.2.0@sha256:321b088ffd7b862b4b80c941c11a819fe40607862e0c0592a74d2a2ee95c524b
     restart: unless-stopped
     expose:
       - 3001
@@ -38,7 +38,7 @@ services:
         condition: service_healthy
 
   postgres:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: unless-stopped
     environment:
       POSTGRES_USER: cachkey
