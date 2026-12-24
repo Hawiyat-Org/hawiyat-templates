@@ -1,6 +1,6 @@
 services:
   web:
-    image: tombursch/kitchenowl:v0.7.1
+    image: tombursch/kitchenowl:v93@sha256:ec700b55cde0ca784e1230a698816dffbdda054abe426eb7741b18127a1b4529
     restart: unless-stopped
     environment:
       - JWT_SECRET_KEY=${JWT_SECRET_KEY}
@@ -15,7 +15,7 @@ services:
       - db
 
   db:
-    image: postgres:17
+    image: postgres:17.12@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
     restart: unless-stopped
     environment:
       - POSTGRES_DB=${DB_NAME}

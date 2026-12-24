@@ -1,6 +1,6 @@
 services:
   koel:
-    image: phanan/koel:10.0.0
+    image: phanan/koel:10.0.0@sha256:2d65b7fabe6181aac8a5352c83a981e3183a219c25eb3e8f8ef1973e7c067901
     restart: unless-stopped
     depends_on:
       koel-mariadb:
@@ -26,7 +26,7 @@ services:
   # environment variables (no .env file), so koel:init must run explicitly
   # to create the default admin account on first deploy.
   koel-init:
-    image: phanan/koel:10.0.0
+    image: phanan/koel:10.0.0@sha256:2d65b7fabe6181aac8a5352c83a981e3183a219c25eb3e8f8ef1973e7c067901
     restart: "no"
     user: www-data
     entrypoint: ["/bin/sh", "-c", "cd /var/www/html && php artisan koel:init --no-assets --no-scheduler --no-interaction"]
@@ -47,7 +47,7 @@ services:
       - koel-images:/var/www/html/storage/app/public/images
       - koel-search:/var/www/html/storage/search-indexes
   koel-mariadb:
-    image: mariadb:11.8
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     restart: unless-stopped
     environment:
       MARIADB_RANDOM_ROOT_PASSWORD: "1"
@@ -67,7 +67,7 @@ services:
   # browsers block the login POST as mixed content. Keep the domain
   # on this proxy service (port 8080).
   koel-proxy:
-    image: caddy:2-alpine
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     restart: unless-stopped
     depends_on:
       - koel

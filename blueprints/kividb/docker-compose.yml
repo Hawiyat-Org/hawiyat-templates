@@ -1,6 +1,6 @@
 services:
   kividb:
-    image: kividb/kividb:v1.2.0
+    image: kividb/kividb:v1.3.0@sha256:ead1f5b8e54fdb01c6f2f2ab708c29abb65a9d5cdffc296e0cd625ced73499d7
     restart: unless-stopped
     command: ["--requirepass", "${KIVIDB_PASSWORD}", "--aof"]
     expose:

@@ -1,6 +1,6 @@
 services:
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     volumes:
       - redis_data:/data
@@ -13,7 +13,7 @@ services:
       - 6379
 
   kener:
-    image: rajnandan1/kener:4.2.3
+    image: rajnandan1/kener:v4.3.2@sha256:b18965012d1b604dc261928dcf433a1ddf9fc87f4949b3ad0a96f1c2ff2d1b51
     environment:
       - TZ=${TZ}
       - KENER_SECRET_KEY=${KENER_SECRET_KEY} # 🔐 API key / secret

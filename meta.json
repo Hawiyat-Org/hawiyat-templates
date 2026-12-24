@@ -6487,7 +6487,7 @@
   {
     "id": "kener",
     "name": "Kener",
-    "version": "4.2.3",
+    "version": "4.3.2",
     "description": "Kener is an open-source status page system for monitoring and alerting. It provides a modern interface for tracking service uptime and sending notifications.",
     "logo": "image.png",
     "links": {
@@ -6505,7 +6505,7 @@
   {
     "id": "kestra",
     "name": "Kestra",
-    "version": "latest",
+    "version": "2.1.2",
     "description": "Unified Orchestration Platform to Simplify Business-Critical Workflows and Govern them as Code and from the UI.",
     "logo": "kestra.svg",
     "links": {
@@ -6520,7 +6520,7 @@
   {
     "id": "keycloak",
     "name": "Keycloak",
-    "version": "26.0",
+    "version": "26.8.4",
     "description": "Keycloak is an open-source identity and access management tool with single sign-on (SSO). Self-host it on your own server with Dokploy, which deploys Keycloak as a Docker Compose service in a few clicks.",
     "logo": "keycloak.svg",
     "links": {
@@ -6539,7 +6539,7 @@
   {
     "id": "keydb",
     "name": "KeyDB",
-    "version": "latest",
+    "version": "digest-eceb1806730c",
     "description": "KeyDB is a high-performance fork of Redis with multithreading, active replication, and flash storage support.",
     "logo": "keydb.png",
     "links": {
@@ -6574,7 +6574,7 @@
   {
     "id": "keyzori",
     "name": "Keyzori",
-    "version": "93b5d75ac8e5a4cd0740bfe1a46b5663674767fb",
+    "version": "93",
     "description": "Self-hosted software license server with customer management, device access controls, sessions, and usage metering through an HTTP API and CLI.",
     "logo": "keyzori.png",
     "links": {
@@ -6591,7 +6591,7 @@
   {
     "id": "kimai",
     "name": "Kimai",
-    "version": "2.31.0",
+    "version": "2.77.0",
     "description": "Kimai is a time-tracking app for freelancers and teams. Self-host it on your own server with Dokploy, which deploys Kimai as a Docker Compose service in a few clicks.",
     "logo": "kimai.svg",
     "links": {
@@ -6608,7 +6608,7 @@
   {
     "id": "kitchenowl",
     "name": "KitchenOwl",
-    "version": "v0.7.1",
+    "version": "93",
     "description": "KitchenOwl is a self-hosted grocery list and recipe manager.",
     "logo": "image.png",
     "links": {
@@ -6626,7 +6626,7 @@
   {
     "id": "kividb",
     "name": "KiviDB",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "description": "KiviDB is a Redis-compatible in-memory database written in Rust, with full-text and vector search (FT.*) built in.",
     "logo": "kividb.png",
     "links": {
