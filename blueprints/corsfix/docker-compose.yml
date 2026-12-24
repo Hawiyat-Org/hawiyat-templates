@@ -1,6 +1,6 @@
 services:
   corsfix:
-    image: ghcr.io/corsfix/corsfix-app:8899bb15e71c7238285ccefc4c95a0cd47daeaf0
+    image: ghcr.io/corsfix/corsfix-app:8899bb15e71c7238285ccefc4c95a0cd47daeaf0@sha256:ba850849d6acab7c96ceb790d80b52a57b3f4215123837f9e203b9f171969a62
     platform: linux/amd64
     restart: unless-stopped
     expose:
@@ -22,7 +22,7 @@ services:
         condition: service_healthy
 
   corsfix-proxy:
-    image: ghcr.io/corsfix/corsfix-proxy:8899bb15e71c7238285ccefc4c95a0cd47daeaf0
+    image: ghcr.io/corsfix/corsfix-proxy:8899bb15e71c7238285ccefc4c95a0cd47daeaf0@sha256:618a011d7ac71726d444c12ec10167f81d9fe54f35400c8158d559f8e763923a
     restart: unless-stopped
     expose:
       - "80"
@@ -41,7 +41,7 @@ services:
         condition: service_healthy
 
   mongodb:
-    image: mongo:8.0.17
+    image: mongo:8.3.18@sha256:34be06c7f5c32c92e765027e9a06b6dd7765906e724a809e3e988155695bf236
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: corsfix
@@ -63,7 +63,7 @@ services:
       start_period: 30s
 
   redis:
-    image: redis:7.4.11-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}", "--appendonly", "yes"]
     environment:

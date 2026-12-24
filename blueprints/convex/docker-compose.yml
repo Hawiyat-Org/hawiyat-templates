@@ -1,6 +1,6 @@
 services:
   backend:
-    image: ghcr.io/convex/convex-backend:72ce13c379fe6dbdfc305bc8ad699c5663c68c2a
+    image: ghcr.io/convex/convex-backend:72ce13c379fe6dbdfc305bc8ad699c5663c68c2a@sha256:294944b33dc55e8f68b2feda11c5e7b195f7778b9ad2951f1bea2744ad392e5a
     expose:
       - "3210"
       - "3211"
@@ -24,7 +24,7 @@ services:
       start_period: 5s
 
   dashboard:
-    image: ghcr.io/convex/convex-dashboard:72ce13c379fe6dbdfc305bc8ad699c5663c68c2a
+    image: ghcr.io/convex/convex-dashboard:72ce13c379fe6dbdfc305bc8ad699c5663c68c2a@sha256:f3f0cb6810d228e8ad30af75bf8b12289a7af2da5818aee9690a3ea797dcb530
     expose:
       - "6791"
     environment:

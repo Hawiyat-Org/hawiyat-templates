@@ -2285,7 +2285,7 @@
   {
     "id": "convertx",
     "name": "ConvertX",
-    "version": "latest",
+    "version": "0.20.0",
     "description": "ConvertX is a service for converting media files, with optional user registration and file management features.",
     "logo": "logo.png",
     "links": {
@@ -2302,7 +2302,7 @@
   {
     "id": "convex",
     "name": "Convex",
-    "version": "72ce13c",
+    "version": "72",
     "description": "Convex is an open-source reactive database designed to make life easy for web app developers.",
     "logo": "convex.svg",
     "links": {
@@ -2319,7 +2319,7 @@
   {
     "id": "cookie-cloud",
     "name": "CookieCloud",
-    "version": "latest",
+    "version": "2026.11.13",
     "description": "CookieCloud lets you sync and manage browser cookies across devices securely using a self-hosted backend.",
     "logo": "image.png",
     "links": {
@@ -2354,7 +2354,7 @@
   {
     "id": "coralproject",
     "name": "Coral",
-    "version": "9.7.0",
+    "version": "10.0.2",
     "description": "Coral is a revolutionary commenting platform designed to enhance website interactions. It features smart technology for meaningful discussions, journalist identification, moderation tools with AI support, and complete data control without ads or trackers. Used by major news sites worldwide.",
     "links": {
       "website": "https://coralproject.net/",
@@ -2371,7 +2371,7 @@
   {
     "id": "corsfix",
     "name": "Corsfix",
-    "version": "8899bb15e71c7238285ccefc4c95a0cd47daeaf0",
+    "version": "8899",
     "description": "Corsfix is an open source CORS proxy platform for fetching APIs from browser applications, with origin and target allowlists, encrypted API secrets, response caching, and a management dashboard.",
     "logo": "corsfix.svg",
     "links": {
@@ -2388,7 +2388,7 @@
   {
     "id": "couchdb",
     "name": "CouchDB",
-    "version": "latest",
+    "version": "digest-5f8a06dd9abc",
     "description": "CouchDB is a document-oriented NoSQL database that excels at replication and horizontal scaling.",
     "logo": "couchdb.png",
     "links": {
@@ -2404,7 +2404,7 @@
   {
     "id": "crawl4ai",
     "name": "Crawl4AI",
-    "version": "0.7.3",
+    "version": "0.9.7",
     "description": "Crawl4AI is a modern AI-powered web crawler with support for screenshots, PDFs, JavaScript execution, and LLM-based extraction. Includes an interactive playground and MCP (Model Context Protocol) integration.",
     "logo": "image.png",
     "links": {
@@ -2423,7 +2423,7 @@
   {
     "id": "crawlab-master",
     "name": "Crawlab (Master)",
-    "version": "latest",
+    "version": "0.6.4",
     "description": "Crawlab is a distributed web crawler admin platform supporting multiple programming languages and frameworks. This template deploys the master node with MongoDB.",
     "logo": "crawlab.jpeg",
     "links": {
@@ -2441,7 +2441,7 @@
   {
     "id": "crawlab-worker",
     "name": "Crawlab (Worker)",
-    "version": "latest",
+    "version": "0.6.4",
     "description": "Crawlab worker node for distributed web crawling. Connects to an existing Crawlab master node via gRPC.",
     "logo": "crawlab.jpeg",
     "links": {

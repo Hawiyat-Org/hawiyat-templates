@@ -1,6 +1,6 @@
 services:
   crawlab-master:
-    image: crawlabteam/crawlab:latest
+    image: crawlabteam/crawlab:0.6.4@sha256:50af55a26b34520572921ee43e8f58f504bc71a33a3b0a10e7237e8f17b00f0d
     restart: unless-stopped
     environment:
       - CRAWLAB_NODE_MASTER=Y
@@ -25,7 +25,7 @@ services:
           cpus: "${CPU_LIMIT:-0.8}" # 0.8 will limit to 80% of CPU if one core. If 2 cores, you need to put 0.8*2=1.6
 
   mongo:
-    image: mongo:4.2
+    image: mongo:4.4.30@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
     restart: unless-stopped
     environment:
       - MONGO_INITDB_ROOT_USERNAME=${MONGO_USERNAME}
