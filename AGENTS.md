@@ -7,6 +7,9 @@
 - `meta.json` - **Array of template objects**, NOT `{templates: [...]}`
 - `process-meta.js` - CLI tool for deduplication/validation (`node process-meta.js --help`)
 - `.github/workflows/deploy.yml` - CI validation, GHCR image build/push, and Hetzner deploy on `main`
+- `.github/workflows/update-templates.yml` - manual catalog update workflow (`workflow_dispatch`, requires `TEMPLATES_BOT_TOKEN`, opens draft PR only)
+- `app/scripts/update-templates.mjs` - Node 24 scanner for `appImage` updates, version history, GitHub archived status and `set-status`
+- `app/scripts/meta-schema.mjs` - shared validation for optional meta fields (`appImage`, `versions`, status fields)
 - `app/server.mjs` - dependency-free Node static server (`PORT`, default 8080; `/healthz`)
 - `Dockerfile` / `deploy/docker-compose.yml` - static runtime image + Traefik stack for `templates.hawiyat.cloud`
 
@@ -18,8 +21,9 @@ pnpm install
 pnpm run dev      # http://localhost:5173/
 pnpm run validate # validate meta.json, YAML compose, TOML templates
 pnpm run build    # TypeScript + Vite build, copies blueprints/ + meta.json to dist/
-pnpm run test     # static server tests
+pnpm run test     # static server + updater/validator unit tests
 pnpm run serve    # run app/server.mjs against app/dist
+node scripts/update-templates.mjs --help # manual scanner (usually via GitHub workflow)
 ```
 
 ## Template Requirements
@@ -45,6 +49,11 @@ Each `blueprints/<id>/` folder **must** contain:
   "tags": ["category"]
 }
 ```
+
+Optional maintenance fields (legacy entries remain valid):
+- `appImage`: `{ "service", "repository", "tag", "digest" }` matching `services.<service>.image` as `repository:tag@sha256:...`
+- `versions`: newest-first `[{ "tag", "digest" }]`, max 20, unique tags, current `appImage` first
+- `status`, `statusOverride`, `githubArchived`, `statusCheckedAt`: effective status and GitHub archive check metadata (`statusOverride` wins when not `auto`)
 
 ## Adding a Template
 

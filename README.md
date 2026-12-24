@@ -3,6 +3,60 @@ This is the official repository for the Hawiyat Open Source Templates.
 
 **Live catalog:** [templates.hawiyat.cloud](https://templates.hawiyat.cloud)
 
+### Automated template updates
+
+Maintainers can run the manual **Update template catalog** workflow
+(`Actions → Update template catalog → Run workflow`). It scans the registry for
+stable app image versions, pins the primary `appImage` service by digest,
+updates `meta.json`, checks GitHub for archived repositories, and (in
+`set-status` mode) applies a manual status override.
+
+Workflow inputs:
+- `mode`: `update-all` (update templates with `appImage` and refresh GitHub
+  status), `backfill-app-image` (add `appImage` to unambiguous legacy
+  templates and report ambiguous ones), or `set-status` (set `statusOverride`
+  for one template).
+- `templateId`: required for `set-status`; optional filter for the update modes.
+- `statusOverride`: `auto`, `active`, `deprecated`, or `archived` (used by
+  `set-status`).
+
+The workflow requires a repository Actions secret named `TEMPLATES_BOT_TOKEN`.
+Create a fine-grained personal access token (or GitHub App installation token)
+scoped to this repository with **Contents: Read and write** and **Pull
+requests: Read and write**, then add it under
+`Settings → Secrets and variables → Actions → New repository secret`. If the
+secret is missing, the workflow fails before making changes with a setup
+message. The workflow creates a unique `chore/template-update-*` branch, commits
+changes in batches, validates (`validate`, `build`, `check:dist`, `test`),
+pushes the branch, and opens a **draft PR** to `main`. It never pushes to
+`main`, force-pushes, merges, or auto-merges; failed runs clean up pushed
+branches/draft PRs. PR CI runs again before merge.
+
+#### Optional metadata fields
+
+Legacy `meta.json` entries remain valid. Maintained entries can add:
+
+- `appImage`: `{ "service", "repository", "tag", "digest" }` — the primary
+  compose service updated by the scanner. The service's `services.<service>.image`
+  must match `repository:tag@digest`, and `digest` is a `sha256:` 64-character
+  lowercase hex digest.
+- `versions`: `[{ "tag", "digest" }]` — newest-first history, max 20 entries,
+  unique tags, with the current `appImage` entry first.
+- `status`: effective status `active`, `deprecated`, or `archived`.
+- `statusOverride`: `auto`, `active`, `deprecated`, or `archived`; a manual
+  non-`auto` value takes precedence over GitHub archival state.
+- `githubArchived`: boolean result of the GitHub repository check.
+- `statusCheckedAt`: ISO-8601 UTC timestamp of the last GitHub status check.
+
+Local scanner usage (Node 24+):
+
+```bash
+node app/scripts/update-templates.mjs --mode update-all --dry-run
+node app/scripts/update-templates.mjs --mode backfill-app-image --dry-run
+node app/scripts/update-templates.mjs --mode set-status --template-id <id> --status-override deprecated
+node app/scripts/update-templates.mjs --help
+```
+
 ### How to add a new template
 1. Fork the repository
 2. Create a new branch

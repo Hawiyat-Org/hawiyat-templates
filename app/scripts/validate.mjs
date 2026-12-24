@@ -5,6 +5,11 @@ import { fileURLToPath } from "node:url";
 import TOML from "@iarna/toml";
 import YAML from "yaml";
 
+import {
+	validateAppImageInCompose,
+	validateOptionalMetaFields,
+} from "./meta-schema.mjs";
+
 const appRoot = path.resolve(
 	path.dirname(fileURLToPath(import.meta.url)),
 	"..",
@@ -53,6 +58,7 @@ const checkBlueprintFiles = (dir, relativeDir) => {
 };
 
 const ids = new Set();
+const templatesById = new Map();
 const blueprintEntries = readdirSync(blueprintsRoot);
 for (const entry of blueprintEntries) {
 	const info = lstatSync(path.join(blueprintsRoot, entry));
@@ -71,6 +77,7 @@ for (const [index, template] of meta.entries()) {
 		fail(`${label}: must be an object`);
 		continue;
 	}
+	errors.push(...validateOptionalMetaFields(template, label));
 	for (const field of [
 		"id",
 		"name",
@@ -103,6 +110,7 @@ for (const [index, template] of meta.entries()) {
 	}
 	if (ids.has(template.id)) fail(`${label}: duplicate id`);
 	ids.add(template.id);
+	if (!templatesById.has(template.id)) templatesById.set(template.id, template);
 	if (!blueprints.has(template.id)) {
 		fail(`${label}: no matching blueprints/${template.id} directory`);
 		continue;
@@ -181,6 +189,13 @@ for (const id of [...blueprints].sort()) {
 			Object.keys(compose.services).length === 0
 		) {
 			fail(`blueprints/${id}: docker-compose.yml has no services`);
+		} else {
+			const template = templatesById.get(id);
+			if (template && template.appImage !== undefined) {
+				errors.push(
+					...validateAppImageInCompose(template.appImage, compose.services, id),
+				);
+			}
 		}
 	} catch (error) {
 		fail(
