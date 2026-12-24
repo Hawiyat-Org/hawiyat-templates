@@ -1,6 +1,6 @@
 services:
   typecho:
-    image: 80x86/typecho:latest
+    image: 80x86/typecho@sha256:4af25c76919efa862d59aeb3a2d9f2394ad3ef4b338037e8a2499c55011dbbf7
     restart: unless-stopped
     environment:
       PHP_TZ: Asia/Shanghai
@@ -11,7 +11,7 @@ services:
       - db
 
   db:
-    image: mysql:5.7
+    image: mysql:5.7.44@sha256:4bc6bc963e6d8443453676cae56536f4b8156d78bae03c0145cbe47c2aad73bb
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: typecho

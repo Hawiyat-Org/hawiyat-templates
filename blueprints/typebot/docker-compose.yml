@@ -3,7 +3,7 @@ volumes:
 
 services:
   typebot-db:
-    image: postgres:14-alpine
+    image: postgres:14.25-alpine@sha256:e7d9e6aac7fe3232f7661da103aebc0ce38b04105b46af5e9edd5ef6bc343f20
     restart: always
     volumes:
       - db-data:/var/lib/postgresql/data
@@ -14,7 +14,7 @@ services:
 
 
   typebot-builder:
-    image: baptistearno/typebot-builder:2.27
+    image: baptistearno/typebot-builder:3.21.0@sha256:70b95f6c502a37a69199712eb5e7c8ded96c1fe3213a55588a0b2c479002c5d7
     restart: always
     depends_on:
       - typebot-db
@@ -32,7 +32,7 @@ services:
       DEFAULT_WORKSPACE_PLAN: '${DEFAULT_WORKSPACE_PLAN}'
 
   typebot-viewer:
-    image: baptistearno/typebot-viewer:2.27.0
+    image: baptistearno/typebot-viewer:3.21.0@sha256:afc933034182e90c85189a732f5ffa49a225f0701f935a82de7f7b8d2d20779a
     restart: always
     environment:
       ENCRYPTION_SECRET: '${ENCRYPTION_SECRET}'

@@ -13916,7 +13916,7 @@
   {
     "id": "tubesync",
     "name": "TubeSync",
-    "version": "0.19.4",
+    "version": "0.20.0",
     "description": "YouTube PVR that automatically downloads new videos from subscribed channels and playlists.",
     "logo": "tubesync.svg",
     "links": {
@@ -13933,7 +13933,7 @@
   {
     "id": "tududi",
     "name": "Tududi",
-    "version": "2.1.7",
+    "version": "2.1.8",
     "description": "A self-hosted task manager with boards, lists and team collaboration.",
     "logo": "tududi.svg",
     "links": {
@@ -13950,7 +13950,7 @@
   {
     "id": "tuwunel",
     "name": "Tuwunel",
-    "version": "v1.5.0",
+    "version": "2.1.1",
     "description": "High performance Matrix homeserver written in Rust. Official successor to conduwuit - a scalable, low-cost, enterprise-ready alternative to Synapse.",
     "logo": "tuwunel.svg",
     "links": {
@@ -13968,7 +13968,7 @@
   {
     "id": "twenty",
     "name": "Twenty CRM",
-    "version": "latest",
+    "version": "2.75.0",
     "description": "Twenty is a modern CRM and an open-source alternative to Salesforce. Self-host it on your own server with Dokploy, which deploys Twenty as a Docker Compose service in a few clicks.",
     "logo": "twenty.svg",
     "links": {
@@ -13985,7 +13985,7 @@
   {
     "id": "typebot",
     "name": "Typebot",
-    "version": "2.27.0",
+    "version": "3.21.0",
     "description": "Typebot is an open-source chatbot builder platform.",
     "logo": "typebot.svg",
     "links": {
@@ -14034,7 +14034,7 @@
   {
     "id": "umami",
     "name": "Umami",
-    "version": "v3.4.1",
+    "version": "3.5.1",
     "description": "Umami is a simple website analytics tool and an alternative to Google Analytics. Self-host it on your own server with Dokploy, which deploys Umami as a Docker Compose service in a few clicks.",
     "logo": "umami.png",
     "links": {
@@ -14049,7 +14049,7 @@
   {
     "id": "unifi",
     "name": "Unifi Network",
-    "version": "11.6.6",
+    "version": "10.6.111",
     "description": "Unifi Network is an open-source enterprise network management platform for wireless networks.",
     "logo": "unifi.webp",
     "links": {

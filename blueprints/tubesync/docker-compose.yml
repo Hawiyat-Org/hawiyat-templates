@@ -1,6 +1,6 @@
 services:
   tubesync:
-    image: ghcr.io/meeb/tubesync:v0.19.4
+    image: ghcr.io/meeb/tubesync:v0.20.0@sha256:5c3b5290e0a313230232f63ba31db3ea14f420938ac0619f0fd7787acd764be4
     restart: unless-stopped
     stop_grace_period: 30m
     expose:

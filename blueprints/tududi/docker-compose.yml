@@ -1,6 +1,6 @@
 services:
   tududi-db:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     environment:
       - POSTGRES_DB=tududi
@@ -14,7 +14,7 @@ services:
       timeout: 5s
       retries: 10
   tududi:
-    image: chrisvel/tududi:2.1.7
+    image: chrisvel/tududi:2.1.8@sha256:d165e61db5b5cc6abf0e04954b8b71396fe2b49fd34caf03b9e0482dd3e17b57
     restart: unless-stopped
     expose:
       - "3002"
