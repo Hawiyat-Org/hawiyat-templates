@@ -697,7 +697,7 @@
   {
     "id": "audiobookshelf",
     "name": "Audiobookshelf",
-    "version": "2.19.4",
+    "version": "3.0.1",
     "description": "Audiobookshelf is a self-hosted server designed to manage and play your audiobooks and podcasts. It works best when you have an organized directory structure.",
     "logo": "logo.png",
     "links": {
@@ -714,7 +714,7 @@
   {
     "id": "authelia",
     "name": "Authelia",
-    "version": "latest",
+    "version": "4.39.28",
     "description": "Authelia is an open-source authentication portal for single sign-on (SSO) and two-factor authentication. Self-host it on your own server with Dokploy, which deploys Authelia as a Docker Compose service in a few clicks.",
     "logo": "authelia.png",
     "links": {
@@ -735,7 +735,7 @@
   {
     "id": "authentik",
     "name": "Authentik",
-    "version": "2026.8.2",
+    "version": "2026.11.1",
     "description": "Authentik is an identity provider for single sign-on (SSO) authorization and authentication, with support for SAML, OAuth2, OIDC, and more. Self-host it on your own server with Dokploy, which deploys Authentik as a Docker Compose service in a few clicks.",
     "logo": "authentik.svg",
     "links": {
@@ -756,7 +756,7 @@
   {
     "id": "authorizer",
     "name": "Authorizer",
-    "version": "1.4.4",
+    "version": "2.5.3",
     "description": "Authorizer is a powerful tool designed to simplify the process of user authentication and authorization in your applications. It allows you to build secure apps 10x faster with its low code tool and low-cost deployment.",
     "logo": "logo.png",
     "links": {
@@ -792,7 +792,7 @@
   {
     "id": "autogpt",
     "name": "AutoGPT",
-    "version": "v0.12.2",
+    "version": "0.12.15",
     "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations.",
     "logo": "autogpt.png",
     "links": {
@@ -844,7 +844,7 @@
   {
     "id": "azerothcore",
     "name": "AzerothCore",
-    "version": "17.0.0-dev",
+    "version": "17.0.0",
     "description": "A modular open source World of Warcraft: Wrath of the Lich King 3.3.5a game server emulator.",
     "logo": "azerothcore.svg",
     "links": {
@@ -861,7 +861,7 @@
   {
     "id": "azuracast",
     "name": "AzuraCast",
-    "version": "latest",
+    "version": "0.24.3",
     "description": "AzuraCast is a self-hosted, all-in-one web radio management suite. Easily manage your online radio stations with a powerful web interface.",
     "logo": "azuracast.png",
     "links": {

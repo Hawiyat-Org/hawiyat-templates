@@ -1,6 +1,6 @@
 services:
   autotouch-webhook-starter:
-    image: ghcr.io/autotouch-ai/autotouch-webhook-starter:0.1.0
+    image: ghcr.io/autotouch-ai/autotouch-webhook-starter:0.1.0@sha256:c9202611b3a45dd13cdcac2afac2092d02d851835fed612f4da294226648c0ca
     restart: unless-stopped
     expose:
       - "8080"

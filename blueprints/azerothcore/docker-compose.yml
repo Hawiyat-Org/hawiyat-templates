@@ -1,7 +1,7 @@
 # dokploy: allow-host-ports — WoW clients connect directly over raw TCP (3724 authentication, 8085 world); Traefik cannot route the game protocol.
 services:
   azerothcore-database:
-    image: mysql:8.4.11
+    image: mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
@@ -19,7 +19,7 @@ services:
       start_period: 20s
 
   azerothcore-db-import:
-    image: acore/ac-wotlk-db-import:17.0.0-dev
+    image: acore/ac-wotlk-db-import:17.0.0-dev@sha256:fcb3961d7fd68c0f642316abea81fefcbb5c2a890bff01b6a2da353f0b267120
     restart: "no"
     environment:
       AC_DATA_DIR: /azerothcore/env/dist/data
@@ -35,13 +35,13 @@ services:
         condition: service_healthy
 
   azerothcore-client-data:
-    image: acore/ac-wotlk-client-data:17.0.0-dev
+    image: acore/ac-wotlk-client-data:17.0.0-dev@sha256:c28ea6ff6412828a09701c9b8875238400c984461cbad6c81236876d476576c1
     restart: "no"
     volumes:
       - azerothcore-client-data:/azerothcore/env/dist/data
 
   azerothcore-realm-config:
-    image: mysql:8.4.11
+    image: mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
     restart: "no"
     environment:
       MYSQL_PWD: ${MYSQL_ROOT_PASSWORD}
@@ -61,7 +61,7 @@ services:
         condition: service_completed_successfully
 
   azerothcore-auth:
-    image: acore/ac-wotlk-authserver:17.0.0-dev
+    image: acore/ac-wotlk-authserver:17.0.0-dev@sha256:74c43c83b26d3fe2b477f12ad7213331d1870070fa731f90d4e7fa35d26cb151
     restart: unless-stopped
     tty: true
     environment:
@@ -78,7 +78,7 @@ services:
         condition: service_completed_successfully
 
   azerothcore:
-    image: acore/ac-wotlk-worldserver:17.0.0-dev
+    image: acore/ac-wotlk-worldserver:17.0.0-dev@sha256:ffa4f5e2dc43a122a5f9fe50dd37c0decf6305ed48223543fe2339423cc3cb30
     restart: unless-stopped
     stdin_open: true
     tty: true
