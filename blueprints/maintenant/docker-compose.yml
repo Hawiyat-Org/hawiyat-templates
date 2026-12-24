@@ -1,6 +1,6 @@
 services:
   maintenant:
-    image: nginxinc/nginx-unprivileged:1.29-alpine
+    image: nginxinc/nginx-unprivileged:1.31.7-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
     restart: unless-stopped
     read_only: true
     security_opt:
@@ -22,7 +22,7 @@ services:
       - maintenant-app
 
   maintenant-app:
-    image: ghcr.io/kolapsis/maintenant:1.10.1
+    image: ghcr.io/kolapsis/maintenant:1.15.0@sha256:66ac12999acc2ccf51250ae8536109f1ff1f1e90f57b704040a8cea220fe2942
     restart: unless-stopped
     read_only: true
     security_opt:

@@ -3,7 +3,7 @@ services:
   # Service 1: Database
   # -------------------------------------------------------------------------
   mysql:
-    image: mysql:8.0
+    image: mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
     command: --default-authentication-plugin=mysql_native_password
     restart: unless-stopped
     environment:
@@ -23,7 +23,7 @@ services:
   # Service 2: Mautic Web (The Leader)
   # -------------------------------------------------------------------------
   mautic:
-    image: mautic/mautic:5.1.1-apache
+    image: mautic/mautic:7.2.4-apache@sha256:b163d05f9e87abff2696a948d23197699acaac0593a1a5cd9ca02ca872a2cb99
     restart: unless-stopped
     depends_on:
       mysql:
@@ -61,7 +61,7 @@ services:
   # Service 3: Mautic Cron (Waits for Install)
   # -------------------------------------------------------------------------
   mautic-cron:
-    image: mautic/mautic:5.1.1-apache
+    image: mautic/mautic:7.2.4-apache@sha256:b163d05f9e87abff2696a948d23197699acaac0593a1a5cd9ca02ca872a2cb99
     restart: unless-stopped
     depends_on:
       mautic:
@@ -82,7 +82,7 @@ services:
   # Service 4: Mautic Worker (Waits for Install)
   # -------------------------------------------------------------------------
   mautic-worker:
-    image: mautic/mautic:5.1.1-apache
+    image: mautic/mautic:7.2.4-apache@sha256:b163d05f9e87abff2696a948d23197699acaac0593a1a5cd9ca02ca872a2cb99
     restart: unless-stopped
     depends_on:
       mautic:
@@ -112,7 +112,7 @@ services:
   # Service 5: phpMyAdmin
   # -------------------------------------------------------------------------
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin
+    image: phpmyadmin/phpmyadmin:5.2.3@sha256:16d0f09c25a2dee07739af9dc11e72c1bf7fb776a449f6cc03ec00b33d0c6d9b
     restart: unless-stopped
     depends_on:
       mysql:

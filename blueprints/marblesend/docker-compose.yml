@@ -9,7 +9,7 @@
 # that already exists (the application lives on the marblesend-app volume).
 services:
   marblesend:
-    image: ghcr.io/marblesend/marblesend:1.10.7
+    image: ghcr.io/marblesend/marblesend:1.10.8@sha256:353edf475e7a50c7e7aa6d3f5addc1cb3b3db1be5486aff1407ded534021ebe2
     restart: unless-stopped
     expose:
       - 80
@@ -22,7 +22,7 @@ services:
         condition: service_healthy
 
   worker:
-    image: ghcr.io/marblesend/marblesend:1.10.7
+    image: ghcr.io/marblesend/marblesend:1.10.8@sha256:353edf475e7a50c7e7aa6d3f5addc1cb3b3db1be5486aff1407ded534021ebe2
     restart: unless-stopped
     user: www-data
     entrypoint: ["sh", "-c"]
@@ -34,7 +34,7 @@ services:
       - db
 
   db:
-    image: mariadb:10.11
+    image: mariadb:10.11.20@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: marblesend

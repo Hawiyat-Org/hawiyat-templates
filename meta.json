@@ -7711,7 +7711,7 @@
   {
     "id": "maintenant",
     "name": "maintenant",
-    "version": "1.10.1",
+    "version": "1.31.7",
     "description": "Self-hosted monitoring for Docker, Swarm and Kubernetes in a single Go binary that uses about 100 MB of RAM. maintenant has no login of its own, so this template puts an nginx basic-auth proxy in front of it: the user is admin and the password is the AUTH_PASSWORD variable in the Environment tab. Heartbeat pings and the public status page stay reachable without auth.",
     "logo": "logo.svg",
     "links": {
@@ -7728,7 +7728,7 @@
   {
     "id": "marblesend",
     "name": "MarbleSend Community",
-    "version": "1.10.7",
+    "version": "1.10.8",
     "description": "Self-hosted email marketing: contacts and groups, email design, campaigns sent through your own SMTP service, opens and clicks.",
     "logo": "marblesend.svg",
     "links": {
@@ -7745,7 +7745,7 @@
   {
     "id": "marimo",
     "name": "marimo",
-    "version": "0.25.2",
+    "version": "0.26.1",
     "description": "marimo is an open-source reactive Python notebook: notebooks are stored as pure Python files that version cleanly with git, cells automatically re-run when their inputs change, and any notebook can also be executed as a script or deployed as an interactive web app.",
     "logo": "marimo.svg",
     "links": {
@@ -7763,7 +7763,7 @@
   {
     "id": "marketing-dashboard",
     "name": "Marketing Dashboard",
-    "version": "latest",
+    "version": "digest-5cb21bc68574",
     "description": "Self-hosted marketing operations dashboard for product-led growth, checkout analytics, paid media, SEO signals, and Stripe readiness.",
     "logo": "logo.svg",
     "links": {
@@ -7782,7 +7782,7 @@
   {
     "id": "markup",
     "name": "Markup",
-    "version": "main",
+    "version": "1.2.0",
     "description": "Markup is a fast, keyboard-first markdown workspace with live preview, graph view, whiteboards, mind maps, and PostgreSQL-powered cloud sync.",
     "logo": "markup.svg",
     "links": {
@@ -7818,7 +7818,7 @@
   {
     "id": "martin",
     "name": "Martin",
-    "version": "1.16.1",
+    "version": "7.0.5",
     "description": "Martin is a fast, lightweight tile server from the MapLibre project that generates and serves vector tiles (MVT) from PostGIS databases in real time, with a built-in web UI and catalog of tile sources, styles, fonts and sprites.",
     "logo": "martin.png",
     "links": {
@@ -7835,7 +7835,7 @@
   {
     "id": "matomo",
     "name": "Matomo",
-    "version": "5.1-apache",
+    "version": "6.0.1",
     "description": "Matomo is an open-source web analytics platform that gives you full ownership of your data. Self-host it on your own server with Dokploy, which deploys Matomo as a Docker Compose service in a few clicks.",
     "logo": "matomo.png",
     "links": {
@@ -7853,7 +7853,7 @@
   {
     "id": "mattermost",
     "name": "Mattermost",
-    "version": "10.6.1",
+    "version": "12.2.1",
     "description": "Mattermost is a team chat platform and an alternative to Slack. Self-host it on your own server with Dokploy, which deploys Mattermost as a Docker Compose service in a few clicks.",
     "logo": "mattermost.png",
     "links": {
@@ -7869,7 +7869,7 @@
   {
     "id": "mautic",
     "name": "Mautic",
-    "version": "5.1.1",
+    "version": "7.2.4",
     "description": "Mautic is the world's largest open-source marketing automation project. It allows you to automate the process of finding and nurturing contacts through landing pages and forms, sending email, text messages, web notifications, and tracking your contacts.",
     "logo": "mautic.svg",
     "links": {

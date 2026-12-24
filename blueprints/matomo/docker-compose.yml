@@ -1,6 +1,6 @@
 services:
   matomo:
-    image: matomo:5.1-apache
+    image: matomo:6.0.1-apache@sha256:d6b3ed2ed0f34aa7982f6a27c04b313501d5ebf91423b6ce0a5b289eae4f83d6
     restart: always
     environment:
       - MATOMO_DATABASE_HOST=${MATOMO_DATABASE_HOST}
@@ -13,7 +13,7 @@ services:
       - db
 
   db:
-    image: mariadb:10.11
+    image: mariadb:10.11.20@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
     restart: always
     command: --max-allowed-packet=64MB
     environment:
