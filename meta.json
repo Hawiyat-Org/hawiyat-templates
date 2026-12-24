@@ -2609,6 +2609,42 @@
     ]
   },
   {
+    "id": "cypht",
+    "name": "Cypht",
+    "version": "2.13.0",
+    "description": "Lightweight open source webmail aggregator. Read and send mail from multiple IMAP, SMTP, JMAP and EWS accounts in one place.",
+    "logo": "cypht.svg",
+    "links": {
+      "github": "https://github.com/cypht-org/cypht",
+      "website": "https://cypht.org/",
+      "docs": "https://cypht.org/install.html"
+    },
+    "tags": [
+      "self-hosted",
+      "email",
+      "webmail"
+    ]
+  },
+  {
+    "id": "dagu",
+    "name": "Dagu",
+    "version": "2.25.4",
+    "description": "Dagu is a self-contained workflow engine with a Web UI. Schedule and orchestrate jobs as DAGs defined in declarative YAML, with no DBMS required.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/dagucloud/dagu",
+      "website": "https://dagu.sh",
+      "docs": "https://docs.dagu.sh"
+    },
+    "tags": [
+      "workflow",
+      "automation",
+      "scheduler",
+      "cron",
+      "devops"
+    ]
+  },
+  {
     "id": "dashy",
     "name": "Dashy",
     "version": "latest",
@@ -2627,6 +2663,42 @@
     ]
   },
   {
+    "id": "databasement",
+    "name": "Databasement",
+    "version": "1.8.4",
+    "description": "Self-hosted database backup manager with a web UI. Schedule, backup, and restore MySQL, PostgreSQL, MariaDB, Microsoft SQL Server, MongoDB, SQLite, Firebird and Redis to S3, SFTP, Samba or local storage. SSH tunnel support.",
+    "logo": "databasement.png",
+    "links": {
+      "github": "https://github.com/David-Crty/databasement",
+      "website": "https://david-crty.github.io/databasement/",
+      "docs": "https://david-crty.github.io/databasement/self-hosting/docker"
+    },
+    "tags": [
+      "backup",
+      "database",
+      "mysql",
+      "postgres",
+      "mongodb"
+    ]
+  },
+  {
+    "id": "databasus",
+    "name": "Databasus",
+    "version": "latest",
+    "description": "Free, open source and self-hosted tool to backup PostgreSQL, MySQL, MariaDB and MongoDB. Multiple storages (S3, Google Drive, FTP, etc.), notifications and Point-in-Time Recovery. Successor of Postgresus",
+    "logo": "databasus.svg",
+    "links": {
+      "github": "https://github.com/databasus/databasus",
+      "website": "https://databasus.com",
+      "docs": "https://databasus.com/installation"
+    },
+    "tags": [
+      "postgres",
+      "backup",
+      "s3"
+    ]
+  },
+  {
     "id": "datalens",
     "name": "DataLens",
     "version": "1.23.0",
@@ -2642,6 +2714,111 @@
       "self-hosted",
       "bi",
       "monitoring"
+    ]
+  },
+  {
+    "id": "datasette",
+    "name": "Datasette",
+    "version": "0.65.7",
+    "description": "Datasette publishes SQLite databases as an explorable web app with a JSON API. This template starts it with an in-memory demo database so the interface works immediately; add your own SQLite files for real use.",
+    "logo": "datasette.svg",
+    "links": {
+      "github": "https://github.com/simonw/datasette",
+      "website": "https://datasette.io",
+      "docs": "https://docs.datasette.io/en/stable/"
+    },
+    "tags": [
+      "database",
+      "sqlite",
+      "data"
+    ]
+  },
+  {
+    "id": "daylog",
+    "name": "daylog",
+    "version": "1.5.0",
+    "description": "Self-hosted notes and boards with markdown, sharing and real-time collaboration.",
+    "logo": "daylog.svg",
+    "links": {
+      "github": "https://github.com/artifacts-oss/daylog",
+      "website": "https://daylog.artifacts.mx",
+      "docs": "https://github.com/artifacts-oss/daylog/tree/main/deploy"
+    },
+    "tags": [
+      "notes",
+      "productivity",
+      "collaboration",
+      "markdown"
+    ]
+  },
+  {
+    "id": "dbgate",
+    "name": "DbGate",
+    "version": "7.3.6",
+    "description": "DbGate is a modern web-based database manager for MySQL, PostgreSQL, SQL Server, MongoDB, Redis, SQLite and more — browse data, run queries, import and export, all from one interface.",
+    "logo": "dbgate.png",
+    "links": {
+      "github": "https://github.com/dbgate/dbgate",
+      "website": "https://www.dbgate.io",
+      "docs": "https://docs.dbgate.io"
+    },
+    "tags": [
+      "database",
+      "sql",
+      "management"
+    ]
+  },
+  {
+    "id": "defectdojo",
+    "name": "DefectDojo",
+    "version": "3.6.0",
+    "description": "DefectDojo is a DevSecOps platform for vulnerability management - it ingests scan results from hundreds of security tools, deduplicates and triages findings, and tracks remediation across products and engagements.",
+    "logo": "defectdojo.png",
+    "links": {
+      "github": "https://github.com/DefectDojo/django-DefectDojo",
+      "website": "https://defectdojo.com/",
+      "docs": "https://documentation.defectdojo.com/"
+    },
+    "tags": [
+      "security",
+      "devsecops",
+      "vulnerability-management",
+      "scanning"
+    ]
+  },
+  {
+    "id": "deluge",
+    "name": "Deluge",
+    "version": "2.2.0",
+    "description": "Deluge is a lightweight, full-featured BitTorrent client with a web UI — daemon-based, plugin-driven, and a long-time favourite for seedboxes and download servers.",
+    "logo": "deluge.png",
+    "links": {
+      "github": "https://github.com/deluge-torrent/deluge",
+      "website": "https://deluge-torrent.org",
+      "docs": "https://deluge-torrent.org"
+    },
+    "tags": [
+      "downloads",
+      "torrent",
+      "media"
+    ]
+  },
+  {
+    "id": "denokv",
+    "name": "Deno KV",
+    "version": "0.14.0",
+    "description": "Deno KV is a self-hosted backend for Deno's built-in key-value database — ACID transactions and multiple consistency levels on a robust SQLite backend, ready for Deno processes to connect over the network with KV Connect.",
+    "logo": "denokv.png",
+    "links": {
+      "github": "https://github.com/denoland/denokv",
+      "website": "https://deno.com/kv",
+      "docs": "https://docs.deno.com/kv/manual/"
+    },
+    "tags": [
+      "database",
+      "key-value",
+      "deno",
+      "sqlite"
     ]
   },
   {
