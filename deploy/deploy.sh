@@ -155,8 +155,14 @@ if [ -f "$ROOT/.env.prev" ] && [ -f "$ROOT/docker-compose.yml.prev" ]; then
   chmod 600 "$ROOT/.env"
   chmod 644 "$ROOT/docker-compose.yml"
   PREV_IMAGE_REF="$(grep -m1 '^IMAGE_REF=' "$ROOT/.env" | cut -d= -f2- || true)"
-  if [ -n "$PREV_IMAGE_REF" ] && compose up -d --remove-orphans && wait_healthy "$PREV_IMAGE_REF"; then
-    echo "rolled back to previous release: $PREV_IMAGE_REF" >&2
+  if [ -z "$PREV_IMAGE_REF" ]; then
+    PREV_IMAGE_TAG="$(grep -m1 '^IMAGE_TAG=' "$ROOT/.env" | cut -d= -f2- || true)"
+    if [[ "$PREV_IMAGE_TAG" =~ ^(sha-[0-9a-f]{40}|latest)$ ]]; then
+      PREV_IMAGE_REF="ghcr.io/hawiyat-org/hawiyat-templates:${PREV_IMAGE_TAG}"
+    fi
+  fi
+  if compose up -d --remove-orphans && { [ -z "$PREV_IMAGE_REF" ] || wait_healthy "$PREV_IMAGE_REF"; }; then
+    echo "rolled back to previous release${PREV_IMAGE_REF:+: $PREV_IMAGE_REF}" >&2
   else
     echo "rollback health check failed" >&2
   fi

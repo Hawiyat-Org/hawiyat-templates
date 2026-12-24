@@ -17,6 +17,7 @@ import React from "react";
 import { Tabs, TabsList, TabsTrigger } from "./ui/tabs";
 import SelectedTags from "./SelectedTags";
 import { useSearchParams } from "react-router-dom";
+import { useLayoutEffect } from "react";
 
 const Search = () => {
   const { templates, searchQuery, setSearchQuery, setView, templatesCount, setFilteredTemplates, setTemplatesCount } =
@@ -52,7 +53,7 @@ const Search = () => {
   }, [queryFromUrl, setSearchQuery]);
 
   // Single owner of template filtering (name + description + tags).
-  React.useEffect(() => {
+  useLayoutEffect(() => {
     if (!templates) return;
     const searchTerm = searchQuery.toLowerCase();
     const filtered = templates.filter((template) => {

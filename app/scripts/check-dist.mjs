@@ -12,6 +12,13 @@ const sourceBlueprints = path.join(repoRoot, "blueprints");
 const errors = [];
 const fail = (message) => errors.push(message);
 
+if (!existsSync(path.join(distRoot, "index.html"))) {
+	fail("dist/index.html is missing");
+}
+const assetsPath = path.join(distRoot, "assets");
+if (!existsSync(assetsPath) || !statSync(assetsPath).isDirectory()) {
+	fail("dist/assets directory is missing");
+}
 const metaPath = path.join(distRoot, "meta.json");
 if (!existsSync(metaPath)) {
 	fail("dist/meta.json is missing");

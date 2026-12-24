@@ -59,9 +59,10 @@ for (const entry of blueprintEntries) {
 	if (info.isSymbolicLink()) fail(`blueprints/${entry}: symlinks are not allowed`);
 }
 const blueprints = new Set(
-	blueprintEntries.filter((entry) =>
-		statSync(path.join(blueprintsRoot, entry)).isDirectory(),
-	),
+	blueprintEntries.filter((entry) => {
+		const info = lstatSync(path.join(blueprintsRoot, entry));
+		return !info.isSymbolicLink() && info.isDirectory();
+	}),
 );
 
 for (const [index, template] of meta.entries()) {

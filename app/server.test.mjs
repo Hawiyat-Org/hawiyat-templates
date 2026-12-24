@@ -23,6 +23,10 @@ before(async () => {
 		path.join(root, "blueprints", "demo", "docker-compose.yml"),
 		"services: {}",
 	);
+	await writeFile(
+		path.join(root, "blueprints", "demo", "bad.html"),
+		"<script>alert(1)</script>",
+	);
 	await symlink("/etc/hostname", path.join(root, "leak.txt"));
 	server = createStaticServer({ root });
 	await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -87,6 +91,17 @@ test("falls back only for SPA routes, not missing assets or traversal", async ()
 
 	const method = await fetch(`${baseUrl}/meta.json`, { method: "POST" });
 	assert.equal(method.status, 405);
+	assert.equal(method.headers.get("allow"), "GET, HEAD");
+
+	const head = await fetch(`${baseUrl}/meta.json`, { method: "HEAD" });
+	assert.equal(head.status, 200);
+	assert.equal(await head.text(), "");
+	assert.equal(head.headers.get("cache-control"), "no-cache");
+
+	const active = await fetch(`${baseUrl}/blueprints/demo/bad.html`);
+	assert.equal(active.status, 200);
+	assert.equal(active.headers.get("content-type"), "text/plain; charset=utf-8");
+	assert.match(active.headers.get("content-disposition") ?? "", /attachment/);
 });
 
 test("malformed request targets return 400 without crashing", async () => {
@@ -111,4 +126,18 @@ test("malformed request targets return 400 without crashing", async () => {
 	}
 	const healthy = await fetch(`${baseUrl}/healthz`);
 	assert.equal(healthy.status, 200);
+});
+
+test("healthz returns 503 when the catalog is missing", async () => {
+	const emptyRoot = await mkdtemp(path.join(os.tmpdir(), "hawiyat-empty-"));
+	const emptyServer = createStaticServer({ root: emptyRoot });
+	await new Promise((resolve) => emptyServer.listen(0, "127.0.0.1", resolve));
+	const address = emptyServer.address();
+	try {
+		const response = await fetch(`http://127.0.0.1:${address.port}/healthz`);
+		assert.equal(response.status, 503);
+	} finally {
+		await new Promise((resolve) => emptyServer.close(resolve));
+		await rm(emptyRoot, { recursive: true, force: true });
+	}
 });
