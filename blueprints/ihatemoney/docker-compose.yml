@@ -1,6 +1,6 @@
 services:
   ihatemoney:
-    image: ihatemoney/ihatemoney:latest
+    image: ihatemoney/ihatemoney:7.2.1@sha256:009d1520552782765c8c41750262cc69410be7ac616f93a9f371556e472f23c6
     environment:
       - DEBUG=False
       - ACTIVATE_DEMO_PROJECT=True

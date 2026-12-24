@@ -5784,7 +5784,7 @@
   {
     "id": "huly",
     "name": "Huly",
-    "version": "0.6.377",
+    "version": "0.7.437",
     "description": "Huly is an all-in-one project management platform and an alternative to Linear and Jira. Self-host it on your own server with Dokploy, which deploys Huly as a Docker Compose service in a few clicks.",
     "logo": "huly.svg",
     "links": {
@@ -5801,7 +5801,7 @@
   {
     "id": "hydrodactyl",
     "name": "Hydrodactyl",
-    "version": "v6.4.2",
+    "version": "6.4.2",
     "description": "Hydrodactyl is a modern, performance-focused game server management panel forked from Pterodactyl with smaller bundles and a reimagined interface.",
     "logo": "logo.png",
     "links": {
@@ -5818,7 +5818,7 @@
   {
     "id": "hyperdx",
     "name": "HyperDX",
-    "version": "2.38.0",
+    "version": "2.49.0",
     "description": "HyperDX searches and visualizes logs, traces, metrics, and session replays. Includes ClickHouse, MongoDB, and the ClickStack OpenTelemetry collector.",
     "logo": "hyperdx.svg",
     "links": {
@@ -5835,7 +5835,7 @@
   {
     "id": "i18n-blog",
     "name": "i18n Blog (Kuno)",
-    "version": "latest",
+    "version": "1.5.1",
     "description": "Kuno is an internationalized blogging platform with a backend built in Go and a frontend in Next.js.",
     "logo": "image.png",
     "links": {
@@ -5854,7 +5854,7 @@
   {
     "id": "ihatemoney",
     "name": "I Hate Money",
-    "version": "latest",
+    "version": "7.2.1",
     "description": "I Hate Money is a web application for managing shared expenses among groups of people. It helps you track who owes what to whom, making it easy to split bills and manage group finances.",
     "logo": "image.png",
     "links": {
@@ -5893,7 +5893,7 @@
   {
     "id": "imgproxy",
     "name": "imgproxy",
-    "version": "v3.31.4",
+    "version": "4.0.28",
     "description": "imgproxy is a fast and secure image processing server, fronted by nginx with built-in response caching for repeated transformations.",
     "logo": "imgproxy.png",
     "links": {
@@ -5912,7 +5912,7 @@
   {
     "id": "immich",
     "name": "Immich",
-    "version": "v3.4.2",
+    "version": "1.135.3",
     "description": "Immich is a photo and video backup app and an alternative to Google Photos. Self-host it on your own server with Dokploy, which deploys Immich as a Docker Compose service in a few clicks.",
     "logo": "immich.svg",
     "links": {
@@ -5930,7 +5930,7 @@
   {
     "id": "infisical",
     "name": "Infisical",
-    "version": "0.162.6",
+    "version": "0.167.31",
     "description": "All-in-one platform to securely manage application configuration and secrets across your team and infrastructure.",
     "logo": "infisical.jpg",
     "links": {

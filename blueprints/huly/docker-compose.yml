@@ -2,7 +2,7 @@ name: ${DOCKER_NAME}
 services:
   nginx:
 
-    image: "nginx:1.21.3"
+    image: "nginx:stable-alpine3.24@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce"
     expose:
       - 80
     volumes:
@@ -11,7 +11,7 @@ services:
 
   mongodb:
 
-    image: "mongo:7-jammy"
+    image: "mongo:7.0.50-jammy@sha256:6906055e7ba07510fd90079afd6e7e77b353e8dc0b8a5d13954a9eae1a71a8b9"
     environment:
       - PUID=1000
       - PGID=1000
@@ -21,7 +21,7 @@ services:
 
   minio:
 
-    image: "minio/minio:RELEASE.2024-11-07T00-52-20Z"
+    image: "pgsty/minio:RELEASE.2026-08-04T00-00-00Z@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372"
     command: server /data --address ":9000" --console-address ":9001"
     volumes:
       - files:/data
@@ -29,7 +29,7 @@ services:
 
   elastic:
 
-    image: "elasticsearch:7.14.2"
+    image: "elasticsearch:7.17.28@sha256:a06b03a2db8db2be43d3c3851e7bcebdd4fff79f4db08c7da6bad7a8776d3e15"
     command: |
       /bin/sh -c "./bin/elasticsearch-plugin list | grep -q ingest-attachment || yes | ./bin/elasticsearch-plugin install --silent ingest-attachment;
       /usr/local/bin/docker-entrypoint.sh eswrapper"
@@ -50,7 +50,7 @@ services:
 
   rekoni:
 
-    image: hardcoreeng/rekoni-service:${HULY_VERSION}
+    image: hardcoreeng/rekoni-service:s0.7.437@sha256:995e0e29e2ec2dbbed169002755365bea39c0b7a7454b1e150561f28cb91e5cb
     environment:
       - SECRET=${SECRET}
     deploy:
@@ -61,7 +61,7 @@ services:
 
   transactor:
 
-    image: hardcoreeng/transactor:${HULY_VERSION}
+    image: hardcoreeng/transactor:s0.7.437@sha256:ec7ad35848e7b8729766d78855cfae4f626ada97f8fc3d23185da5a0870f736d
     environment:
       - SERVER_PORT=3333
       - SERVER_SECRET=${SECRET}
@@ -78,7 +78,7 @@ services:
 
   collaborator:
 
-    image: hardcoreeng/collaborator:${HULY_VERSION}
+    image: hardcoreeng/collaborator:s0.7.437@sha256:1f66d5b488943bdc2a0fe4c59d0ab8d4381aa5efe829770aa12397e5e48a5a60
     environment:
       - COLLABORATOR_PORT=3078
       - SECRET=${SECRET}
@@ -90,7 +90,7 @@ services:
 
   account:
 
-    image: hardcoreeng/account:${HULY_VERSION}
+    image: hardcoreeng/account:s0.7.437@sha256:cf2c08dc7bb264ddbf992ca0f343fea1a2c24085c46fe4dceef0ca7175f17b23
     environment:
       - SERVER_PORT=3000
       - SERVER_SECRET=${SECRET}
@@ -107,7 +107,7 @@ services:
 
   workspace:
 
-    image: hardcoreeng/workspace:${HULY_VERSION}
+    image: hardcoreeng/workspace:s0.7.437@sha256:62a7a72dd9bad57098a54905c1e91fcb2dab7e6d2508e510c46c260a54090dec
     environment:
       - SERVER_SECRET=${SECRET}
       - DB_URL=mongodb://mongodb:27017
@@ -121,7 +121,7 @@ services:
 
   front:
 
-    image: hardcoreeng/front:${HULY_VERSION}
+    image: hardcoreeng/front:s0.7.437@sha256:ed6886c9f86080462ca39f7f91e2be72da3384d02189d09cb3df3342050198b1
     environment:
       - SERVER_PORT=8080
       - SERVER_SECRET=${SECRET}
@@ -146,7 +146,7 @@ services:
 
   fulltext:
 
-    image: hardcoreeng/fulltext:${HULY_VERSION}
+    image: hardcoreeng/fulltext:s0.7.437@sha256:f98d929dca7c598041e10cce2d73e917aab275f8681115ac2e8c2ce56b7f1c46
     environment:
       - SERVER_SECRET=${SECRET}
       - DB_URL=mongodb://mongodb:27017
@@ -160,7 +160,7 @@ services:
 
   stats:
 
-    image: hardcoreeng/stats:${HULY_VERSION}
+    image: hardcoreeng/stats:s0.7.437@sha256:1d6f0ac2ea38db85233374ae4a012c07de4e4955b8405b12a0083fcd0f136047
     environment:
       - PORT=4900
       - SERVER_SECRET=${SECRET}

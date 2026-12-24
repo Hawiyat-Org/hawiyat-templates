@@ -1,6 +1,6 @@
 services:
   hyperdx:
-    image: hyperdx/hyperdx:2.38.0
+    image: hyperdx/hyperdx:2.49.0@sha256:661c10e0dd844b1ba27e53f85658aa20000d87368387ba4030cb69da0ee46040
     restart: unless-stopped
     depends_on:
       mongodb:
@@ -41,7 +41,7 @@ services:
       retries: 5
       start_period: 60s
   mongodb:
-    image: mongo:8.0.29
+    image: mongo:8.3.18@sha256:34be06c7f5c32c92e765027e9a06b6dd7765906e724a809e3e988155695bf236
     restart: unless-stopped
     command:
       - mongod
@@ -62,7 +62,7 @@ services:
       retries: 5
       start_period: 30s
   clickhouse:
-    image: clickhouse/clickhouse-server:26.5.7.64-alpine
+    image: clickhouse/clickhouse-server:26.12.5.12-alpine@sha256:60f70857aff98cae9ea2ad17b4e9292ebbabcac8eae2f8c664fed24c8736ee15
     restart: unless-stopped
     environment:
       CLICKHOUSE_USER: hyperdx
@@ -88,7 +88,7 @@ services:
       retries: 5
       start_period: 60s
   otel-collector:
-    image: clickhouse/clickstack-otel-collector:2.38.0
+    image: clickhouse/clickstack-otel-collector:2.49.0@sha256:a46ed9327dab0d9a826a11423df2397b74c1f55bf6f7406dfefd0743ea2a3a82
     restart: unless-stopped
     depends_on:
       clickhouse:

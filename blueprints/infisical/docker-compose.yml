@@ -1,6 +1,6 @@
 services:
   backend:
-    image: infisical/infisical:v0.162.6
+    image: infisical/infisical:v0.167.31@sha256:2cf70ad7b72d15074fac3ba3ca14a12d4b9ccacd7cc09d0287d2371e3b52bf6a
     restart: unless-stopped
     depends_on:
       db:
@@ -22,13 +22,13 @@ services:
       - SMTP_PASSWORD=${SMTP_PASSWORD}
 
   redis:
-    image: redis:7.4.1
+    image: redis:7.4.12@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
     restart: always
     volumes:
       - redis_infisical_data:/data
 
   db:
-    image: postgres:14-alpine
+    image: postgres:14.25-alpine@sha256:e7d9e6aac7fe3232f7661da103aebc0ce38b04105b46af5e9edd5ef6bc343f20
     restart: always
     environment:
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}

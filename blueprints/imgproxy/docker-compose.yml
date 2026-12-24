@@ -1,6 +1,6 @@
 services:
   imgproxy:
-    image: darthsim/imgproxy:v3.31.4
+    image: darthsim/imgproxy:v4.0.28@sha256:ad2742dd009b8b19d4056b0caa2299ca1f89151edb3a6a8060e2e59555470cae
     restart: unless-stopped
     expose:
       - 8080
@@ -28,7 +28,7 @@ services:
       IMGPROXY_LOG_LEVEL: ${IMGPROXY_LOG_LEVEL:-error}
 
   nginx:
-    image: nginx:1.30.7-alpine
+    image: nginx:1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
     restart: unless-stopped
     expose:
       - 80
