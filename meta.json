@@ -8952,7 +8952,7 @@
   {
     "id": "nocodb",
     "name": "NocoDB",
-    "version": "latest",
+    "version": "2026.12.0",
     "description": "NocoDB is an open-source alternative to Airtable that turns your database into a smart spreadsheet. Self-host it on your own server with Dokploy, which deploys NocoDB as a Docker Compose service in a few clicks.",
     "logo": "nocodb.png",
     "links": {
@@ -8970,7 +8970,7 @@
   {
     "id": "nod",
     "name": "Nod",
-    "version": "0.1.0-9c58eeb",
+    "version": "local",
     "description": "Nod is n8n's open-source personal agent with its own computer: it works in its own browser and workspace to chase invoices, prep your calls and cancel trials on real websites, and it asks before it acts. It runs entirely on your server, with the AI provider you choose.",
     "logo": "logo.svg",
     "links": {
@@ -8989,7 +8989,7 @@
   {
     "id": "node-red",
     "name": "Node-RED",
-    "version": "5.0.10",
+    "version": "5.0.12",
     "description": "Node-RED is a flow-based programming tool for wiring together hardware devices, APIs and online services — drag nodes onto a canvas, connect them, and deploy automations for your smart home, MQTT devices and webhooks.",
     "logo": "node-red.svg",
     "links": {
@@ -9006,7 +9006,7 @@
   {
     "id": "nodebb",
     "name": "NodeBB",
-    "version": "4.16.9",
+    "version": "4.17.1",
     "description": "NodeBB is a modern forum platform built on Node.js: real-time posting and notifications, categories, tags, chats, plugins and themes — designed as a successor to classic forum software.",
     "logo": "nodebb.svg",
     "links": {
@@ -9023,7 +9023,7 @@
   {
     "id": "nodelink",
     "name": "NodeLink",
-    "version": "3.8.0",
+    "version": "3.10.0",
     "description": "NodeLink is a lightweight Lavalink-compatible audio server built in Node.js for Discord music bots and real-time audio systems.",
     "logo": "nodelink.svg",
     "links": {
@@ -9041,7 +9041,7 @@
   {
     "id": "nolvi",
     "name": "Nolvi",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "description": "Self-hosted workspace for agencies and freelancers: CRM, proposals with e-signature, projects, time tracking and Factur-X invoicing.",
     "logo": "nolvi.svg",
     "links": {
@@ -9060,7 +9060,7 @@
   {
     "id": "notifuse",
     "name": "Notifuse",
-    "version": "latest",
+    "version": "45.1",
     "description": "Open-source newsletter and notification platform that empowers teams to create, send, and track communications at scale.",
     "logo": "logo.png",
     "links": {
@@ -9078,7 +9078,7 @@
   {
     "id": "novu",
     "name": "Novu",
-    "version": "3.18.0",
+    "version": "3.21.0",
     "description": "Open-source notification infrastructure for multi-channel workflows — in-app Inbox, email, SMS, push, and chat — with a unified API and dashboard.",
     "logo": "novu.png",
     "links": {
@@ -9099,7 +9099,7 @@
   {
     "id": "ntfy",
     "name": "NTFY",
-    "version": "latest",
+    "version": "2.39.0",
     "description": "ntfy lets you send push notifications to your phone or desktop via scripts from any computer, using simple HTTP PUT or POST requests.",
     "logo": "logo.png",
     "links": {

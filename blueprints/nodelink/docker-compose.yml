@@ -1,6 +1,6 @@
 services:
   nodelink:
-    image: performanc/nodelink:3.8.0
+    image: performanc/nodelink:3.10.0@sha256:f06901939a2408d07f94eb7450f7ddb2225875969dd37e2d4e71ce21b4976174
     restart: unless-stopped
     expose:
       - "2333"

@@ -1,6 +1,6 @@
 services:
   nocodb:
-    image: nocodb/nocodb:latest
+    image: nocodb/nocodb:2026.12.0@sha256:21ad9b7518dce838a8c858a642405b2341f1f795b0ac5f5f98e4c89fbdde9d11
     restart: always
     depends_on:
       root_db:
@@ -12,7 +12,7 @@ services:
       - nc_data:/usr/app/data
 
   root_db:
-    image: postgres:16.6
+    image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
     restart: always
     environment:
       POSTGRES_DB: ${POSTGRES_DB}

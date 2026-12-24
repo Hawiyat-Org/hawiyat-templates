@@ -1,6 +1,6 @@
 services:
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     command: redis-server --appendonly yes
     volumes:
@@ -12,7 +12,7 @@ services:
       retries: 5
 
   mongodb:
-    image: mongo:8.0.17
+    image: mongo:8.3.18@sha256:34be06c7f5c32c92e765027e9a06b6dd7765906e724a809e3e988155695bf236
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
@@ -38,7 +38,7 @@ services:
       start_period: 20s
 
   api:
-    image: ghcr.io/novuhq/novu/api:3.18.0
+    image: ghcr.io/novuhq/novu/api:3.21.0@sha256:849137f729c8695d4f280c0ddc1166ef6a337fab1ecda6914b2f400e566c1d78
     restart: unless-stopped
     depends_on:
       mongodb:
@@ -93,7 +93,7 @@ services:
       start_period: 40s
 
   worker:
-    image: ghcr.io/novuhq/novu/worker:3.18.0
+    image: ghcr.io/novuhq/novu/worker:3.21.0@sha256:6a7ab6d340ce29b4f6ea2df9d39a2c1f98008570dc55e9a89bfdabfa46ac956f
     restart: unless-stopped
     depends_on:
       mongodb:
@@ -140,7 +140,7 @@ services:
       start_period: 20s
 
   ws:
-    image: ghcr.io/novuhq/novu/ws:3.18.0
+    image: ghcr.io/novuhq/novu/ws:3.21.0@sha256:78a04324595f83a4d9aa1590e8d851fba10e89f8ade154724f3357436a64e706
     restart: unless-stopped
     depends_on:
       mongodb:
@@ -175,7 +175,7 @@ services:
       start_period: 40s
 
   novu:
-    image: ghcr.io/novuhq/novu/dashboard:3.18.0
+    image: ghcr.io/novuhq/novu/dashboard:3.21.0@sha256:48cf4218811a97aa3bed6eac9bec0571cd12f6af5b853d3ee0379c7229945649
     restart: unless-stopped
     depends_on:
       api:

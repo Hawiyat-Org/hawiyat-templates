@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:16
+    image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
     restart: unless-stopped
     environment:
       POSTGRES_USER: nolvi
@@ -16,7 +16,7 @@ services:
 
   # One-shot: creates the self-signed certificate that seals signed proposals, once, in the signing volume.
   signing-init:
-    image: alpine/openssl:3.5.4
+    image: alpine/openssl:3.5.10@sha256:72ac6c059a033219aa3360ed623af5f77e875f03e8ed652c6a122b40c940e272
     restart: "no"
     entrypoint: ["sh", "-c"]
     command:
@@ -33,7 +33,7 @@ services:
       - signing:/signing
 
   api:
-    image: ghcr.io/nolvihq/nolvi-api:1.4.0
+    image: ghcr.io/nolvihq/nolvi-api:1.5.0@sha256:dd7796b7894b26ed5296722810e7aac2ce370c1c7e9265b5c7e40e151334d9d2
     restart: unless-stopped
     environment:
       PORT: "3000"
@@ -70,21 +70,21 @@ services:
         condition: service_completed_successfully
 
   facturx:
-    image: ghcr.io/nolvihq/nolvi-facturx:1.4.0
+    image: ghcr.io/nolvihq/nolvi-facturx:1.5.0@sha256:7fbfbb4113fbbea9891cc3271422593f04ac1194ec30ac172408a76d7b8aacbf
     restart: unless-stopped
 
   web:
-    image: ghcr.io/nolvihq/nolvi-web:1.4.0
+    image: ghcr.io/nolvihq/nolvi-web:1.5.0@sha256:8102a699d1ede93ca5d88aa9af2006b5e2ca1c3c294c8815f34cdca575800376
     restart: unless-stopped
 
   portal:
-    image: ghcr.io/nolvihq/nolvi-portal:1.4.0
+    image: ghcr.io/nolvihq/nolvi-portal:1.5.0@sha256:ca7bd9ef7fc1fa9076155f94cacf3446c5edec39afddb870c97421601f4854bf
     restart: unless-stopped
 
   # Single entry point, same routing as the upstream Caddyfile: the dashboard origin on port 80,
   # the client portal origin on port 5174. Dokploy's Traefik terminates TLS in front of it.
   caddy:
-    image: caddy:2.10
+    image: caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
     restart: unless-stopped
     expose:
       - 80

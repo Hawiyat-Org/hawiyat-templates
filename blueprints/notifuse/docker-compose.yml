@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: unless-stopped
     volumes:
       - db_data:/var/lib/postgresql/data
@@ -15,7 +15,7 @@ services:
       retries: 5
 
   notifuse:
-    image: notifuse/notifuse:latest
+    image: notifuse/notifuse:v45.1@sha256:c440b9c1afc82a200930840b08b84b34128fb0b5c548278f9bbbcfeb5376e44f
     restart: unless-stopped
     depends_on:
       - db

@@ -1,6 +1,6 @@
 services:
   nodebb:
-    image: ghcr.io/nodebb/nodebb:4.16.9
+    image: ghcr.io/nodebb/nodebb:4.17.1@sha256:e028a81f139bf98c8e0d4ac550de3a229e1ba1652bf1c7996da392b82cf0a887
     restart: unless-stopped
     depends_on:
       - mongo
@@ -15,7 +15,7 @@ services:
       - "4567"
 
   mongo:
-    image: mongo:7-jammy
+    image: mongo:7.0.50-jammy@sha256:6906055e7ba07510fd90079afd6e7e77b353e8dc0b8a5d13954a9eae1a71a8b9
     restart: unless-stopped
     environment:
       - MONGO_INITDB_ROOT_USERNAME=nodebb
