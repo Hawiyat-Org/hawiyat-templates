@@ -9137,7 +9137,7 @@
   {
     "id": "obscreen",
     "name": "Obscreen",
-    "version": "v2026.12.13",
+    "version": "2026.12.51",
     "description": "A self-hosted digital signage platform to manage playlists and display images, videos, and web pages on TVs, computers, tablets, or any browser.",
     "logo": "obscreen.png",
     "links": {
@@ -9154,7 +9154,7 @@
   {
     "id": "obscura",
     "name": "Obscura Browser",
-    "version": "0.2.1",
+    "version": "0.2.9",
     "description": "Headless browser for AI agents with authenticated remote MCP and Chrome DevTools Protocol endpoints.",
     "logo": "obscura.png",
     "links": {
@@ -9190,7 +9190,7 @@
   {
     "id": "obsidian-livesync",
     "name": "Obsidian LiveSync",
-    "version": "latest",
+    "version": "digest-5f8a06dd9abc",
     "description": "Obsidian LiveSync with CouchDB for real-time note synchronization.",
     "logo": "obsidian.png",
     "links": {
@@ -9207,7 +9207,7 @@
   {
     "id": "octoprint",
     "name": "OctoPrint",
-    "version": "1.11.8",
+    "version": "2.0.2",
     "description": "OctoPrint is the web interface for your 3D printer — control and monitor prints remotely, upload G-code, watch progress and webcam feeds, and extend it with plugins, all from the browser.",
     "logo": "logo.png",
     "links": {
@@ -9224,7 +9224,7 @@
   {
     "id": "odoo_17",
     "name": "Odoo",
-    "version": "17.0",
+    "version": "20.0",
     "description": "Odoo is a free and open source business management software that helps you manage your company's operations.",
     "logo": "odoo.png",
     "links": {
@@ -9239,7 +9239,7 @@
   {
     "id": "odoo_18",
     "name": "Odoo",
-    "version": "18.0",
+    "version": "20.0",
     "description": "Odoo is a free and open source business management software that helps you manage your company's operations.",
     "logo": "odoo.png",
     "links": {
@@ -9254,7 +9254,7 @@
   {
     "id": "odoo_19",
     "name": "Odoo",
-    "version": "19.0",
+    "version": "20.0",
     "description": "Odoo is a suite of business management apps, including ERP, CRM, and accounting. Self-host it on your own server with Dokploy, which deploys Odoo as a Docker Compose service in a few clicks.",
     "logo": "odoo.png",
     "links": {
@@ -9269,7 +9269,7 @@
   {
     "id": "ojs",
     "name": "Open Journal Systems",
-    "version": "3.3.0-21",
+    "version": "3",
     "description": "Open Journal Systems (OJS) is a journal management and publishing system that has been developed by the Public Knowledge Project through its federally funded efforts to expand and improve access to research.",
     "logo": "ojs.svg",
     "links": {
@@ -9287,7 +9287,7 @@
   {
     "id": "olivetin",
     "name": "OliveTin",
-    "version": "3000.24.0",
+    "version": "3000.24.3",
     "description": "OliveTin gives safe and simple access to predefined shell commands from a web interface - run diagnostics, backups and service actions from your phone or browser with one click.",
     "logo": "olivetin.png",
     "links": {
