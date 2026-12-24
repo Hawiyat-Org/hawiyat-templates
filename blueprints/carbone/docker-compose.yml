@@ -1,6 +1,6 @@
 services:
   carbone:
-    image: carbone/carbone-ee:full-4.25.5
+    image: carbone/carbone-ee:slim-alpine-5.20.1@sha256:8e90b15f24cf11f82db03ad3b5a7fe539fd60e4f6c6b0a602b29ecff0bb1161d
     restart: unless-stopped
     environment:
       - CARBONE_EE_LICENSE=${CARBONE_KEY}

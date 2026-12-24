@@ -1,6 +1,6 @@
 services:
   chatto:
-    image: ghcr.io/chattocorp/chatto:0.4
+    image: ghcr.io/chattocorp/chatto:0.6.2@sha256:7cff741ec2737d9c3511a107f958f21c511f6f2707d8bf998d02a0bfb7484d29
     restart: unless-stopped
     expose:
       - "4000"

@@ -2,7 +2,7 @@
 
 services:
   checkcle:
-    image: operacle/checkcle:latest
+    image: operacle/checkcle:v1.6.0@sha256:c3d1729d4044898817c4615929252caf913a0077a3a1dc632adb342c2e0871b7
     restart: unless-stopped
     expose:
       - 8090

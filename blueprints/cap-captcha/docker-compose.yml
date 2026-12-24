@@ -1,6 +1,6 @@
 services:
   cap-captcha:
-    image: tiago2/cap:4.0.22
+    image: tiago2/cap:4.1.5@sha256:5d805b6aefe067d12e010424e4fa2fb9642f5c6bd3821a43b246be88fe63188d
     restart: unless-stopped
     expose:
       - "3000"
@@ -17,7 +17,7 @@ services:
         condition: service_healthy
 
   valkey:
-    image: valkey/valkey:9.2.1-alpine3.24
+    image: valkey/valkey:9.2.1-alpine3.24@sha256:89a978dab433c98ba6dfcd06cb94a8adb57ccc465306d35e4e03bd3ce5083b66
     restart: unless-stopped
     command: valkey-server --save 60 1 --loglevel warning --maxmemory-policy noeviction
     volumes:

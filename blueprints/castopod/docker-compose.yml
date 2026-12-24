@@ -1,6 +1,6 @@
 services:
   castopod:
-    image: castopod/castopod:1.15.7
+    image: castopod/castopod:1.15.8@sha256:5c5f5519b82959ce1d8eb28c1f74ac3d6a1e74faac175c6b025d1c189c3a2291
     restart: unless-stopped
     depends_on:
       mariadb:
@@ -29,7 +29,7 @@ services:
       start_period: 30s
 
   mariadb:
-    image: mariadb:12.1
+    image: mariadb:12.3.4@sha256:b34e1f2b9d369e43e98f3345357ad009bbbe05ccba97c83f1ee616b6f614d021
     restart: unless-stopped
     environment:
       - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD}
@@ -46,7 +46,7 @@ services:
       retries: 3
 
   redis:
-    image: redis:8.4-alpine
+    image: redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
     restart: unless-stopped
     command: redis-server --requirepass ${REDIS_PASSWORD}
     volumes:
