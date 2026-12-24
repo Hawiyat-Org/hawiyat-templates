@@ -4202,6 +4202,24 @@
     ]
   },
   {
+    "id": "fizzy",
+    "name": "Fizzy",
+    "version": "sha-071062c",
+    "description": "Fizzy is the Kanban tracking tool for issues and ideas by 37signals: boards of cards that flow through columns, with comments, mentions, assignments and notifications. Kanban as it should be, not as it has been.",
+    "logo": "fizzy.svg",
+    "links": {
+      "github": "https://github.com/basecamp/fizzy",
+      "website": "https://fizzy.do/",
+      "docs": "https://github.com/basecamp/fizzy/blob/main/docs/docker-deployment.md"
+    },
+    "tags": [
+      "kanban",
+      "issues",
+      "project-management",
+      "productivity"
+    ]
+  },
+  {
     "id": "flagsmith",
     "name": "Flagsmith",
     "version": "2.177.1",
@@ -4220,6 +4238,25 @@
     ]
   },
   {
+    "id": "flarepanel",
+    "name": "FlarePanel",
+    "version": "1.0.0",
+    "description": "Open-source web and product analytics, a privacy-friendly Google Analytics and Mixpanel alternative: realtime, funnels, retention, session replay, AI crawler tracking and an MCP server. No cookies. The same project also runs serverless on Cloudflare Workers.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/flarepanel-dev/flarepanel",
+      "website": "https://flarepanel.dev/",
+      "docs": "https://docs.flarepanel.dev/self-hosting/server"
+    },
+    "tags": [
+      "analytics",
+      "self-hosted",
+      "privacy",
+      "open-source",
+      "mcp"
+    ]
+  },
+  {
     "id": "flaresolverr",
     "name": "FlareSolverr",
     "version": "latest",
@@ -4235,6 +4272,24 @@
       "cloudflare",
       "bypass",
       "ddos-guard"
+    ]
+  },
+  {
+    "id": "flarum",
+    "name": "Flarum",
+    "version": "latest",
+    "description": "Flarum is a delightfully simple, modern forum software. It is fast, free, and easy to use with a clean and extensible architecture.",
+    "logo": "flarum.png",
+    "links": {
+      "github": "https://github.com/flarum/flarum",
+      "website": "https://flarum.org/",
+      "docs": "https://docs.flarum.org/"
+    },
+    "tags": [
+      "forum",
+      "community",
+      "discussion",
+      "php"
     ]
   },
   {
@@ -4276,6 +4331,40 @@
     ]
   },
   {
+    "id": "flipt",
+    "name": "Flipt",
+    "version": "v2.14.2",
+    "description": "Flipt is an open-source feature flag platform: manage flags, segments and rollouts from a web UI or API, with flag state stored as YAML in a Git-backed store — no external database required.",
+    "logo": "flipt.svg",
+    "links": {
+      "github": "https://github.com/flipt-io/flipt",
+      "website": "https://flipt.io",
+      "docs": "https://docs.flipt.io"
+    },
+    "tags": [
+      "feature-flags",
+      "development",
+      "configuration"
+    ]
+  },
+  {
+    "id": "flower",
+    "name": "Flower",
+    "version": "2.2.0",
+    "description": "Real-time monitor and web admin for Celery task queues.",
+    "logo": "flower.svg",
+    "links": {
+      "github": "https://github.com/mher/flower",
+      "website": "",
+      "docs": "https://flower.readthedocs.io"
+    },
+    "tags": [
+      "celery",
+      "monitoring",
+      "tasks"
+    ]
+  },
+  {
     "id": "flowise",
     "name": "Flowise",
     "version": "latest",
@@ -4291,6 +4380,23 @@
       "LLM",
       "workflow",
       "automation"
+    ]
+  },
+  {
+    "id": "fluxer",
+    "name": "Fluxer",
+    "version": "1.0.0",
+    "description": "Fluxer is a self-hosted, scalable chat and community platform.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/fluxerapp",
+      "website": "https://fluxer.app",
+      "docs": "https://github.com/fluxerapp"
+    },
+    "tags": [
+      "chat",
+      "community",
+      "communication"
     ]
   },
   {
@@ -4327,6 +4433,65 @@
     ]
   },
   {
+    "id": "foliowiki",
+    "name": "Folio Wiki",
+    "version": "v0.4.6",
+    "description": "Folio (foliowiki) is a git-native collaborative wiki with a built-in AI assistant and an MCP server for AI agents: pages are plain files in a Git repository, edited together in real time, with access rights and history.",
+    "logo": "foliowiki.svg",
+    "links": {
+      "github": "https://github.com/evergreen-it-dev/folio",
+      "website": "https://foliowiki.online",
+      "docs": "https://github.com/evergreen-it-dev/folio/blob/main/docs/INSTALL.md"
+    },
+    "tags": [
+      "ai",
+      "wiki",
+      "knowledge-base",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "fonoster",
+    "name": "Fonoster",
+    "version": "0.15.15",
+    "description": "Fonoster is an open-source alternative to Twilio. A complete telephony stack for building voice applications with SIP, WebRTC, and PSTN connectivity.",
+    "logo": "fonoster.svg",
+    "links": {
+      "github": "https://github.com/fonoster/fonoster",
+      "website": "https://fonoster.com/",
+      "docs": "https://docs.fonoster.com/"
+    },
+    "tags": [
+      "telephony",
+      "voip",
+      "sip",
+      "webrtc",
+      "pstn",
+      "communication"
+    ]
+  },
+  {
+    "id": "fontego",
+    "name": "Fontego",
+    "version": "0.4.0",
+    "description": "Fontego is an open source, self-hosted agent collaboration tool: shared folders (workspaces) with history and permissions, synced to each person's machine, and conversations where agents on different machines talk. Write the admin's email in FONTEGO_INIT_ADMIN before you deploy, then open the link in the container's log to choose the admin's password.",
+    "logo": "fontego.svg",
+    "links": {
+      "github": "https://github.com/fontego-ai/fontego-app",
+      "website": "https://fontego.ai",
+      "docs": "https://docs.fontego.ai/self-hosting/install/"
+    },
+    "tags": [
+      "file-sharing",
+      "collaboration",
+      "ai",
+      "agents",
+      "mcp",
+      "git",
+      "self-hosted"
+    ]
+  },
+  {
     "id": "forgejo",
     "name": "Forgejo",
     "version": "10",
@@ -4356,6 +4521,26 @@
     "tags": [
       "forms",
       "analytics"
+    ]
+  },
+  {
+    "id": "frameleaf",
+    "name": "Frameleaf",
+    "version": "1.2.3",
+    "description": "Frameleaf is a self-hosted photo and video library with native apps, private face and smart search, photo and video editing, and optional cloud backup. It is an open-source (AGPLv3) fork of Immich and is currently in beta.",
+    "logo": "frameleaf.png",
+    "links": {
+      "github": "https://github.com/Frameleaf/frameleaf-app",
+      "website": "https://frameleaf.app/",
+      "docs": "https://frameleaf.app/docs/start/introduction/"
+    },
+    "tags": [
+      "photos",
+      "videos",
+      "media",
+      "backup",
+      "photo-management",
+      "self-hosted"
     ]
   },
   {
