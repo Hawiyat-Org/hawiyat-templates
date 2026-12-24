@@ -1,6 +1,6 @@
 services:
   ontime:
-    image: getontime/ontime:v3.8.0
+    image: getontime/ontime:v4.16.1@sha256:7a8dba9ca120819f88bda6157554cb603fbe915052726594c39f9340b26673e7
     expose:
       - 4001
       - 8888

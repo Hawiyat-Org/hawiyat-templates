@@ -1,6 +1,6 @@
 services:
   ollama-chat-tone:
-    image: billnice250/chattone:latest
+    image: billnice250/chattone@sha256:2e541c97bbb5ed301abc1545e84f2fe2a12ebde07861aabfc85e50531a800fca
     expose:
       - 8080
     environment:

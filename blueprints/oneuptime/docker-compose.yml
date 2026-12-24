@@ -1,6 +1,6 @@
 services:
   oneuptime:
-    image: oneuptime/app:11.5.6
+    image: oneuptime/app:enterprise-18.7.6@sha256:47dddec986c691581a504faf0df7fd6ff50f8754007a653d95163b5d1748f335
     restart: unless-stopped
     environment:
       - PORT=3002
@@ -40,7 +40,7 @@ services:
         condition: service_healthy
 
   ingress:
-    image: oneuptime/nginx:11.5.6
+    image: oneuptime/nginx:18.7.6@sha256:bfcdbdb67761deb05a97c002cb08bf0f6cf85b9d5de8fddede23e336e24bfca4
     restart: unless-stopped
     environment:
       - NODE_ENV=production
@@ -82,7 +82,7 @@ services:
         condition: service_started
 
   probe:
-    image: oneuptime/probe:11.5.6
+    image: oneuptime/probe:18.7.6@sha256:197b75ffff61fe82f1ad0d8c45056fdc621b707fe23cbb9d9fdbd00e75d1d76a
     restart: unless-stopped
     environment:
       - PORT=3874
@@ -103,7 +103,7 @@ services:
         condition: service_started
 
   postgres:
-    image: postgres:15
+    image: postgres:15.20@sha256:dc4093953f104054d485ef4829eb20b7e72d7aec8851de75408333d4002f9dcd
     restart: unless-stopped
     environment:
       - POSTGRES_USER=postgres
@@ -119,7 +119,7 @@ services:
       start_period: 15s
 
   redis:
-    image: redis:7.0.12
+    image: redis:7.4.12@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
     restart: unless-stopped
     command: redis-server --requirepass "${REDIS_PASSWORD}" --save "" --appendonly no
     healthcheck:
@@ -132,7 +132,7 @@ services:
       - REDIS_PASSWORD=${REDIS_PASSWORD}
 
   clickhouse:
-    image: clickhouse/clickhouse-server:25.7
+    image: clickhouse/clickhouse-server:25.12.11.4@sha256:8a790dd3468db22b1d4e7b18a176f378ff5ff6053b9c48dd4ea1fa71a24c5ba6
     restart: unless-stopped
     environment:
       - CLICKHOUSE_USER=default

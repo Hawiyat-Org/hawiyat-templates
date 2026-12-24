@@ -1,6 +1,6 @@
 services:
   omniroute:
-    image: diegosouzapw/omniroute:3.8.17
+    image: diegosouzapw/omniroute:3.8.56@sha256:8ec985a2da33731839d8c19810cc19736aee9907ef3869800e167918c090aded
     restart: unless-stopped
 
     expose:
@@ -21,7 +21,7 @@ services:
       - PATH=/home/node/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
   redis:
-    image: redis:8.6.2-alpine
+    image: redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
     restart: unless-stopped
     volumes:
       - redis-prod-data:/data

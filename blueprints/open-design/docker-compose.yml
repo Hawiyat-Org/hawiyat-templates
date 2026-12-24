@@ -1,6 +1,6 @@
 services:
   open-design:
-    image: ghcr.io/nexu-io/od:0.16.1
+    image: ghcr.io/nexu-io/od:0.27.4@sha256:796b5db7ccddddb3021498e9f2ae4f0532f3890f16e8ca3e0bcc1873b76cc959
     restart: unless-stopped
     environment:
       NODE_ENV: production

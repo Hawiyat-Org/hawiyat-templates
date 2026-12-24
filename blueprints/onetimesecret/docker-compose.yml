@@ -1,6 +1,6 @@
 services:
   onetimesecret-redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     command: redis-server --requirepass ${REDIS_PASSWORD}
     restart: unless-stopped
     healthcheck:
@@ -13,7 +13,7 @@ services:
       retries: 3
 
   onetimesecret:
-    image: 'onetimesecret/onetimesecret:latest'
+    image: 'onetimesecret/onetimesecret:v0.27.0@sha256:7f9b6b6d968ad86e1f58f81d08dba3ca81d0e88f1d015befd4615a1cdc3aaa87'
     restart: unless-stopped
     environment:
       # To see all available environment variables, visit:

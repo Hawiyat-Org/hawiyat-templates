@@ -1,7 +1,7 @@
 ---
 services:
   onedev:
-    image: 1dev/server:11.6.6
+    image: 1dev/server:17.2.13@sha256:4194fee088baa866ef3e9f77fc35646399b37f6fde5c660e3293464010ed976f
     restart: always
 
     volumes:

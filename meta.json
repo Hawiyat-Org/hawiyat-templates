@@ -9304,7 +9304,7 @@
   {
     "id": "ollama-chat-tone",
     "name": "Ollama Chat Tone",
-    "version": "latest",
+    "version": "digest-2e541c97bbb5",
     "description": "Self-contained Ollama chat client with local auth, streaming responses, and per-user conversations.",
     "logo": "ollama-chat-tone.svg",
     "links": {
@@ -9322,7 +9322,7 @@
   {
     "id": "omni-tools",
     "name": "Omni-Tools",
-    "version": "latest",
+    "version": "0.7.0",
     "description": "Omni-Tools is a collection of useful tools in a single self-hosted web application.",
     "logo": "logo.png",
     "links": {
@@ -9340,7 +9340,7 @@
   {
     "id": "omniroute",
     "name": "OmniRoute",
-    "version": "3.8.17",
+    "version": "3.8.56",
     "description": "The Free AI Gateway - Never stop coding. Connect every AI tool to 177 providers — 50+ free — through one endpoint.  Auto-fallback. RTK + Caveman compression saves 15–95% tokens. Never hit limits. ~1.9B+ documented free tokens/month — up to ~2.5B in your first month with signup credits.",
     "logo": "omniroute.png",
     "links": {
@@ -9360,7 +9360,7 @@
   {
     "id": "once-campfire",
     "name": "Once Campfire",
-    "version": "1.5.13",
+    "version": "1.10.0",
     "description": "Campfire is a simple, self-hosted group chat application by 37signals (ONCE) - chat rooms, direct messages, @mentions and mobile support, with no subscription and your data on your own server.",
     "logo": "campfire.png",
     "links": {
@@ -9377,7 +9377,7 @@
   {
     "id": "onedev",
     "name": "OneDev",
-    "version": "11.6.6",
+    "version": "17.2.13",
     "description": "Git server with CI/CD, kanban, and packages. Seamless integration. Unparalleled experience.",
     "logo": "onedev.png",
     "links": {
@@ -9393,7 +9393,7 @@
   {
     "id": "onetimesecret",
     "name": "One Time Secret",
-    "version": "latest",
+    "version": "0.27.0",
     "description": "Share sensitive information securely with self-destructing links that are only viewable once.",
     "logo": "onetimesecret.svg",
     "links": {
@@ -9411,7 +9411,7 @@
   {
     "id": "oneuptime",
     "name": "OneUptime",
-    "version": "11.5.6",
+    "version": "18.7.6",
     "description": "OneUptime is an open-source observability platform: uptime monitoring, status pages, incident management, on-call rotations, logs, traces and metrics in one place.",
     "logo": "oneuptime.svg",
     "links": {
@@ -9431,7 +9431,7 @@
   {
     "id": "ontime",
     "name": "Ontime",
-    "version": "v3.8.0",
+    "version": "4.16.1",
     "description": "Ontime is browser-based application that manages event rundowns, scheduliing and cuing",
     "logo": "ontime.png",
     "links": {
@@ -9446,7 +9446,7 @@
   {
     "id": "open-design",
     "name": "Open Design",
-    "version": "0.16.1",
+    "version": "0.27.4",
     "description": "Open Design is a local-first, open-source design tool with native desktop apps, a large library of design systems, and an extensible plugin ecosystem that runs across many coding agents.",
     "logo": "open-design.svg",
     "links": {
@@ -9462,7 +9462,7 @@
   {
     "id": "open-fiesta",
     "name": "Open Fiesta",
-    "version": "latest",
+    "version": "digest-404737ed2e4d",
     "description": "Open Fiesta is an open-source AI chat and inference UI, supporting multiple backends such as OpenRouter, Gemini, and Ollama.",
     "logo": "image.png",
     "links": {
