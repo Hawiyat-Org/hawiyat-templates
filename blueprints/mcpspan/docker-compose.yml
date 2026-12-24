@@ -1,6 +1,6 @@
 services:
   db:
-    image: timescale/timescaledb:2.30.3-pg17
+    image: timescale/timescaledb:2.32.3-pg17@sha256:5e9d87b4a007faff6d15c1c9cef8dfecdb7a178a5dcc5cc01aac942504c97764
     restart: unless-stopped
     environment:
       POSTGRES_USER: mcpspan
@@ -15,7 +15,7 @@ services:
       retries: 10
 
   migrate:
-    image: ghcr.io/mcpspan/core-api:0.17.0
+    image: ghcr.io/mcpspan/core-api:0.17.0@sha256:d68ae625f593b103b201abb3e21bfb85b98acb9e4cbbb50759a670e4702eca74
     restart: "no"
     depends_on:
       db:
@@ -25,7 +25,7 @@ services:
     command: ["./node_modules/.bin/node-pg-migrate", "up"]
 
   api:
-    image: ghcr.io/mcpspan/core-api:0.17.0
+    image: ghcr.io/mcpspan/core-api:0.17.0@sha256:d68ae625f593b103b201abb3e21bfb85b98acb9e4cbbb50759a670e4702eca74
     restart: unless-stopped
     depends_on:
       migrate:
@@ -45,7 +45,7 @@ services:
       start_period: 10s
 
   dashboard:
-    image: ghcr.io/mcpspan/core-dashboard:0.17.0
+    image: ghcr.io/mcpspan/core-dashboard:0.17.0@sha256:07d8ec16a30bb6d4339580ff60bcb73f85f17a5711af641c71e537a326cfaeca
     restart: unless-stopped
     depends_on:
       api:

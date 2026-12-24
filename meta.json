@@ -7887,7 +7887,7 @@
   {
     "id": "maxio",
     "name": "MaxIO",
-    "version": "0.2.1",
+    "version": "0.4.2",
     "description": "MaxIO is a lightweight, single-binary S3-compatible object storage server written in Rust",
     "logo": "maxio.svg",
     "links": {
@@ -7904,7 +7904,7 @@
   {
     "id": "maybe",
     "name": "Maybe",
-    "version": "latest",
+    "version": "0.6.0",
     "description": "Maybe is a self-hosted finance tracking application designed to simplify budgeting and expenses.",
     "logo": "maybe.svg",
     "links": {
@@ -7920,7 +7920,7 @@
   {
     "id": "mazanoke",
     "name": "MAZANOKE",
-    "version": "latest",
+    "version": "1.1.7",
     "description": "MAZANOKE is a modern, self-hosted image hosting and sharing platform. Upload, organize, and share your images with a clean and intuitive interface.",
     "logo": "mazanoke.svg",
     "links": {
@@ -7956,7 +7956,7 @@
   {
     "id": "mcp-inspector",
     "name": "MCP Inspector",
-    "version": "2.18.0",
+    "version": "2.20.0",
     "description": "Visual testing tool for Model Context Protocol servers, with a web UI to inspect tools, resources and prompts.",
     "logo": "mcp-inspector.svg",
     "links": {
@@ -7990,7 +7990,7 @@
   {
     "id": "mcsmanager",
     "name": "MCSManager",
-    "version": "latest",
+    "version": "10.22.3",
     "description": "A modern dashboard for managing Minecraft servers. Primarily focused on Minecraft, but also supports other games and features a UI that's easy for beginners to use and supports i18n.",
     "logo": "mcsmanager.png",
     "links": {
@@ -8008,7 +8008,7 @@
   {
     "id": "mealie",
     "name": "Mealie (sqlite version)",
-    "version": "latest",
+    "version": "3.33.0",
     "description": " Mealie is an intuitive and easy to use recipe management app. It's designed to make your life easier by being the best recipes management experience on the web and providing you with an easy to use interface to manage your growing collection of recipes. ",
     "logo": "mealie.png",
     "links": {
@@ -8025,7 +8025,7 @@
   {
     "id": "mediacms",
     "name": "MediaCMS",
-    "version": "latest",
+    "version": "7.2.0",
     "description": "MediaCMS is an open-source video and media CMS. It is a modern, full-featured solution for managing and streaming media content.",
     "logo": "mediacms.svg",
     "links": {
@@ -8044,7 +8044,7 @@
   {
     "id": "mediafetch",
     "name": "MediaFetch",
-    "version": "1.1.1",
+    "version": "1.3.5",
     "description": "A tiny, self-hosted web wrapper for yt-dlp to download video and audio. Optional basic auth.",
     "logo": "mediafetch.svg",
     "links": {

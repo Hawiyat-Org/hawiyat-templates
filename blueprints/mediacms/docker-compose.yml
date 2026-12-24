@@ -1,6 +1,6 @@
 services:
   migrations:
-    image: mediacms/mediacms:latest
+    image: mediacms/mediacms:7.2.0@sha256:2767185c22196008aa9af1df7d33f00010e0bacf7c2a974f9d59cf3383550005
     volumes:
       - mediacms_data:/home/mediacms.io/mediacms/media
       - mediacms_static:/home/mediacms.io/mediacms/staticfiles
@@ -31,7 +31,7 @@ services:
         condition: service_healthy
 
   web:
-    image: mediacms/mediacms:latest
+    image: mediacms/mediacms:7.2.0@sha256:2767185c22196008aa9af1df7d33f00010e0bacf7c2a974f9d59cf3383550005
     deploy:
       replicas: 1
     expose:
@@ -56,7 +56,7 @@ services:
       - migrations
 
   celery_beat:
-    image: mediacms/mediacms:latest
+    image: mediacms/mediacms:7.2.0@sha256:2767185c22196008aa9af1df7d33f00010e0bacf7c2a974f9d59cf3383550005
     volumes:
       - mediacms_data:/home/mediacms.io/mediacms/media
       - mediacms_static:/home/mediacms.io/mediacms/staticfiles
@@ -78,7 +78,7 @@ services:
       - redis
 
   celery_worker:
-    image: mediacms/mediacms:latest
+    image: mediacms/mediacms:7.2.0@sha256:2767185c22196008aa9af1df7d33f00010e0bacf7c2a974f9d59cf3383550005
     deploy:
       replicas: 1
     volumes:
@@ -101,7 +101,7 @@ services:
       - migrations
 
   db:
-    image: postgres:17.2-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     volumes:
       - postgres_data:/var/lib/postgresql/data/
     restart: always
@@ -117,7 +117,7 @@ services:
       retries: 5
 
   redis:
-    image: "redis:alpine"
+    image: "redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71"
     restart: always
     healthcheck:
       test: ["CMD", "redis-cli","ping"]
