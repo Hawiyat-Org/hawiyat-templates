@@ -285,7 +285,10 @@
         "tag": "v0.14.0",
         "digest": "sha256:741a11ab16f53de555149f9750178873dd75b5ff1cb189fc6d55b577f26fbdc6"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "affinepro",
@@ -303,7 +306,10 @@
       "self-hosted",
       "productivity",
       "project-management"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "agent-zero",
@@ -433,7 +439,10 @@
         "tag": "2.6.1",
         "digest": "sha256:f3ef32bb6cf413df65b16bec545454939cc9b01f9484c242975fa7fec49cd32f"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "akaunting",
@@ -484,7 +493,10 @@
       "storage",
       "s3",
       "object-storage"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "alexandrie",
@@ -599,7 +611,10 @@
       "whatsapp",
       "messaging",
       "unofficial-fork"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "almyty",
@@ -649,7 +664,10 @@
       "media",
       "music",
       "streaming"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "anonupload",
@@ -792,7 +810,10 @@
       "ai",
       "llm",
       "chatbot"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "anytype",
@@ -855,7 +876,10 @@
         "tag": "0.23.3",
         "digest": "sha256:3925f19c14d5a5fdba2896da57d3319bb79de7a1c7d6d4d0b4e5655bb0a80a6e"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "apprise-api",
@@ -883,7 +907,10 @@
         "tag": "2.4.0",
         "digest": "sha256:eeff48dc1ce0b15ab75a84fff7db7b3ee60324e7fc91dc71e08997f9d7fdedea"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "appsmith",
@@ -964,7 +991,10 @@
     "tags": [
       "analytics",
       "self-hosted"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "arangodb",
@@ -1025,7 +1055,10 @@
         "tag": "v3.5.0",
         "digest": "sha256:9774ca6c132ef1fbf327dac68ff9801605017a4fd20e7a8ae0e24dd047d43e63"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "arche",
@@ -1056,7 +1089,10 @@
         "tag": "v6.0.0",
         "digest": "sha256:e0c853dcd8a64e4e39735b06aa7d8b026264208314d22b1ec18fbea40c4c987a"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "archivebox",
@@ -1073,7 +1109,10 @@
       "archive",
       "bookmarks",
       "web"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "argilla",
@@ -1102,7 +1141,10 @@
         "tag": "v2.8.0",
         "digest": "sha256:6f4af8fcf4b809d25aa88a6a4f8838dbacab9296c83b055a9a58f1db7526431a"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "artex",
@@ -1268,7 +1310,10 @@
         "tag": "2026.11.1",
         "digest": "sha256:14657b22a2a406c7f33bf4884c6bef5ae69ac328fd9e8df183adccd9b28f1c9d"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "authorizer",
@@ -1452,7 +1497,10 @@
       "gaming",
       "mmorpg",
       "server"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "azuracast",
@@ -1516,7 +1564,10 @@
         "tag": "2.11.0",
         "digest": "sha256:89f3703442eb2767ef5486e2b7a00c9ef7c1ee90ec7626030cacdb0ef647ff36"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "backrest",
@@ -1643,7 +1694,10 @@
       "subtitles",
       "sonarr",
       "radarr"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "bdr",
@@ -1772,7 +1826,10 @@
         "tag": "v0.25.58",
         "digest": "sha256:5bf61c24b8904c3f72661c603c27f4cceb96307dcc08d903b648a6a3e303c763"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "billmora",
@@ -1802,7 +1859,10 @@
         "tag": "1.1.3",
         "digest": "sha256:728f8c96a71259421cfbcc39d3bb7b3b72d4e2ef6cb28540bb96e617a99cb0fc"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "blackcandy",
@@ -1856,14 +1916,17 @@
       "service": "blender",
       "repository": "lscr.io/linuxserver/blender",
       "tag": "5.3.1",
-      "digest": "sha256:89466333af73d15f0eeda966182dce48e69ff2b6383f139a5e147fd9446e445b"
+      "digest": "sha256:c6a5a8d8695b2cff3a6a7f25705e46e2bcc7893f0b46abf45114593e53d988d9"
     },
     "versions": [
       {
         "tag": "5.3.1",
-        "digest": "sha256:89466333af73d15f0eeda966182dce48e69ff2b6383f139a5e147fd9446e445b"
+        "digest": "sha256:c6a5a8d8695b2cff3a6a7f25705e46e2bcc7893f0b46abf45114593e53d988d9"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "blinko",
@@ -1925,7 +1988,10 @@
         "tag": "v0.1.0",
         "digest": "sha256:9ec2b34a59bb009037ae27b078f82d275bee2f53a542abad9129ea2192bc2fd1"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "bludit",
@@ -2152,7 +2218,10 @@
         "tag": "26.12.20261215",
         "digest": "sha256:4bd21edb058599a3fe825d301c8304e4ff7fcb2c49985408da4df3a8ef90b5af"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "borgitory",
@@ -2234,7 +2303,10 @@
       "django",
       "self-hosted",
       "marketing"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "browserless",
@@ -2328,7 +2400,10 @@
         "tag": "v3.9.5",
         "digest": "sha256:406dcb0def2761633a19abef4e9e20fe8d77735be1ed67464f7f205acc686349"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "budibase",
@@ -2358,7 +2433,10 @@
         "tag": "v4.6.0",
         "digest": "sha256:577e0073f6cc81e6ba71f8f857bc129634989c736360e89e554ff92903b40463"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "bugsink",
@@ -2441,7 +2519,10 @@
       "communication",
       "nostr",
       "relay"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "bytebase",
@@ -2627,7 +2708,10 @@
         "tag": "9.21.0",
         "digest": "sha256:b5fe87a9d43d88f309972ab1a45a963883405ab35913d1d80854aeeb210e41a6"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "calibre-web",
@@ -2657,7 +2741,10 @@
         "tag": "2021.12.16",
         "digest": "sha256:ef318f14a6581e0d35b40d1e4784c66a7ec9d628b1580c0a318be6f7d4db05f3"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "calnode",
@@ -2741,7 +2828,10 @@
       "mysql",
       "development",
       "self-hosted"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "carbone",
@@ -2759,7 +2849,10 @@
       "automation",
       "reporting",
       "productivity"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "casdoor",
@@ -2957,7 +3050,10 @@
         "tag": "v4.21.0",
         "digest": "sha256:07a3aa251e5dcf605d63abcc4bded935247a8a811102867f41d93b8e765c72c5"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "checkcle",
@@ -2994,7 +3090,7 @@
   {
     "id": "checkmate",
     "name": "Checkmate",
-    "version": "v4.3.0",
+    "version": "v4.4.0",
     "description": "Checkmate is an open-source, self-hosted tool designed to track and monitor server hardware, uptime, response times, and incidents in real-time with beautiful visualizations.",
     "logo": "checkmate.png",
     "links": {
@@ -3010,15 +3106,22 @@
     "appImage": {
       "service": "server",
       "repository": "ghcr.io/bluewave-labs/checkmate-backend-mono",
-      "tag": "v4.3.0",
-      "digest": "sha256:09349a32ea312bd542492f1b2b57706dd6186644bbbc7d62cd7366328b64086b"
+      "tag": "v4.4.0",
+      "digest": "sha256:38891a648e065e87e8230c5401f0739ec1e720e6f16bf0e3dccd5337324c6808"
     },
     "versions": [
+      {
+        "tag": "v4.4.0",
+        "digest": "sha256:38891a648e065e87e8230c5401f0739ec1e720e6f16bf0e3dccd5337324c6808"
+      },
       {
         "tag": "v4.3.0",
         "digest": "sha256:09349a32ea312bd542492f1b2b57706dd6186644bbbc7d62cd7366328b64086b"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "chevereto",
@@ -3206,7 +3309,10 @@
       "browser",
       "development",
       "web"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "classicpress",
@@ -3636,7 +3742,10 @@
         "tag": "0.4.7",
         "digest": "sha256:7006cac874fd5a154425108b9c7e6d6d9d117933c3694820b1a4c28aeb10008c"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "collabora-office",
@@ -3885,7 +3994,10 @@
         "tag": "13.4.1",
         "digest": "sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "converter-studio",
@@ -3967,7 +4079,10 @@
       "backend",
       "database",
       "api"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "cookie-cloud",
@@ -4081,7 +4196,10 @@
       "proxy",
       "developer-tools",
       "networking"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "couchdb",
@@ -4311,7 +4429,10 @@
       "collaboration",
       "office",
       "encryption"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "cup",
@@ -4374,7 +4495,10 @@
         "tag": "1.11.0",
         "digest": "sha256:317773d355cc94a20d92585368be50d85c7e2d29a579e9b9760cd67018c5019d"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "cut",
@@ -4794,7 +4918,10 @@
         "tag": "3.6.201",
         "digest": "sha256:07519730ba3cbec3c7e656d41fd36c783ae94c37492c54220f46b021251c7d75"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "deluge",
@@ -4912,7 +5039,10 @@
       "lms",
       "elearning",
       "courses"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "dify",
@@ -4941,7 +5071,10 @@
         "tag": "1.21.0",
         "digest": "sha256:9b695216a19781423c88a1498d9e8350139d510e7ec47e74ffc234d242c6300a"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "directory-lister",
@@ -5343,7 +5476,10 @@
       "observability",
       "docker",
       "grafana"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "dokuwiki",
@@ -5372,7 +5508,10 @@
         "tag": "2021.11.28",
         "digest": "sha256:441a75ea0a697391a0b087fe8e0bb317b4cbe54c989625ec5baf9d5d676926bb"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "dolibarr",
@@ -5800,7 +5939,10 @@
       "finance",
       "self-hosted",
       "simple"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "dumbdrop",
@@ -5817,7 +5959,10 @@
       "file-sharing",
       "self-hosted",
       "simple"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "dumbpad",
@@ -5878,7 +6023,10 @@
         "tag": "2.4.1",
         "digest": "sha256:ad0dc81adb25dffd4d48151d0c23dea78ceaa35356c272b681bdd94ac4ec4900"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "easyappointments",
@@ -5958,7 +6106,10 @@
     "tags": [
       "search",
       "analytics"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "electricsql",
@@ -6099,7 +6250,10 @@
       "media",
       "statistics",
       "emby"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "emdash",
@@ -6116,7 +6270,10 @@
       "cms",
       "blog",
       "publishing"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "emqx",
@@ -6227,7 +6384,10 @@
       "photos",
       "privacy",
       "backup"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "enterplace",
@@ -6302,7 +6462,7 @@
   {
     "id": "erpnext",
     "name": "ERPNext",
-    "version": "v16.64.0",
+    "version": "v16.64.1",
     "description": "ERPNext is an ERP system for managing accounting, inventory, sales, and more. Self-host it on your own server with Dokploy, which deploys ERPNext as a Docker Compose service in a few clicks.",
     "logo": "erpnext.svg",
     "links": {
@@ -6322,20 +6482,27 @@
     "appImage": {
       "service": "backend",
       "repository": "docker.io/frappe/erpnext",
-      "tag": "v16.64.0",
-      "digest": "sha256:0a2c23f35b509d1c98acaeb55471f2c8735e24f2d5583e3020725f77a7255f76"
+      "tag": "v16.64.1",
+      "digest": "sha256:a6335ceb06598790c437f34c56e3feb4b959800e553a562859e28383660ef6e9"
     },
     "versions": [
+      {
+        "tag": "v16.64.1",
+        "digest": "sha256:a6335ceb06598790c437f34c56e3feb4b959800e553a562859e28383660ef6e9"
+      },
       {
         "tag": "v16.64.0",
         "digest": "sha256:0a2c23f35b509d1c98acaeb55471f2c8735e24f2d5583e3020725f77a7255f76"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "erpnext-v16",
     "name": "ERPNext",
-    "version": "v16.64.0",
+    "version": "v16.64.1",
     "description": "100% Open Source and highly customizable ERP software.",
     "logo": "erpnext.svg",
     "links": {
@@ -6355,15 +6522,22 @@
     "appImage": {
       "service": "backend",
       "repository": "docker.io/frappe/erpnext",
-      "tag": "v16.64.0",
-      "digest": "sha256:0a2c23f35b509d1c98acaeb55471f2c8735e24f2d5583e3020725f77a7255f76"
+      "tag": "v16.64.1",
+      "digest": "sha256:a6335ceb06598790c437f34c56e3feb4b959800e553a562859e28383660ef6e9"
     },
     "versions": [
+      {
+        "tag": "v16.64.1",
+        "digest": "sha256:a6335ceb06598790c437f34c56e3feb4b959800e553a562859e28383660ef6e9"
+      },
       {
         "tag": "v16.64.0",
         "digest": "sha256:0a2c23f35b509d1c98acaeb55471f2c8735e24f2d5583e3020725f77a7255f76"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "errbit",
@@ -6413,7 +6587,10 @@
       "smart-home",
       "esp32",
       "firmware"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "espocrm",
@@ -6509,7 +6686,10 @@
         "tag": "2610.79",
         "digest": "sha256:fae71a100ec45227f904af9a00593bbe305235c91c968875ab238a0c184c1bf1"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "evershop",
@@ -6604,7 +6784,10 @@
         "tag": "1.2.0",
         "digest": "sha256:3b147a06555b2b2af0bf0f6c4569689ed54d94c5fe1eb8fb2f258e4b2e9d3be6"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "evolutiongo",
@@ -6651,7 +6834,10 @@
     },
     "tags": [
       "drawing"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "excaliself",
@@ -6747,7 +6933,10 @@
         "tag": "0.45.2",
         "digest": "sha256:1562a643953f938e02f47319b5214d93a235f11f646d60e9b8a516fd5a64698e"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "falkordb",
@@ -7144,7 +7333,10 @@
       "finance",
       "budgeting",
       "self-hosted"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "firefox",
@@ -7245,7 +7437,10 @@
       "issues",
       "project-management",
       "productivity"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "flagsmith",
@@ -7313,7 +7508,10 @@
         "tag": "1.0.0",
         "digest": "sha256:4374b9bd40ba372e9cd23637717030d3a576cb6c96c54d70f648c7af53c4b0d9"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "flaresolverr",
@@ -7549,7 +7747,7 @@
   {
     "id": "fluxer",
     "name": "Fluxer",
-    "version": "2026.1223.230404",
+    "version": "2026.1224.194027",
     "description": "Fluxer is a self-hosted, scalable chat and community platform.",
     "logo": "logo.svg",
     "links": {
@@ -7565,10 +7763,14 @@
     "appImage": {
       "service": "api",
       "repository": "ghcr.io/fluxerapp/fluxer-api",
-      "tag": "2026.1223.230404",
-      "digest": "sha256:d88125ac198ada9c9ec5f8711bb2cc28b9fe479466eef861d8afc27ac69aa6a0"
+      "tag": "2026.1224.194027",
+      "digest": "sha256:a1259c6d884726ac10679390b1b9ea82ca19bb5f2ebeb9d4179060be9366da4c"
     },
     "versions": [
+      {
+        "tag": "2026.1224.194027",
+        "digest": "sha256:a1259c6d884726ac10679390b1b9ea82ca19bb5f2ebeb9d4179060be9366da4c"
+      },
       {
         "tag": "2026.1223.230404",
         "digest": "sha256:d88125ac198ada9c9ec5f8711bb2cc28b9fe479466eef861d8afc27ac69aa6a0"
@@ -7651,7 +7853,10 @@
       "wiki",
       "knowledge-base",
       "self-hosted"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "fonoster",
@@ -7683,7 +7888,10 @@
         "tag": "0.72.0",
         "digest": "sha256:43e40a84d7e422e19ea9e548973c0f6644394e83b391a45fa0b36a85f9417694"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "fontego",
@@ -7798,7 +8006,10 @@
       "backup",
       "photo-management",
       "self-hosted"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "frappe-hr",
@@ -7830,12 +8041,15 @@
         "tag": "v16.62.0",
         "digest": "sha256:b5bbcd4cdcb17ff4cbd415b702a35484e040047382bdcbe22805cc5719d07d7c"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "frappe-lending",
     "name": "Frappe Lending",
-    "version": "v16.64.0",
+    "version": "v16.64.1",
     "description": "A comprehensive loan management system built on Frappe Framework. 100% open source and customizable for managing loans, repayments, and lending operations.",
     "logo": "frappe-lending.png",
     "links": {
@@ -7854,15 +8068,22 @@
     "appImage": {
       "service": "backend",
       "repository": "frappe/erpnext",
-      "tag": "v16.64.0",
-      "digest": "sha256:0a2c23f35b509d1c98acaeb55471f2c8735e24f2d5583e3020725f77a7255f76"
+      "tag": "v16.64.1",
+      "digest": "sha256:a6335ceb06598790c437f34c56e3feb4b959800e553a562859e28383660ef6e9"
     },
     "versions": [
+      {
+        "tag": "v16.64.1",
+        "digest": "sha256:a6335ceb06598790c437f34c56e3feb4b959800e553a562859e28383660ef6e9"
+      },
       {
         "tag": "v16.64.0",
         "digest": "sha256:0a2c23f35b509d1c98acaeb55471f2c8735e24f2d5583e3020725f77a7255f76"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "frappe-lms",
@@ -7893,7 +8114,10 @@
         "tag": "v16.8.0",
         "digest": "sha256:1e1e10d342024c0c09ba676eea7da0f8aeae8aca7d9bc695c82d34deea471a39"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "freeframe",
@@ -8059,7 +8283,10 @@
         "tag": "1.3.4",
         "digest": "sha256:c9dc4b5489dfc9af30a3df4e774a985d728208dff54e620661c6638777d39d3a"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "garage",
@@ -8405,7 +8632,10 @@
         "tag": "28.5.0",
         "digest": "sha256:619803f3608fee9d3689e7747343f09ca341230a0c32122740802609b097fa3d"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "gitea-postgres",
@@ -8436,7 +8666,10 @@
         "tag": "28.5.0",
         "digest": "sha256:619803f3608fee9d3689e7747343f09ca341230a0c32122740802609b097fa3d"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "gitea-sqlite",
@@ -8581,7 +8814,10 @@
     },
     "tags": [
       "monitoring"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "glitchtip",
@@ -8944,7 +9180,10 @@
       "cms",
       "website",
       "flat-file"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "graylog",
@@ -9108,7 +9347,10 @@
         "tag": "4.8.0",
         "digest": "sha256:59ccbca5983fa1dd2d1a2c4cd5fdd9c9bebbbd0fd4a6caa06aa1588547fb7bc4"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "grovs",
@@ -9136,7 +9378,10 @@
         "tag": "3.0.1",
         "digest": "sha256:b4582c9abfd5843c396718841026fc7b2e0af887de196fc7cab6c9ef80e135db"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "habitica",
@@ -9166,12 +9411,15 @@
         "tag": "5.55.4",
         "digest": "sha256:299fd7386ca20265af7b4ee1f01205546627296dcdfcd66b490ad8baf1fe9d9a"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "harbor",
     "name": "Harbor",
-    "version": "v2.15.4",
+    "version": "v2.16.0",
     "description": "Harbor is an open source container and OCI artifact registry with access control and Trivy vulnerability scanning.",
     "logo": "harbor.svg",
     "links": {
@@ -9187,15 +9435,22 @@
     "appImage": {
       "service": "core",
       "repository": "goharbor/harbor-core",
-      "tag": "v2.15.4",
-      "digest": "sha256:7d2ba5304a729887cdec7cb222a82b500278423de230ae5150c386a6c332b112"
+      "tag": "v2.16.0",
+      "digest": "sha256:0cf4b2269955cb88b0617518573426383705cc9ed54af2801a0a26afc95a3a71"
     },
     "versions": [
+      {
+        "tag": "v2.16.0",
+        "digest": "sha256:0cf4b2269955cb88b0617518573426383705cc9ed54af2801a0a26afc95a3a71"
+      },
       {
         "tag": "v2.15.4",
         "digest": "sha256:7d2ba5304a729887cdec7cb222a82b500278423de230ae5150c386a6c332b112"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "hatchet",
@@ -9245,7 +9500,10 @@
       "analytics",
       "uptime",
       "self-hosted"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "hawiyat-otp",
@@ -9356,7 +9614,10 @@
         "tag": "2021.11.28",
         "digest": "sha256:759b6be5b2649442f0f2817f5d210c14c2a55d5bab5e1eeae58e285663743ea5"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "hermes",
@@ -9507,7 +9768,10 @@
       "react-router",
       "mdx",
       "developer-tools"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "hi-events",
@@ -9536,7 +9800,10 @@
         "tag": "v2.2.0",
         "digest": "sha256:435728539250541d69f4161804056aeb52e5b9d99ecd44960f7a1a2fb44e3b74"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "hivemq-ce",
@@ -9781,7 +10048,10 @@
       "startpage",
       "self-hosted",
       "productivity"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "homer",
@@ -9910,7 +10180,10 @@
         "tag": "v6.5",
         "digest": "sha256:796588177b3a2e1df500362aeb2618e2447e98ed2926e3dc0415177fd4de0a6b"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "huginn",
@@ -9963,7 +10236,10 @@
       "project-management",
       "community",
       "discussion"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "hydrodactyl",
@@ -10169,7 +10445,7 @@
   {
     "id": "immich",
     "name": "Immich",
-    "version": "v1.135.3",
+    "version": "v1.144.1",
     "description": "Immich is a photo and video backup app and an alternative to Google Photos. Self-host it on your own server with Dokploy, which deploys Immich as a Docker Compose service in a few clicks.",
     "logo": "immich.svg",
     "links": {
@@ -10186,15 +10462,22 @@
     "appImage": {
       "service": "immich-server",
       "repository": "ghcr.io/immich-app/immich-server",
-      "tag": "v1.135.3",
-      "digest": "sha256:df5bbf4e29eff4688063a005708f8b96f13073200b4a7378f7661568459b31e9"
+      "tag": "v1.144.1",
+      "digest": "sha256:f34203f6c2db130c26480ff21c412c6f0c37c24ee5261f6a6e4fe1eecaa921c0"
     },
     "versions": [
+      {
+        "tag": "v1.144.1",
+        "digest": "sha256:f34203f6c2db130c26480ff21c412c6f0c37c24ee5261f6a6e4fe1eecaa921c0"
+      },
       {
         "tag": "v1.135.3",
         "digest": "sha256:df5bbf4e29eff4688063a005708f8b96f13073200b4a7378f7661568459b31e9"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "infisical",
@@ -10342,7 +10625,10 @@
       "database",
       "real-time",
       "self-hosted"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "instatic",
@@ -10403,7 +10689,10 @@
         "tag": "511",
         "digest": "sha256:09897cafba6f566f618130dc8d39cc6a73d0825e1676e6c5aa0ff6793806e1c6"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "invoiceplane",
@@ -10562,7 +10851,10 @@
         "tag": "1.22.0",
         "digest": "sha256:22ecf76657a610c9f82fbd4a7efd89c712c897a54590667d5c2d094b5860a1cc"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "itsaplan",
@@ -10591,7 +10883,10 @@
         "tag": "2.1.0",
         "digest": "sha256:ba4537dddb6937fb32500d502ce6da475b5c29097107f1426e643bf527f0a059"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "jaeger",
@@ -10640,7 +10935,10 @@
       "minecraft",
       "runtime",
       "pterodactyl"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "jean",
@@ -10806,7 +11104,10 @@
         "tag": "4416",
         "digest": "sha256:13883e9dbeaa0e81a0357e02e9f7a532421dde988abf3c5362a61ac426786e5d"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "joomla",
@@ -10868,7 +11169,10 @@
         "tag": "3.8.1",
         "digest": "sha256:389203934a6cd710742db0d760be0a71e0fe18777a7f6851dd6bfca6372fb232"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "jotty",
@@ -10951,7 +11255,10 @@
       "python",
       "notebook",
       "development"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "kanbn",
@@ -11206,7 +11513,10 @@
         "tag": "v4.3.3",
         "digest": "sha256:041e2e46567f1136261a6e6f83a4fa0f721f724ee82ea785f902d304ea6a27bf"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "kestra",
@@ -11292,7 +11602,10 @@
       "cache",
       "redis",
       "key-value"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "keygen-ce",
@@ -11321,7 +11634,10 @@
         "tag": "v1.7.5",
         "digest": "sha256:278c5db64340d23a0b5b594aa101afa76668e93c550b4dad395e2119b1914031"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "keyzori",
@@ -11338,7 +11654,10 @@
       "licensing",
       "security",
       "developer-tools"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "kimai",
@@ -11367,7 +11686,10 @@
         "tag": "2.77.0",
         "digest": "sha256:757118290f3b1a8434d58ceb8b7b1a00d36f94bb36288c902061f370f9c7d849"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "kitchenowl",
@@ -11485,7 +11807,10 @@
       "voice",
       "fastapi",
       "openai-compatible"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "kokoro-web",
@@ -11642,7 +11967,10 @@
         "tag": "0.18.27",
         "digest": "sha256:3683c89f4a959fa4d5ef8a3449442f5e8a0dd98eeed925005780215015b53812"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "kotonoba",
@@ -11885,7 +12213,10 @@
     },
     "tags": [
       "ai"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "langfuse",
@@ -11968,7 +12299,10 @@
     "tags": [
       "manga",
       "comics"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "lavalink",
@@ -12197,7 +12531,10 @@
         "tag": "0.5.4",
         "digest": "sha256:29e5c53520c4a1750674c3f02f5a463cbe6726f73c0580c9fb58e93314e36594"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "lfsx",
@@ -12250,7 +12587,10 @@
       "mit-license",
       "byok",
       "generative-ai"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "libredb-studio",
@@ -12342,7 +12682,10 @@
         "tag": "25.8.7",
         "digest": "sha256:69f76f9aed04264bf13557aaf43dcaa1db05feac1b97f6de311ac0bc82f4972d"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "librespeed",
@@ -12372,7 +12715,10 @@
         "tag": "6.3.3",
         "digest": "sha256:1091b6a15fe7972bbd83ceee2dcc989e5111243226cb3c8cc606a796ca058080"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "libretranslate",
@@ -12533,7 +12879,10 @@
         "tag": "v0.2.21",
         "digest": "sha256:9c7444a9004df443899936cb6f811559f641122302c7de7a7c2d9822b1fcf94a"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "linkace",
@@ -12905,7 +13254,10 @@
       "knowledge-base",
       "outliner",
       "productivity"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "logto",
@@ -12954,7 +13306,10 @@
       "agents",
       "developer-tools",
       "automation"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "louez",
@@ -12986,7 +13341,10 @@
         "tag": "3.2.0",
         "digest": "sha256:0dc0f3e89e018be88d97d12cbb086b51880940069c00041cbf2d44fe38ddc4dc"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "lowcoder",
@@ -13165,7 +13523,10 @@
       "email",
       "smtp",
       "development"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "mailpit",
@@ -13228,7 +13589,10 @@
         "tag": "2024.06.82",
         "digest": "sha256:a9e2ea9be01f3d7546af074dc29d58a06cde9044408eb682abba2d2055dea49d"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "maily",
@@ -13492,7 +13856,10 @@
       "maps",
       "gis",
       "tileserver"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "matomo",
@@ -13783,7 +14150,10 @@
         "tag": "0.17.0",
         "digest": "sha256:d68ae625f593b103b201abb3e21bfb85b98acb9e4cbbb50759a670e4702eca74"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "mcsmanager",
@@ -13813,7 +14183,10 @@
         "tag": "v10.22.3",
         "digest": "sha256:bfdbe7d18fd93bb00de729265cc8d2393c7d3cf46d8feb0aea713c916f931e24"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "mealie",
@@ -14227,7 +14600,10 @@
         "tag": "1.14.9",
         "digest": "sha256:4a1e8285baa61c45eb9fc7d53bcfd5bb73c5cfe5a99c8f27a45d826923caff78"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "miniflux",
@@ -14274,7 +14650,10 @@
     },
     "tags": [
       "storage"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "misaka-danmu-server",
@@ -14367,7 +14746,10 @@
         "tag": "9.4.1",
         "digest": "sha256:26fbb78c1b86815981867bcf202f5c9d35ab4b6aa8102e7a786f8ba21b6799f2"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "moltbot",
@@ -14388,7 +14770,10 @@
       "gateway",
       "self-hosted",
       "automation"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "monica",
@@ -14646,7 +15031,10 @@
         "tag": "0.84.2",
         "digest": "sha256:bb7b9a2f1d9d90bd7781b42ac34a253012e4a3ca358a6d0fc3c0ed021201f445"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "mulesoft-esb",
@@ -14686,7 +15074,10 @@
       "claude-code",
       "codex",
       "developer-tools"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "mumble",
@@ -14814,7 +15205,10 @@
         "tag": "3.8.2",
         "digest": "sha256:8a9a8078a143bbd0ef31110b55d3cd4c3733fab5b475e18c36bca11b29974278"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "n8n-runner-postgres-ollama",
@@ -14846,7 +15240,10 @@
         "tag": "3.8.2",
         "digest": "sha256:8a9a8078a143bbd0ef31110b55d3cd4c3733fab5b475e18c36bca11b29974278"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "n8n-with-postgres",
@@ -14876,7 +15273,10 @@
         "tag": "3.8.2",
         "digest": "sha256:8a9a8078a143bbd0ef31110b55d3cd4c3733fab5b475e18c36bca11b29974278"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "nakama",
@@ -15036,7 +15436,10 @@
       "remote-work",
       "transcription",
       "meeting"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "neko",
@@ -15099,7 +15502,10 @@
         "tag": "0.86.0",
         "digest": "sha256:b79f759fa7043cd7e8397468299e68413a04b6f784096a290d35cc08e63bdb14"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "netbird-client",
@@ -15216,7 +15622,10 @@
       "ai",
       "llm",
       "api"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "next-image-transformation",
@@ -15409,7 +15818,10 @@
         "tag": "0.70.3",
         "digest": "sha256:fe479b95d86851d790913c46a248cc19dca5c2a246e2509d95f46ee193df75b1"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "nocobase",
@@ -15493,7 +15905,10 @@
       "automation",
       "assistant",
       "n8n"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "node-red",
@@ -15629,7 +16044,10 @@
         "tag": "1.5.0",
         "digest": "sha256:dd7796b7894b26ed5296722810e7aac2ce370c1c7e9265b5c7e40e151334d9d2"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "notifuse",
@@ -15833,7 +16251,10 @@
         "tag": "0.2.9",
         "digest": "sha256:75d13c945fd13596575cc26ac256944650834d7dea343a1a0b4f94d2098afe0d"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "obsidian",
@@ -15862,7 +16283,10 @@
         "tag": "1.15.1",
         "digest": "sha256:c7a5103a72a16119bf3fd96278cbd8d0dd121e572d7b56523be589f5646977a5"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "obsidian-livesync",
@@ -16046,7 +16470,10 @@
       "journal",
       "research",
       "academic"
-    ]
+    ],
+    "githubArchived": true,
+    "status": "archived",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "olivetin",
@@ -16096,7 +16523,10 @@
       "ai",
       "ollama",
       "docker"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "omni-tools",
@@ -16193,7 +16623,10 @@
         "tag": "v1.11.0",
         "digest": "sha256:f90a6c69e3b7c0bdf178d7f648c684afedb03b5de435ffee6e3621c73d63afb9"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "onedev",
@@ -16277,7 +16710,10 @@
       "incident-management",
       "on-call",
       "alerting"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "ontime",
@@ -16356,7 +16792,10 @@
       "chatbot",
       "inference",
       "frontend"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "open-webui",
@@ -16383,7 +16822,10 @@
         "tag": "v0.6.18",
         "digest": "sha256:ff87dd7605720f33411d87ed5550357b665cec4880378176f2f95bfe751f5e32"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "open_notebook",
@@ -16435,7 +16877,10 @@
       "finance",
       "brokers",
       "automation"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "openanalytics",
@@ -16462,7 +16907,10 @@
         "tag": "v0.8.0",
         "digest": "sha256:dba94e6f589b59f3b87f18625e1cb21ca582f8cb92dc5b993d6e3e5db60faa17"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "openarchiver",
@@ -16533,7 +16981,7 @@
   {
     "id": "openbot",
     "name": "OpenBot",
-    "version": "v0.95.0",
+    "version": "v0.96.2",
     "description": "OpenBot is a self-hosted server for your AI agents: run Codex, Claude, Gemini, Grok and other provider agents as a persistent team on your own hardware, each with its own workspace, conversation and memory, and use them from the OpenBot desktop app, phone app or web app. This template runs the official OpenBot container image and serves its sign-in setup page on the domain.",
     "logo": "openbot.png",
     "links": {
@@ -16550,10 +16998,14 @@
     "appImage": {
       "service": "openbot",
       "repository": "ghcr.io/nightly-labs/openbot",
-      "tag": "v0.95.0",
-      "digest": "sha256:194095ea069453e17b8f936f4e5d0e2451e2241b5fbee92b7ff34a87a57a074a"
+      "tag": "v0.96.2",
+      "digest": "sha256:6950c140abbf584ccd9837c143f6bfb7fbdaf2dd0be91e4f414ff4fef6361a91"
     },
     "versions": [
+      {
+        "tag": "v0.96.2",
+        "digest": "sha256:6950c140abbf584ccd9837c143f6bfb7fbdaf2dd0be91e4f414ff4fef6361a91"
+      },
       {
         "tag": "v0.95.0",
         "digest": "sha256:194095ea069453e17b8f936f4e5d0e2451e2241b5fbee92b7ff34a87a57a074a"
@@ -16728,7 +17180,10 @@
       "chat",
       "productivity",
       "self-hosted"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "openfamily",
@@ -16916,7 +17371,10 @@
       "videos",
       "cloudinary-alternative",
       "developer-tools"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "openlivery",
@@ -17044,7 +17502,10 @@
         "tag": "2.3.0",
         "digest": "sha256:cee4855cd715a7248c5c49090fe93a28ffc505541de20cb238d8884a6bcb9223"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "openproject",
@@ -17072,7 +17533,10 @@
         "tag": "18.0.3-slim",
         "digest": "sha256:b7c5caeff6ef5f66799a79deaab1f8cbee6d61fa0709ff0c9a59b0582012b385"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "openpromoter",
@@ -17189,7 +17653,10 @@
       "e-signature",
       "documents",
       "pdf"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "opensourcepos",
@@ -17274,7 +17741,10 @@
       "monitoring",
       "status-page",
       "uptime"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "opentodo",
@@ -17425,7 +17895,10 @@
       "developer-tools",
       "agents",
       "self-hosted"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "orchard-core",
@@ -17511,7 +17984,10 @@
       "homepage",
       "homelab",
       "self-hosted"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "oryx",
@@ -17749,7 +18225,10 @@
         "tag": "1.11.3",
         "digest": "sha256:e8b4f12dd28a89277916014e8a579b5ad94c87baec28b859ee45bbea2608021f"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "paisa",
@@ -17797,7 +18276,10 @@
       "file-sharing",
       "self-hosted",
       "open-source"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "palworld",
@@ -17860,7 +18342,10 @@
         "tag": "2026.1221.0",
         "digest": "sha256:44a97d91f39f463c365e251a331a5a0f31e69c098ecebaeda621f3494bb52470"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "paperless-ngx",
@@ -18194,7 +18679,10 @@
         "tag": "2.20.0",
         "digest": "sha256:0a851b670861bc58386c352bfa3b951af3b55842510951cb44a2c8019f7e5291"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "peppermint",
@@ -18211,7 +18699,10 @@
       "api",
       "development",
       "documentation"
-    ]
+    ],
+    "githubArchived": true,
+    "status": "archived",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "pg-pinecone",
@@ -18549,7 +19040,10 @@
     "tags": [
       "kanban",
       "project-management"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "planka",
@@ -18858,7 +19352,10 @@
       "blog",
       "publishing",
       "api"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "pocketrun",
@@ -19165,7 +19662,10 @@
         "tag": "9.20.0",
         "digest": "sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "postgres-pgdog",
@@ -19250,7 +19750,10 @@
       "feature-flags",
       "session-replay",
       "ab-testing"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "postiz",
@@ -19318,7 +19821,7 @@
   {
     "id": "pre0.22.5-supabase",
     "name": "SupaBase",
-    "version": "v1.112.44",
+    "version": "v1.112.46",
     "description": "The open source Firebase alternative. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications. This is for dokploy version < 0.22.5.",
     "logo": "supabase.svg",
     "links": {
@@ -19334,15 +19837,22 @@
     "appImage": {
       "service": "storage",
       "repository": "supabase/storage-api",
-      "tag": "v1.112.44",
-      "digest": "sha256:35a13a04afa2eb73973c070b9cdb7aeeb349c4d28b8b6ecb3e2321b0fbeb0e48"
+      "tag": "v1.112.46",
+      "digest": "sha256:c6502fc4bec10be6c3eb63974166eba9f7718cbc1eed08d9b207d9f40da9397d"
     },
     "versions": [
+      {
+        "tag": "v1.112.46",
+        "digest": "sha256:c6502fc4bec10be6c3eb63974166eba9f7718cbc1eed08d9b207d9f40da9397d"
+      },
       {
         "tag": "v1.112.44",
         "digest": "sha256:35a13a04afa2eb73973c070b9cdb7aeeb349c4d28b8b6ecb3e2321b0fbeb0e48"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "prefect",
@@ -19632,7 +20142,10 @@
         "tag": "v2.0.0",
         "digest": "sha256:d51e724898d7dc67dabf4c0d9e805ae0146bb4cd539232bf993f8912e89bbae7"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "pulse",
@@ -19758,7 +20271,10 @@
         "tag": "v2026.12.1",
         "digest": "sha256:d69a0d8ccec2c8ec5152df6b8937df5c953e67bb2dc2dfed12ca2a37c6393355"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "pwpush",
@@ -19886,7 +20402,10 @@
         "tag": "20.04.1",
         "digest": "sha256:fc98c8af048936d0070dc5e5992feab08664f8a61a860d91be02f782f8721485"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "qbitwebui",
@@ -19970,7 +20489,10 @@
       "prototyping",
       "user-research",
       "analytics"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "qui",
@@ -20137,7 +20659,7 @@
   {
     "id": "rakazo",
     "name": "Rakazo",
-    "version": "v0.26.0",
+    "version": "v0.42.0",
     "description": "Rakazo runs a team of persistent AI teammates, each with its own memory, routines, apps and computer. Self-host it with the model of your choice.",
     "logo": "rakazo.png",
     "links": {
@@ -20153,15 +20675,22 @@
     "appImage": {
       "service": "web",
       "repository": "ghcr.io/elie222/rakazo/app",
-      "tag": "v0.26.0",
-      "digest": "sha256:252f03f5e4cabf6bffb8ff21a130f507f8cacb179028f5d76723a6ec5a3626f9"
+      "tag": "v0.42.0",
+      "digest": "sha256:e4a433173a050c1fad8f9393c08968ce21e2ded4ccd87d0396ae3affe77fb4ab"
     },
     "versions": [
+      {
+        "tag": "v0.42.0",
+        "digest": "sha256:e4a433173a050c1fad8f9393c08968ce21e2ded4ccd87d0396ae3affe77fb4ab"
+      },
       {
         "tag": "v0.26.0",
         "digest": "sha256:252f03f5e4cabf6bffb8ff21a130f507f8cacb179028f5d76723a6ec5a3626f9"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "rallly",
@@ -20210,7 +20739,10 @@
       "storage",
       "sync",
       "files"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "reactive-resume",
@@ -20325,7 +20857,10 @@
       "self-hosted",
       "evm",
       "faucet"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "reef-keygen",
@@ -20343,7 +20878,10 @@
       "keys generator",
       "self-hosted",
       "keys"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "reelsaw",
@@ -20427,7 +20965,10 @@
     "tags": [
       "crm",
       "business"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "reloop",
@@ -20459,7 +21000,10 @@
         "tag": "0.10.0",
         "digest": "sha256:f22947c106f5ec1c08fc16b9852513806c3990991f9d579c15ea7ee86b805a23"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "rex",
@@ -20553,7 +21097,10 @@
         "tag": "3.1.5",
         "digest": "sha256:5df751f1ed1c8e992df8e4336279cab2c75418c3955c9aa3b21ebfc62dd58c9b"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "rocketchat",
@@ -20613,7 +21160,10 @@
         "tag": "v2.7.0",
         "digest": "sha256:00e33b149c5ed1d1bc97a158b2ed64c9c41930e9a3655de0e85e059014cd8bbd"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "roundcube",
@@ -20739,7 +21289,10 @@
         "tag": "1.1.16",
         "digest": "sha256:8ecdab65deb7c84652a626380e31d11a8f1fbafd97916d57f95c20628f943c00"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "rustfs",
@@ -20838,7 +21391,10 @@
         "tag": "v0.40.2",
         "digest": "sha256:90cbebba61a88a279e1668b5bf04a156e1dab62084b9f3bf7ae7d904b355f5b2"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "rustrak-sqlite",
@@ -20870,7 +21426,10 @@
         "tag": "v0.40.2",
         "digest": "sha256:90cbebba61a88a279e1668b5bf04a156e1dab62084b9f3bf7ae7d904b355f5b2"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "rutorrent",
@@ -20930,7 +21489,10 @@
         "tag": "v2.10.0",
         "digest": "sha256:5e965d50ce7c541c086d246387a86412902670508a074a9e2a6ff170804f17ce"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "ryot",
@@ -21061,7 +21623,10 @@
         "tag": "1.12.6",
         "digest": "sha256:5c3efb60f39dec062db9187feef26ec8b8c0e324f2056d21c132ab2548c653f1"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "scrutiny",
@@ -21254,7 +21819,10 @@
         "tag": "4.59",
         "digest": "sha256:99e4fa17c0e5e449e75faa67957a6216b4c342f9c5ab868474c25d5f028c3aef"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "semantius",
@@ -21470,7 +22038,10 @@
       "ses",
       "analytics",
       "monitoring"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "sftpgo",
@@ -21849,7 +22420,10 @@
       "s3",
       "file",
       "storage"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "silverbullet",
@@ -21911,7 +22485,10 @@
         "tag": "v0.9.91",
         "digest": "sha256:395730ec3c052d585a4f3ee8f245effd58031d691e12f3614d97368a8117b69a"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "sitewatcher",
@@ -21928,7 +22505,10 @@
       "monitoring",
       "uptime",
       "status-page"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "siyuan",
@@ -22002,7 +22582,7 @@
   {
     "id": "smtp4dev",
     "name": "smtp4dev",
-    "version": "3.20.0",
+    "version": "3.20.1",
     "description": "Fake SMTP email server for development and testing, with a web UI to inspect received mail.",
     "logo": "smtp4dev.svg",
     "links": {
@@ -22018,15 +22598,22 @@
     "appImage": {
       "service": "smtp4dev",
       "repository": "rnwood/smtp4dev",
-      "tag": "3.20.0",
-      "digest": "sha256:b5cf04eb9957b9f887719976f482b13212f5e6628223567b4da6062d411ccce2"
+      "tag": "3.20.1",
+      "digest": "sha256:985fa60515e75e57f528879cb88030fddcaee2feb9e21346f7b5501780146c5c"
     },
     "versions": [
+      {
+        "tag": "3.20.1",
+        "digest": "sha256:985fa60515e75e57f528879cb88030fddcaee2feb9e21346f7b5501780146c5c"
+      },
       {
         "tag": "3.20.0",
         "digest": "sha256:b5cf04eb9957b9f887719976f482b13212f5e6628223567b4da6062d411ccce2"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "snapp",
@@ -22441,7 +23028,10 @@
         "tag": "1.15.3",
         "digest": "sha256:60bc15f1b022a47571999bc139d0bf2c842ea98b60f227f274ba3cc6c21adc23"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "spliit",
@@ -22620,7 +23210,10 @@
       "monitoring",
       "status-page",
       "uptime"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "steedos",
@@ -22770,7 +23363,10 @@
       "video",
       "live-streaming",
       "media"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "struxa",
@@ -22808,7 +23404,7 @@
   {
     "id": "supabase",
     "name": "SupaBase",
-    "version": "v1.112.44",
+    "version": "v1.112.46",
     "description": "Supabase is a Postgres-based backend platform and an open-source alternative to Firebase. Self-host it on your own server with Dokploy, which deploys Supabase as a Docker Compose service in a few clicks.",
     "logo": "supabase.svg",
     "links": {
@@ -22824,15 +23420,22 @@
     "appImage": {
       "service": "storage",
       "repository": "supabase/storage-api",
-      "tag": "v1.112.44",
-      "digest": "sha256:35a13a04afa2eb73973c070b9cdb7aeeb349c4d28b8b6ecb3e2321b0fbeb0e48"
+      "tag": "v1.112.46",
+      "digest": "sha256:c6502fc4bec10be6c3eb63974166eba9f7718cbc1eed08d9b207d9f40da9397d"
     },
     "versions": [
+      {
+        "tag": "v1.112.46",
+        "digest": "sha256:c6502fc4bec10be6c3eb63974166eba9f7718cbc1eed08d9b207d9f40da9397d"
+      },
       {
         "tag": "v1.112.44",
         "digest": "sha256:35a13a04afa2eb73973c070b9cdb7aeeb349c4d28b8b6ecb3e2321b0fbeb0e48"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "super-productivity",
@@ -23148,7 +23751,10 @@
         "tag": "2.2.0",
         "digest": "sha256:f48292008d25ac2322d009866166d26ef0fcd3ae9a469ddb6c3b19f9bedd51dc"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "systemprompt",
@@ -23209,7 +23815,10 @@
         "tag": "6.10.2",
         "digest": "sha256:4beed8f62c9ffbbcea824aa01c48fa72a2c2f713be6732e2ee37d2e777843f51"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "tailscale-exitnode",
@@ -23256,7 +23865,10 @@
       "recipes",
       "meal-planning",
       "self-hosted"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "tautulli",
@@ -23416,7 +24028,10 @@
         "tag": "0.12.6",
         "digest": "sha256:3901d98c6fea8b29013d1810e51775bd39fce2b6f571ccb4462c14edc7b50a43"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "terarouter",
@@ -23525,7 +24140,10 @@
       "prometheus",
       "monitoring",
       "observability"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "thingsboard",
@@ -23815,7 +24433,10 @@
         "tag": "0.8.3",
         "digest": "sha256:8bf510774ce1729b5bd9a8930e174de03ebec8c25ca4aaa087c0e56e2bcbb67a"
       }
-    ]
+    ],
+    "githubArchived": true,
+    "status": "archived",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "trailbase",
@@ -23907,7 +24528,10 @@
         "tag": "2021.11.18",
         "digest": "sha256:9944fcda726c9749914b06268e5435c5ba057191fde0052013c8f84c303763a4"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "trek",
@@ -23955,7 +24579,10 @@
     "tags": [
       "event-driven",
       "applications"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "trilium",
@@ -24096,12 +24723,15 @@
       "social-media",
       "marketing",
       "scheduling"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "tubesync",
     "name": "TubeSync",
-    "version": "v0.20.0",
+    "version": "v0.20.1",
     "description": "YouTube PVR that automatically downloads new videos from subscribed channels and playlists.",
     "logo": "tubesync.svg",
     "links": {
@@ -24117,10 +24747,14 @@
     "appImage": {
       "service": "tubesync",
       "repository": "ghcr.io/meeb/tubesync",
-      "tag": "v0.20.0",
-      "digest": "sha256:5c3b5290e0a313230232f63ba31db3ea14f420938ac0619f0fd7787acd764be4"
+      "tag": "v0.20.1",
+      "digest": "sha256:8efce0d031c3ee5214bc45a930028e6d21b02b3a403c517b589cf92b3e9cc7e6"
     },
     "versions": [
+      {
+        "tag": "v0.20.1",
+        "digest": "sha256:8efce0d031c3ee5214bc45a930028e6d21b02b3a403c517b589cf92b3e9cc7e6"
+      },
       {
         "tag": "v0.20.0",
         "digest": "sha256:5c3b5290e0a313230232f63ba31db3ea14f420938ac0619f0fd7787acd764be4"
@@ -24222,7 +24856,10 @@
         "tag": "v2.75.0",
         "digest": "sha256:9f3ee89cc9c002ac83a2d71e08dd7b2574b26ca5fed6fe197a02e665c4180653"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "typebot",
@@ -24251,7 +24888,10 @@
         "tag": "3.21.0",
         "digest": "sha256:70b95f6c502a37a69199712eb5e7c8ded96c1fe3213a55588a0b2c479002c5d7"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "typecho",
@@ -24268,7 +24908,10 @@
       "blog",
       "cms",
       "php"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "typesense",
@@ -24545,7 +25188,10 @@
         "tag": "5.3.0",
         "digest": "sha256:a2c9359fce8d9093fd593262ec44de3a0fce1ba4771cbec227ee53c07146ed40"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "uptimy-agent",
@@ -25002,7 +25648,10 @@
         "tag": "v0.21.2",
         "digest": "sha256:849f63732d3e751f077c1567bda77aebc68c8b5691271cb418e10efbcf2f364f"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "waxum",
@@ -25263,7 +25912,10 @@
         "tag": "2021.12.12",
         "digest": "sha256:bed297c713fd70cc3a58a716db392f107c1637d6726ebd7e180833745c946af9"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "wekan",
@@ -25344,7 +25996,10 @@
       "communication",
       "automation",
       "crm"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "wikijs",
@@ -25373,12 +26028,15 @@
         "tag": "3.12.0",
         "digest": "sha256:ee8f39cd41a9ab992d92ec91a2742300e960267b02141757d32fd968a7d631ee"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "windmill",
     "name": "Windmill",
-    "version": "1.918.0",
+    "version": "1.919.1",
     "description": "A developer platform to build production-grade workflows and internal apps. Open-source alternative to Airplane, Retool, and GitHub Actions.",
     "logo": "windmill.svg",
     "links": {
@@ -25394,15 +26052,22 @@
     "appImage": {
       "service": "windmill-server",
       "repository": "ghcr.io/windmill-labs/windmill",
-      "tag": "1.918.0",
-      "digest": "sha256:db76a6401a14392b3e0148c2532d71834edeb4ccbffd7c5028ff0d2c6038291b"
+      "tag": "1.919.1",
+      "digest": "sha256:840e9cbc6efb79aeed31d6094e1e30a9cda027b51efb203c3db50bd5a0fe9306"
     },
     "versions": [
+      {
+        "tag": "1.919.1",
+        "digest": "sha256:840e9cbc6efb79aeed31d6094e1e30a9cda027b51efb203c3db50bd5a0fe9306"
+      },
       {
         "tag": "1.918.0",
         "digest": "sha256:db76a6401a14392b3e0148c2532d71834edeb4ccbffd7c5028ff0d2c6038291b"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "windows",
@@ -25547,7 +26212,10 @@
     },
     "tags": [
       "cms"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "wrenlore",
@@ -25731,7 +26399,10 @@
       "pentest",
       "xsshunter",
       "bugbounty"
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "yamtrack",
@@ -25814,7 +26485,10 @@
       "youtube",
       "media",
       "webui"
-    ]
+    ],
+    "githubArchived": true,
+    "status": "archived",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "yuvomi",
@@ -25878,7 +26552,10 @@
         "tag": "8.0.1-ubuntu",
         "digest": "sha256:5c116c2366b67b7abab5b81882abbf8aff7ecf6dc64ac7d7859069b4f1491a6e"
       }
-    ]
+    ],
+    "githubArchived": false,
+    "status": "active",
+    "statusCheckedAt": "2026-12-24T21:09:08.112Z"
   },
   {
     "id": "zabbix-mcp-server",

@@ -61,7 +61,7 @@ services:
     volumes:
       - appdata:/data
   supervisor:
-    image: ghcr.io/elie222/rakazo/app:v0.26.0@sha256:252f03f5e4cabf6bffb8ff21a130f507f8cacb179028f5d76723a6ec5a3626f9
+    image: ghcr.io/elie222/rakazo/app:v0.42.0@sha256:e4a433173a050c1fad8f9393c08968ce21e2ded4ccd87d0396ae3affe77fb4ab
     restart: unless-stopped
     command:
       - pnpm
@@ -129,7 +129,7 @@ services:
       - /run/rakazo-secrets/start
       - docker-entrypoint.sh
   migrate:
-    image: ghcr.io/elie222/rakazo/app:v0.26.0@sha256:252f03f5e4cabf6bffb8ff21a130f507f8cacb179028f5d76723a6ec5a3626f9
+    image: ghcr.io/elie222/rakazo/app:v0.42.0@sha256:e4a433173a050c1fad8f9393c08968ce21e2ded4ccd87d0396ae3affe77fb4ab
     working_dir: /app/apps/api
     command:
       - pnpm
@@ -156,7 +156,7 @@ services:
     volumes:
       - secrets-migrate:/run/rakazo-secrets:ro
   api:
-    image: ghcr.io/elie222/rakazo/app:v0.26.0@sha256:252f03f5e4cabf6bffb8ff21a130f507f8cacb179028f5d76723a6ec5a3626f9
+    image: ghcr.io/elie222/rakazo/app:v0.42.0@sha256:e4a433173a050c1fad8f9393c08968ce21e2ded4ccd87d0396ae3affe77fb4ab
     restart: unless-stopped
     working_dir: /app/apps/api
     command:
@@ -576,7 +576,7 @@ services:
       - /run/rakazo-secrets/start
       - docker-entrypoint.sh
   worker:
-    image: ghcr.io/elie222/rakazo/app:v0.26.0@sha256:252f03f5e4cabf6bffb8ff21a130f507f8cacb179028f5d76723a6ec5a3626f9
+    image: ghcr.io/elie222/rakazo/app:v0.42.0@sha256:e4a433173a050c1fad8f9393c08968ce21e2ded4ccd87d0396ae3affe77fb4ab
     restart: unless-stopped
     working_dir: /app/apps/worker
     command:
@@ -947,7 +947,7 @@ services:
       - /run/rakazo-secrets/start
       - docker-entrypoint.sh
   web:
-    image: ghcr.io/elie222/rakazo/app:v0.26.0@sha256:252f03f5e4cabf6bffb8ff21a130f507f8cacb179028f5d76723a6ec5a3626f9
+    image: ghcr.io/elie222/rakazo/app:v0.42.0@sha256:e4a433173a050c1fad8f9393c08968ce21e2ded4ccd87d0396ae3affe77fb4ab
     restart: unless-stopped
     working_dir: /app/apps/web
     command:

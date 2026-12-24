@@ -16,7 +16,7 @@ services:
       retries: 5
 
   windmill-server:
-    image: ghcr.io/windmill-labs/windmill:1.918.0@sha256:db76a6401a14392b3e0148c2532d71834edeb4ccbffd7c5028ff0d2c6038291b
+    image: ghcr.io/windmill-labs/windmill:1.919.1@sha256:840e9cbc6efb79aeed31d6094e1e30a9cda027b51efb203c3db50bd5a0fe9306
 
     restart: unless-stopped
     environment:

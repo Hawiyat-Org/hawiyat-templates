@@ -212,7 +212,7 @@ services:
 
   api:
     <<: *fluxer-service
-    image: ghcr.io/fluxerapp/fluxer-api:2026.1223.230404@sha256:d88125ac198ada9c9ec5f8711bb2cc28b9fe479466eef861d8afc27ac69aa6a0
+    image: ghcr.io/fluxerapp/fluxer-api:2026.1224.194027@sha256:a1259c6d884726ac10679390b1b9ea82ca19bb5f2ebeb9d4179060be9366da4c
     environment:
       <<: *fluxer-env
       FLUXER_API_PORT: "8080"

@@ -1,6 +1,6 @@
 services:
   smtp4dev:
-    image: rnwood/smtp4dev:3.20.0@sha256:b5cf04eb9957b9f887719976f482b13212f5e6628223567b4da6062d411ccce2
+    image: rnwood/smtp4dev:3.20.1@sha256:985fa60515e75e57f528879cb88030fddcaee2feb9e21346f7b5501780146c5c
     restart: unless-stopped
     expose:
       - "80"

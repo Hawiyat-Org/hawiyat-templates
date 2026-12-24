@@ -237,7 +237,7 @@ services:
   # To use S3 backed storage: docker compose -f docker-compose.yml -f docker-compose.s3.yml up
   storage:
     container_name: ${CONTAINER_PREFIX}-storage
-    image: supabase/storage-api:v1.112.44@sha256:35a13a04afa2eb73973c070b9cdb7aeeb349c4d28b8b6ecb3e2321b0fbeb0e48
+    image: supabase/storage-api:v1.112.46@sha256:c6502fc4bec10be6c3eb63974166eba9f7718cbc1eed08d9b207d9f40da9397d
     restart: unless-stopped
     volumes:
       - ../files/volumes/storage:/var/lib/storage:z

@@ -111,7 +111,7 @@
         "max-size": "${DOCKER_LOG_MAX_SIZE:-20m}"
         "max-file": "${DOCKER_LOG_MAX_FILES:-5}"
   "core":
-    "image": "goharbor/harbor-core:v2.15.4@sha256:7d2ba5304a729887cdec7cb222a82b500278423de230ae5150c386a6c332b112"
+    "image": "goharbor/harbor-core:v2.16.0@sha256:0cf4b2269955cb88b0617518573426383705cc9ed54af2801a0a26afc95a3a71"
     "platform": "linux/amd64"
     "restart": "unless-stopped"
     "labels":

@@ -7,7 +7,7 @@ x-custom-image: &custom_image
 services:
   backend:
     <<: *custom_image
-    image: docker.io/frappe/erpnext:v16.64.0@sha256:0a2c23f35b509d1c98acaeb55471f2c8735e24f2d5583e3020725f77a7255f76
+    image: docker.io/frappe/erpnext:v16.64.1@sha256:a6335ceb06598790c437f34c56e3feb4b959800e553a562859e28383660ef6e9
     volumes:
       - sites:/home/frappe/frappe-bench/sites
     healthcheck:
