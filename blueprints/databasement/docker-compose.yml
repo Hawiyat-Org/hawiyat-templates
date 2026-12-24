@@ -1,6 +1,6 @@
 services:
   databasement:
-    image: davidcrty/databasement:1.8.4
+    image: davidcrty/databasement:1.12.2@sha256:2fb4096ee4a31e62864abc759dc421db1edf34f448d8109aae38b933dfaba4d8
     restart: unless-stopped
     expose:
       - 2226

@@ -1,6 +1,6 @@
 services:
   deluge:
-    image: linuxserver/deluge:2.2.0
+    image: linuxserver/deluge:146@sha256:fb13bf04bcd846484103ee5180864fdf40591b842797bd2bb0d403582f605bab
     restart: unless-stopped
     expose:
       - 8112

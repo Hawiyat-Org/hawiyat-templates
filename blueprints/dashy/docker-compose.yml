@@ -1,6 +1,6 @@
 services:
   dashy:
-    image: lissy93/dashy:latest
+    image: lissy93/dashy:4.10.10@sha256:15b92152b19cd2dec175d7ea09d29148b39503d47402854b18f7a3c0570655b5
     restart: unless-stopped
     expose:
       - 8080

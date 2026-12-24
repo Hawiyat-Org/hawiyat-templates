@@ -4,7 +4,7 @@
 
 services:
   dagu:
-    image: ghcr.io/dagucloud/dagu:2.25.4
+    image: ghcr.io/dagucloud/dagu:2.31.1@sha256:1fd2fc5805409759ec26b4a5e4edd978f511aabe5700826e1668cf2d068c1c77
     command: dagu start-all
     restart: unless-stopped
     expose:
