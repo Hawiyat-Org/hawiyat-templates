@@ -1,6 +1,6 @@
 services:
   srs:
-    image: ossrs/srs:v6.0-r4
+    image: ossrs/srs:v6.0-r4@sha256:10c54cc25a5c2e81c3df6a9c9fc6a934c02e6d8970e0b6d55d903d82edd9db88
     restart: unless-stopped
     expose:
       - "8080"

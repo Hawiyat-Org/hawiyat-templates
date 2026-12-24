@@ -1,6 +1,6 @@
 services:
   spliit:
-    image: ghcr.io/spliit-app/spliit:1.19.0
+    image: ghcr.io/spliit-app/spliit:1.30.0@sha256:cfaf0f84ef4f11cd3e4c46329039a0f1f51a7d7bf8cc218bf7c1b366e58a99f1
     restart: unless-stopped
     env_file:
       - .env
@@ -8,7 +8,7 @@ services:
       spliit-db:
         condition: service_healthy
   spliit-db:
-    image: pgvector/pgvector:pg16
+    image: pgvector/pgvector:1.0.0-pg19@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837
     volumes:
       - ${DB_DATA_LOCATION}:/var/lib/DBql/data
     environment:

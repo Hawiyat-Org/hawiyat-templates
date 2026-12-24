@@ -1,12 +1,12 @@
 services:
   sourcebot-init:
-    image: busybox:1.37.0
+    image: busybox:buildroot-2014.02@sha256:f8cdcf3eb8fac77a9b24f37bc440feea024a5d3ec9a33f1d0a4c42c5df6a49c3
     user: "0:0"
     entrypoint: ["sh", "-c", "mkdir -p /data && [ -f /data/config.json ] || echo '{}' > /data/config.json; chmod -R 777 /data"]
     volumes:
       - sourcebot-data:/data
   sourcebot:
-    image: ghcr.io/sourcebot-dev/sourcebot:v4.0.1
+    image: ghcr.io/sourcebot-dev/sourcebot:v6.2.0@sha256:77827319e5bebfc2c1d9b15e583cbe88a7f82d778a9ece5923bed00c71e95e30
     restart: unless-stopped
     depends_on:
       sourcebot-init:
@@ -27,7 +27,7 @@ services:
     volumes:
       - sourcebot-data:/data
   sourcebot-postgres:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
@@ -41,7 +41,7 @@ services:
       timeout: 3s
       retries: 10
   sourcebot-redis:
-    image: redis:8-alpine
+    image: redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
     restart: unless-stopped
     volumes:
       - sourcebot-redis-data:/data

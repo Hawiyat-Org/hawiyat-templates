@@ -1,6 +1,6 @@
 services:
   sonarr:
-    image: linuxserver/sonarr:4.0.20
+    image: linuxserver/sonarr:176@sha256:da13ef0d9d5f86d533523540be117d7e691ce346b010313ae1f0aa884ce903a9
     restart: unless-stopped
     expose:
       - 8989
