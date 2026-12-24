@@ -6829,6 +6829,61 @@
     ]
   },
   {
+    "id": "kuzzle",
+    "name": "Kuzzle",
+    "version": "2.63.1",
+    "description": "Kuzzle is an open-source backend for web, mobile and IoT apps with a document database, powerful search, user management and a real-time engine over HTTP and WebSocket, backed by Elasticsearch and Redis. Deploy it with Dokploy in a few clicks.",
+    "logo": "kuzzle.png",
+    "links": {
+      "github": "https://github.com/kuzzleio/kuzzle",
+      "website": "https://kuzzle.io/",
+      "docs": "https://docs.kuzzle.io/"
+    },
+    "tags": [
+      "backend",
+      "database",
+      "api",
+      "realtime",
+      "elasticsearch"
+    ]
+  },
+  {
+    "id": "kwant",
+    "name": "kwant",
+    "version": "0.12.28",
+    "description": "Open-source, self-hosted team of AI bots in one Rust binary + SQLite — with isolated spaces, @mention handoffs, routines, approvals, MCP tools, and local Ollama support.",
+    "logo": "kwant.svg",
+    "links": {
+      "github": "https://github.com/alexsergivan/kwant",
+      "website": "https://kwant.si",
+      "docs": "https://kwant.si/docs/install"
+    },
+    "tags": [
+      "ai",
+      "agents",
+      "automation",
+      "llm",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "labelstudio",
+    "name": "Label Studio",
+    "version": "1.23.2",
+    "description": "Label Studio is an open-source data labeling and annotation platform for text, images, audio, video and time-series data, with ML-assisted pre-labeling — the standard tool for building training datasets.",
+    "logo": "labelstudio.svg",
+    "links": {
+      "github": "https://github.com/HumanSignal/label-studio",
+      "website": "https://labelstud.io",
+      "docs": "https://labelstud.io/guide"
+    },
+    "tags": [
+      "machine-learning",
+      "data-labeling",
+      "annotation"
+    ]
+  },
+  {
     "id": "langflow",
     "name": "Langflow",
     "version": "1.1.1",
@@ -6841,6 +6896,128 @@
     },
     "tags": [
       "ai"
+    ]
+  },
+  {
+    "id": "langfuse",
+    "name": "Langfuse",
+    "version": "4",
+    "description": "Langfuse is an open-source LLM engineering platform for tracing, prompt management, evaluation, and cost/usage analytics of LLM applications.",
+    "logo": "langfuse.svg",
+    "links": {
+      "github": "https://github.com/langfuse/langfuse",
+      "website": "https://langfuse.com/",
+      "docs": "https://langfuse.com/self-hosting"
+    },
+    "tags": [
+      "ai",
+      "llm",
+      "observability",
+      "analytics",
+      "monitoring"
+    ]
+  },
+  {
+    "id": "languagetool",
+    "name": "LanguageTool",
+    "version": "6.6",
+    "description": "LanguageTool is an open-source grammar, spelling, and style checker. Self-host it on your own server with Dokploy, which deploys LanguageTool as a Docker Compose service in a few clicks.",
+    "logo": "languagetool.svg",
+    "links": {
+      "github": "https://github.com/languagetool-org/languagetool",
+      "website": "https://languagetool.org/",
+      "docs": "https://dev.languagetool.org/http-server"
+    },
+    "tags": [
+      "writing",
+      "grammar",
+      "spellcheck",
+      "api"
+    ]
+  },
+  {
+    "id": "lanraragi",
+    "name": "LANraragi",
+    "version": "0.9.82",
+    "description": "LANraragi is a web application for archival and reading of manga and comics. Upload comic archives (zip, rar, 7z, cbz, cbr and more), browse them in a responsive library, and read them in the browser. Redis is bundled in the image.",
+    "logo": "lanraragi.svg",
+    "links": {
+      "github": "https://github.com/Difegue/LANraragi",
+      "website": "https://lanraragi.info",
+      "docs": "https://sugoi.gitbook.io/lanraragi"
+    },
+    "tags": [
+      "manga",
+      "comics"
+    ]
+  },
+  {
+    "id": "lavalink",
+    "name": "Lavalink",
+    "version": "4.1.1",
+    "description": "Lavalink is an open source standalone audio sending node based on Lavaplayer.",
+    "logo": "lavalink.svg",
+    "links": {
+      "github": "https://github.com/lavalink-devs/Lavalink",
+      "website": "https://lavalink.dev/",
+      "docs": "https://lavalink.dev/getting-started/index.html"
+    },
+    "tags": [
+      "voice",
+      "discord"
+    ]
+  },
+  {
+    "id": "lazu",
+    "name": "Lazu",
+    "version": "v0.7.304",
+    "description": "Lazu is an open-source AI gateway in Go with a double-entry billing ledger, per-key hard spend caps, and multi-provider routing for OpenAI, Anthropic, Gemini, and video generation APIs.",
+    "logo": "lazu.svg",
+    "links": {
+      "github": "https://github.com/lazu-ai/lazu",
+      "website": "https://lazu.ai",
+      "docs": "https://lazu.ai/docs"
+    },
+    "tags": [
+      "ai",
+      "llm",
+      "gateway",
+      "api"
+    ]
+  },
+  {
+    "id": "leafdesk",
+    "name": "Leafdesk",
+    "version": "0.10.0",
+    "description": "Leafdesk is an open source workspace of pages and databases with real-time collaborative editing, AI chat and agents, an MCP server and a REST API.",
+    "logo": "leafdesk.svg",
+    "links": {
+      "github": "https://github.com/esmworks/leafdesk",
+      "website": "https://esmworks.github.io/leafdesk/",
+      "docs": "https://github.com/esmworks/leafdesk/tree/main/docs"
+    },
+    "tags": [
+      "productivity",
+      "knowledge-base",
+      "collaboration",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "leaka",
+    "name": "Leaka",
+    "version": "0.1.1",
+    "description": "Leaka is an open-source AI testing platform for web apps. Describe a test in plain English, and an AI runs it in a real browser and shows what broke, with screenshots.",
+    "logo": "leaka.png",
+    "links": {
+      "github": "https://github.com/Ary0520/Leaka-AI",
+      "website": "https://www.leaka.live/",
+      "docs": "https://github.com/Ary0520/Leaka-AI#readme"
+    },
+    "tags": [
+      "ai",
+      "testing",
+      "automation"
     ]
   },
   {
