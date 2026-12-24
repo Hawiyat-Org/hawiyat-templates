@@ -1,6 +1,6 @@
 services:
   db:
-    image: supabase/postgres:17.6.1.136@sha256:f371b5f3f2ac0a05703f33d6e6134515fb2498cab708fb948a0aeb7481467c00
+    image: supabase/postgres:17.12.0.013@sha256:1609fec2bcbc10119c7d67684ac7f8e673c32eab4abdf04e3603bb6cfe844138
     restart: unless-stopped
     entrypoint:
     - /bin/sh
@@ -27,7 +27,7 @@ services:
       start_period: 30s
     mem_limit: 1280m
   auth:
-    image: supabase/gotrue:v2.189.0@sha256:385184459f57569c54c25209f51f3b2be99ddd7c4ce9e3555b5d3eea8447b7cf
+    image: supabase/gotrue:v2.200.0@sha256:d802683e59043f37d2e08be01cdbdc496f0003d971b0baff6963060180cc601e
     restart: unless-stopped
     entrypoint:
     - /bin/sh
@@ -97,7 +97,7 @@ services:
       start_period: 120s
     mem_limit: 256m
   rest:
-    image: postgrest/postgrest:v14.12@sha256:54000f24847d01a2c2302e0041cf0618b875c57fb48507d743cfa9aaa50bf43c
+    image: postgrest/postgrest:v16.8@sha256:ffef8afee67c1496cf617f21720073295ea5cf8809e8b9b9c1adbb58853f68fe
     restart: unless-stopped
     command:
     - postgrest
@@ -129,7 +129,7 @@ services:
       start_period: 20s
     mem_limit: 256m
   storage:
-    image: supabase/storage-api:v1.60.4@sha256:c8eb9858eafec891a97c27125470aaad54703c3f4eb4d55ca7f1bf6c6411febf
+    image: supabase/storage-api:v1.112.44@sha256:35a13a04afa2eb73973c070b9cdb7aeeb349c4d28b8b6ecb3e2321b0fbeb0e48
     restart: unless-stopped
     entrypoint:
     - /bin/sh
@@ -175,7 +175,7 @@ services:
       start_period: 120s
     mem_limit: 384m
   kong:
-    image: kong/kong:3.9.1@sha256:6addf50e6bd8d578314cb9ce4f2d2d1e3781d2edecef59f707e00c6e05d384f5
+    image: kong/kong:202@sha256:1eb3bd8b09d1ba36274b982bdde77331b6dffeeb4f72c18311417f56084edaf1
     restart: unless-stopped
     entrypoint:
     - /bin/sh
@@ -219,7 +219,7 @@ services:
       start_period: 20s
     mem_limit: 384m
   api:
-    image: kortix/kortix-api:0.14.19
+    image: kortix/kortix-api:0.18.27@sha256:3683c89f4a959fa4d5ef8a3449442f5e8a0dd98eeed925005780215015b53812
     restart: unless-stopped
     entrypoint:
     - /bin/sh
@@ -280,7 +280,7 @@ services:
       start_period: 120s
     mem_limit: 2048m
   gateway:
-    image: kortix/kortix-gateway:0.14.19
+    image: kortix/kortix-gateway:0.18.27@sha256:0baec9069703cb2acc3ff050936aa66cf69be657866f113434856f8de1b4c74d
     restart: unless-stopped
     entrypoint:
     - /bin/sh
@@ -307,7 +307,7 @@ services:
       start_period: 20s
     mem_limit: 2048m
   frontend:
-    image: kortix/kortix-frontend:0.14.19
+    image: kortix/kortix-frontend:0.18.27@sha256:3dd1a3d9e936045e4b587f9ff789845982710c6961f6b5c384298ca9cd436fa6
     restart: unless-stopped
     entrypoint:
     - /bin/sh

@@ -1,7 +1,7 @@
 services:
   kokoro-tts:
     build:
-      context: https://github.com/remsky/Kokoro-FastAPI.git#master
+      context: https://github.com/remsky/Kokoro-FastAPI.git#b59f648ba180460f7768c523d277d3c3c9c5a3a9
       dockerfile: docker/cpu/Dockerfile
     restart: unless-stopped
     expose:

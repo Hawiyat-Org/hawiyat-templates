@@ -2,7 +2,7 @@
 # kuukura-data. After the first start, open the service terminal and run `/ku-server key show` once to back it up.
 services:
   kuukura:
-    image: ghcr.io/victorlunam/kuukura:2026.10.13
+    image: ghcr.io/victorlunam/kuukura:2026.10.16@sha256:839786fc90aad4ff762b09f29b8762d7d2e6f42c8da40c9fc3b76f6e9bcc62f5
     restart: unless-stopped
     environment:
       VAULT_DOMAIN: ${VAULT_DOMAIN}

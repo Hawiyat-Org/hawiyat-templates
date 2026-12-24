@@ -1,6 +1,6 @@
 services:
   kotonoba:
-    image: ghcr.io/trixtylab/kotonoba:1.0.19
+    image: ghcr.io/trixtylab/kotonoba:v1.2.3@sha256:88033489b830b6e60d0e9477151c908c362d6b3a33a9be7a3c78072ecfb35f35
     restart: unless-stopped
     environment:
       NODE_ENV: production

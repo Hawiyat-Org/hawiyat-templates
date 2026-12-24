@@ -1,6 +1,6 @@
 services:
   kopia:
-    image: kopia/kopia:0.23.1
+    image: kopia/kopia:20261223.0.184337@sha256:150e4c0a90e7bae7dfcb9b3b5d3e39f849adca8319d83cf2e4fb412c611dabbb
     hostname: kopia
     restart: unless-stopped
     expose:
