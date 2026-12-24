@@ -1,6 +1,6 @@
 services:
   joomla:
-    image: joomla:6.1.0-apache
+    image: joomla:6.2.2-apache@sha256:3cf32db257d49ed3927a11964468022c1a2a6107c1a22cd404bd409895a82e7b
     restart: unless-stopped
     depends_on:
       joomla-db:
@@ -21,7 +21,7 @@ services:
       - joomla-data:/var/www/html
 
   joomla-db:
-    image: mariadb:11.4
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: ${JOOMLA_DB_NAME}

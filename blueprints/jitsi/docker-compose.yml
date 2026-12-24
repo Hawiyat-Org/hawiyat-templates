@@ -1,6 +1,6 @@
 services:
   web:
-    image: jitsi/web:${JITSI_IMAGE_VERSION:-unstable}
+    image: jitsi/web:4416@sha256:13883e9dbeaa0e81a0357e02e9f7a532421dde988abf3c5362a61ac426786e5d
     restart: unless-stopped
     depends_on:
       - prosody
@@ -29,7 +29,7 @@ services:
       - JVB_AUTH_PASSWORD
 
   prosody:
-    image: jitsi/prosody:${JITSI_IMAGE_VERSION:-unstable}
+    image: jitsi/prosody:4416@sha256:b9af3b57305cebf6154af45e3a12bc997b799af90fdd603395255e4fd842ded9
     restart: unless-stopped
     volumes:
       - jitsiProsodyConfig:/config
@@ -52,7 +52,7 @@ services:
       - ENABLE_GUESTS
 
   jicofo:
-    image: jitsi/jicofo:${JITSI_IMAGE_VERSION:-unstable}
+    image: jitsi/jicofo:4416@sha256:d69ed4ab4dfdf7a9feaf14f674424d87707d4245d013a8b474319195dcda2b38
     restart: unless-stopped
     depends_on:
       - prosody
@@ -70,7 +70,7 @@ services:
       - JVB_BREWERY_MUC
 
   jvb:
-    image: jitsi/jvb:${JITSI_IMAGE_VERSION:-unstable}
+    image: jitsi/jvb:4416@sha256:a111a620c795ed44e9f07f0dd5c968c8ce8646cbc0ade687ded6af17c5b46a5b
     restart: unless-stopped
     depends_on:
       - prosody

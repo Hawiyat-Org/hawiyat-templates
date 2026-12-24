@@ -6139,7 +6139,7 @@
   {
     "id": "itsaplan",
     "name": "It's a Plan",
-    "version": "1.10.0",
+    "version": "2.1.0",
     "description": "It's a Plan is an open-source project management and issue tracking platform where people and AI agents work together.",
     "logo": "itsaplan.svg",
     "links": {
@@ -6172,7 +6172,7 @@
   {
     "id": "java",
     "name": "Java Runtime (Multi-Version)",
-    "version": "8-21",
+    "version": "24.04",
     "description": "Configurable Java runtime environment supporting versions 8, 11, 16, 17, and 21. Perfect for Minecraft servers, Spring Boot apps, and custom Java applications.",
     "logo": "java.png",
     "links": {
@@ -6190,7 +6190,7 @@
   {
     "id": "jean",
     "name": "Jean",
-    "version": "1.0.20",
+    "version": "1.1.6",
     "description": "Jean is an open-source AI coding-agent manager by CoolLabs: a desktop and server app to run, orchestrate and chat with multiple AI coding backends (Claude Code, Codex and others) across your projects, with a built-in terminal and git tooling.",
     "logo": "jean.png",
     "links": {
@@ -6207,7 +6207,7 @@
   {
     "id": "jellyfin",
     "name": "jellyfin",
-    "version": "v10.9.7",
+    "version": "12.4",
     "description": "Jellyfin is a Free Software Media System that puts you in control of managing and streaming your media. Self-host it on your own server with Dokploy, which deploys Jellyfin as a Docker Compose service in a few clicks.",
     "logo": "jellyfin.svg",
     "links": {
@@ -6239,7 +6239,7 @@
   {
     "id": "jenkins",
     "name": "jenkins",
-    "version": "latest",
+    "version": "2.596",
     "description": "Jenkins is an open-source automation server for building CI/CD pipelines. Self-host it on your own server with Dokploy, which deploys Jenkins as a Docker Compose service in a few clicks.",
     "logo": "jenkins.svg",
     "links": {
@@ -6258,7 +6258,7 @@
   {
     "id": "jitsi",
     "name": "Jitsi Meet",
-    "version": "1.0.0",
+    "version": "4416",
     "description": "Jitsi Meet is an open-source video conferencing platform for secure, self-hosted meetings.",
     "logo": "jitsi.svg",
     "links": {
@@ -6276,7 +6276,7 @@
   {
     "id": "joomla",
     "name": "Joomla",
-    "version": "6.1.0-apache",
+    "version": "6.2.2",
     "description": "Joomla is a flexible open-source content management system for building websites, portals, and online applications.",
     "logo": "joomla.svg",
     "links": {
@@ -6294,7 +6294,7 @@
   {
     "id": "joplin-server",
     "name": "Joplin Server",
-    "version": "3.7.1",
+    "version": "3.8.1",
     "description": "Joplin Server is the sync backend for the Joplin note-taking app. Self-host it on your own server with Dokploy, which deploys Joplin Server as a Docker Compose service in a few clicks.",
     "logo": "joplin-server.svg",
     "links": {

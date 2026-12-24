@@ -4,7 +4,7 @@
 
 services:
   postgres:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-itsaplan}
@@ -23,7 +23,7 @@ services:
       retries: 10
 
   minio:
-    image: rustfs/rustfs:1.0.0
+    image: rustfs/rustfs:latest-ubuntu22.04@sha256:37af67947eb26ca5566c926ff9b9d70e2c4720ebeca6ab5abc88240ab8d5da3d
     restart: unless-stopped
     environment:
       RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY_ID:?set S3_ACCESS_KEY_ID in Dokploy}
@@ -46,7 +46,7 @@ services:
       start_period: 20s
 
   minio-init:
-    image: rustfs/rustfs:1.0.0
+    image: rustfs/rustfs:latest-ubuntu22.04@sha256:37af67947eb26ca5566c926ff9b9d70e2c4720ebeca6ab5abc88240ab8d5da3d
     restart: "no"
     depends_on:
       minio:
@@ -65,7 +65,7 @@ services:
         echo "bucket ready: $$S3_BUCKET"
 
   migrate:
-    image: ghcr.io/croffasia/itsaplan-api:${VERSION:-1.10.0}
+    image: ghcr.io/croffasia/itsaplan-api:2.1.0@sha256:ba4537dddb6937fb32500d502ce6da475b5c29097107f1426e643bf527f0a059
     restart: "no"
     command: ["bun", "run", "packages/db/src/migrate.ts"]
     depends_on:
@@ -79,7 +79,7 @@ services:
       - db-backups:/backups
 
   api:
-    image: ghcr.io/croffasia/itsaplan-api:${VERSION:-1.10.0}
+    image: ghcr.io/croffasia/itsaplan-api:2.1.0@sha256:ba4537dddb6937fb32500d502ce6da475b5c29097107f1426e643bf527f0a059
     restart: unless-stopped
     command: ["bun", "run", "apps/api/src/index.ts"]
     depends_on:
@@ -118,7 +118,7 @@ services:
       - "3000"
 
   worker:
-    image: ghcr.io/croffasia/itsaplan-worker:${VERSION:-1.10.0}
+    image: ghcr.io/croffasia/itsaplan-worker:2.1.0@sha256:55d570172766e2a8bd3602f7b1929d19bf62939bf75b2cee447f583b3350f329
     restart: unless-stopped
     depends_on:
       postgres:
@@ -141,7 +141,7 @@ services:
       S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-true}
 
   bot:
-    image: ghcr.io/croffasia/itsaplan-bot:${VERSION:-1.10.0}
+    image: ghcr.io/croffasia/itsaplan-bot:2.1.0@sha256:6b9410e90d69d1152a9a74f47d2da5d2aa97a02fea0cf00eefc0859f60f0f63c
     restart: unless-stopped
     depends_on:
       postgres:
@@ -154,7 +154,7 @@ services:
       APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?set APP_ENCRYPTION_KEY in Dokploy}
 
   web:
-    image: ghcr.io/croffasia/itsaplan-web:${VERSION:-1.10.0}
+    image: ghcr.io/croffasia/itsaplan-web:2.1.0@sha256:b760f89e63910c544bd1670e55b60f51892e720d8ab04c961206b56bd2869e70
     restart: unless-stopped
     depends_on:
       - api
