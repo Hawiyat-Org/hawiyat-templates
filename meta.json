@@ -1327,6 +1327,23 @@
     ]
   },
   {
+    "id": "budgero",
+    "name": "Budgero",
+    "version": "v1.21.5",
+    "description": "Zero-based budgeting app with end-to-end encryption and offline use. The admin password is printed once in the logs on first start.",
+    "logo": "budgero.png",
+    "links": {
+      "github": "https://github.com/tombadilo-bombadilo/budgero",
+      "website": "https://budgero.app",
+      "docs": "https://budgero.app/docs/self-hosting-guide"
+    },
+    "tags": [
+      "budgeting",
+      "finance",
+      "money"
+    ]
+  },
+  {
     "id": "budget-board",
     "name": "Budget Board",
     "version": "release",
@@ -1381,6 +1398,42 @@
     ]
   },
   {
+    "id": "bulwarkmail",
+    "name": "Bulwark Webmail",
+    "version": "1.21.2",
+    "description": "Bulwark is a self-hosted webmail client for JMAP mail servers such as Stalwart: mail, calendar, contacts, and files behind one login, plus an admin dashboard. You bring your own mail server; Bulwark is the interface.",
+    "logo": "bulwarkmail.png",
+    "links": {
+      "github": "https://github.com/bulwarkmail/webmail",
+      "website": "https://bulwarkmail.org",
+      "docs": "https://bulwarkmail.org/docs"
+    },
+    "tags": [
+      "email",
+      "webmail",
+      "jmap",
+      "mail",
+      "stalwart"
+    ]
+  },
+  {
+    "id": "buzz",
+    "name": "Buzz",
+    "version": "0.3.0",
+    "description": "Buzz is Block's open-source, self-hostable team communication platform built on the Nostr protocol: a private relay with channels, threads and media that teams access from the Buzz desktop and mobile clients, with all data under your control.",
+    "logo": "buzz.png",
+    "links": {
+      "github": "https://github.com/block/buzz",
+      "website": "https://buzz.xyz",
+      "docs": "https://engineering.block.xyz/blog/run-your-own-buzz-relay"
+    },
+    "tags": [
+      "communication",
+      "nostr",
+      "relay"
+    ]
+  },
+  {
     "id": "bytebase",
     "name": "Bytebase",
     "version": "latest",
@@ -1410,6 +1463,41 @@
     "tags": [
       "file-storage",
       "self-hosted"
+    ]
+  },
+  {
+    "id": "cachkey",
+    "name": "Cachkey",
+    "version": "0.2.0",
+    "description": "Cachkey is an open-source, self-hosted manager for secrets and environment variables: encrypted values, per-environment access for your team, a CLI and a read-only API for servers and CI.",
+    "logo": "cachkey.svg",
+    "links": {
+      "github": "https://github.com/Joyboy-dy/cachkey",
+      "website": "https://github.com/Joyboy-dy/cachkey",
+      "docs": "https://github.com/Joyboy-dy/cachkey/tree/main/docs"
+    },
+    "tags": [
+      "security",
+      "secrets",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "cakephp",
+    "name": "CakePHP 5",
+    "version": "1.0.0",
+    "description": "CakePHP 5 starter app running on the themusicdev/php-apache 8.5 Apache + PHP runtime image, backed by MariaDB. Fork the starter repo, build your app, and deploy it on Dokploy in a few clicks.",
+    "logo": "cakephp.svg",
+    "links": {
+      "github": "https://github.com/TheMusicDev/cakephp-hello",
+      "website": "https://cakephp.org/",
+      "docs": "https://book.cakephp.org/5/en/index.html"
+    },
+    "tags": [
+      "php",
+      "framework",
+      "cakephp",
+      "website"
     ]
   },
   {
@@ -1460,6 +1548,41 @@
       "media",
       "library",
       "self-hosted"
+    ]
+  },
+  {
+    "id": "calnode",
+    "name": "Calnode",
+    "version": "v0.12.0",
+    "description": "Calnode is a Calendly-style booking app — with first-party video meetings, recording, and AI notetaking built in. It's API-first, webhook-native, and built for a world where agents do the booking. Nothing is paywalled.",
+    "logo": "calnode.svg",
+    "links": {
+      "github": "https://github.com/Calnode/calnode",
+      "website": "https://calnode.com/",
+      "docs": "https://github.com/Calnode/calnode/tree/main/docs"
+    },
+    "tags": [
+      "scheduling",
+      "booking",
+      "calendar",
+      "meetings"
+    ]
+  },
+  {
+    "id": "cap-captcha",
+    "name": "Cap CAPTCHA",
+    "version": "4.0.22",
+    "description": "Cap is a privacy-first, self-hosted CAPTCHA alternative - no puzzles, no tracking, no third parties. Visitors' browsers quietly solve lightweight proof-of-work challenges in the background, keeping bots and AI agents out.",
+    "logo": "cap-captcha.png",
+    "links": {
+      "github": "https://github.com/tiagozip/cap",
+      "website": "https://trycap.dev",
+      "docs": "https://trycap.dev"
+    },
+    "tags": [
+      "captcha",
+      "security",
+      "anti-bot"
     ]
   },
   {
@@ -1523,6 +1646,42 @@
     ]
   },
   {
+    "id": "castopod",
+    "name": "Castopod",
+    "version": "1.15.7",
+    "description": "Castopod is a free, open-source podcast hosting platform made for podcasters who want to engage and interact with their audience: publish episodes, follow download analytics, and federate with the Fediverse over ActivityPub, with Podcasting 2.0 features built in.",
+    "logo": "castopod.svg",
+    "links": {
+      "github": "https://github.com/ad-aures/castopod",
+      "website": "https://castopod.org",
+      "docs": "https://docs.castopod.org"
+    },
+    "tags": [
+      "podcast",
+      "media",
+      "fediverse",
+      "publishing"
+    ]
+  },
+  {
+    "id": "certmate",
+    "name": "CertMate",
+    "version": "2.60.0",
+    "description": "CertMate is an SSL certificate management system with a web UI and REST API. It automates issuing and renewing Let's Encrypt certificates via DNS-01 challenges across 20+ DNS providers, with unified backups and multi-account support.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/fabriziosalmi/certmate",
+      "website": "https://www.certmate.org/",
+      "docs": "https://www.certmate.org/docs/"
+    },
+    "tags": [
+      "ssl",
+      "certificates",
+      "security",
+      "self-hosted"
+    ]
+  },
+  {
     "id": "changedetection",
     "name": "Change Detection",
     "version": "0.49",
@@ -1537,6 +1696,24 @@
       "Monitoring",
       "Data",
       "Notifications"
+    ]
+  },
+  {
+    "id": "chatto",
+    "name": "Chatto (single binary)",
+    "version": "0.4.x",
+    "description": "A fully-featured real-time chat application for teams and communities. This template deploys the single Chatto binary with embedded NATS. Note: email/password registration requires SMTP to be configured after deployment; voice/video calls are not included in the single-binary setup.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/chattocorp/chatto",
+      "website": "https://chatto.run",
+      "docs": "https://docs.chatto.run"
+    },
+    "tags": [
+      "chat",
+      "communication",
+      "messaging",
+      "self-hosted"
     ]
   },
   {
