@@ -18,7 +18,7 @@
 
 services:
   didacta:
-    image: ghcr.io/va360labs/didacta-community:0.0.1-alpha.107
+    image: ghcr.io/va360labs/didacta-community:0.0.1-alpha.107@sha256:8fe2785934905fd8fac559246ad94146f548bb1d5e1054c38c2ca095a1fbb2ee
     restart: unless-stopped
     env_file:
       - .env
@@ -44,7 +44,7 @@ services:
   postgres:
     # pgvector NO es opcional: la migración baseline hace
     # `CREATE EXTENSION "vector"` y falla contra un postgres:16 estándar.
-    image: pgvector/pgvector:pg16
+    image: pgvector/pgvector:1.0.0-pg19@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837
     restart: unless-stopped
     env_file:
       - .env
@@ -57,7 +57,7 @@ services:
       retries: 20
 
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     command: redis-server --appendonly yes
     volumes:

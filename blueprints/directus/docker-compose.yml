@@ -1,6 +1,6 @@
 services:
   directus:
-    image: directus/directus:12.1.1
+    image: directus/directus:12.8.0@sha256:6bb943bdbcbce928bde9e58c7c66c93e939f2178b4731eba3e6ca2d1aeae5365
     expose:
       - 8055
     volumes:
@@ -58,7 +58,7 @@ services:
       # STORAGE_S3_ACL: "private"
 
   database:
-    image: postgis/postgis:13-master
+    image: postgis/postgis:19-3.7@sha256:be7283bbe397ca1462e9706e9d667be18792332f9e14bac07f7562f7731a5201
     volumes:
       - directus_database:/var/lib/postgresql/data
 
@@ -75,7 +75,7 @@ services:
       start_period: 30s
 
   cache:
-    image: redis:6
+    image: redis:6.2.24@sha256:c1198c5ef10fbd0fefe26662bf27eec3fec17dbae77b025e1a45aeb6b9a4f231
     healthcheck:
       test: ["CMD-SHELL", "[ $$(redis-cli ping) = 'PONG' ]"]
       interval: 10s

@@ -1,6 +1,6 @@
 services:
   directory-lister:
-    image: directorylister/directorylister:latest
+    image: directorylister/directorylister:5.8.4@sha256:6cf4df8989b4d9a1ca799bac3a95c1ef374fdeec9e6bb50ab573eec177562ff0
     restart: unless-stopped
     expose:
       - 80

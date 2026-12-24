@@ -1,6 +1,6 @@
 services:
   dockroute:
-    image: ghcr.io/dockroute/dockroute:0.2.0
+    image: ghcr.io/dockroute/dockroute:0.9.3@sha256:fad208d95f15d7a27b298bb37fce71df7114397a9c39be5fbbe705b378b46813
     restart: unless-stopped
     environment:
       - DOCKROUTE_PROVIDER=${DOCKROUTE_PROVIDER}

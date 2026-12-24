@@ -67,7 +67,7 @@ x-shared-api-env: &shared-api-env
 
 services:
   nginx:
-    image: nginx:1.27-alpine
+    image: nginx:1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
     restart: always
     volumes:
       - ../files/dify-nginx.conf:/etc/nginx/conf.d/default.conf:ro
@@ -83,7 +83,7 @@ services:
   # storage volume has to be handed over to it once (same trick as the
   # upstream init_permissions container).
   init_permissions:
-    image: busybox:1.36
+    image: busybox:buildroot-2014.02@sha256:f8cdcf3eb8fac77a9b24f37bc440feea024a5d3ec9a33f1d0a4c42c5df6a49c3
     command:
       - sh
       - -c
@@ -100,7 +100,7 @@ services:
     restart: "no"
 
   api:
-    image: langgenius/dify-api:1.15.0
+    image: langgenius/dify-api:1.21.0@sha256:9b695216a19781423c88a1498d9e8350139d510e7ec47e74ffc234d242c6300a
     restart: always
     environment:
       <<: *shared-api-env
@@ -122,7 +122,7 @@ services:
       start_period: 120s
 
   worker:
-    image: langgenius/dify-api:1.15.0
+    image: langgenius/dify-api:1.21.0@sha256:9b695216a19781423c88a1498d9e8350139d510e7ec47e74ffc234d242c6300a
     restart: always
     environment:
       <<: *shared-api-env
@@ -138,7 +138,7 @@ services:
       - dify-app-storage:/app/api/storage
 
   worker_beat:
-    image: langgenius/dify-api:1.15.0
+    image: langgenius/dify-api:1.21.0@sha256:9b695216a19781423c88a1498d9e8350139d510e7ec47e74ffc234d242c6300a
     restart: always
     environment:
       <<: *shared-api-env
@@ -150,7 +150,7 @@ services:
         condition: service_healthy
 
   web:
-    image: langgenius/dify-web:1.15.0
+    image: langgenius/dify-web:1.21.0@sha256:43a5d1243e7aa8e15b0e4dab0b7d4ad8fafb12b0da604bd1e306371de52aa8d0
     restart: always
     environment:
       CONSOLE_API_URL: https://${DIFY_DOMAIN}
@@ -162,7 +162,7 @@ services:
       NEXT_TELEMETRY_DISABLED: "1"
 
   db:
-    image: pgvector/pgvector:pg16
+    image: pgvector/pgvector:1.0.0-pg19@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837
     restart: always
     environment:
       POSTGRES_USER: postgres
@@ -178,7 +178,7 @@ services:
       retries: 30
 
   redis:
-    image: redis:6-alpine
+    image: redis:6.2.24-alpine@sha256:3f9c6e23ed6bea3b41d0ef709fc164c1a0b7c00d5a21a60e0e9c33ada5496881
     restart: always
     environment:
       REDISCLI_AUTH: ${REDIS_PASSWORD}
@@ -192,7 +192,7 @@ services:
       retries: 30
 
   sandbox:
-    image: langgenius/dify-sandbox:0.2.15
+    image: langgenius/dify-sandbox:0.2.15@sha256:750e1111426ef31a9217b81c98cccfb750f17b182af3221102e420afa9f0928e
     restart: always
     environment:
       API_KEY: ${SANDBOX_API_KEY}
@@ -206,13 +206,13 @@ services:
       - dify-sandbox-deps:/dependencies
 
   ssrf_proxy:
-    image: ubuntu/squid:latest
+    image: ubuntu/squid:7.2-26.04@sha256:ce85cbfd7261f87b3679b2972e65e275cbf32676219b3bd01ba4039f1fb6fd44
     restart: always
     volumes:
       - ../files/dify-squid.conf:/etc/squid/squid.conf:ro
 
   plugin_daemon:
-    image: langgenius/dify-plugin-daemon:0.6.3-local
+    image: langgenius/dify-plugin-daemon:0.6.20-local@sha256:a742c8a0050ff4366ffa9dc44c2fd66d9423ce82bc1732b18b50ccf05703f978
     restart: always
     environment:
       DB_HOST: db

@@ -2809,7 +2809,7 @@
   {
     "id": "denokv",
     "name": "Deno KV",
-    "version": "0.14.0",
+    "version": "0.14.2",
     "description": "Deno KV is a self-hosted backend for Deno's built-in key-value database — ACID transactions and multiple consistency levels on a robust SQLite backend, ready for Deno processes to connect over the network with KV Connect.",
     "logo": "denokv.png",
     "links": {
@@ -2847,7 +2847,7 @@
   {
     "id": "didacta",
     "name": "Didacta",
-    "version": "0.0.1-alpha.107",
+    "version": "0.0.1",
     "description": "Didacta is a fair-code, self-hosted learning platform (LMS) with multi-tenant isolation, a public course catalog, enrollment flows, gamification and a module marketplace.",
     "logo": "logo.svg",
     "links": {
@@ -2865,7 +2865,7 @@
   {
     "id": "dify",
     "name": "Dify",
-    "version": "1.15.0",
+    "version": "1.21.0",
     "description": "Dify is an open-source LLM app development platform. Build AI workflows, RAG pipelines, agents and chatbots with a visual interface and publish them as APIs or web apps.",
     "logo": "logo.svg",
     "links": {
@@ -2882,7 +2882,7 @@
   {
     "id": "directory-lister",
     "name": "Directory Lister",
-    "version": "latest",
+    "version": "5.8.4",
     "description": "Directory Lister is a simple PHP application that lists the contents of any web-accessible directory and allows navigation there within.",
     "logo": "logo.png",
     "links": {
@@ -2899,7 +2899,7 @@
   {
     "id": "directus",
     "name": "Directus",
-    "version": "12.1.1",
+    "version": "12.8.0",
     "description": "Directus is an open-source headless CMS that adds an API and admin app to your SQL database. Self-host it on your own server with Dokploy, which deploys Directus as a Docker Compose service in a few clicks.",
     "logo": "directus.jpg",
     "links": {
@@ -2914,7 +2914,7 @@
   {
     "id": "discord-tickets",
     "name": "Discord Tickets",
-    "version": "4.0.21",
+    "version": "4.0.52",
     "description": "An open-source Discord bot for creating and managing support ticket channels.",
     "logo": "discord-tickets.png",
     "links": {
@@ -2931,7 +2931,7 @@
   {
     "id": "discourse",
     "name": "Discourse",
-    "version": "2026.1.4",
+    "version": "2026.7.8",
     "description": "Discourse is forum software for running online communities. Self-host it on your own server with Dokploy, which deploys Discourse as a Docker Compose service in a few clicks.",
     "logo": "discourse.svg",
     "links": {
@@ -2948,7 +2948,7 @@
   {
     "id": "dockge",
     "name": "Dockge",
-    "version": "1",
+    "version": "1.5.0",
     "description": "Dockge is a web interface for managing Docker Compose stacks. Self-host it on your own server with Dokploy, which deploys Dockge as a Docker Compose service in a few clicks.",
     "logo": "dockge.svg",
     "links": {
@@ -2965,7 +2965,7 @@
   {
     "id": "dockroute",
     "name": "DockRoute",
-    "version": "0.2.0",
+    "version": "0.9.3",
     "description": "External-DNS for plain Docker hosts: watches container labels and reconciles DNS records and Cloudflare Tunnel routes, never touching records it cannot prove it manages.",
     "logo": "dockroute.png",
     "links": {

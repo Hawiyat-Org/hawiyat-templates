@@ -1,6 +1,6 @@
 services:
   discourse-db:
-    image: pgvector/pgvector:pg16
+    image: pgvector/pgvector:1.0.0-pg19@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837
     volumes:
       - discourse-postgresql-data:/var/lib/postgresql/data
     environment:
@@ -15,7 +15,7 @@ services:
     restart: unless-stopped
 
   discourse-redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     volumes:
       - discourse-redis-data:/data
     command: redis-server --requirepass ${REDIS_PASSWORD}
@@ -27,7 +27,7 @@ services:
     restart: unless-stopped
 
   discourse-app:
-    image: discourse/discourse:2026.1.4
+    image: discourse/discourse:2026.7.8@sha256:278b0f3ebfa394217bf529dcd8b733256510b60ecfa3d066f2d5ca894e5da220
     volumes:
       - discourse-data:/shared
     depends_on:
