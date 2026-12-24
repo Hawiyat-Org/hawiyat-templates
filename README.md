@@ -1,6 +1,8 @@
 # Hawiyat Open Source Templates
 This is the official repository for the Hawiyat Open Source Templates.
 
+**Live catalog:** [templates.hawiyat.cloud](https://templates.hawiyat.cloud)
+
 ### How to add a new template
 1. Fork the repository
 2. Create a new branch
@@ -17,9 +19,11 @@ This is the official repository for the Hawiyat Open Source Templates.
 cd app
 pnpm install
 pnpm run validate
-pnpm run dev   # http://localhost:5173/
+pnpm run dev      # http://localhost:5173/
 pnpm run build
-pnpm test
+pnpm run check:dist
+pnpm run test
+pnpm run serve    # http://localhost:8080/
 ```
 
 ### Example
