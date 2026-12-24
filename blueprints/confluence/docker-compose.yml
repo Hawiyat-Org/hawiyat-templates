@@ -1,6 +1,6 @@
 services:
   confluence:
-    image: atlassian/confluence-server:8.6-ubuntu-jdk17
+    image: atlassian/confluence-server:8.8.0-ubuntu-jdk17@sha256:26eede8e65f65027ad77801a414c53053b2250838529c5b7013e0664444c5fa7
     expose:
       - "8090"
     volumes:

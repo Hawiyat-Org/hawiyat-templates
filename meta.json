@@ -2109,7 +2109,7 @@
   {
     "id": "colanode",
     "name": "Colanode Server",
-    "version": "v0.1.6",
+    "version": "0.4.7",
     "description": "Open-source and local-first Slack and Notion alternative that puts you in control of your data",
     "logo": "logo.svg",
     "links": {
@@ -2126,7 +2126,7 @@
   {
     "id": "collabora-office",
     "name": "Collabora Office",
-    "version": "latest",
+    "version": "6.4.14.3",
     "description": "Collabora Online is a powerful, flexible, and secure online office suite designed to break free from vendor lock-in and put you in full control of your documents.",
     "logo": "logo.svg",
     "links": {
@@ -2143,7 +2143,7 @@
   {
     "id": "commafeed",
     "name": "CommaFeed",
-    "version": "latest",
+    "version": "8.0.0",
     "description": "CommaFeed is an open-source feed reader and news aggregator, designed to be lightweight and extensible, with PostgreSQL as its database.",
     "logo": "logo.svg",
     "links": {
@@ -2160,7 +2160,7 @@
   {
     "id": "commento",
     "name": "Commento",
-    "version": "v1.8.0",
+    "version": "1.8.0",
     "description": "Commento is a comments widget designed to enhance the interaction on your website. It allows your readers to contribute to the discussion by upvoting comments that add value and downvoting those that don't. The widget supports markdown formatting and provides moderation tools to manage conversations.",
     "links": {
       "website": "https://commento.io/",
@@ -2177,7 +2177,7 @@
   {
     "id": "commentoplusplus",
     "name": "Commento++",
-    "version": "v1.8.7",
+    "version": "1.8.7",
     "description": "Commento++ is a free, open-source application designed to provide a fast, lightweight comments box that you can embed in your static website. It offers features like Markdown support, Disqus import, voting, automated spam detection, moderation tools, sticky comments, thread locking, and OAuth login.",
     "links": {
       "website": "https://commento.io/",
@@ -2194,7 +2194,7 @@
   {
     "id": "conduit",
     "name": "Conduit",
-    "version": "v0.9.0",
+    "version": "0.10.18",
     "description": "Conduit is a simple, fast and reliable chat server powered by Matrix",
     "logo": "conduit.svg",
     "links": {
@@ -2210,7 +2210,7 @@
   {
     "id": "conduwuit",
     "name": "Conduwuit",
-    "version": "latest",
+    "version": "2025",
     "description": "Well-maintained, featureful Matrix chat homeserver (fork of Conduit)",
     "logo": "conduwuit.svg",
     "links": {
@@ -2229,7 +2229,7 @@
   {
     "id": "confluence",
     "name": "Confluence",
-    "version": "8.6",
+    "version": "8.8.0",
     "description": "Confluence is a powerful team collaboration and knowledge-sharing tool. It allows you to create, organize, and collaborate on content in a centralized space. Designed for project management, documentation, and team communication, Confluence helps streamline workflows and enhances productivity.",
     "links": {
       "website": "https://confluence.atlassian.com",
@@ -2247,7 +2247,7 @@
   {
     "id": "container-monitoring",
     "name": "Container Monitoring",
-    "version": "13.2.4",
+    "version": "13.4.1",
     "description": "Per-container and host monitoring with cAdvisor, node-exporter, Prometheus and Grafana. Ships two ready dashboards: a cluster overview and a container detail view with project/container filters.",
     "logo": "container-monitoring.svg",
     "links": {

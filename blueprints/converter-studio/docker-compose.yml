@@ -1,6 +1,6 @@
 services:
   converter-studio:
-    image: ghcr.io/tariksucu/converter-studio-workbench:1.0.0
+    image: ghcr.io/tariksucu/converter-studio-workbench:1.0.0@sha256:078a3611b48db3f76246b79e0cbcbb182fcde46b448dc5b22e4c64bbf78cfdcb
     restart: unless-stopped
     user: "1000:1000"
     read_only: true

@@ -1,6 +1,6 @@
 services:
   cadvisor:
-    image: gcr.io/cadvisor/cadvisor:v0.55.1
+    image: gcr.io/cadvisor/cadvisor:v0.55.1@sha256:3de2bd5203120b866d74a9b283b2ffb8ec382fbf9dc321814700c6ea6f44ec57
     restart: unless-stopped
     privileged: true
     devices:
@@ -16,7 +16,7 @@ services:
       - --docker_only=true
 
   node-exporter:
-    image: prom/node-exporter:v1.12.1
+    image: prom/node-exporter:v1.13.1@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe
     restart: unless-stopped
     pid: host
     volumes:
@@ -25,7 +25,7 @@ services:
       - --path.rootfs=/host
 
   prometheus:
-    image: prom/prometheus:v3.15.1
+    image: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
     restart: unless-stopped
     volumes:
       - ../files/prometheus.yml:/etc/prometheus/prometheus.yml:ro
@@ -36,7 +36,7 @@ services:
       - --storage.tsdb.retention.time=30d
 
   grafana:
-    image: grafana/grafana:13.2.4
+    image: grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
     restart: unless-stopped
     environment:
       GF_SECURITY_ADMIN_USER: admin

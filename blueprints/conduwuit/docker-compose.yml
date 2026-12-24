@@ -3,7 +3,7 @@
 
 services:
   homeserver:
-    image: girlbossceo/conduwuit:latest
+    image: girlbossceo/conduwuit:2025-02-06@sha256:92c2c72c7c8ba31e00e2f0118f02041e7a50e193bee7040321cb902d9defcf2a
     restart: unless-stopped
     ports:
       - 8448:6167
