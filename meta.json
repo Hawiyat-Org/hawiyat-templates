@@ -5253,7 +5253,7 @@
   {
     "id": "grist",
     "name": "Grist",
-    "version": "latest",
+    "version": "1.7.23",
     "description": "Grist is an open-source spreadsheet and database alternative that combines the flexibility of spreadsheets with the power of databases.",
     "logo": "grist.png",
     "links": {
@@ -5272,7 +5272,7 @@
   {
     "id": "grocy",
     "name": "Grocy",
-    "version": "4.7.1",
+    "version": "4.8.0",
     "description": "Grocy is a web-based self-hosted groceries and household management solution — stock tracking with barcode scanning, meal planning, recipes, chores and battery tracking for your home.",
     "logo": "grocy.png",
     "links": {
@@ -5289,7 +5289,7 @@
   {
     "id": "grovs",
     "name": "Grovs",
-    "version": "2.3.1",
+    "version": "3.0.1",
     "description": "Self-hosted deep linking, attribution and analytics for mobile and web apps.",
     "logo": "logo.svg",
     "links": {
@@ -5305,7 +5305,7 @@
   {
     "id": "habitica",
     "name": "Habitica",
-    "version": "latest",
+    "version": "5.55.4",
     "description": "Habitica is a habit and productivity tracker that works like a role-playing game. Self-host it on your own server with Dokploy, which deploys Habitica as a Docker Compose service in a few clicks.",
     "logo": "image.png",
     "links": {
@@ -5323,7 +5323,7 @@
   {
     "id": "harbor",
     "name": "Harbor",
-    "version": "2.15.4",
+    "version": "2.16.0",
     "description": "Harbor is an open source container and OCI artifact registry with access control and Trivy vulnerability scanning.",
     "logo": "harbor.svg",
     "links": {
@@ -5340,7 +5340,7 @@
   {
     "id": "hatchet",
     "name": "Hatchet",
-    "version": "0.120.24",
+    "version": "0.126.7",
     "description": "Hatchet is an open-source orchestration engine for background tasks, AI agents and durable workflows — run fast and reliable background jobs at scale on a high-throughput, fault-tolerant queue, with cron schedules and event-driven triggers.",
     "logo": "hatchet.svg",
     "links": {
@@ -5375,7 +5375,7 @@
   {
     "id": "hawiyat-otp",
     "name": "Hawiyat OTP",
-    "version": "latest",
+    "version": "1.0.1",
     "description": "Hawiyat OTP is a secure one-time password service for authentication and verification workflows.",
     "logo": "hawiyat-otp.png",
     "links": {
@@ -5391,7 +5391,7 @@
   {
     "id": "healthchecks",
     "name": "Healthchecks",
-    "version": "v4.4",
+    "version": "5.1",
     "description": "Healthchecks is an open-source cron job and background task monitoring service that alerts you when your scheduled jobs fail to check in. Registration is closed by default: create the first admin by running ./manage.py createsuperuser in the healthchecks container terminal.",
     "logo": "healthchecks.svg",
     "links": {
@@ -5408,7 +5408,7 @@
   {
     "id": "hedgedoc",
     "name": "HedgeDoc",
-    "version": "1.10.8",
+    "version": "1.12.3",
     "description": "HedgeDoc is a collaborative Markdown editor for teams that need real-time notes, documentation, and knowledge sharing.",
     "logo": "hedgedoc.svg",
     "links": {

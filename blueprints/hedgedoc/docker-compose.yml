@@ -1,6 +1,6 @@
 services:
   hedgedoc:
-    image: quay.io/hedgedoc/hedgedoc:1.10.8
+    image: quay.io/hedgedoc/hedgedoc:1.12.3@sha256:32f8b20bf88a156b0b45a82943d532ee2b09586bb3b06b49e67d95489caa4335
     restart: unless-stopped
     depends_on:
       database:
@@ -16,7 +16,7 @@ services:
       - "3000"
 
   database:
-    image: postgres:17.7-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: unless-stopped
     environment:
       - POSTGRES_USER=hedgedoc

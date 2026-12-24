@@ -1,6 +1,6 @@
 services:
   server:
-    image: docker.io/awinterstein/habitica-server:latest
+    image: docker.io/awinterstein/habitica-server:5.55.4@sha256:299fd7386ca20265af7b4ee1f01205546627296dcdfcd66b490ad8baf1fe9d9a
     restart: unless-stopped
     depends_on:
       mongo:
@@ -15,14 +15,14 @@ services:
       ADMIN_EMAIL: "${ADMIN_EMAIL}"
 
   client:
-    image: docker.io/awinterstein/habitica-client:latest
+    image: docker.io/awinterstein/habitica-client:5.55.4@sha256:f501299aa2774096ef7b65c19d067750c2f2fbe786bfb6c0a13167ab240ca602
     restart: unless-stopped
     depends_on:
       - server
     expose:
       - "80"
   mongo:
-    image: docker.io/mongo:latest
+    image: docker.io/mongo:9.0.9@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5
     restart: unless-stopped
     command: >
       bash -c "

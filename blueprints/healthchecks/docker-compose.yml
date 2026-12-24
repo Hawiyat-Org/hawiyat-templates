@@ -1,6 +1,6 @@
 services:
   healthchecks:
-    image: healthchecks/healthchecks:v4.4
+    image: healthchecks/healthchecks:v5.1@sha256:b9bbb91f605a57715808cb0c356e7e426727cd0223cc4138d1d2ef07b073f09b
     restart: unless-stopped
     depends_on:
       db:
@@ -29,7 +29,7 @@ services:
       EMAIL_USE_TLS: ${EMAIL_USE_TLS}
 
   db:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${DB_NAME}
