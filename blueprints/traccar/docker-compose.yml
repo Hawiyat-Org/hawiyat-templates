@@ -1,6 +1,6 @@
 services:
   traccar:
-    image: traccar/traccar:6.17.0
+    image: traccar/traccar:6.18.1@sha256:8fb8b477131f9f46987c53e10cc67be98e9d9757acb11402421feaeb39be8b34
     restart: unless-stopped
     expose:
       - 8082

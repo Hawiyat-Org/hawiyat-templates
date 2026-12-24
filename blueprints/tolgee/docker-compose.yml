@@ -1,7 +1,7 @@
 
 services:
   app:
-    image: tolgee/tolgee:latest
+    image: tolgee/tolgee:v3.269.4@sha256:feed96e7d3eb25bcd60d55fa0f4106637a43c7b9b071515aec6d7a3c8d8cbfcf
     volumes:
       - ./data:/data
       - ./config.yaml:/config.yaml

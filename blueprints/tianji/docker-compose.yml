@@ -1,6 +1,6 @@
 services:
   tianji:
-    image: moonrailgun/tianji
+    image: moonrailgun/tianji:2.2.7@sha256:3056ce3afbaf16c21180b5c58e07c4d366886fc1545aa9b06faeed2f5d0e6617
     expose:
       - "12345"
     environment:
@@ -12,7 +12,7 @@ services:
     depends_on:
       - postgres
   postgres:
-    image: postgres:15.4-alpine
+    image: postgres:15.20-alpine@sha256:9b8a3e9df409af98166c2faa940273f65a7a09fe4d5639c12027106aaaf3f8c1
     environment:
       POSTGRES_DB: tianji
       POSTGRES_USER: tianji

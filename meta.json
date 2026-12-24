@@ -13561,7 +13561,7 @@
   {
     "id": "tessera",
     "name": "Tessera",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "Self-hosted file and note sharing that cleans up after itself. Expiring links, optional passwords and download limits, with an admin panel built in.",
     "logo": "tessera.svg",
     "links": {
@@ -13594,7 +13594,7 @@
   {
     "id": "thingsboard",
     "name": "ThingsBoard",
-    "version": "4.3.1.1",
+    "version": "4.4.2.1",
     "description": "ThingsBoard is an open-source IoT platform for device management, data collection, processing, visualization, and automation.",
     "logo": "thingsboard.svg",
     "links": {
@@ -13612,7 +13612,7 @@
   {
     "id": "tianji",
     "name": "Tianji",
-    "version": "latest",
+    "version": "2.2.7",
     "description": "Tianji is a lightweight web analytic service and uptime monitoring tool.",
     "logo": "logo.svg",
     "links": {
@@ -13649,7 +13649,7 @@
   {
     "id": "tolgee",
     "name": "Tolgee",
-    "version": "latest",
+    "version": "3.269.4",
     "description": "Developer & translator friendly web-based localization platform",
     "logo": "tolgee.svg",
     "links": {
@@ -13667,7 +13667,7 @@
   {
     "id": "tooljet",
     "name": "Tooljet",
-    "version": "ee-lts-latest",
+    "version": "3.15.1",
     "description": "Tooljet is an open-source low-code platform that allows you to build internal tools quickly and efficiently. It provides a user-friendly interface for creating applications without extensive coding knowledge.",
     "logo": "logo.png",
     "links": {
@@ -13684,7 +13684,7 @@
   {
     "id": "tor-browser",
     "name": "Tor Browser",
-    "version": "latest",
+    "version": "15.0.13",
     "description": "A Dockerized Tor Browser accessible via web VNC (noVNC) and VNC client.",
     "logo": "image.png",
     "links": {
@@ -13702,7 +13702,7 @@
   {
     "id": "traccar",
     "name": "Traccar",
-    "version": "6.17.0",
+    "version": "6.18.1",
     "description": "Traccar is an open-source GPS tracking platform that supports 2,000+ tracker models — live positions, geofences, reports and alerts for vehicles, assets and people on one map.",
     "logo": "traccar.png",
     "links": {
@@ -13719,7 +13719,7 @@
   {
     "id": "trackhop",
     "name": "Trackhop",
-    "version": "2.4.4",
+    "version": "2.4.6",
     "description": "Trackhop keeps your playlists in sync between music services (Spotify, YouTube Music, TIDAL, Navidrome, Jellyfin, Plex, Last.fm and more), one way or both ways, on a schedule, from a web page on your server. Open source, in beta.",
     "logo": "trackhop.png",
     "links": {

@@ -1,6 +1,6 @@
 services:
   thingsboard:
-    image: thingsboard/tb-node:4.3.1.1
+    image: thingsboard/tb-node:4.4.2.1@sha256:cc28c32d7fa0cc67afcb60e0215a488741f03c63869a7d24b00149d7e4d4c6a1
     restart: unless-stopped
     depends_on:
       thingsboard-db:
@@ -27,7 +27,7 @@ services:
       start_period: 300s
 
   thingsboard-init:
-    image: thingsboard/tb-node:4.3.1.1
+    image: thingsboard/tb-node:4.4.2.1@sha256:cc28c32d7fa0cc67afcb60e0215a488741f03c63869a7d24b00149d7e4d4c6a1
     restart: on-failure
     # The image runs as the non-root "thingsboard" user, which cannot write
     # the install marker to the freshly created (root-owned) /data volume.
@@ -59,7 +59,7 @@ services:
       - thingsboard-logs:/var/log/thingsboard
 
   thingsboard-db:
-    image: postgres:18
+    image: postgres:18.7@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB}

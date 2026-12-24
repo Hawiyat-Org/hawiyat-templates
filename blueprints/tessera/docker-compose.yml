@@ -1,6 +1,6 @@
 services:
   tessera:
-    image: ghcr.io/limatura/tessera:1.0.1
+    image: ghcr.io/limatura/tessera:1.0.2@sha256:351fa211c262739607bad3f503d2779edea3b0b9028f6bff0c1e8112bfea6897
     init: true
     restart: unless-stopped
     expose:

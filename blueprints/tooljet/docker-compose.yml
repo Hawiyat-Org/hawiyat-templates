@@ -2,7 +2,7 @@ services:
   tooljet:
     tty: true
     stdin_open: true
-    image: tooljet/tooljet:ee-lts-latest
+    image: tooljet/tooljet:v3.15.1@sha256:f3feda4e8cbb18d41ab4caedda3027440e68b9a8ab7784efcd141af17387c80c
     restart: always
     env_file: .env
     # ports:
@@ -22,7 +22,7 @@ services:
     command: npm run start:prod
 
   postgres:
-    image: postgres:13
+    image: postgres:13.23@sha256:4689940c683801b4ab839ab3b0a0a3555a5fe425371422310944e89eca7d8068
     restart: always
     deploy: # Please adjust the resource according to your usecase
       resources:
