@@ -1,6 +1,6 @@
 services:
   itemized:
-    image: ghcr.io/itemizedapp/itemized:1.2.4
+    image: ghcr.io/itemizedapp/itemized:1.21.0@sha256:6e0ba98d78136c2a177261533bd3a2539381355ff93faf8a9856909364e9ea0e
     restart: unless-stopped
     expose:
       - "8080"

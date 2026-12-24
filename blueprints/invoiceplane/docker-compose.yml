@@ -1,6 +1,6 @@
 services:
   invoiceplane-db:
-    image: mariadb:11.4
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     restart: unless-stopped
     environment:
       - MARIADB_DATABASE=invoiceplane
@@ -15,7 +15,7 @@ services:
       timeout: 5s
       retries: 10
   invoiceplane:
-    image: mhzawadi/invoiceplane:1.7.2.6
+    image: mhzawadi/invoiceplane:v1.7.2.7@sha256:2e35981fb1029fbef4aeb4f772943635ca50ebced43eaaf731c80b4d5e73da3c
     restart: unless-stopped
     expose:
       - "80"

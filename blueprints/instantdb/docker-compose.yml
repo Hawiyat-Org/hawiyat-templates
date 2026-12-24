@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: ghcr.io/instantdb/postgresql:postgresql-16-pg-hint-plan
+    image: ghcr.io/instantdb/postgresql:postgresql-16-pg-hint-plan@sha256:ad3a6ed7e414b5ce4cc030e3fdde4e467326f53c3d88ea1bb1a5d22dfdac86d0
     restart: unless-stopped
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -29,7 +29,7 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-    image: hari1367709/instantdb-server:latest
+    image: hari1367709/instantdb-server@sha256:5b2f7e05d8a49e7d127e5219ae9434b4dc4960258011d2b10319f618728b1c82
     restart: unless-stopped
     working_dir: /app
     environment:

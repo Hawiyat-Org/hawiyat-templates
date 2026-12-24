@@ -5964,7 +5964,7 @@
   {
     "id": "inkvoice",
     "name": "Inkvoice",
-    "version": "0.3.0",
+    "version": "0.7.1",
     "description": "Open-source invoicing for freelancers and small teams: invoices, online payments (Stripe & PayPal), expenses, multi-currency and reports.",
     "logo": "inkvoice.svg",
     "links": {
@@ -5982,7 +5982,7 @@
   {
     "id": "inngest",
     "name": "Inngest",
-    "version": "v1.12.1",
+    "version": "1.60.0",
     "description": "Inngest is a developer platform for serverless event-driven workflows. Build reliable, scalable background functions and workflows with built-in retries, scheduling, and observability.",
     "logo": "inngest.svg",
     "links": {
@@ -6001,7 +6001,7 @@
   {
     "id": "instantdb",
     "name": "InstantDB",
-    "version": "latest",
+    "version": "digest-5b2f7e05d8a4",
     "description": "InstantDB is a real-time database server that provides instant data synchronization and real-time updates for applications.",
     "logo": "instant.svg",
     "links": {
@@ -6018,7 +6018,7 @@
   {
     "id": "instatic",
     "name": "Instatic",
-    "version": "0.0.18",
+    "version": "1.0.0",
     "description": "Instatic is a self-hosted, open-source visual CMS combining a canvas editor, content engine, and static site publisher, producing clean semantic HTML with no framework runtime shipped to visitors.",
     "logo": "instatic.svg",
     "links": {
@@ -6035,7 +6035,7 @@
   {
     "id": "invoice-ninja",
     "name": "Invoice Ninja",
-    "version": "5.13.56",
+    "version": "511",
     "description": "Invoice Ninja is open-source software for invoicing, payments, expenses and time tracking: create and send invoices, accept online payments, manage clients and projects, and automate recurring billing.",
     "logo": "invoice-ninja.svg",
     "links": {
@@ -6052,7 +6052,7 @@
   {
     "id": "invoiceplane",
     "name": "InvoicePlane",
-    "version": "1.7.2.6",
+    "version": "1.7.2.7",
     "description": "Self-hosted invoicing app for quotes, invoices, clients and payments.",
     "logo": "invoiceplane.svg",
     "links": {
@@ -6069,7 +6069,7 @@
   {
     "id": "invoiceshelf",
     "name": "InvoiceShelf",
-    "version": "latest",
+    "version": "2.4.9",
     "description": "InvoiceShelf is a self-hosted open source invoicing system for freelancers and small businesses.",
     "logo": "invoiceshelf.png",
     "links": {
@@ -6086,7 +6086,7 @@
   {
     "id": "ipfs",
     "name": "IPFS (Kubo)",
-    "version": "latest",
+    "version": "0.43.2",
     "description": "IPFS (Kubo) is a decentralized peer-to-peer file sharing and storage network node. Host your own IPFS gateway and API.",
     "logo": "ipfs.svg",
     "links": {
@@ -6104,7 +6104,7 @@
   {
     "id": "it-tools",
     "name": "IT Tools",
-    "version": "latest",
+    "version": "2024.10.22",
     "description": "A collection of handy online it-tools for developers.",
     "logo": "it-tools.svg",
     "links": {
@@ -6120,7 +6120,7 @@
   {
     "id": "itemized",
     "name": "Itemized",
-    "version": "1.2.4",
+    "version": "1.21.0",
     "description": "Self-hosted household inventory management, expiration tracking, barcode scanning, push notifications, and universal QR label printing.",
     "logo": "itemized.svg",
     "links": {

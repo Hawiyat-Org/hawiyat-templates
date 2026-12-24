@@ -1,6 +1,6 @@
 services:
   invoiceshelf-postgres:
-    image: postgres:15
+    image: postgres:15.20@sha256:dc4093953f104054d485ef4829eb20b7e72d7aec8851de75408333d4002f9dcd
 
     volumes:
       - invoiceshelf-postgres-data:/var/lib/postgresql/data
@@ -15,7 +15,7 @@ services:
       retries: 5
 
   invoiceshelf-app:
-    image: invoiceshelf/invoiceshelf:nightly
+    image: invoiceshelf/invoiceshelf:2.4.9@sha256:d5675a24dba1ebf43ae4cdccb964d5d7599af5601feb96b7acea874dbfdd753f
 
     volumes:
       - invoiceshelf-storage:/var/www/html/storage
