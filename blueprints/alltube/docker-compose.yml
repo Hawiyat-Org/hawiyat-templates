@@ -1,6 +1,6 @@
 services:
   alltube:
-    image: dnomd343/alltube:latest
+    image: dnomd343/alltube:3.1.1@sha256:e569004967f5e8242f8511151d532e4d5662eb25ab83eb05e56ec5365ccbdc2a
     restart: unless-stopped
     expose:
       - 80

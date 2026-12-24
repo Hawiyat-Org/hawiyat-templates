@@ -176,7 +176,7 @@
   {
     "id": "agent-zero",
     "name": "Agent Zero",
-    "version": "v1.9",
+    "version": "3",
     "description": "Agent Zero is an open-source autonomous AI agent framework with memory and tool use capabilities.",
     "logo": "agent-zero.svg",
     "links": {
@@ -193,7 +193,7 @@
   {
     "id": "agentdvr",
     "name": "Agent DVR",
-    "version": "latest",
+    "version": "8.4.4.0",
     "description": "Agent DVR is a comprehensive video surveillance software with motion detection, alerts, and remote access capabilities.",
     "logo": "agentdvr.png",
     "links": {
@@ -213,7 +213,7 @@
   {
     "id": "ai-relay",
     "name": "AI Relay",
-    "version": "3.3.2",
+    "version": "3.5.1",
     "description": "Lightweight personal multi-relay AI API gateway uniting OpenAI (/v1, /v1/responses), Claude (/v1/messages), and Gemini Native (/v1beta) for Claude Code, Codex, and Antigravity with Tier failover, 429 cooldown, and balance probing.",
     "logo": "ai-relay.svg",
     "links": {
@@ -230,7 +230,7 @@
   {
     "id": "airbyte",
     "name": "Airbyte",
-    "version": "2.2.0",
+    "version": "2.6.1",
     "description": "Open-source data movement for ELT pipelines and AI agents.",
     "logo": "airbyte.svg",
     "links": {
@@ -248,7 +248,7 @@
   {
     "id": "akaunting",
     "name": "Akaunting",
-    "version": "latest",
+    "version": "3.3.3",
     "description": "Akaunting is a self-hosted, open-source accounting app for small businesses.",
     "logo": "image.png",
     "links": {
@@ -267,7 +267,7 @@
   {
     "id": "alarik",
     "name": "Alarik",
-    "version": "latest",
+    "version": "digest-4a1fe05f4526",
     "description": "Alarik is a high-performance, S3-compatible object storage.",
     "logo": "alarik.png",
     "links": {
@@ -302,7 +302,7 @@
   {
     "id": "alist",
     "name": "AList",
-    "version": "v3.55.0",
+    "version": "3.70.0",
     "description": "ðŸ—‚ï¸A file list/WebDAV program that supports multiple storages, powered by Gin and Solidjs.",
     "logo": "alist.svg",
     "links": {
@@ -319,7 +319,7 @@
   {
     "id": "alltube",
     "name": "AllTube",
-    "version": "latest",
+    "version": "3.1.1",
     "description": "AllTube Download is an application designed to facilitate the downloading of videos from YouTube and other video sites. It provides an HTML GUI for youtube-dl with video conversion capabilities and JSON API support.",
     "logo": "logo.png",
     "links": {

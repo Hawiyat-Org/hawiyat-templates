@@ -1,6 +1,6 @@
 services:
   alexandrie:
-    image: ghcr.io/smaug6739/alexandrie-frontend:v8.14.4
+    image: ghcr.io/smaug6739/alexandrie-frontend:v8.14.4@sha256:b16d27fcbb235164c720125c1ba1a30ca64e025844f866913726bbae1c7f5c79
     restart: unless-stopped
     environment:
       - PORT=8200
@@ -15,7 +15,7 @@ services:
     depends_on:
       - backend
   backend:
-    image: ghcr.io/smaug6739/alexandrie-backend:v8.14.4
+    image: ghcr.io/smaug6739/alexandrie-backend:v8.14.4@sha256:4a9cee27c9b6b75367d1450feedf4f0ed3f74d0835b80a775c7b930944b2e4fe
     restart: unless-stopped
     environment:
       - BACKEND_PORT=8201
@@ -50,7 +50,7 @@ services:
       rustfs:
         condition: service_healthy
   mysql:
-    image: mysql:8.0
+    image: mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
     restart: unless-stopped
     environment:
       - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD}
@@ -68,7 +68,7 @@ services:
       interval: 30s
       start_period: 30s
   rustfs:
-    image: rustfs/rustfs:1.0.7
+    image: rustfs/rustfs:latest-ubuntu22.04@sha256:37af67947eb26ca5566c926ff9b9d70e2c4720ebeca6ab5abc88240ab8d5da3d
     restart: unless-stopped
     environment:
       - RUSTFS_ACCESS_KEY=alexandrie-key

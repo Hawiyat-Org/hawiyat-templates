@@ -1,6 +1,6 @@
 services:
   akaunting:
-    image: docker.io/akaunting/akaunting:latest
+    image: docker.io/akaunting/akaunting:3.3.3@sha256:053be71222eb6397924ee6d3c2250f078750ad0f07bd38364f35e55bf57a711c
     restart: unless-stopped
     depends_on:
       akaunting-db:
@@ -32,7 +32,7 @@ services:
       - akaunting-data:/var/www/html
 
   akaunting-db:
-    image: mariadb:10.11
+    image: mariadb:10.11.20@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: ${MYSQL_DATABASE}

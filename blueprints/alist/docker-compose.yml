@@ -1,6 +1,6 @@
 services:
   alist:
-    image: xhofe/alist:v3.55.0
+    image: xhofe/alist:v3.70.0@sha256:c9416f8244a2fbde1fac1ad393f82f9b503cd79fd738022870cda09dee486832
     volumes:
       - alist-data:/opt/alist/data
     environment:

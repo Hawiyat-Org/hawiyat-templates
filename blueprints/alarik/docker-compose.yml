@@ -1,6 +1,6 @@
 services:
   alarik:
-    image: ghcr.io/achtungsoftware/alarik:latest
+    image: ghcr.io/achtungsoftware/alarik@sha256:4a1fe05f4526c178e37bb2eb3cff0a18555f65bc202cc2d13c7bc0542e46845a
     restart: unless-stopped
     volumes:
       - alarik-storage:/app/Storage
@@ -15,7 +15,7 @@ services:
       - 8080
 
   console:
-    image: ghcr.io/achtungsoftware/alarik-console:latest
+    image: ghcr.io/achtungsoftware/alarik-console@sha256:f7abd3efb08099dbd0a585bf5b93c67817b8e6b33a85abcd414578b9c8bf97c5
     restart: unless-stopped
     environment:
       - NUXT_PUBLIC_API_BASE_URL=${API_BASE_URL}

@@ -1,6 +1,6 @@
 services:
   ai-relay:
-    image: ghcr.io/moyufamily/ai-relay:3.3.2
+    image: ghcr.io/moyufamily/ai-relay:3.5.1@sha256:215cb60f06227a1aa02298682bc3414e3442aa9810d9c06ea69da0faf018fe28
     restart: unless-stopped
     environment:
       NODE_ENV: production

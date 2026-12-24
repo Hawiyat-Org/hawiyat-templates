@@ -55,7 +55,7 @@ x-airbyte-service: &airbyte-service
 
 services:
   db:
-    image: airbyte/db:${AIRBYTE_VERSION}
+    image: airbyte/db:2.6.1@sha256:6d8f51890f4a25a9969079bde0d1b119c85b2f9c1ed58973bad6fbb59a970f03
     environment:
       POSTGRES_DB: ${DATABASE_DB}
       POSTGRES_USER: ${DATABASE_USER}
@@ -75,7 +75,7 @@ services:
     # S3-compatible storage (SeaweedFS). The service keeps the "minio" name so
     # Airbyte's MINIO_ENDPOINT (http://minio:9000) and the k3s ExternalName
     # service keep working unchanged.
-    image: chrislusf/seaweedfs:${SEAWEEDFS_VERSION}
+    image: chrislusf/seaweedfs:4.59@sha256:99e4fa17c0e5e449e75faa67957a6216b4c342f9c5ab868474c25d5f028c3aef
     entrypoint: [/bin/sh, -ec]
     command:
       - |
@@ -99,7 +99,7 @@ services:
       start_period: 20s
 
   minio-init:
-    image: chrislusf/seaweedfs:${SEAWEEDFS_VERSION}
+    image: chrislusf/seaweedfs:4.59@sha256:99e4fa17c0e5e449e75faa67957a6216b4c342f9c5ab868474c25d5f028c3aef
     entrypoint: [/bin/sh, /scripts/init-minio.sh]
     environment:
       SEAWEEDFS_MASTER: minio:9333
@@ -111,7 +111,7 @@ services:
     restart: on-failure
 
   temporal:
-    image: temporalio/auto-setup:${TEMPORAL_VERSION}
+    image: temporalio/auto-setup:1.29.7@sha256:f14912b699cf73015ad5c4fc18d522d4b014db90e794039214dfb7c022c2644f
     environment:
       AUTO_SETUP: "true"
       DB: postgres12
@@ -145,7 +145,7 @@ services:
       start_period: 30s
 
   k3s:
-    image: rancher/k3s:${K3S_VERSION}
+    image: rancher/k3s:v1.37.4-k3s1@sha256:df13d70f3ae9f8b4fc60516ef6c78d6f7da7367e41016611ed9a7f2e9b804f9a
     command:
       - server
       - --node-name=airbyte-k3s
@@ -173,7 +173,7 @@ services:
     restart: unless-stopped
 
   docker-dns:
-    image: rancher/mirrored-coredns-coredns:${COREDNS_VERSION}
+    image: rancher/mirrored-coredns-coredns:1.15.0@sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26
     command: [-conf, /etc/coredns/Corefile]
     volumes:
       - ../files/config/docker-dns.Corefile:/etc/coredns/Corefile:ro
@@ -189,7 +189,7 @@ services:
       retries: 3
 
   k3s-bootstrap:
-    image: rancher/k3s:${K3S_VERSION}
+    image: rancher/k3s:v1.37.4-k3s1@sha256:df13d70f3ae9f8b4fc60516ef6c78d6f7da7367e41016611ed9a7f2e9b804f9a
     entrypoint: [/bin/sh, /scripts/bootstrap-k3s.sh]
     environment:
       AIRBYTE_ADMIN_PASSWORD: ${AIRBYTE_ADMIN_PASSWORD}
@@ -212,7 +212,7 @@ services:
     restart: on-failure
 
   dataplane-credentials:
-    image: rancher/k3s:${K3S_VERSION}
+    image: rancher/k3s:v1.37.4-k3s1@sha256:df13d70f3ae9f8b4fc60516ef6c78d6f7da7367e41016611ed9a7f2e9b804f9a
     entrypoint: [/bin/sh, /scripts/export-dataplane-credentials.sh]
     volumes:
       - k3s-kubeconfig:/kube:ro
@@ -225,7 +225,7 @@ services:
 
   bootloader:
     <<: *airbyte-service
-    image: airbyte/bootloader:${AIRBYTE_VERSION}
+    image: airbyte/bootloader:2.6.1@sha256:87d4951dbcf6376121dcf719ff6f666baf1ce27fd62d49eefb7eec1e10c1cc64
     environment:
       <<: *airbyte-environment
       KUBECONFIG: /kube/config.yaml
@@ -243,7 +243,7 @@ services:
 
   server:
     <<: *airbyte-service
-    image: airbyte/server:${AIRBYTE_VERSION}
+    image: airbyte/server:2.6.1@sha256:f3ef32bb6cf413df65b16bec545454939cc9b01f9484c242975fa7fec49cd32f
     environment:
       <<: *airbyte-environment
       DD_SERVICE: airbyte-server
@@ -273,7 +273,7 @@ services:
 
   manifest-server:
     <<: *airbyte-service
-    image: airbyte/manifest-server:${MANIFEST_SERVER_VERSION}
+    image: airbyte/manifest-server:7.53.0@sha256:592e25175ecf4336860e3ee27e8f0d87f58a37dcac4de790a66240911cfd3d83
     environment:
       <<: *airbyte-environment
       DD_SERVICE: airbyte-manifest-server
@@ -296,7 +296,7 @@ services:
 
   workload-api-server:
     <<: *airbyte-service
-    image: airbyte/workload-api-server:${AIRBYTE_VERSION}
+    image: airbyte/workload-api-server:2.6.1@sha256:a86522361dfbe358510d176faaff14ee58062aea88b94a53fec03216c5b9979a
     environment:
       <<: *airbyte-environment
       DD_SERVICE: airbyte-workload-api
@@ -324,7 +324,7 @@ services:
 
   worker:
     <<: *airbyte-service
-    image: airbyte/worker:${AIRBYTE_VERSION}
+    image: airbyte/worker:2.6.1@sha256:238a5c23adba6276a3f694bfb63fa5e7d726c34ef0b10d8f0d7d34f31c2b5f8e
     environment:
       <<: *airbyte-environment
       DD_SERVICE: airbyte-worker
@@ -352,7 +352,7 @@ services:
 
   cron:
     <<: *airbyte-service
-    image: airbyte/cron:${AIRBYTE_VERSION}
+    image: airbyte/cron:2.6.1@sha256:c6dada2aae77d65e2247f2bac2d0d47e4b936d89f71a89a78a9403592339333c
     environment:
       <<: *airbyte-environment
       DD_SERVICE: airbyte-cron
@@ -380,7 +380,7 @@ services:
 
   workload-launcher:
     <<: *airbyte-service
-    image: airbyte/workload-launcher:${AIRBYTE_VERSION}
+    image: airbyte/workload-launcher:2.6.1@sha256:d2a71dcfbe3e4033308e14ecdee1a299f57984fa0f61f1745a7bd77c2212cc2b
     entrypoint: [/bin/sh, /scripts/start-workload-launcher.sh]
     command: [/bin/bash, -c, 'airbyte-app/bin/$${APPLICATION}']
     environment:
