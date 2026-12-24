@@ -27,7 +27,7 @@ x-back-volumes: &default-back-volumes
 
 services:
   taiga-db:
-    image: postgres:12.3
+    image: postgres:12.22@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c
     restart: unless-stopped
     environment:
       POSTGRES_DB: taiga
@@ -43,7 +43,7 @@ services:
       - taiga-db-data:/var/lib/postgresql/data
 
   taiga-back:
-    image: taigaio/taiga-back:latest
+    image: taigaio/taiga-back:6.10.2@sha256:4beed8f62c9ffbbcea824aa01c48fa72a2c2f713be6732e2ee37d2e777843f51
     restart: unless-stopped
     environment: *default-back-environment
     volumes: *default-back-volumes
@@ -56,7 +56,7 @@ services:
         condition: service_started
 
   taiga-async:
-    image: taigaio/taiga-back:latest
+    image: taigaio/taiga-back:6.10.2@sha256:4beed8f62c9ffbbcea824aa01c48fa72a2c2f713be6732e2ee37d2e777843f51
     restart: unless-stopped
     entrypoint: ["/taiga-back/docker/async_entrypoint.sh"]
     environment: *default-back-environment
@@ -70,7 +70,7 @@ services:
         condition: service_started
 
   taiga-async-rabbitmq:
-    image: rabbitmq:3.8-management-alpine
+    image: rabbitmq:3.13.7-management-alpine@sha256:606d8c0d6b3c18d1da9afc53bc7cdb2a8d5486df91b5a9830e9e07626c9ae281
     restart: unless-stopped
     hostname: taiga-async-rabbitmq
     environment:
@@ -82,7 +82,7 @@ services:
       - taiga-async-rabbitmq-data:/var/lib/rabbitmq
 
   taiga-front:
-    image: taigaio/taiga-front:latest
+    image: taigaio/taiga-front:6.10.3@sha256:570c8792ce802ff803a2275967e1d593cdd7c748e2d63163c4dab35fe2d2d646
     restart: unless-stopped
     environment:
       TAIGA_URL: ${TAIGA_SCHEME}://${TAIGA_DOMAIN}
@@ -91,7 +91,7 @@ services:
       PUBLIC_REGISTER_ENABLED: ${PUBLIC_REGISTER_ENABLED_FRONT}
 
   taiga-events:
-    image: taigaio/taiga-events:latest
+    image: taigaio/taiga-events:6.10.0@sha256:92fc0822564f891700d74d23fa44951adf2845cf50c9e56bfd0ef29abdc1ab40
     restart: unless-stopped
     environment:
       RABBITMQ_USER: ${RABBITMQ_USER}
@@ -103,7 +103,7 @@ services:
         condition: service_started
 
   taiga-events-rabbitmq:
-    image: rabbitmq:3.8-management-alpine
+    image: rabbitmq:3.13.7-management-alpine@sha256:606d8c0d6b3c18d1da9afc53bc7cdb2a8d5486df91b5a9830e9e07626c9ae281
     restart: unless-stopped
     hostname: taiga-events-rabbitmq
     environment:
@@ -115,14 +115,14 @@ services:
       - taiga-events-rabbitmq-data:/var/lib/rabbitmq
 
   taiga-protected:
-    image: taigaio/taiga-protected:latest
+    image: taigaio/taiga-protected:6.10.1@sha256:fd4568a97a59225db90f422594cf0e05010be50c9a2a383c01477c5ee521d393
     restart: unless-stopped
     environment:
       MAX_AGE: ${ATTACHMENTS_MAX_AGE}
       SECRET_KEY: ${SECRET_KEY}
 
   taiga-gateway:
-    image: nginx:1.19-alpine
+    image: nginx:1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
     restart: unless-stopped
     expose:
       - 80

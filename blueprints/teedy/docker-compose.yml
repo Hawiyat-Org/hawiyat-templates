@@ -1,6 +1,6 @@
 services:
   teedy:
-    image: sismics/docs:v1.12
+    image: sismics/docs:v1.12@sha256:29ce750d44fd7de8ab995d77aa2bb50978f4ba0862e6aa827bf67517d8758c7b
     restart: unless-stopped
     expose:
       - "8080"
@@ -15,7 +15,7 @@ services:
       teedy-db:
         condition: service_healthy
   teedy-db:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     environment:
       POSTGRES_DB: teedy

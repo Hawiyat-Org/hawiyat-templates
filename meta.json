@@ -13389,7 +13389,7 @@
   {
     "id": "taiga",
     "name": "Taiga",
-    "version": "latest",
+    "version": "6.10.2",
     "description": "Taiga is a free and open-source project management platform for agile developers, designers and project managers.",
     "logo": "logo.png",
     "links": {
@@ -13407,7 +13407,7 @@
   {
     "id": "tailscale-exitnode",
     "name": "Tailscale Exit nodes",
-    "version": "1.0.0",
+    "version": "1.106.6",
     "description": "Tailscale ExitNode is a feature that lets you route your internet traffic through a specific device in your Tailscale network.",
     "logo": "tailscale-exitnode.svg",
     "links": {
@@ -13422,7 +13422,7 @@
   {
     "id": "tandoor-recipes",
     "name": "Tandoor Recipes",
-    "version": "2.6.11",
+    "version": "2025.10.1",
     "description": "Tandoor Recipes is a self-hosted recipe manager, meal planner, and shopping list application.",
     "logo": "tandoor-recipes.svg",
     "links": {
@@ -13439,7 +13439,7 @@
   {
     "id": "tautulli",
     "name": "Tautulli",
-    "version": "v2.19.1",
+    "version": "2.19.2",
     "description": "Tautulli is a monitoring and tracking tool for Plex Media Server — watch statistics, history, graphs and custom notifications for everything your Plex server streams.",
     "logo": "tautulli.png",
     "links": {
@@ -13456,7 +13456,7 @@
   {
     "id": "teable",
     "name": "teable",
-    "version": "v1.3.1-alpha-build.460",
+    "version": "1.8.0",
     "description": "Teable is a Super fast, Real-time, Professional, Developer friendly, No-code database built on Postgres. It uses a simple, spreadsheet-like interface to create complex enterprise-level database applications. Unlock efficient app development with no-code, free from the hurdles of data security and scalability.",
     "logo": "teable.png",
     "links": {
@@ -13507,7 +13507,7 @@
   {
     "id": "tela",
     "name": "tela",
-    "version": "0.7.0",
+    "version": "0.12.6",
     "description": "Self-hostable, markdown-native team wiki with live collaboration, full-text and semantic search, WebDAV sync, public spaces, Slidev decks, PDF export, and a built-in MCP server so AI agents are first-class editors.",
     "logo": "logo.png",
     "links": {
@@ -13527,7 +13527,7 @@
   {
     "id": "terarouter",
     "name": "Tera Router",
-    "version": "v1.23.0",
+    "version": "1.28.0",
     "description": "Self-hosted AI router: a single OpenAI/Anthropic-compatible gateway in front of all your providers, with a dashboard for accounts, routing, model catalogs, and cost analytics.",
     "logo": "tera.png",
     "links": {
@@ -13544,7 +13544,7 @@
   {
     "id": "termix",
     "name": "Termix",
-    "version": "26.11.1",
+    "version": "26.12.2",
     "description": "Termix is a self-hosted, plugin-based server management platform — SSH terminal, tunneling, file management and host monitoring for all your servers, right from the browser.",
     "logo": "termix.svg",
     "links": {

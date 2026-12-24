@@ -1,6 +1,6 @@
 services:
   teable:
-    image: ghcr.io/teableio/teable:latest
+    image: ghcr.io/teableio/teable:1.8.0-build.870-arm64@sha256:b39b3c753a2a97455f8c188c1c46c9a994a2a4d44161fabc471d9e5cbdf93e85
     restart: always
     volumes:
       - teable-data:/app/.assets
@@ -25,7 +25,7 @@ services:
         condition: service_completed_successfully
 
   teable-db:
-    image: postgres:15.4
+    image: postgres:15.20@sha256:dc4093953f104054d485ef4829eb20b7e72d7aec8851de75408333d4002f9dcd
     restart: always
     ports:
       - "${TEABLE_DB_PORT}:${POSTGRES_PORT}"
@@ -51,7 +51,7 @@ services:
       retries: 3
 
   teable-db-migrate:
-    image: ghcr.io/teableio/teable-db-migrate:latest
+    image: ghcr.io/teableio/teable-db-migrate:1.8.0-build.870-arm64@sha256:6d511f40f3f88387a02ae794428211acb6ae5f56289bbec3f683156eece7706b
     environment:
       - TZ=${TIMEZONE}
       - PRISMA_DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}

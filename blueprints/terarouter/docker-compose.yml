@@ -1,6 +1,6 @@
 services:
   terarouter:
-    image: ghcr.io/montara-project/tera-router:v1.23.0
+    image: ghcr.io/montara-project/tera-router:v1.28.0@sha256:e3f95934b72d29fbfe3280a503868f8bddc94310a70cffb9e775a793222fd96b
     restart: unless-stopped
     expose:
       - 8080
@@ -44,7 +44,7 @@ services:
   # under Settings > Token Saving. HEADROOM_PROXY_TOKEN is required because the
   # sidecar binds beyond loopback on the internal network.
   headroom:
-    image: ghcr.io/headroomlabs-ai/headroom:0.41.0
+    image: ghcr.io/headroomlabs-ai/headroom:0.46.0@sha256:2e38696ef90c5e644f0536c1beb432f9e803080bbb22be38784223a46b9b55cc
     restart: unless-stopped
     environment:
       HEADROOM_HOST: "0.0.0.0"
