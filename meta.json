@@ -1935,7 +1935,7 @@
   {
     "id": "cloudbeaver",
     "name": "CloudBeaver",
-    "version": "26.2.5",
+    "version": "26.3.1",
     "description": "CloudBeaver Community is a free, open-source web database manager from the DBeaver team. Connect to PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, ClickHouse and many other databases right from the browser: browse schemas, view and edit data, and run SQL queries.",
     "logo": "cloudbeaver.svg",
     "links": {
@@ -1952,7 +1952,7 @@
   {
     "id": "cloudcommander",
     "name": "Cloud Commander",
-    "version": "18.5.1",
+    "version": "20.0.2",
     "description": "Cloud Commander is a file manager for the web. It includes a command-line console and a text editor. Cloud Commander helps you manage your server and work with files, directories and programs in a web browser.",
     "logo": "logo.png",
     "links": {
@@ -1969,7 +1969,7 @@
   {
     "id": "cloudflare-ddns",
     "name": "Cloudflare DDNS",
-    "version": "1.15.1",
+    "version": "1.18.0",
     "description": "A small, feature-rich, and robust Cloudflare DDNS updater.",
     "logo": "cloudflare-ddns.svg",
     "links": {
@@ -1986,7 +1986,7 @@
   {
     "id": "cloudflared",
     "name": "Cloudflared",
-    "version": "latest",
+    "version": "2026.12.2",
     "description": "A lightweight daemon that securely connects local services to the internet through Cloudflare Tunnel.",
     "logo": "cloudflared.svg",
     "links": {
@@ -2004,7 +2004,7 @@
   {
     "id": "cloudreve",
     "name": "Cloudreve",
-    "version": "4.10.1",
+    "version": "4.20.0",
     "description": "Self-hosted file management and sharing system with multi-cloud storage support. Compatible with local, OneDrive, S3, and various cloud providers.",
     "logo": "cloudreve.png",
     "links": {
@@ -2022,7 +2022,7 @@
   {
     "id": "cockpit",
     "name": "Cockpit",
-    "version": "core-2.11.0",
+    "version": "2.14.2",
     "description": "Cockpit is a headless content platform designed to streamline the creation, connection, and delivery of content for creators, marketers, and developers. It is built with an API-first approach, enabling limitless digital solutions.",
     "logo": "logo.png",
     "links": {
@@ -2039,7 +2039,7 @@
   {
     "id": "code-server",
     "name": "code-server",
-    "version": "4.121.0",
+    "version": "39",
     "description": "code-server is a version of VS Code that runs in your browser. Self-host it on your own server with Dokploy, which deploys code-server as a Docker Compose service in a few clicks.",
     "logo": "code-server.png",
     "links": {
@@ -2057,7 +2057,7 @@
   {
     "id": "coder",
     "name": "Coder",
-    "version": "2.15.3",
+    "version": "2.40.4",
     "description": "Coder is an open-source cloud development environment (CDE) that you host in your cloud or on-premises.",
     "logo": "coder.svg",
     "links": {
@@ -2074,7 +2074,7 @@
   {
     "id": "codex-docs",
     "name": "CodeX Docs",
-    "version": "v2.2",
+    "version": "2.3.4",
     "description": "CodeX is a comprehensive platform that brings together passionate engineers, designers, and specialists to create high-quality open-source projects. It includes Editor.js, Hawk.so, CodeX Notes, and more.",
     "logo": "logo.svg",
     "links": {

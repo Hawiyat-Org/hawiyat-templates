@@ -1,6 +1,6 @@
 services:
   coinio:
-    image: ghcr.io/getcoinio/coinio:0.4.1
+    image: ghcr.io/getcoinio/coinio:0.4.1@sha256:aa5646cfc80e3454f52573106b2f1e42e7bd7db1f1b625010f4ef98a4fc2a153
     restart: unless-stopped
     expose:
       - "8080"

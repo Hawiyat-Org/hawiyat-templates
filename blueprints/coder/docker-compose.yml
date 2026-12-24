@@ -1,6 +1,6 @@
 services:
   coder:
-    image: ghcr.io/coder/coder:v2.15.3
+    image: ghcr.io/coder/coder:v2.40.4@sha256:bdd675af05931a02698ee47ece089b22b5d90a0d8738df2925e4d64c952be869
 
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -15,7 +15,7 @@ services:
       - CODER_PG_CONNECTION_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db/${POSTGRES_DB}?sslmode=disable
 
   db:
-    image: postgres:17
+    image: postgres:17.12@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
 
     environment:
       - POSTGRES_PASSWORD

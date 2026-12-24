@@ -1,6 +1,6 @@
 services:
   cloudreve:
-    image: cloudreve/cloudreve:4.10.1
+    image: cloudreve/cloudreve:4.20.0@sha256:a71c51548f8c6795cd4d9a7a069768a3ffccf7494003bd05594f683a25232deb
     depends_on:
       postgresql:
         condition: service_healthy
@@ -19,7 +19,7 @@ services:
       - cloudreve_data:/cloudreve/data
 
   postgresql:
-    image: postgres:17
+    image: postgres:17.12@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
     restart: unless-stopped
     environment:
       - POSTGRES_USER
@@ -35,7 +35,7 @@ services:
       start_period: 30s
 
   redis:
-    image: redis:8.4.0
+    image: redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
     restart: unless-stopped
     volumes:
       - redis_data:/data
