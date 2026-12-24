@@ -670,6 +670,53 @@ test("backfill-app-image pins unambiguous templates and skips ambiguous ones", a
 	}
 });
 
+test("backfill-app-image skips unparseable legacy tags without erroring", async () => {
+	const meta = [baseMeta("weirdtag", { version: "1.2.3" })];
+	const blueprints = {
+		weirdtag: {
+			"docker-compose.yml": `services:
+  weirdtag:
+    image: docker.io/acme/weirdtag:version-v1.2.3@${DIGEST_A}
+`,
+		},
+	};
+	const root = await writeFixture(meta, blueprints);
+	try {
+		const fetchImpl = async (url) => {
+			const target = String(url);
+			if (
+				target ===
+				"https://registry-1.docker.io/v2/acme/weirdtag/tags/list?n=1000"
+			) {
+				return jsonResponse({ tags: ["1.2.3", "latest"] });
+			}
+			throw new Error(`unexpected fetch ${target}`);
+		};
+		const report = await runTemplateUpdate({
+			mode: "backfill-app-image",
+			repoRoot: root,
+			fetchImpl,
+			now: "2026-12-24T12:00:00.000Z",
+		});
+		assert.equal(report.totals.errors, 0);
+		assert.equal(report.totals.skipped, 1);
+		const skipped = report.results.find((result) => result.id === "weirdtag");
+		assert.equal(skipped.action, "skipped");
+		assert.equal(
+			skipped.skippedReason,
+			"unresolvable:unparseable-current-tag",
+		);
+		assert.equal(skipped.warnings[0].code, "unparseable-current-tag");
+		const updatedMeta = JSON.parse(
+			await readFile(path.join(root, "meta.json"), "utf8"),
+		);
+		assert.equal(updatedMeta[0].appImage, undefined);
+		assert.equal(updatedMeta[0].version, "1.2.3");
+	} finally {
+		await rm(root, { recursive: true, force: true });
+	}
+});
+
 test("set-status sets manual override and supports returning to auto", async () => {
 	const template = baseMeta("statusapp", {
 		version: "1.0.0",
@@ -929,6 +976,49 @@ test("Docker Hub registry client paginates, sends Basic auth only to token endpo
 	assert.equal(tokenRequests, 1);
 	assert.equal(tagsRequests, 3); // 401 challenge + two pages, then cached
 	assert.equal(manifestRequests, 1); // cached digest by repo@tag
+});
+
+test("Docker Hub manifest rate limit falls back to public Docker Hub API digest", async () => {
+	const digestValue = DIGEST_C;
+	const urls = [];
+	const client = createRegistryClient({
+		fetchImpl: async (url) => {
+			const target = String(url);
+			urls.push(target);
+			if (target.startsWith("https://auth.docker.io/token")) {
+				return jsonResponse({ token: "hub-token" });
+			}
+			if (
+				target.startsWith(
+					"https://registry-1.docker.io/v2/library/redis/tags/list",
+				)
+			) {
+				return jsonResponse({ tags: ["8.0.0", "latest"] });
+			}
+			if (target.includes("/manifests/8.0.0")) {
+				return new Response("rate limited", {
+					status: 429,
+					headers: { "retry-after": "0" },
+				});
+			}
+			if (
+				target ===
+				"https://hub.docker.com/v2/repositories/library/redis/tags/8.0.0"
+			) {
+				return jsonResponse({ digest: digestValue });
+			}
+			throw new Error(`unexpected fetch ${target}`);
+		},
+		retries: 0,
+	});
+	const result = await client.resolveLatestStable("redis", "8.0.0");
+	assert.equal(result.tag, "8.0.0");
+	assert.equal(result.digest, digestValue);
+	assert.ok(
+		urls.includes(
+			"https://hub.docker.com/v2/repositories/library/redis/tags/8.0.0",
+		),
+	);
 });
 
 test("registry rate-limit exhaustion fails loudly with registry-rate-limited", async () => {

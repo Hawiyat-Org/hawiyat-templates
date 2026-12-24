@@ -1054,17 +1054,70 @@ export const createRegistryClient = ({
 		return promise;
 	};
 
+	const fetchDockerHubApiDigest = async (ref, tag) => {
+		const url = `https://hub.docker.com/v2/repositories/${ref.repository}/tags/${encodeURIComponent(tag)}`;
+		const response = await request(
+			url,
+			{ headers: { Accept: "application/json" } },
+			"registry-manifest-failed",
+		);
+		if (!response.ok) {
+			if (response.status === 429) {
+				throw new TemplateUpdateError(
+					"registry-rate-limited",
+					`Registry rate limit exhausted for Docker Hub API ${ref.repository}:${tag} (HTTP 429)`,
+				);
+			}
+			throw new TemplateUpdateError(
+				"registry-manifest-failed",
+				`Docker Hub API request returned HTTP ${response.status} for ${ref.repository}:${tag}`,
+			);
+		}
+		let data;
+		try {
+			data = await response.json();
+		} catch {
+			throw new TemplateUpdateError(
+				"registry-invalid-response",
+				`Docker Hub API returned invalid JSON for ${ref.repository}:${tag}`,
+			);
+		}
+		const digest =
+			typeof data?.digest === "string" ? data.digest.trim().toLowerCase() : "";
+		if (!isSafeDigest(digest)) {
+			throw new TemplateUpdateError(
+				"invalid-registry-digest",
+				`Docker Hub API returned an invalid digest for ${ref.repository}:${tag}`,
+			);
+		}
+		return digest;
+	};
+
 	const fetchDigest = async (ref, tag) => {
 		if (!isSafeTag(tag)) {
 			throw new TemplateUpdateError("invalid-tag", `Invalid image tag: ${tag}`);
 		}
 		const url = `${ref.apiBase}/v2/${ref.repository}/manifests/${encodeURIComponent(tag)}`;
-		const response = await authedFetch(
-			ref,
-			url,
-			{ headers: { Accept: MANIFEST_ACCEPT } },
-			"registry-manifest-failed",
-		);
+		let response;
+		try {
+			response = await authedFetch(
+				ref,
+				url,
+				{ headers: { Accept: MANIFEST_ACCEPT } },
+				"registry-manifest-failed",
+			);
+		} catch (error) {
+			// Anonymous Docker Hub manifest pulls are rate limited separately from
+			// the tag API; the public Hub API exposes the same tag digest.
+			if (
+				error instanceof TemplateUpdateError &&
+				error.code === "registry-rate-limited" &&
+				isDockerHub(ref.registry)
+			) {
+				return fetchDockerHubApiDigest(ref, tag);
+			}
+			throw error;
+		}
 		let digest = response.headers
 			?.get?.("docker-content-digest")
 			?.trim()
@@ -1427,6 +1480,16 @@ const computeBackfillUpdate = async (
 	return { template: next, composeUpdate, changes };
 };
 
+const BACKFILL_UNRESOLVABLE_CODES = new Set([
+	"unparseable-current-tag",
+	"no-stable-tags",
+	"ambiguous-tags",
+	"registry-auth-failed",
+	"registry-tags-failed",
+	"registry-unauthorized",
+	"invalid-registry-digest",
+]);
+
 const computeStatusUpdate = async (template, ctx) => {
 	const next = structuredClone(template);
 	if (ctx.mode === "set-status") {
@@ -1631,7 +1694,16 @@ const processTemplate = async (template, ctx) => {
 				appImage.digest,
 			);
 		} catch (error) {
-			result.errors.push(normalizeError(error));
+			const normalized = normalizeError(error);
+			if (BACKFILL_UNRESOLVABLE_CODES.has(normalized.code)) {
+				result.skippedReason = `unresolvable:${normalized.code}`;
+				result.warnings.push({
+					code: normalized.code,
+					message: normalized.message,
+				});
+			} else {
+				result.errors.push(normalized);
+			}
 			finalizeResult(result, template);
 			return result;
 		}
