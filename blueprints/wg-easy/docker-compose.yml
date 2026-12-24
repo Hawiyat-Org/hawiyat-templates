@@ -12,7 +12,7 @@ services:
       - INIT_PASSWORD=${WIREGUARD_PASSWORD}
       - INIT_DNS=1.1.1.1,8.8.8.8
       - PORT=51821
-    image: ghcr.io/wg-easy/wg-easy:15
+    image: ghcr.io/wg-easy/wg-easy:15.5.0@sha256:071f79a639e9361123a5e57733107320207b844ddbbd92dfa6962f541fe8aac8
     volumes:
       - etc_wireguard:/etc/wireguard
       - /lib/modules:/lib/modules:ro

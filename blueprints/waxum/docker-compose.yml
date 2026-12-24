@@ -1,6 +1,6 @@
 services:
   waxum:
-    image: fdciabdul/waxum:0.13.5
+    image: fdciabdul/waxum:0.19.0@sha256:185e82f1df3c85c58d6b58ec962fe6fa5051fb0de748992e69b4e8456655f8bc
     restart: unless-stopped
     expose:
       - 3451

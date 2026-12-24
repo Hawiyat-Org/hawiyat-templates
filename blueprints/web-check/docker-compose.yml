@@ -1,6 +1,6 @@
 services:
   web-check:
-    image: lissy93/web-check
+    image: lissy93/web-check:2.4.10@sha256:1eeee5ba663af9b6b39ecd4eade19779c440996ac159bbb1a741a278965f3add
     expose:
       - 3000
     restart: unless-stopped

@@ -14417,7 +14417,7 @@
   {
     "id": "waxum",
     "name": "Waxum",
-    "version": "0.13.5",
+    "version": "0.19.0",
     "description": "Waxum is a WhatsApp REST API gateway written in Rust, shipped as a single native binary. Multi-session, multi-database (SQLite/Postgres/MySQL), 130+ REST endpoints: text/image/video/audio/document/sticker/location/contact/poll messages, reactions, scheduled and bulk (blast) sending, voice/video calls, HMAC-signed webhooks, JWT/Bearer auth, full-text message search, Swagger docs, and Prometheus metrics.",
     "logo": "waxum.png",
     "links": {
@@ -14435,7 +14435,7 @@
   {
     "id": "wazuh",
     "name": "Wazuh",
-    "version": "4.14.8",
+    "version": "5.0.0",
     "description": "Open source security platform (SIEM/XDR): threat detection, integrity monitoring, vulnerability detection and compliance. Single-node manager, indexer and dashboard.",
     "logo": "wazuh.png",
     "links": {
@@ -14452,7 +14452,7 @@
   {
     "id": "wbo",
     "name": "WBO",
-    "version": "2.18.61",
+    "version": "2.18.64",
     "description": "WBO (Whitebophir) is a collaborative online whiteboard where many users draw together in real time. Boards are persisted in a volume.",
     "logo": "wbo.svg",
     "links": {
@@ -14469,7 +14469,7 @@
   {
     "id": "wealthfolio",
     "name": "Wealthfolio",
-    "version": "3.13.1",
+    "version": "3.14.1",
     "description": "Private investment, net-worth and spending tracker with a self-hosted web app.",
     "logo": "wealthfolio.png",
     "links": {
@@ -14503,7 +14503,7 @@
   {
     "id": "web-check",
     "name": "Web-Check",
-    "version": "latest",
+    "version": "2.4.10",
     "description": "Web-Check is a powerful all-in-one website analyzer that provides detailed insights into any website's security, performance, and functionality.",
     "logo": "logo.png",
     "links": {
@@ -14521,7 +14521,7 @@
   {
     "id": "weblate",
     "name": "Weblate",
-    "version": "2026.7.1.1",
+    "version": "2026.12.2.0",
     "description": "Weblate is a libre web-based continuous localization platform with tight version control integration, quality checks, and support for over 50 file formats including PO, XLIFF, JSON, and Android resources.",
     "logo": "weblate.svg",
     "links": {
@@ -14539,7 +14539,7 @@
   {
     "id": "webtop",
     "name": "Webtop",
-    "version": "ubuntu-xfce",
+    "version": "2021.12.12",
     "description": "Webtop is a LinuxServer.io container with a full Ubuntu XFCE desktop environment accessible from any modern web browser - a complete desktop that runs in a tab.",
     "logo": "webtop.svg",
     "links": {
@@ -14557,7 +14557,7 @@
   {
     "id": "wekan",
     "name": "WeKan",
-    "version": "13.64",
+    "version": "13.84",
     "description": "Open-source collaborative kanban board application (Trello alternative) built with Meteor.",
     "logo": "wekan.svg",
     "links": {
@@ -14574,7 +14574,7 @@
   {
     "id": "wg-easy",
     "name": "WG-Easy",
-    "version": "15",
+    "version": "15.5.0",
     "description": "WG-Easy is a simple and user-friendly WireGuard VPN server with a web interface for easy management.",
     "logo": "image.png",
     "links": {

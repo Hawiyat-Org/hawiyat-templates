@@ -1,6 +1,6 @@
 services:
   webtop:
-    image: lscr.io/linuxserver/webtop:ubuntu-xfce
+    image: lscr.io/linuxserver/webtop:arm64v8-2021.12.12@sha256:1f77709626d5252366ff71552c9b2d3b5d59d4d7cc2fe4009879487cc29de9c8
     restart: unless-stopped
     environment:
       - PUID=1000

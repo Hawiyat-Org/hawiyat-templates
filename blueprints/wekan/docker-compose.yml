@@ -1,6 +1,6 @@
 services:
   wekan:
-    image: ghcr.io/wekan/wekan:v13.64
+    image: ghcr.io/wekan/wekan:v13.84@sha256:4f5beba1879306999dc19af287e49b71dbbbb9e217d3d7648e96f023649b08f9
     restart: unless-stopped
     depends_on:
       wekan-mongo:
@@ -18,7 +18,7 @@ services:
     volumes:
       - wekan-data:/data
   wekan-mongo:
-    image: mongo:7
+    image: mongo:7.0.50@sha256:2e7d41a1f44c2298ee549ab9be485f1e09fc80864b39d55b2a738d7bd8651208
     restart: unless-stopped
     command: mongod --oplogSize 128 --quiet
     volumes:

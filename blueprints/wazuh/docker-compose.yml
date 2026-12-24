@@ -6,7 +6,7 @@ services:
   # The other services mount wazuh-certs with nocopy so the demo certs shipped in
   # their images are never copied into the volume.
   wazuh-certs:
-    image: wazuh/wazuh-certs-generator:0.0.4
+    image: wazuh/wazuh-certs-generator:0.0.5@sha256:1be9f9abfb6a37ac7bd3d6d707e1b43589c2b81b23c01a46992e93832795abf9
     restart: "no"
     environment:
       - CERT_TOOL_VERSION=4.14
@@ -29,7 +29,7 @@ services:
   # One-shot: writes internal_users.yml with bcrypt hashes of the generated passwords
   # before the indexer initializes its security index on first start.
   wazuh-indexer-init:
-    image: wazuh/wazuh-indexer:4.14.8
+    image: wazuh/wazuh-indexer:5.0.0@sha256:1be5e14fe24ad87935f8f7fd1b8a801ccb3829dac61ad7d2299ca508fd34d61e
     restart: "no"
     environment:
       - INDEXER_PASSWORD=${INDEXER_PASSWORD}
@@ -65,7 +65,7 @@ services:
       - wazuh-indexer-security:/usr/share/wazuh-indexer/config/opensearch-security
 
   wazuh.indexer:
-    image: wazuh/wazuh-indexer:4.14.8
+    image: wazuh/wazuh-indexer:5.0.0@sha256:1be5e14fe24ad87935f8f7fd1b8a801ccb3829dac61ad7d2299ca508fd34d61e
     hostname: wazuh.indexer
     restart: unless-stopped
     environment:
@@ -103,7 +103,7 @@ services:
       start_period: 60s
 
   wazuh.manager:
-    image: wazuh/wazuh-manager:4.14.8
+    image: wazuh/wazuh-manager:5.0.0@sha256:ae653083a01e0cd7c442e21e903e1f55184a331ef9269ecbbafee8866ad4c171
     hostname: wazuh.manager
     restart: unless-stopped
     ulimits:
@@ -152,7 +152,7 @@ services:
         condition: service_healthy
 
   wazuh:
-    image: wazuh/wazuh-dashboard:4.14.8
+    image: wazuh/wazuh-dashboard:5.0.0@sha256:8cada682eeda00c522f2926ee7e4a944db0a8e145c72d4021f251da09fea2db1
     hostname: wazuh.dashboard
     restart: unless-stopped
     expose:
