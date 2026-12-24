@@ -1,6 +1,6 @@
 services:
   shoutrrr:
-    image: ghcr.io/coollabsio/shoutrrr:1.5.4
+    image: ghcr.io/coollabsio/shoutrrr:1.6.0@sha256:aeb310ec1a8e661acd6163b0abe8f906daaed419bae0664e2e38ab0aee5a9027
     restart: unless-stopped
     # Dokploy writes its Environment tab to .env. Pass optional settings through
     # without replacing upstream's nullable defaults with empty strings.

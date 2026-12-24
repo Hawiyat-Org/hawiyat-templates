@@ -1,6 +1,6 @@
 services:
   silex:
-    image: silexlabs/silex:3.7.0
+    image: silexlabs/silex:3.7.0@sha256:f130231e7e456c3032dc38f2e66772481a1c5588f3bfc45f3a7b3bbd757d3754
     restart: unless-stopped
     expose:
       - 6805

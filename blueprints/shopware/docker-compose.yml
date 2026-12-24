@@ -59,7 +59,7 @@ x-shopware-runtime-volumes: &shopware-runtime-volumes
 
 services:
   database:
-    image: mysql:8.4
+    image: mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: "${DATABASE_NAME:-shopware}"
@@ -81,7 +81,7 @@ services:
       - database-data:/var/lib/mysql
 
   redis:
-    image: redis:7.4-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     environment:
       REDIS_PASSWORD: "${REDIS_PASSWORD}"
@@ -102,7 +102,7 @@ services:
       - redis-data:/data
 
   bootstrap:
-    image: ${SHOPWARE_CLI_IMAGE:-shopware/shopware-cli:0.14.3-php-8.4}
+    image: shopware/shopware-cli:0.23.0-php-8.4@sha256:820bd13720f2d2328046066ab05146bd3233cca9707093e3d454616f20f65f17
     restart: "no"
     environment:
       <<: *shopware-env
@@ -165,7 +165,7 @@ services:
       - shopware-secrets:/run/shopware-secrets
 
   init-permissions:
-    image: alpine:3.21
+    image: alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
     restart: "no"
     command:
       - sh
@@ -185,7 +185,7 @@ services:
     volumes: *shopware-runtime-volumes
 
   init:
-    image: ${SHOPWARE_BASE_IMAGE:-shopware/docker-base:8.4.19-nginx}
+    image: shopware/docker-base:8.5.14-nginx@sha256:16d06420d03f26517ccbec81a99cdef2408b8661e359ea090e78084d448041ed
     restart: "no"
     entrypoint:
       - /bin/sh
@@ -269,7 +269,7 @@ services:
     volumes: *shopware-runtime-volumes
 
   shopware:
-    image: ${SHOPWARE_BASE_IMAGE:-shopware/docker-base:8.4.19-nginx}
+    image: shopware/docker-base:8.5.14-nginx@sha256:16d06420d03f26517ccbec81a99cdef2408b8661e359ea090e78084d448041ed
     restart: unless-stopped
     expose:
       - "8000"
@@ -287,7 +287,7 @@ services:
     volumes: *shopware-runtime-volumes
 
   worker:
-    image: ${SHOPWARE_BASE_IMAGE:-shopware/docker-base:8.4.19-nginx}
+    image: shopware/docker-base:8.5.14-nginx@sha256:16d06420d03f26517ccbec81a99cdef2408b8661e359ea090e78084d448041ed
     restart: unless-stopped
     entrypoint:
       - /bin/sh
@@ -303,7 +303,7 @@ services:
     volumes: *shopware-runtime-volumes
 
   scheduler:
-    image: ${SHOPWARE_BASE_IMAGE:-shopware/docker-base:8.4.19-nginx}
+    image: shopware/docker-base:8.5.14-nginx@sha256:16d06420d03f26517ccbec81a99cdef2408b8661e359ea090e78084d448041ed
     restart: unless-stopped
     entrypoint:
       - /bin/sh

@@ -12521,7 +12521,7 @@
   {
     "id": "shopware",
     "name": "Shopware",
-    "version": "6.7.8.2",
+    "version": "8.5.14",
     "description": "One-click Shopware 6 blueprint with bundled MySQL, Redis, bootstrap, init, worker, and scheduler services.",
     "logo": "logo.svg",
     "links": {
@@ -12540,7 +12540,7 @@
   {
     "id": "shoutrrr",
     "name": "Shoutrrr",
-    "version": "1.5.4",
+    "version": "1.6.0",
     "description": "Shoutrrr is an open source social media scheduler for drafting, scheduling, and publishing posts across multiple accounts and workspaces.",
     "logo": "shoutrrr.svg",
     "links": {
@@ -12557,7 +12557,7 @@
   {
     "id": "signoz",
     "name": "SigNoz",
-    "version": "v0.97.1",
+    "version": "0.157.2",
     "description": "SigNoz is an open-source Datadog or New Relic alternative. Get APM, logs,traces, metrics, exceptions, & alerts in a single tool.",
     "logo": "signoz.svg",
     "links": {
@@ -12578,7 +12578,7 @@
   {
     "id": "silentsuite",
     "name": "SilentSuite",
-    "version": "v0.5.26-beta",
+    "version": "0.5.26",
     "description": "SilentSuite is an end-to-end encrypted calendar, contacts, tasks and notes suite: your browser encrypts the data before it reaches this server. It needs a domain with HTTPS, and syncs with the SilentSuite Android app and the Bridge for CalDAV/CardDAV apps.",
     "logo": "silentsuite.svg",
     "links": {
@@ -12614,7 +12614,7 @@
   {
     "id": "sillytavern",
     "name": "SillyTavern",
-    "version": "1.19.1",
+    "version": "1.20.1",
     "description": "SillyTavern is a web interface for interacting with large language models, with character cards, chat history, and support for many model APIs. This template runs it with basic authentication enabled.",
     "logo": "sillytavern.svg",
     "links": {
@@ -12632,7 +12632,7 @@
   {
     "id": "silo",
     "name": "Silo",
-    "version": "RELEASE.2026-08-06T00-00-00Z",
+    "version": "2026-12-16",
     "description": "S3-Compatible Object Storage. A MinIO fork maintained by PGSTY",
     "logo": "logo.svg",
     "links": {
@@ -12649,7 +12649,7 @@
   {
     "id": "silverbullet",
     "name": "SilverBullet",
-    "version": "v2",
+    "version": "3.0.1",
     "description": "SilverBullet is a personal knowledge base and collaborative note-taking platform.",
     "logo": "image.png",
     "links": {
@@ -12667,7 +12667,7 @@
   {
     "id": "sim",
     "name": "Sim",
-    "version": "latest",
+    "version": "0.9.91",
     "description": "Open-source visual workflow builder for building and deploying AI agent workflows.",
     "logo": "sim.svg",
     "links": {
