@@ -1,6 +1,6 @@
 services:
   keila:
-    image: pentacent/keila:0.40.2
+    image: pentacent/keila:0.40.2@sha256:be6c1876da23042b8b90a91560d041fa3d06dbc21c122a1744b3b71ee4001245
     restart: unless-stopped
     depends_on:
       keila-postgres:
@@ -24,7 +24,7 @@ services:
     volumes:
       - keila-uploads:/var/lib/keila/uploads
   keila-postgres:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     environment:
       POSTGRES_DB: keila

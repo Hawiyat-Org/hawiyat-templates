@@ -1,6 +1,6 @@
 services:
   kanboard:
-    image: kanboard/kanboard:v1.2.58
+    image: kanboard/kanboard:v1.2.60@sha256:b6f8947d588fdb71e2bd7bca22cd9f07ca8b04366265fa20b81ca41b2cd628ce
     restart: unless-stopped
     expose:
       - 80

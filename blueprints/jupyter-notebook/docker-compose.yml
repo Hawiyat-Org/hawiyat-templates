@@ -1,6 +1,6 @@
 services:
   jupyter-notebook:
-    image: jupyter/base-notebook:notebook-7.0.6
+    image: jupyter/base-notebook:x86_64-ubuntu-22.04@sha256:2d799fdfda8926ccec5c0791a8f01b456592e01b1e6bbf88fdb732888ae78b49
     restart: unless-stopped
     # Login token: generated at deploy time - see the JUPYTER_TOKEN variable
     # in the template environment (template.toml). Open the domain and paste

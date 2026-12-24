@@ -6311,7 +6311,7 @@
   {
     "id": "jotty",
     "name": "Jotty",
-    "version": "1.31.0",
+    "version": "1.32.0",
     "description": "A minimalist self-hosted notes and checklists app with a clean web editor.",
     "logo": "jotty.svg",
     "links": {
@@ -6328,7 +6328,7 @@
   {
     "id": "junctio",
     "name": "Junctio",
-    "version": "0.3.3",
+    "version": "0.3.5",
     "description": "Self-hosted MCP gateway that puts stdio, Docker and remote MCP servers behind one endpoint per client, with API key or OAuth downstream auth and upstream tokens refreshed before they expire.",
     "logo": "logo.png",
     "links": {
@@ -6347,7 +6347,7 @@
   {
     "id": "jupyter-notebook",
     "name": "Jupyter Notebook",
-    "version": "7.0.6",
+    "version": "22.04",
     "description": "Jupyter Notebook (with JupyterLab) from the official Jupyter Docker Stacks base-notebook image - create and share documents with live Python code, equations, visualizations and narrative text, with persistent storage for your notebooks.",
     "logo": "jupyter-notebook.svg",
     "links": {
@@ -6364,7 +6364,7 @@
   {
     "id": "kanbn",
     "name": "Kanbn",
-    "version": "0.6.0",
+    "version": "0.9.0",
     "description": "The open-source project management alternative to Trello.",
     "logo": "logo.svg",
     "links": {
@@ -6382,7 +6382,7 @@
   {
     "id": "kanboard",
     "name": "Kanboard",
-    "version": "v1.2.58",
+    "version": "1.2.60",
     "description": "Kanboard is a free and open-source Kanban project management software — visual boards, swimlanes, task automation and no bloat, focused on simplicity and minimalism.",
     "logo": "kanboard.png",
     "links": {
@@ -6399,7 +6399,7 @@
   {
     "id": "kaneo",
     "name": "Kaneo",
-    "version": "2.35.0",
+    "version": "2.53.0",
     "description": "Kaneo - an open source project management platform focused on simplicity and efficiency. Self-host it, customize it, make it yours.",
     "logo": "kaneo.png",
     "links": {
@@ -6414,7 +6414,7 @@
   {
     "id": "karakeep",
     "name": "KaraKeep",
-    "version": "0.25.0",
+    "version": "0.36.0",
     "description": "A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search. Previously known as Hoarder.",
     "logo": "karakeep.svg",
     "links": {
@@ -6435,7 +6435,7 @@
   {
     "id": "kavel-image-starter",
     "name": "Kavel Image Starter",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "description": "One-page text-to-image web app: type a prompt, pick an aspect ratio, get the image back in about a minute. Runs on Kavel's free tier with nothing configured; set KAVEL_API_KEY to use your own account.",
     "logo": "kavel-image-starter.png",
     "links": {
@@ -6452,7 +6452,7 @@
   {
     "id": "kavita",
     "name": "Kavita",
-    "version": "latest",
+    "version": "0.9.2.0",
     "description": "Kavita is a digital library server for comics, manga, and ebooks. Self-host it on your own server with Dokploy, which deploys Kavita as a Docker Compose service in a few clicks.",
     "logo": "kavita.svg",
     "links": {

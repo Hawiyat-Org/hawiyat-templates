@@ -1,6 +1,6 @@
 services:
   junctio:
-    image: ghcr.io/k2so-dev/junctio:0.3.3
+    image: ghcr.io/k2so-dev/junctio:0.3.5@sha256:0be7bb69d15374aaa6210c1845b3ca0c5158f157bf6fc4bd8aee00cda9f299e2
     restart: unless-stopped
     expose:
       - 3000
