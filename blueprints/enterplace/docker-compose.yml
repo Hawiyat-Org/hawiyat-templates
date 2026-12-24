@@ -1,6 +1,6 @@
 services:
   enterplace:
-    image: ghcr.io/eliransu/enterplace:0.2.0
+    image: ghcr.io/eliransu/enterplace:1.0.3@sha256:1b49baf2a2eec0286c0ac02f4edb57bf4835052a8a5d05cdce8eeeba2acc5849
     restart: unless-stopped
     environment:
       - OPENAI_API_KEY=${OPENAI_API_KEY}

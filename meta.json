@@ -3509,7 +3509,7 @@
   {
     "id": "emby",
     "name": "Emby",
-    "version": "4.9.1.17",
+    "version": "4.11.0.28",
     "description": "Emby Server is a personal media server with apps on just about every device.",
     "logo": "emby.png",
     "links": {
@@ -3525,7 +3525,7 @@
   {
     "id": "embystat",
     "name": "EmbyStat",
-    "version": "0.2.0-beta",
+    "version": "beta-linux-x64",
     "description": "EmbyStat is a personal web server that calculates all kinds of statistics from your local Emby server — library, user and playback statistics presented in a web dashboard.",
     "logo": "embystat.png",
     "links": {
@@ -3559,7 +3559,7 @@
   {
     "id": "emqx",
     "name": "EMQX",
-    "version": "6.0.1",
+    "version": "6.3.3",
     "description": "A scalable and reliable MQTT broker for AI, IoT, IIoT and connected vehicles",
     "logo": "emqx.svg",
     "links": {
@@ -3576,7 +3576,7 @@
   {
     "id": "engram",
     "name": "Engram",
-    "version": "1.16.3",
+    "version": "3.9.0",
     "description": "Persistent memory for AI coding agents — self-hosted Engram Cloud sync server with a web dashboard, backed by PostgreSQL.",
     "logo": "engram.png",
     "links": {
@@ -3593,7 +3593,7 @@
   {
     "id": "enshrouded",
     "name": "Enshrouded",
-    "version": "1.0.0",
+    "version": "1.8.1",
     "description": "Enshrouded steam dedicated server.",
     "logo": "enshrouded.png",
     "links": {
@@ -3608,7 +3608,7 @@
   {
     "id": "ente",
     "name": "Ente Photos",
-    "version": "c2e571c",
+    "version": "b665538f70621797702313cabff0db989081eeab",
     "description": "Ente Photos is an end-to-end encrypted, open-source alternative to Google Photos and iCloud — back up, organize and share your photos and videos with encryption only you control.",
     "logo": "ente.png",
     "links": {
@@ -3625,7 +3625,7 @@
   {
     "id": "enterplace",
     "name": "Enterplace",
-    "version": "0.2.0",
+    "version": "1.0.3",
     "description": "Enterplace is your organization's AI gateway: an OpenAI and Anthropic compatible endpoint with a name on every call, budgets, guardrails, an MCP gateway and an admin console at /console.",
     "logo": "enterplace.svg",
     "links": {
@@ -3643,7 +3643,7 @@
   {
     "id": "erd-builder-pro",
     "name": "ERD Builder Pro",
-    "version": "3.5.6",
+    "version": "3.5.9",
     "description": "Design database schemas in an ERD canvas or DBML editor, export SQL DDL, and keep flowcharts, notes, and drawings in the same project. Create the administrator account right after deployment: the first account becomes the SuperAdmin. amd64 only.",
     "logo": "erd-builder-pro.svg",
     "links": {

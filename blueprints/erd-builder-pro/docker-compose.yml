@@ -1,6 +1,6 @@
 services:
   erd-builder-pro:
-    image: bekenweb/erd-builder-pro:3.5.6
+    image: bekenweb/erd-builder-pro:3.5.9@sha256:b115b60fbb0535f00b3fd4478b95223f74da91963578a09a5a52b7382d21f263
     restart: unless-stopped
     expose:
       - 3000
@@ -15,7 +15,7 @@ services:
       - erd-builder-pro-data:/app/data
 
   db:
-    image: postgres:17
+    image: postgres:17.12@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
     restart: unless-stopped
     environment:
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}

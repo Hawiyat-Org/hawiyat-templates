@@ -1,6 +1,6 @@
 services:
   emby:
-    image: emby/embyserver
+    image: emby/embyserver:4.11.0.28@sha256:71bbeb6916beea15ccd81c4ea85de0b5e83bce3ee8584dc66a313aef16df3a09
     # Uncomment to enable DLNA and Wake-on-Lan
     # network_mode: host
     environment:

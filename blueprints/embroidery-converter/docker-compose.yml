@@ -1,6 +1,6 @@
 services:
   embroidery-converter:
-    image: mavenwright/embroidery-converter:1.0.0
+    image: mavenwright/embroidery-converter:1.0.0@sha256:fff4c9ac95a03ef86c1c601182032bdf40f0e26780670843ef43cd4bfa8a3a54
     restart: unless-stopped
     expose:
       - 8080

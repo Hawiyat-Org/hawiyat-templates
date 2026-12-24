@@ -1,6 +1,6 @@
 services:
   embystat:
-    image: uping/embystat:beta-linux-x64
+    image: uping/embystat:beta-linux-x64@sha256:d26fec3f86c2d3debd1ba29f6469d7657df50cd9ba6caf70dc5e073083a73363
     restart: unless-stopped
     expose:
       - 6555
