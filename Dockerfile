@@ -1,4 +1,4 @@
-FROM node:24-alpine AS build
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS build
 ARG GITHUB_SHA=dev
 WORKDIR /src
 RUN corepack enable && corepack prepare pnpm@10.34.9 --activate
@@ -11,8 +11,9 @@ RUN mkdir -p app/public \
   && printf '{"sha":"%s"}\n' "$GITHUB_SHA" > app/public/version.json \
   && cd app && pnpm run build
 
-FROM node:24-alpine AS runtime
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS runtime
 WORKDIR /app
+LABEL org.opencontainers.image.source="https://github.com/Hawiyat-Org/hawiyat-templates"
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=8080
 COPY --from=build --chown=node:node /src/app/dist ./dist
 COPY --chown=node:node app/server.mjs ./server.mjs

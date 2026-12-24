@@ -29,7 +29,7 @@ if [ ! -d "$ROOT" ] || [ -L "$ROOT" ]; then
   echo "invalid deploy root: $ROOT" >&2
   exit 1
 fi
-for path in "$COMPOSE_NEXT" "$ROOT/.env.next" "$ROOT/docker-compose.yml" "$ROOT/.env" "$ROOT/.env.prev" "$ROOT/docker-compose.yml.prev"; do
+for path in "$COMPOSE_NEXT" "$ROOT/.env.next" "$ROOT/.deploy.lock" "$ROOT/docker-compose.yml" "$ROOT/.env" "$ROOT/.env.prev" "$ROOT/docker-compose.yml.prev"; do
   if [ -L "$path" ]; then
     echo "refusing symlink in deploy directory: $path" >&2
     exit 1
@@ -40,7 +40,7 @@ if [ ! -s "$COMPOSE_NEXT" ] || [ "$(stat -c %u "$COMPOSE_NEXT")" != "0" ]; then
   exit 1
 fi
 
-exec 9>/run/lock/hawiyat-compose-templates.lock
+exec 9>"$ROOT/.deploy.lock"
 if ! flock -n 9; then
   echo "another templates deployment is already running" >&2
   exit 1
@@ -63,9 +63,21 @@ env IMAGE_REF="$IMAGE_REF" docker compose -p hawiyat-compose-templates \
 env IMAGE_REF="$IMAGE_REF" docker compose -p hawiyat-compose-templates \
   -f "$COMPOSE_NEXT" pull app
 
-if [ -f "$ROOT/.env" ]; then cp -p "$ROOT/.env" "$ROOT/.env.prev"; fi
+for active in "$ROOT/.env" "$ROOT/docker-compose.yml"; do
+  if [ -f "$active" ] && [ "$(stat -c %u "$active")" != "0" ]; then
+    echo "refusing non-root-owned active file: $active" >&2
+    exit 1
+  fi
+done
+if [ -f "$ROOT/.env" ]; then
+  cp "$ROOT/.env" "$ROOT/.env.prev"
+  chown root:root "$ROOT/.env.prev"
+  chmod 600 "$ROOT/.env.prev"
+fi
 if [ -f "$ROOT/docker-compose.yml" ]; then
-  cp -p "$ROOT/docker-compose.yml" "$ROOT/docker-compose.yml.prev"
+  cp "$ROOT/docker-compose.yml" "$ROOT/docker-compose.yml.prev"
+  chown root:root "$ROOT/docker-compose.yml.prev"
+  chmod 644 "$ROOT/docker-compose.yml.prev"
 fi
 
 {

@@ -71,7 +71,7 @@ pnpm test
 - Components: PascalCase files, functional components with TypeScript
 - State: Zustand with persist middleware
 - Styling: Tailwind utilities, `dark:` prefix for dark mode
-- Use `next-themes` ThemeProvider for dark mode support
+- Use the local `theme-provider.tsx` ThemeProvider for dark mode support
 
 ## Variable Helpers (in template.toml)
 

@@ -72,8 +72,8 @@ const TemplateGrid: React.FC<TemplateGridProps> = ({ view }) => {
     setModalLoading(true);
     try {
       const [dockerComposeRes, configRes] = await Promise.all([
-        fetch(`/blueprints/${templateId}/docker-compose.yml`),
-        fetch(`/blueprints/${templateId}/template.toml`),
+        fetch(`/blueprints/${encodeURIComponent(templateId)}/docker-compose.yml`),
+        fetch(`/blueprints/${encodeURIComponent(templateId)}/template.toml`),
       ]);
 
       const dockerCompose = dockerComposeRes.ok
