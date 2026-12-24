@@ -13923,6 +13923,41 @@
     ]
   },
   {
+    "id": "tududi",
+    "name": "Tududi",
+    "version": "2.1.7",
+    "description": "A self-hosted task manager with boards, lists and team collaboration.",
+    "logo": "tududi.svg",
+    "links": {
+      "github": "https://github.com/chrisvel/tududi",
+      "website": "https://tududi.com",
+      "docs": ""
+    },
+    "tags": [
+      "tasks",
+      "productivity",
+      "todo"
+    ]
+  },
+  {
+    "id": "tuwunel",
+    "name": "Tuwunel",
+    "version": "v1.5.0",
+    "description": "High performance Matrix homeserver written in Rust. Official successor to conduwuit - a scalable, low-cost, enterprise-ready alternative to Synapse.",
+    "logo": "tuwunel.svg",
+    "links": {
+      "github": "https://github.com/matrix-construct/tuwunel",
+      "website": "https://tuwunel.chat",
+      "docs": "https://matrix-construct.github.io/tuwunel/"
+    },
+    "tags": [
+      "matrix",
+      "chat",
+      "messaging",
+      "rust"
+    ]
+  },
+  {
     "id": "twenty",
     "name": "Twenty CRM",
     "version": "latest",
@@ -14020,6 +14055,42 @@
     ]
   },
   {
+    "id": "unleash",
+    "name": "Unleash",
+    "version": "7.4.0",
+    "description": "Open-source feature management platform",
+    "logo": "unleash.png",
+    "links": {
+      "github": "https://github.com/unleash/unleash",
+      "website": "https://www.getunleash.io/",
+      "docs": "https://docs.getunleash.io/"
+    },
+    "tags": [
+      "feature-flag",
+      "feature-management",
+      "feature-toggle",
+      "remote-configuration"
+    ]
+  },
+  {
+    "id": "unstructured",
+    "name": "Unstructured",
+    "version": "0.1.16",
+    "description": "Unstructured is an open-source ETL tool that converts complex documents (PDF, HTML, Word, Excel, images and 50+ other file types) into clean, structured JSON for language models. This template deploys the official Unstructured API server for document parsing.",
+    "logo": "unstructured.png",
+    "links": {
+      "github": "https://github.com/Unstructured-IO/unstructured",
+      "website": "https://unstructured.io",
+      "docs": "https://docs.unstructured.io"
+    },
+    "tags": [
+      "ai",
+      "documents",
+      "etl",
+      "api"
+    ]
+  },
+  {
     "id": "upsnap",
     "name": "Upsnap",
     "version": "5",
@@ -14038,6 +14109,21 @@
     ]
   },
   {
+    "id": "uptime-kotlin",
+    "name": "Uptime Kotlin",
+    "version": "1.5.0",
+    "description": "Uptime Kotlin is an open-source monitoring tool that tracks the uptime of your websites and services. Self-host it on your own server with Dokploy, which deploys Uptime Kotlin as a Docker Compose service in a few clicks.",
+    "logo": "uptime-kotlin.png",
+    "links": {
+      "github": "https://github.com/TheoMeunier/uptime-kotlin",
+      "website": "https://uptime-kotlin.com/",
+      "docs": "https://uptime-kotlin.com/docs"
+    },
+    "tags": [
+      "monitoring"
+    ]
+  },
+  {
     "id": "uptime-kuma",
     "name": "Uptime Kuma",
     "version": "1.23.15",
@@ -14050,6 +14136,42 @@
     },
     "tags": [
       "monitoring"
+    ]
+  },
+  {
+    "id": "uptimekit",
+    "name": "Uptimekit",
+    "version": "5.2.1",
+    "description": "The modern open-source status page and monitoring solution.",
+    "logo": "uptimekit.svg",
+    "links": {
+      "github": "https://github.com/uptimekit/uptimekit",
+      "website": "https://uptimekit.dev/",
+      "docs": "https://docs.uptimekit.dev/"
+    },
+    "tags": [
+      "monitoring",
+      "uptime",
+      "status-page",
+      "distributed"
+    ]
+  },
+  {
+    "id": "uptimy-agent",
+    "name": "Uptimy Agent",
+    "version": "0.3.2",
+    "description": "Uptimy Agent is a lightweight, open-source uptime monitor with a status page: HTTP, TCP, ping, DNS, TLS and database checks, heartbeats for cron jobs, and alerts to Slack, Discord, Telegram, email and more. A single Go binary that idles at a few MiB of memory.",
+    "logo": "uptimy-agent.svg",
+    "links": {
+      "github": "https://github.com/uptimy/agent",
+      "website": "https://www.upti.my/agent",
+      "docs": "https://www.upti.my/docs/agent"
+    },
+    "tags": [
+      "monitoring",
+      "uptime",
+      "status-page",
+      "alerts"
     ]
   },
   {
@@ -14071,6 +14193,42 @@
     ]
   },
   {
+    "id": "valkey",
+    "name": "Valkey",
+    "version": "8.1.4",
+    "description": "Valkey is an open-source fork of Redis, backed by AWS and the Linux Foundation. It provides a high-performance, in-memory data structure store with Redis compatibility.",
+    "logo": "valkey.svg",
+    "links": {
+      "github": "https://github.com/valkey-io/valkey",
+      "website": "https://valkey.io/",
+      "docs": "https://github.com/valkey-io/valkey"
+    },
+    "tags": [
+      "database",
+      "cache",
+      "redis",
+      "in-memory"
+    ]
+  },
+  {
+    "id": "vault",
+    "name": "Vault",
+    "version": "2.0.3",
+    "description": "Vault is HashiCorp's tool for securely storing and managing secrets and encryption keys. Self-host it on your own server with Dokploy, which deploys Vault as a Docker Compose service in a few clicks.",
+    "logo": "vault.svg",
+    "links": {
+      "github": "https://github.com/hashicorp/vault",
+      "website": "https://www.vaultproject.io/",
+      "docs": "https://developer.hashicorp.com/vault/docs"
+    },
+    "tags": [
+      "security",
+      "secrets",
+      "devops",
+      "infrastructure"
+    ]
+  },
+  {
     "id": "vaultwarden",
     "name": "Vaultwarden",
     "version": "1.34.3",
@@ -14083,6 +14241,25 @@
     },
     "tags": [
       "open-source"
+    ]
+  },
+  {
+    "id": "velix-api",
+    "name": "Velix API",
+    "version": "1.1.0",
+    "description": "Self-hosted WhatsApp API with multi-instance support, webhooks, n8n node, and Chatwoot integration.",
+    "logo": "velix-api.svg",
+    "links": {
+      "github": "https://github.com/paulolinder/velix-api",
+      "website": "https://velix.dev",
+      "docs": "https://github.com/paulolinder/velix-api#readme"
+    },
+    "tags": [
+      "whatsapp",
+      "api",
+      "messaging",
+      "chatbot",
+      "automation"
     ]
   },
   {
