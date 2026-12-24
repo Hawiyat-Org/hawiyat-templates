@@ -1,12 +1,12 @@
 services:
   mongo:
     restart: always
-    image: mongo
+    image: mongo:9.0.9@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5
     volumes:
       - mongo_data:/data/db
   qux-fe:
     restart: always
-    image: klausenschaefersinho/quant-ux
+    image: klausenschaefersinho/quant-ux@sha256:0ba160dcd24c64152ba97c410e3ed1ba8b6c8ca6110d4c2e73d966b032b812e5
     environment:
       - QUX_PROXY_URL=http://quant-ux-backend:8080
       - QUX_AUTH=${QUX_AUTH}
@@ -24,7 +24,7 @@ services:
 
   qux-be:
     restart: always
-    image: klausenschaefersinho/quant-ux-backend
+    image: klausenschaefersinho/quant-ux-backend@sha256:7192a1f176e210ed894d2bcf57a6d96547d2af453ec84cf6db9f28b8e5d9ffe1
     volumes:
       - quant_ux_data:/app-data
     environment:
@@ -50,7 +50,7 @@ services:
 
   qux-ws:
     restart: always
-    image: klausenschaefersinho/quant-ux-websocket
+    image: klausenschaefersinho/quant-ux-websocket@sha256:cf663d6c001bbaa57cda9db6f9508eb96df33960980e3174c0158cf969c51cbc
     environment:
       - QUX_SERVER=http://quant-ux-backend:8080/
       - QUX_SERVER_PORT=8086

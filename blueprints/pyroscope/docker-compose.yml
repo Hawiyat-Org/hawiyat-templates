@@ -1,6 +1,6 @@
 services:
   pyroscope:
-    image: grafana/pyroscope:1.18.1
+    image: grafana/pyroscope:2.5.1@sha256:ffa320ec820b7d0b3c4f043d50c322172a7efad3c66a2eb3e2b3d18b9f58ecbd
     restart: unless-stopped
     command:
       - -storage.backend=filesystem

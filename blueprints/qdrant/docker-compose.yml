@@ -1,6 +1,6 @@
 services:
   qdrant:
-    image: "qdrant/qdrant:latest"
+    image: "qdrant/qdrant:v1.21.0@sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23"
     environment:
       - SERVICE_FQDN_QDRANT_6333
       - QDRANT__SERVICE__API_KEY=${QDRANT_API_KEY}

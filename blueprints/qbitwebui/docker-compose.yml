@@ -1,6 +1,6 @@
 services:
   qbitwebui:
-    image: ghcr.io/maciejonos/qbitwebui:latest
+    image: ghcr.io/mkbula/qbitwebui:2.45.0@sha256:16902a917228443595d5faf5953d38e8a635d57b6054dbd7dbd86d49d4d6c782
     restart: unless-stopped
     environment:
       # Required: Encryption key for storing credentials (min 32 chars)

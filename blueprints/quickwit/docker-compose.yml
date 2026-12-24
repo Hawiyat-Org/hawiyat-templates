@@ -1,6 +1,6 @@
 services:
   quickwit:
-    image: quickwit/quickwit:0.9.3
+    image: quickwit/quickwit:v0.9.3@sha256:7c3f5061ea7c00921205c295833f152871d057ec1a9e4c9b1d36131dacc420bd
     restart: unless-stopped
     expose:
       - "7280"

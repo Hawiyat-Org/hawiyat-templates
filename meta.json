@@ -11466,7 +11466,7 @@
   {
     "id": "pyrodactyl",
     "name": "Pyrodactyl",
-    "version": "main",
+    "version": "5.0.6",
     "description": "Pyrodactyl is the Pterodactyl-based game server panel that's faster, smaller, safer, and more accessible than Pelican. ",
     "logo": "pyrodactyl.png",
     "links": {
@@ -11483,7 +11483,7 @@
   {
     "id": "pyroscope",
     "name": "Pyroscope",
-    "version": "1.18.1",
+    "version": "2.5.1",
     "description": "Continuous profiling platform that finds CPU and memory hot paths down to the line of code, with flame-graph visualisation.",
     "logo": "pyroscope.svg",
     "links": {
@@ -11499,7 +11499,7 @@
   {
     "id": "qbittorrent",
     "name": "qBittorrent",
-    "version": "latest",
+    "version": "20.04.1",
     "description": "qBittorrent is an open-source BitTorrent client you can control from a web interface. Self-host it on your own server with Dokploy, which deploys qBittorrent as a Docker Compose service in a few clicks.",
     "logo": "qbittorrent.svg",
     "links": {
@@ -11516,7 +11516,7 @@
   {
     "id": "qbitwebui",
     "name": "qBittorrent Web UI",
-    "version": "latest",
+    "version": "2.45.0",
     "description": "A modern web interface for managing multiple qBittorrent instances. Built with React, Hono, and Bun.",
     "logo": "qbitwebui.png",
     "links": {
@@ -11534,7 +11534,7 @@
   {
     "id": "qdrant",
     "name": "Qdrant",
-    "version": "latest",
+    "version": "digest-2cbc4543e574",
     "description": "An open-source vector database designed for high-performance similarity search and storage of embeddings.",
     "logo": "qdrant.svg",
     "links": {
@@ -11551,7 +11551,7 @@
   {
     "id": "quant-ux",
     "name": "Quant-UX",
-    "version": "latest",
+    "version": "digest-0ba160dcd24c",
     "description": "Quant-UX is an open-source UX design and prototyping tool that allows you to create interactive prototypes, conduct user research, and analyze user behavior.",
     "logo": "logo.svg",
     "links": {
@@ -11570,7 +11570,7 @@
   {
     "id": "qui",
     "name": "qui",
-    "version": "latest",
+    "version": "1.40.0",
     "description": "A fast, modern web interface for qBittorrent. Manage multiple qBittorrent instances from a single, lightweight application built by autobrr.",
     "logo": "qui.png",
     "links": {
@@ -11606,7 +11606,7 @@
   {
     "id": "quireink",
     "name": "Quire Ink",
-    "version": "2.2.1",
+    "version": "2.2.23",
     "description": "A self-hosted blog in one container: a real editor over Markdown with tables, footnotes and mathematics, scheduled publishing, newsletters over your own SMTP, comments with a built-in spam gate, cookie-free analytics, full-text search and a book reading mode. Importers bring a WordPress, Ghost, Substack or Medium blog across with its redirects and images. There is no database service to run and nothing is fetched from a third party: two SQLite files and an uploads folder are the whole of it. After the first start, open the container logs for the one-time link that claims the blog and creates your account.",
     "logo": "quireink.png",
     "links": {

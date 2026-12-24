@@ -9,7 +9,7 @@
 #
 services:
   qbittorrent:
-    image: lscr.io/linuxserver/qbittorrent:latest
+    image: lscr.io/linuxserver/qbittorrent:arm64v8-20.04.1@sha256:3074af32b280f906a436c560d63731882eb482cc34ce75b2bbe3282ca807c03d
     restart: unless-stopped
     environment:
       - PUID=1000
