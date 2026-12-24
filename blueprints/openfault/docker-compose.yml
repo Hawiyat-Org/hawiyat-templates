@@ -1,6 +1,6 @@
 services:
   openfault:
-    image: ghcr.io/openfault/openfault:0.1.0
+    image: ghcr.io/openfault/openfault:0.1.0@sha256:fc3a8b17c24e3cf15207c55e54b9a8ba069b06bda135b7cb33a97d66bb7efdd7
     restart: unless-stopped
     environment:
       - OPENFAULT_BASE_URL=https://${OPENFAULT_HOST}

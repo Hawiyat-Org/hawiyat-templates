@@ -1,6 +1,6 @@
 services:
   openlivery:
-    image: caddy:2.10.2-alpine
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     restart: unless-stopped
     volumes:
       - ../files/Caddyfile:/etc/caddy/Caddyfile:ro
@@ -13,7 +13,7 @@ services:
         condition: service_healthy
 
   db:
-    image: postgres:17.6-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: unless-stopped
     environment:
       POSTGRES_DB: openlivery
@@ -28,7 +28,7 @@ services:
       retries: 20
 
   api:
-    image: ghcr.io/sarrazola/openlivery-api:v0.4.0
+    image: ghcr.io/sarrazola/openlivery-api:v0.5.0@sha256:8dd1f6436dc10efd44c502d37248fcd06cfc65faa8a77a024ffb6fc666f33e8f
     platform: linux/amd64
     restart: unless-stopped
     environment:
@@ -56,7 +56,7 @@ services:
       start_period: 30s
 
   web:
-    image: ghcr.io/sarrazola/openlivery-web:v0.4.0
+    image: ghcr.io/sarrazola/openlivery-web:v0.5.0@sha256:aacde0cf1b1cae73734ae5c1f8808ddaea9499ff92172a9bf7173bc48a1aca4e
     platform: linux/amd64
     restart: unless-stopped
     environment:
@@ -72,7 +72,7 @@ services:
       start_period: 30s
 
   whatsapp:
-    image: ghcr.io/sarrazola/openlivery-whatsapp:v0.4.0
+    image: ghcr.io/sarrazola/openlivery-whatsapp:v0.5.0@sha256:14da06ec7a829ce31d161d2f781f1443b3909113fba17a487261818affe07df2
     platform: linux/amd64
     restart: unless-stopped
     environment:

@@ -1,6 +1,6 @@
 services:
   openlmnp:
-    image: manganate06/openlmnp:1.6.6
+    image: manganate06/openlmnp:2.7.0@sha256:525503bf4f57168cf3e0bb6bd626114a70102ee904057fba6eda46efc00f7bff
     restart: unless-stopped
     environment:
       # APP_URL must carry the scheme: password-reset links and e-mails are built

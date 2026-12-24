@@ -1,6 +1,6 @@
 services:
   openinary:
-    image: openinary/openinary:${IMAGE_TAG:-latest}
+    image: openinary/openinary:core-v1.3.0@sha256:6b69607aa7111a6a02d8fe2d8935402f9b03152f9da8dcf17ae051039075a029
     pull_policy: always
     restart: unless-stopped
     expose:
