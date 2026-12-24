@@ -9961,6 +9961,25 @@
     ]
   },
   {
+    "id": "opensourcepos",
+    "name": "OpenSourcePOS",
+    "version": "master",
+    "description": "OpenSourcePOS is a web-based point of sale system for managing sales, inventory, customers, and reports.",
+    "logo": "opensourcepos.svg",
+    "links": {
+      "github": "https://github.com/opensourcepos/opensourcepos",
+      "website": "https://opensourcepos.org/",
+      "docs": "https://github.com/opensourcepos/opensourcepos/blob/master/README.md"
+    },
+    "tags": [
+      "pos",
+      "retail",
+      "inventory",
+      "sales",
+      "business"
+    ]
+  },
+  {
     "id": "openspeedtest",
     "name": "OpenSpeedTest",
     "version": "latest",
@@ -9977,6 +9996,166 @@
       "performance",
       "monitoring",
       "bandwidth"
+    ]
+  },
+  {
+    "id": "openstatus",
+    "name": "OpenStatus",
+    "version": "e1a9825",
+    "description": "OpenStatus is an open-source synthetic monitoring platform with beautiful status pages, uptime and API monitoring as code, and alerting.",
+    "logo": "openstatus.png",
+    "links": {
+      "github": "https://github.com/openstatusHQ/openstatus",
+      "website": "https://www.openstatus.dev",
+      "docs": "https://www.openstatus.dev/docs"
+    },
+    "tags": [
+      "monitoring",
+      "status-page",
+      "uptime"
+    ]
+  },
+  {
+    "id": "opentodo",
+    "name": "OpenTodo",
+    "version": "1.20.0",
+    "description": "Open-source, local-first task manager. Works offline and syncs every device from one small container.",
+    "logo": "opentodo.svg",
+    "links": {
+      "github": "https://github.com/OpenTodoApp/OpenTodo",
+      "website": "https://open-todo.app",
+      "docs": "https://open-todo.app/docs/self-hosting/dokploy/"
+    },
+    "tags": [
+      "productivity",
+      "tasks",
+      "todo",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "openwa",
+    "name": "OpenWA",
+    "version": "0.25.0",
+    "description": "OpenWA is a free, self-hosted WhatsApp API gateway with a REST API, webhooks, multi-session support, and a bundled web dashboard.",
+    "logo": "openwa.svg",
+    "links": {
+      "github": "https://github.com/rmyndharis/OpenWA",
+      "website": "https://www.open-wa.org",
+      "docs": "https://github.com/rmyndharis/OpenWA/tree/main/docs"
+    },
+    "tags": [
+      "whatsapp",
+      "api",
+      "gateway",
+      "automation",
+      "messaging"
+    ]
+  },
+  {
+    "id": "orbit",
+    "name": "Orbit by Noveum",
+    "version": "2026.09.24",
+    "description": "Open-source task management with issues, projects, sprints, docs, files, realtime collaboration and an OAuth MCP endpoint.",
+    "logo": "orbit.png",
+    "links": {
+      "github": "https://github.com/Noveum/orbit",
+      "website": "https://orbit.noveum.ai",
+      "docs": "https://github.com/Noveum/orbit/blob/containers-2026.09.24/docs/container-catalogs.md"
+    },
+    "tags": [
+      "productivity",
+      "project-management",
+      "collaboration",
+      "mcp"
+    ]
+  },
+  {
+    "id": "orbit-coollabs",
+    "name": "Orbit by Coolify",
+    "version": "0.3.0",
+    "description": "Self-hosted workspace for teams: tasks, docs and chat in one app on your own server, with an MCP endpoint for AI clients. By the team behind Coolify, on the latest stable release, without the inbound mail server.",
+    "logo": "orbit.png",
+    "links": {
+      "github": "https://github.com/coollabsio/orbit",
+      "website": "",
+      "docs": "https://github.com/coollabsio/orbit/blob/main/docs/operations.md"
+    },
+    "tags": [
+      "productivity",
+      "collaboration",
+      "workspace",
+      "mcp"
+    ]
+  },
+  {
+    "id": "orca-server",
+    "name": "Orca Server",
+    "version": "v1.4.205",
+    "description": "Headless Orca runtime: run a fleet of parallel coding agents in isolated git worktrees on your server and drive them from the Orca desktop, web or mobile app.",
+    "logo": "orca-server.png",
+    "links": {
+      "github": "https://github.com/stablyai/orca",
+      "website": "https://www.onorca.dev",
+      "docs": "https://github.com/stablyai/orca/blob/main/docs/reference/headless-linux-server.md"
+    },
+    "tags": [
+      "ai",
+      "developer-tools",
+      "agents",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "orchard-core",
+    "name": "Orchard Core",
+    "version": "3.0.1",
+    "description": "Modular, multi-tenant .NET CMS and application framework with a web admin.",
+    "logo": "orchard-core.svg",
+    "links": {
+      "github": "https://github.com/OrchardCMS/OrchardCore",
+      "website": "https://orchardcore.net",
+      "docs": "https://docs.orchardcore.net"
+    },
+    "tags": [
+      "cms",
+      "dotnet",
+      "website"
+    ]
+  },
+  {
+    "id": "orderrestro",
+    "name": "OrderRestro",
+    "version": "1.49.0",
+    "description": "OrderRestro is a free, open-source, offline-first restaurant management platform: point of sale, live kitchen display, table and QR ordering, reservations, inventory and customer loyalty.",
+    "logo": "orderrestro.png",
+    "links": {
+      "github": "https://github.com/Raktim94/nodedr-restaurant-pos",
+      "website": "https://orderrestro.nodedr.com",
+      "docs": "https://github.com/Raktim94/nodedr-restaurant-pos#readme"
+    },
+    "tags": [
+      "restaurant",
+      "pos",
+      "business"
+    ]
+  },
+  {
+    "id": "organizr",
+    "name": "Organizr",
+    "version": "latest",
+    "description": "Organizr is a self-hosted HTPC and homelab services organizer that puts all of your server's web services behind one unified dashboard, with custom tabs, user accounts and access control. Deploy it with Dokploy in a few clicks.",
+    "logo": "organizr.png",
+    "links": {
+      "github": "https://github.com/causefx/Organizr",
+      "website": "https://organizr.app/",
+      "docs": "https://docs.organizr.app/"
+    },
+    "tags": [
+      "dashboard",
+      "homepage",
+      "homelab",
+      "self-hosted"
     ]
   },
   {
