@@ -1,6 +1,6 @@
 services:
   leafdesk:
-    image: ghcr.io/esmworks/leafdesk:0.10.0
+    image: ghcr.io/esmworks/leafdesk:0.10.0@sha256:2c83e8b38f0a364a474493d7f754b4067ced60b96d66ec5f29e083fa26715adf
     restart: unless-stopped
     depends_on:
       db:
@@ -22,7 +22,7 @@ services:
       - leafdesk-uploads:/app/data/uploads
 
   db:
-    image: postgres:18-alpine
+    image: postgres:18.7-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
     restart: unless-stopped
     environment:
       POSTGRES_USER: leafdesk

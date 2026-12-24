@@ -1,6 +1,6 @@
 services:
   fix-perms:
-    image: busybox:1.36
+    image: busybox:buildroot-2014.02@sha256:f8cdcf3eb8fac77a9b24f37bc440feea024a5d3ec9a33f1d0a4c42c5df6a49c3
     command: >
       sh -c "mkdir -p /opt/Lavalink/plugins &&
              chmod -R 0777 /opt/Lavalink/plugins || true &&
@@ -11,7 +11,7 @@ services:
       - "../files/application.yml:/opt/Lavalink/application.yml"
     restart: "no"
   lavalink:
-    image: ghcr.io/lavalink-devs/lavalink:4
+    image: ghcr.io/lavalink-devs/lavalink:4.3.0@sha256:8fa81eeb4d7599536a4dfc2a4f1faab1b963280f63ae8c96805bc48672a85a8d
     depends_on:
       - fix-perms
     restart: unless-stopped

@@ -1,6 +1,6 @@
 services:
   labelstudio:
-    image: heartexlabs/label-studio:1.23.2
+    image: heartexlabs/label-studio:1.23.2@sha256:afcc516a22775a39d0d66f4c2ddc95d01be3e3d3862b21fcf4f9de34b4ad4e12
     restart: unless-stopped
     environment:
       # Public origin of this instance, used in links and exports.

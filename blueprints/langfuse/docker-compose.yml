@@ -7,7 +7,7 @@
 
 services:
   postgres:
-    image: docker.io/postgres:17
+    image: docker.io/postgres:17@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
@@ -24,7 +24,7 @@ services:
       - langfuse-postgres-data:/var/lib/postgresql/data
 
   clickhouse:
-    image: docker.io/clickhouse/clickhouse-server:25.12
+    image: docker.io/clickhouse/clickhouse-server:25.12.11.4@sha256:8a790dd3468db22b1d4e7b18a176f378ff5ff6053b9c48dd4ea1fa71a24c5ba6
     restart: unless-stopped
     user: "101:101"
     environment:
@@ -42,7 +42,7 @@ services:
       - langfuse-clickhouse-logs:/var/log/clickhouse-server
 
   minio:
-    image: cgr.dev/chainguard/minio
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372
     restart: unless-stopped
     entrypoint: sh
     command: -c 'mkdir -p /data/langfuse && minio server --address ":9000" --console-address ":9001" /data'
@@ -59,7 +59,7 @@ services:
       - langfuse-minio-data:/data
 
   redis:
-    image: docker.io/redis:7
+    image: docker.io/redis:7@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
     restart: unless-stopped
     command: >
       --requirepass ${REDIS_AUTH}
@@ -73,7 +73,7 @@ services:
       - langfuse-redis-data:/data
 
   langfuse-worker:
-    image: docker.io/langfuse/langfuse-worker:4
+    image: docker.io/langfuse/langfuse-worker:4.105.0@sha256:7f25047285bf1dc7f3e76bcf58cf96f8875543499595a4440819983f0d09823a
     restart: unless-stopped
     depends_on: &langfuse-depends-on
       postgres:
@@ -117,7 +117,7 @@ services:
       REDIS_TLS_ENABLED: "false"
 
   langfuse-web:
-    image: docker.io/langfuse/langfuse:4
+    image: docker.io/langfuse/langfuse:4.105.0@sha256:e624f3c74093c8c3824adae1e2aca9e671f4a570fd77a514b83702ae8322a2b7
     restart: unless-stopped
     depends_on: *langfuse-depends-on
     environment:

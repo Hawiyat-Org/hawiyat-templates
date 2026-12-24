@@ -6834,7 +6834,7 @@
   {
     "id": "kuzzle",
     "name": "Kuzzle",
-    "version": "2.63.1",
+    "version": "2.63.2",
     "description": "Kuzzle is an open-source backend for web, mobile and IoT apps with a document database, powerful search, user management and a real-time engine over HTTP and WebSocket, backed by Elasticsearch and Redis. Deploy it with Dokploy in a few clicks.",
     "logo": "kuzzle.png",
     "links": {
@@ -6853,7 +6853,7 @@
   {
     "id": "kwant",
     "name": "kwant",
-    "version": "0.12.28",
+    "version": "0.12.38",
     "description": "Open-source, self-hosted team of AI bots in one Rust binary + SQLite — with isolated spaces, @mention handoffs, routines, approvals, MCP tools, and local Ollama support.",
     "logo": "kwant.svg",
     "links": {
@@ -6889,7 +6889,7 @@
   {
     "id": "langflow",
     "name": "Langflow",
-    "version": "1.1.1",
+    "version": "1.14.1",
     "description": "Langflow is a low-code app builder for RAG and multi-agent AI applications. It's Python-based and agnostic to any model, API, or database. ",
     "logo": "langflow.svg",
     "links": {
@@ -6904,7 +6904,7 @@
   {
     "id": "langfuse",
     "name": "Langfuse",
-    "version": "4",
+    "version": "4.105.0",
     "description": "Langfuse is an open-source LLM engineering platform for tracing, prompt management, evaluation, and cost/usage analytics of LLM applications.",
     "logo": "langfuse.svg",
     "links": {
@@ -6923,7 +6923,7 @@
   {
     "id": "languagetool",
     "name": "LanguageTool",
-    "version": "6.6",
+    "version": "6.8",
     "description": "LanguageTool is an open-source grammar, spelling, and style checker. Self-host it on your own server with Dokploy, which deploys LanguageTool as a Docker Compose service in a few clicks.",
     "logo": "languagetool.svg",
     "links": {
@@ -6957,7 +6957,7 @@
   {
     "id": "lavalink",
     "name": "Lavalink",
-    "version": "4.1.1",
+    "version": "4.3.0",
     "description": "Lavalink is an open source standalone audio sending node based on Lavaplayer.",
     "logo": "lavalink.svg",
     "links": {
@@ -6973,7 +6973,7 @@
   {
     "id": "lazu",
     "name": "Lazu",
-    "version": "v0.7.304",
+    "version": "0.7.304",
     "description": "Lazu is an open-source AI gateway in Go with a double-entry billing ledger, per-key hard spend caps, and multi-provider routing for OpenAI, Anthropic, Gemini, and video generation APIs.",
     "logo": "lazu.svg",
     "links": {

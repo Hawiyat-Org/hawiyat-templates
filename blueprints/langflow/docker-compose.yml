@@ -1,6 +1,6 @@
 services:
   langflow:
-    image: langflowai/langflow:latest
+    image: langflowai/langflow:base-1.14.1@sha256:0696d18baa1587ad7a28237c2c0cd23c668d09206693bc9dcc189fc3e8541357
     user: root
     restart: always
     pull_policy: always
@@ -24,7 +24,7 @@ services:
       - app-config:/app/config
   
   postgres-langflow:
-    image: postgres:16
+    image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
     restart: always
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d langflow"]

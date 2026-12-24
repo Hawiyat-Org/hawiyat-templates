@@ -1,6 +1,6 @@
 services:
   lazu:
-    image: ghcr.io/lazu-ai/lazu/frontend:v0.7.304
+    image: ghcr.io/lazu-ai/lazu/frontend:v0.7.304@sha256:d7909665a989066807d5d8fbd775fbed0f2ffb384cab786142f983763e0b7eee
     restart: unless-stopped
     expose:
       - "80"
@@ -14,7 +14,7 @@ services:
       retries: 3
 
   lazu-backend:
-    image: ghcr.io/lazu-ai/lazu/api:v0.7.304
+    image: ghcr.io/lazu-ai/lazu/api:v0.7.304@sha256:40ddd2e9c6a53947ff89dc680a9a7c76b6e46c2614b947cccfdddb5263fb73cb
     restart: unless-stopped
     command: --log-dir /data/logs
     volumes:
@@ -53,7 +53,7 @@ services:
       start_period: 30s
 
   lazu-jobs:
-    image: ghcr.io/lazu-ai/lazu/api:v0.7.304
+    image: ghcr.io/lazu-ai/lazu/api:v0.7.304@sha256:40ddd2e9c6a53947ff89dc680a9a7c76b6e46c2614b947cccfdddb5263fb73cb
     restart: unless-stopped
     entrypoint: ["/entrypoint.sh", "/worker"]
     volumes:
@@ -76,7 +76,7 @@ services:
         condition: service_healthy
 
   lazu-redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     command: >
       redis-server
@@ -95,7 +95,7 @@ services:
       start_period: 10s
 
   lazu-postgres:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     environment:
       - POSTGRES_USER=lazu
@@ -111,7 +111,7 @@ services:
       start_period: 10s
 
   lazu-telemetry:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     environment:
       - POSTGRES_USER=lazu

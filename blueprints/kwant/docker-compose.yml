@@ -1,6 +1,6 @@
 services:
   kwant:
-    image: ghcr.io/alexsergivan/kwnt:0.12.28
+    image: ghcr.io/alexsergivan/kwnt:0.12.38@sha256:4db797c3954673a3f1c146bf94caf30f309735109db2be5132d1f15a7f478a82
     restart: unless-stopped
     expose:
       - 8799
