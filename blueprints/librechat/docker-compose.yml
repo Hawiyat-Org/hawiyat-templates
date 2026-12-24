@@ -3,7 +3,7 @@
 
 services:
   librechat:
-    image: ghcr.io/danny-avila/librechat-dev:latest
+    image: ghcr.io/danny-avila/librechat-dev@sha256:b278c620834c5653801030091072cad1974b47d0fc15a5009ed1a7d6e4c4f0d7
     restart: always
     depends_on:
       - mongodb
@@ -51,14 +51,14 @@ services:
       - librechat_data:/app/logs
 
   mongodb:
-    image: mongo
+    image: mongo:9.0.9@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5
     restart: always
     volumes:
       - mongo_data:/data/db
     command: mongod --noauth
 
   meilisearch:
-    image: getmeili/meilisearch:v1.12.3
+    image: getmeili/meilisearch:v1.60.2@sha256:b157ba34b1b66bd0a9bfe88a67b50bcd75048a33eea23d5b3a421b42de9fcc64
     restart: always
     environment:
       - MEILI_HOST=http://meilisearch:7700
@@ -68,7 +68,7 @@ services:
       - meili_data:/meili_data
 
   vectordb:
-    image: pgvector/pgvector:0.8.0-pg15-trixie
+    image: pgvector/pgvector:0.8.7-pg15-trixie@sha256:becac1db6f17dc1570335730f92a0c7670cf5b039722527c5850b8cae7670a3d
     environment:
       - POSTGRES_DB=${POSTGRES_DB:-mydatabase}
       - POSTGRES_USER=${POSTGRES_USER:-myuser}
@@ -78,7 +78,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
 
   rag_api:
-    image: ghcr.io/danny-avila/librechat-rag-api-dev-lite:latest
+    image: ghcr.io/danny-avila/librechat-rag-api-dev-lite:v0.9.3@sha256:24bd375f1e25b8bffee817e8b5e7d1b92435774623bc8b2a6e297674f52bc71b
     environment:
       - DB_HOST=vectordb
       - VECTOR_DB_TYPE=pgvector

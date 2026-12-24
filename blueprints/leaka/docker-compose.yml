@@ -1,6 +1,6 @@
 services:
   leaka:
-    image: nginx:1.29-alpine
+    image: nginx:1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
     restart: unless-stopped
     depends_on:
       frontend:
@@ -45,7 +45,7 @@ services:
     expose:
     - '80'
   frontend:
-    image: ghcr.io/ary0520/leaka-frontend:0.1.1
+    image: ghcr.io/ary0520/leaka-frontend:0.1.1@sha256:1c8e647cfb9efb9cfa0e109bb434a609bfa43270fcdc87df0ac37e647773c499
     restart: unless-stopped
     depends_on:
       backend:
@@ -61,7 +61,7 @@ services:
       retries: 12
       start_period: 20s
   backend:
-    image: ghcr.io/ary0520/leaka-backend:0.1.1
+    image: ghcr.io/ary0520/leaka-backend:0.1.1@sha256:bd5420d2c5d2ecee5d2a8006ce466f320566d7437b735027f5174b9665480a88
     restart: unless-stopped
     depends_on:
       postgres:
@@ -100,7 +100,7 @@ services:
       retries: 12
       start_period: 60s
   worker:
-    image: ghcr.io/ary0520/leaka-backend:0.1.1
+    image: ghcr.io/ary0520/leaka-backend:0.1.1@sha256:bd5420d2c5d2ecee5d2a8006ce466f320566d7437b735027f5174b9665480a88
     restart: unless-stopped
     depends_on:
       backend:
@@ -135,10 +135,10 @@ services:
       retries: 5
       start_period: 60s
   demo-app:
-    image: ghcr.io/ary0520/leaka-demo-app:0.1.1
+    image: ghcr.io/ary0520/leaka-demo-app:0.1.1@sha256:c66d7d6acf9083692e61bd2850b5200abc4063d58a3a29c53cad941af8efb3e9
     restart: unless-stopped
   postgres:
-    image: pgvector/pgvector:pg16
+    image: pgvector/pgvector:1.0.0-pg19@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837
     restart: unless-stopped
     environment:
       POSTGRES_PASSWORD: postgres
@@ -153,7 +153,7 @@ services:
       timeout: 5s
       retries: 10
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     command:
     - redis-server

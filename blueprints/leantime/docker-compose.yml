@@ -1,6 +1,6 @@
 services:
   leantime:
-    image: leantime/leantime:latest
+    image: leantime/leantime:3.18.0@sha256:7cb1bffb6e1e7fc28114a75fd05b647d5c9e136bc315dd9a54b446354fff32be
     restart: unless-stopped
     expose:
       - 8080
@@ -18,7 +18,7 @@ services:
       - db
 
   db:
-    image: mariadb:11
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     restart: unless-stopped
     environment:
       - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}

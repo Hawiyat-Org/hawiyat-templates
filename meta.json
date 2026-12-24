@@ -7026,7 +7026,7 @@
   {
     "id": "leantime",
     "name": "Leantime",
-    "version": "latest",
+    "version": "3.18.0",
     "description": "Leantime is an open-source project management system for small teams and startups, built with PHP and MySQL.",
     "logo": "leantime.png",
     "links": {
@@ -7044,7 +7044,7 @@
   {
     "id": "legejo",
     "name": "Legejo",
-    "version": "1.33.0",
+    "version": "1.53.1",
     "description": "Legejo is a self-hosted library for your EPUB books, with a web reader, Kobo sync, OPDS for reading apps, KOReader progress sync, shared shelves and audiobooks. Runs on SQLite with no other services needed.",
     "logo": "legejo.svg",
     "links": {
@@ -7063,7 +7063,7 @@
   {
     "id": "letterfeed",
     "name": "Letterfeed",
-    "version": "latest",
+    "version": "0.5.4",
     "description": "Convert email newsletters into RSS feeds",
     "logo": "image.png",
     "links": {
@@ -7080,7 +7080,7 @@
   {
     "id": "lfsx",
     "name": "LFSX",
-    "version": "1.14.1",
+    "version": "1.26.153",
     "description": "Self-hosted Git LFS server that keeps large binaries off your forge's metered storage.",
     "logo": "lfsx.svg",
     "links": {
@@ -7098,7 +7098,7 @@
   {
     "id": "librechat",
     "name": "LibreChat",
-    "version": "latest",
+    "version": "0.9.3",
     "description": "LibreChat is the ultimate open-source app for all your AI conversations, fully customizable and compatible with any AI provider (Openai, Ollama, Google etc.) â€” all in one sleek interface.",
     "logo": "librechat.png",
     "links": {
@@ -7118,7 +7118,7 @@
   {
     "id": "libredb-studio",
     "name": "LibreDB Studio",
-    "version": "1.3.0",
+    "version": "2.6.0",
     "description": "The open-source SQL IDE you host yourself. Query PostgreSQL, MySQL, Oracle, SQL Server, MongoDB, Redis, ClickHouse, Cassandra and more from your browser, forty-two drivers reaching sixty-nine named engines.",
     "logo": "libredb-studio.svg",
     "links": {
@@ -7135,7 +7135,7 @@
     "id": "libredesk",
     "name": "Libredesk",
     "logo": "libredesk.svg",
-    "version": "latest",
+    "version": "2.10.0",
     "description": "Open source, self-hosted customer support desk. Single binary app.",
     "links": {
       "github": "https://github.com/abhinavxd/libredesk",
@@ -7168,7 +7168,7 @@
   {
     "id": "librespeed",
     "name": "LibreSpeed",
-    "version": "latest",
+    "version": "6.3.3",
     "description": "LibreSpeed is a lightweight, self-hosted HTML5 speed test for measuring download, upload, ping, and jitter in modern browsers.",
     "logo": "librespeed.svg",
     "links": {

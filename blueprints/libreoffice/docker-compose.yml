@@ -1,6 +1,6 @@
 services:
   libreoffice:
-    image: lscr.io/linuxserver/libreoffice:25.8.7
+    image: lscr.io/linuxserver/libreoffice:arm64v8-25.8.7@sha256:51d14acc39485944ae44124de2cb9887bca77104a1c7f963b709e13941572873
     restart: unless-stopped
     environment:
       PUID: "1000"
