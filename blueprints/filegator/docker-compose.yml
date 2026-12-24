@@ -1,6 +1,6 @@
 services:
   filegator:
-    image: filegator/filegator:v7.14.3
+    image: filegator/filegator:v8.2.0@sha256:a74a3b4d415254a2592f9c8a45581da26de8c99d97636e740af992f6724ecd42
     restart: unless-stopped
     volumes:
       - filegator_repository:/var/www/filegator/repository

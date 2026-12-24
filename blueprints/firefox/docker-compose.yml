@@ -1,6 +1,6 @@
 services:
   firefox:
-    image: jlesage/firefox:v26.11.3
+    image: jlesage/firefox:v26.12.2@sha256:1a9120b786a1c03521d91fa5977543947a33abe7c03462e40de6f320864610e9
     restart: unless-stopped
     environment:
       - TZ=Africa/Cairo

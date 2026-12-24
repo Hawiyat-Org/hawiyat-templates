@@ -1,6 +1,6 @@
 services:
   firefly-iii:
-    image: fireflyiii/core:version-6.6.3
+    image: fireflyiii/core:version-6.7.23@sha256:7dcdf25e2cbed5370c4e42ddd641835f04e30fd11818befc88a3831b08214613
     restart: unless-stopped
     depends_on:
       firefly-iii-db:
@@ -26,7 +26,7 @@ services:
       - firefly-iii-upload:/var/www/html/storage/upload
 
   firefly-iii-db:
-    image: mariadb:11.8
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: ${DB_DATABASE}
@@ -42,7 +42,7 @@ services:
       retries: 5
 
   firefly-iii-cron:
-    image: alpine:3.22
+    image: alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
     restart: unless-stopped
     depends_on:
       - firefly-iii

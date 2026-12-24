@@ -4014,7 +4014,7 @@
   {
     "id": "ferret",
     "name": "Ferret",
-    "version": "2026.11.4",
+    "version": "2026.12.8",
     "description": "Self-hosted home inventory: find anything you own. Photos, barcodes, QR labels, warranties, maintenance and an insurance report, with a REST API, an MCP server and optional AI on your own models.",
     "logo": "ferret.svg",
     "links": {
@@ -4032,7 +4032,7 @@
   {
     "id": "fider",
     "name": "Fider",
-    "version": "0.21.1",
+    "version": "0.42.0",
     "description": "Fider is an open-source feedback portal for collecting, discussing, and prioritizing feature requests.",
     "logo": "fider.svg",
     "links": {
@@ -4050,7 +4050,7 @@
   {
     "id": "filebrowser",
     "name": "File Browser",
-    "version": "2.31.2",
+    "version": "2.63.23",
     "description": "Filebrowser is a standalone file manager for uploading, deleting, previewing, renaming, and editing files, with support for multiple users, each with their own directory.",
     "logo": "filebrowser.svg",
     "links": {
@@ -4066,7 +4066,7 @@
   {
     "id": "filegator",
     "name": "FileGator",
-    "version": "7.14.3",
+    "version": "8.2.0",
     "description": "FileGator is a simple self-hosted web file manager with multi-user support.",
     "logo": "filegator.svg",
     "links": {
@@ -4083,7 +4083,7 @@
   {
     "id": "filerun",
     "name": "FileRun",
-    "version": "latest",
+    "version": "digest-f307b4c8cf9c",
     "description": "FileRun is a self-hosted file manager and file sharing platform.",
     "logo": "filerun.svg",
     "links": {
@@ -4100,7 +4100,7 @@
   {
     "id": "filestash",
     "name": "Filestash",
-    "version": "latest",
+    "version": "6.4.14.3",
     "description": "Filestash is the enterprise-grade file manager connecting your storage with your identity provider and authorisations.",
     "logo": "filestash.svg",
     "links": {
@@ -4117,7 +4117,7 @@
   {
     "id": "firecrawl",
     "name": "Firecrawl",
-    "version": "2.11.230",
+    "version": "2.11.987",
     "description": "Production-ready, authenticated Firecrawl with persistent queues, browser rendering, a generated API key, and interactive OpenAPI documentation.",
     "logo": "firecrawl.svg",
     "links": {
@@ -4138,7 +4138,7 @@
   {
     "id": "firefly-iii",
     "name": "Firefly III",
-    "version": "6.6.3",
+    "version": "6.7.23",
     "description": "Firefly III is a personal finance manager for tracking budgets and expenses. Self-host it on your own server with Dokploy, which deploys Firefly III as a Docker Compose service in a few clicks.",
     "logo": "logo.svg",
     "links": {
@@ -4155,7 +4155,7 @@
   {
     "id": "firefox",
     "name": "Firefox",
-    "version": "v26.11.3",
+    "version": "26.12.2",
     "description": "Firefox running in a Docker container, accessible from any web browser through a noVNC web interface. Self-host a full desktop Firefox session on your own server with Dokploy.",
     "logo": "firefox.svg",
     "links": {

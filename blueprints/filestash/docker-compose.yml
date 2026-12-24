@@ -1,6 +1,6 @@
 services:
   app:
-    image: machines/filestash:latest
+    image: machines/filestash@sha256:5112cb8fe8d6ddcd0e54c681982c060bb6613673e8a0cf65433cacee2cc7295b
     restart: always
     environment:
       - APPLICATION_URL=${APPLICATION_URL}
@@ -14,7 +14,7 @@ services:
       - filestash:/app/data/state/
 
   wopi_server:
-    image: collabora/code:24.04.10.2.1
+    image: collabora/code:6.4.14.3@sha256:aab41379baf5652832e9237fcc06a768096a5a7fccc66cf8bd4fdb06d2cbba7f
     restart: always
     environment:
       # Set below to "true" if you are using custom domain and want to enable SSL
