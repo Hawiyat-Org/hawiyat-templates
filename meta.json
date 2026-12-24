@@ -9113,6 +9113,78 @@
     ]
   },
   {
+    "id": "nyxiontech-pdf-tools",
+    "name": "Nyxiontech PDF Tools",
+    "version": "1.2.0",
+    "description": "25 PDF and image tools that run entirely in the browser. No backend, so documents are never uploaded to the server.",
+    "logo": "nyxiontech-pdf-tools.svg",
+    "links": {
+      "github": "https://github.com/jurecki007/nyxiontech-tools",
+      "website": "https://tools.nyxiontech.com",
+      "docs": "https://tools.nyxiontech.com/guides"
+    },
+    "tags": [
+      "pdf",
+      "ocr",
+      "privacy",
+      "productivity",
+      "utility"
+    ]
+  },
+  {
+    "id": "obscreen",
+    "name": "Obscreen",
+    "version": "v2026.12.13",
+    "description": "A self-hosted digital signage platform to manage playlists and display images, videos, and web pages on TVs, computers, tablets, or any browser.",
+    "logo": "obscreen.png",
+    "links": {
+      "github": "https://github.com/obscreen/obscreen",
+      "website": "https://obscreen.com/",
+      "docs": "https://docs.obscreen.com/"
+    },
+    "tags": [
+      "digital-signage",
+      "media",
+      "display"
+    ]
+  },
+  {
+    "id": "obscura",
+    "name": "Obscura Browser",
+    "version": "0.2.1",
+    "description": "Headless browser for AI agents with authenticated remote MCP and Chrome DevTools Protocol endpoints.",
+    "logo": "obscura.png",
+    "links": {
+      "github": "https://github.com/h4ckf0r0day/obscura",
+      "website": "https://github.com/h4ckf0r0day/obscura",
+      "docs": "https://github.com/h4ckf0r0day/obscura/blob/master/docs/Use-the-MCP-server.md"
+    },
+    "tags": [
+      "ai",
+      "browser",
+      "automation",
+      "mcp",
+      "cdp"
+    ]
+  },
+  {
+    "id": "obsidian",
+    "name": "Obsidian",
+    "version": "1.15.1",
+    "description": "The Obsidian note-taking app running in your browser via a remote desktop (LinuxServer image) - a private knowledge base of Markdown notes with backlinks and a graph view, with vaults stored on a persistent volume.",
+    "logo": "obsidian.svg",
+    "links": {
+      "github": "https://github.com/linuxserver/docker-obsidian",
+      "website": "https://obsidian.md",
+      "docs": "https://help.obsidian.md"
+    },
+    "tags": [
+      "notes",
+      "productivity",
+      "markdown"
+    ]
+  },
+  {
     "id": "obsidian-livesync",
     "name": "Obsidian LiveSync",
     "version": "latest",
@@ -9127,6 +9199,23 @@
       "database",
       "sync",
       "obsidian"
+    ]
+  },
+  {
+    "id": "octoprint",
+    "name": "OctoPrint",
+    "version": "1.11.8",
+    "description": "OctoPrint is the web interface for your 3D printer — control and monitor prints remotely, upload G-code, watch progress and webcam feeds, and extend it with plugins, all from the browser.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/OctoPrint/OctoPrint",
+      "website": "https://octoprint.org",
+      "docs": "https://docs.octoprint.org"
+    },
+    "tags": [
+      "3d-printing",
+      "maker",
+      "monitoring"
     ]
   },
   {
@@ -9193,6 +9282,41 @@
     ]
   },
   {
+    "id": "olivetin",
+    "name": "OliveTin",
+    "version": "3000.24.0",
+    "description": "OliveTin gives safe and simple access to predefined shell commands from a web interface - run diagnostics, backups and service actions from your phone or browser with one click.",
+    "logo": "olivetin.png",
+    "links": {
+      "github": "https://github.com/OliveTin/OliveTin",
+      "website": "https://olivetin.app/",
+      "docs": "https://docs.olivetin.app/"
+    },
+    "tags": [
+      "automation",
+      "dashboard",
+      "shell"
+    ]
+  },
+  {
+    "id": "ollama-chat-tone",
+    "name": "Ollama Chat Tone",
+    "version": "latest",
+    "description": "Self-contained Ollama chat client with local auth, streaming responses, and per-user conversations.",
+    "logo": "ollama-chat-tone.svg",
+    "links": {
+      "github": "https://github.com/billnice250/ollama-chat-client",
+      "website": "https://hub.docker.com/r/billnice250/chattone",
+      "docs": "https://hub.docker.com/r/billnice250/chattone"
+    },
+    "tags": [
+      "chatbot",
+      "ai",
+      "ollama",
+      "docker"
+    ]
+  },
+  {
     "id": "omni-tools",
     "name": "Omni-Tools",
     "version": "latest",
@@ -9208,6 +9332,43 @@
       "utilities",
       "collection",
       "self-hosted"
+    ]
+  },
+  {
+    "id": "omniroute",
+    "name": "OmniRoute",
+    "version": "3.8.17",
+    "description": "The Free AI Gateway - Never stop coding. Connect every AI tool to 177 providers — 50+ free — through one endpoint.  Auto-fallback. RTK + Caveman compression saves 15–95% tokens. Never hit limits. ~1.9B+ documented free tokens/month — up to ~2.5B in your first month with signup credits.",
+    "logo": "omniroute.png",
+    "links": {
+      "github": "https://github.com/diegosouzapw/OmniRoute",
+      "website": "https://github.com/diegosouzapw/OmniRoute",
+      "docs": "https://github.com/diegosouzapw/OmniRoute/wiki"
+    },
+    "tags": [
+      "artificial-intelligence",
+      "gateway",
+      "generative-ai",
+      "llm",
+      "monitoring",
+      "routing"
+    ]
+  },
+  {
+    "id": "once-campfire",
+    "name": "Once Campfire",
+    "version": "1.5.13",
+    "description": "Campfire is a simple, self-hosted group chat application by 37signals (ONCE) - chat rooms, direct messages, @mentions and mobile support, with no subscription and your data on your own server.",
+    "logo": "campfire.png",
+    "links": {
+      "github": "https://github.com/basecamp/once-campfire",
+      "website": "https://once.com/campfire",
+      "docs": "https://github.com/basecamp/once-campfire/blob/main/docs/self-hosting.md"
+    },
+    "tags": [
+      "chat",
+      "communication",
+      "team"
     ]
   },
   {
@@ -9242,6 +9403,26 @@
       "password",
       "secret",
       "secure"
+    ]
+  },
+  {
+    "id": "oneuptime",
+    "name": "OneUptime",
+    "version": "11.5.6",
+    "description": "OneUptime is an open-source observability platform: uptime monitoring, status pages, incident management, on-call rotations, logs, traces and metrics in one place.",
+    "logo": "oneuptime.svg",
+    "links": {
+      "github": "https://github.com/OneUptime/oneuptime",
+      "website": "https://oneuptime.com/",
+      "docs": "https://oneuptime.com/docs"
+    },
+    "tags": [
+      "monitoring",
+      "observability",
+      "status-page",
+      "incident-management",
+      "on-call",
+      "alerting"
     ]
   },
   {
