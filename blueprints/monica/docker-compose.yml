@@ -1,6 +1,6 @@
 services:
   app:
-    image: monica:4.1.2
+    image: monica:4.1.2@sha256:4cf9b4d1bcc187adea94351310d04a0b714b1063be1b4300ce918472bff54dc6
     restart: unless-stopped
     depends_on:
       - db
@@ -16,7 +16,7 @@ services:
       - "80"
 
   db:
-    image: mariadb:11
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     restart: unless-stopped
     environment:
       - MYSQL_RANDOM_ROOT_PASSWORD=true

@@ -1,6 +1,6 @@
 services:
   miniflux:
-    image: miniflux/miniflux:2.2.19
+    image: miniflux/miniflux:2.3.7@sha256:7dee4a95e5b8a954f95568d5ac9dac4571e7ff41a4432cbe9d59d5f8e4b0a58a
     restart: unless-stopped
     depends_on:
       db:
@@ -22,7 +22,7 @@ services:
       start_period: 30s
 
   db:
-    image: postgres:18-alpine
+    image: postgres:18.7-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
     restart: unless-stopped
     environment:
       POSTGRES_USER: miniflux

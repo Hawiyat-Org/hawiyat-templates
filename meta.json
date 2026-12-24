@@ -8229,7 +8229,7 @@
   {
     "id": "miniflux",
     "name": "Miniflux",
-    "version": "2.2.19",
+    "version": "2.3.7",
     "description": "Miniflux is a minimalist and opinionated feed reader for self-hosted RSS and Atom subscriptions.",
     "logo": "miniflux.svg",
     "links": {
@@ -8261,7 +8261,7 @@
   {
     "id": "misaka-danmu-server",
     "name": "Misaka Danmu Server",
-    "version": "latest",
+    "version": "2.9.5",
     "description": "A self-hosted danmaku (bullet comments) server for live streaming and video platforms.",
     "logo": "misaka-danmu-server.png",
     "links": {
@@ -8278,7 +8278,7 @@
   {
     "id": "mixpost",
     "name": "Mixpost",
-    "version": "latest",
+    "version": "3.0.1",
     "description": "Mixpost is an open-source social media management tool that allows you to create, schedule, and publish posts across multiple social media platforms from a single interface.",
     "logo": "mixpost.png",
     "links": {
@@ -8295,7 +8295,7 @@
   {
     "id": "mockserver",
     "name": "MockServer",
-    "version": "9.4.0",
+    "version": "9.4.1",
     "description": "HTTP mock server and proxy for testing APIs, with a live dashboard of requests and expectations.",
     "logo": "mockserver.svg",
     "links": {
@@ -8312,7 +8312,7 @@
   {
     "id": "moltbot",
     "name": "Moltbot",
-    "version": "2026.1.25",
+    "version": "2026.1.24",
     "description": "WhatsApp gateway CLI with Pi RPC agent - self-hosted AI-powered messaging platform",
     "logo": "moltbot.svg",
     "links": {
@@ -8350,7 +8350,7 @@
   {
     "id": "montara-mail",
     "name": "Montara Mail",
-    "version": "v1.8.0",
+    "version": "1.10.0",
     "description": "AI mail client for teams: connect Gmail, Outlook, Yahoo, iCloud, Lark, Zoho or any IMAP mailbox and get inbox triage, summaries and suggested replies, with send/reply/forward built in.",
     "logo": "logo.png",
     "links": {
@@ -8367,7 +8367,7 @@
   {
     "id": "montara-pass",
     "name": "Montara Pass",
-    "version": "v2.17.0",
+    "version": "2.20.0",
     "description": "Self-hosted password manager with an end-to-end encrypted vault — the server stores ciphertext and wrapped keys only — featuring passkeys, item sharing, folders, a web app and a browser extension.",
     "logo": "logo-128.png",
     "links": {
@@ -8384,7 +8384,7 @@
   {
     "id": "moodle",
     "name": "Moodle",
-    "version": "5.3",
+    "version": "5.3.2",
     "description": "Moodle is the world's most popular open-source learning management system: build courses with activities and resources, quizzes, assignments, grades and certificates for schools, universities and workplace training.",
     "logo": "moodle.svg",
     "links": {

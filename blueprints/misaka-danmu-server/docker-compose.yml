@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:18
+    image: postgres:18.7@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
     restart: unless-stopped
     environment:
       - POSTGRES_PASSWORD
@@ -17,7 +17,7 @@ services:
       start_period: 60s
 
   danmu-app:
-    image: l429609201/misaka_danmu_server:latest
+    image: l429609201/misaka_danmu_server:v2.9.5@sha256:4c3e6bf993e8559096b290ac30d53ba75a1c79a79e0626cdd66538aee3d15288
     restart: unless-stopped
     depends_on:
       postgres:

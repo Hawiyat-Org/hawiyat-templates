@@ -8,7 +8,7 @@ services:
     # (https://github.com/pgsty/minio, AGPLv3). It is a drop-in replacement: same environment
     # variables, same `server` command, same /data on-disk format (existing minio-data volumes
     # keep working), and it restores the full web console that upstream removed.
-    image: pgsty/minio:RELEASE.2026-06-18T00-00-00Z
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z-arm64@sha256:b327d628e8ff0ce4aff90693ca0f9bb3e17773406d28ee517c1bc6e4de56caba
     restart: unless-stopped
     volumes:
       # by default, the MinIO container will use a volume named minio-data
