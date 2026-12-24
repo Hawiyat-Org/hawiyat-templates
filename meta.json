@@ -14945,7 +14945,7 @@
   {
     "id": "zeqqat",
     "name": "Zeqqat",
-    "version": "latest",
+    "version": "0.16.0",
     "description": "Give AI agents access to your Dokploy without handing them your API key. Per-tool permissions, team roles and a full log of every call.",
     "logo": "zeqqat.svg",
     "links": {
@@ -14963,7 +14963,7 @@
   {
     "id": "zero",
     "name": "Zero",
-    "version": "1.12.0",
+    "version": "1.13.0",
     "description": "Zero is a general-purpose sync engine for the web by Rocicorp. This template runs zero-cache with its own Postgres upstream database (logical replication enabled) — zero-cache keeps a replica of your data and serves instant, reactive queries to Zero clients.",
     "logo": "zero.png",
     "links": {
@@ -14981,7 +14981,7 @@
   {
     "id": "zipline",
     "name": "Zipline",
-    "version": "4.8.4",
+    "version": "4.8.5",
     "description": "A ShareX/file upload server that is easy to use, packed with features, and with an easy setup!",
     "logo": "zipline.png",
     "links": {
@@ -14997,7 +14997,7 @@
   {
     "id": "zitadel",
     "name": "Zitadel",
-    "version": "4.16.0",
+    "version": "4.23.2",
     "description": "Open-source identity and access management platform with multi-tenancy, OpenID Connect, SAML, and OAuth 2.0 support.",
     "logo": "zitadel.png",
     "links": {
@@ -15037,7 +15037,7 @@
   {
     "id": "zulip",
     "name": "Zulip",
-    "version": "12.1-0",
+    "version": "13.5",
     "description": "Open-source threaded team chat designed to keep team communication organized and productive.",
     "logo": "zulip.svg",
     "links": {

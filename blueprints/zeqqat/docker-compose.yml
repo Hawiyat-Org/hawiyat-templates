@@ -1,6 +1,6 @@
 services:
   zeqqat:
-    image: ghcr.io/zeqqat/zeqqat:${ZEQQAT_VERSION:-latest}
+    image: ghcr.io/zeqqat/zeqqat:0.16.0@sha256:eed1b3bc6cad76d9edbf3a1f8e173f8b5203116761a2752c6e09b2e4018ac232
     # Pull on every deploy, so redeploying picks up a new "latest" instead of
     # reusing an older image Docker already has.
     pull_policy: always
@@ -34,7 +34,7 @@ services:
       start_period: 30s
 
   postgres:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: unless-stopped
     environment:
       POSTGRES_USER: zeqqat

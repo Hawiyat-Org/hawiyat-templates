@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:16
+    image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
     restart: unless-stopped
     environment:
       - POSTGRES_USER=postgres
@@ -15,7 +15,7 @@ services:
       retries: 5
 
   zipline:
-    image: ghcr.io/diced/zipline:4.8.4
+    image: ghcr.io/diced/zipline:4.8.5@sha256:e2628430fa0af22771d87697e6c0801400b573756590b33e59f851e239e3adb5
     restart: unless-stopped
     environment:
       - CORE_RETURN_HTTPS=${ZIPLINE_RETURN_HTTPS}

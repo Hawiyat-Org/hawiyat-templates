@@ -1,6 +1,6 @@
 services:
   zero-cache:
-    image: rocicorp/zero:1.12.0
+    image: rocicorp/zero:1.13.0@sha256:4ffcd77c763252d7c5eb011fe74023c10f437d80d0037eb15812dc70a88a0320
     restart: unless-stopped
     environment:
       ZERO_UPSTREAM_DB: postgres://postgres:${DB_PASSWORD}@upstream-db:5432/zero
@@ -16,7 +16,7 @@ services:
     expose:
       - "4848"
   upstream-db:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: unless-stopped
     command: postgres -c wal_level=logical
     environment:

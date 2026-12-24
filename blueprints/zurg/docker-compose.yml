@@ -1,6 +1,6 @@
 services:
   zurg:
-    image: ghcr.io/debridmediamanager/zurg-public:v1.0.2
+    image: ghcr.io/debridmediamanager/zurg-public:v1.0.2@sha256:371ce5509884dc7da3bfc7f5e18f58a3bb6efdbd4e9766cc72ce8d927e6343ca
     restart: unless-stopped
     expose:
       - 9999
