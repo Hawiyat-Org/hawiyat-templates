@@ -1,6 +1,6 @@
 services:
   openbot:
-    image: ghcr.io/nightly-labs/openbot:0.87.0
+    image: ghcr.io/nightly-labs/openbot:v0.95.0@sha256:194095ea069453e17b8f936f4e5d0e2451e2241b5fbee92b7ff34a87a57a074a
     restart: unless-stopped
     security_opt:
       - seccomp=../files/seccomp.json

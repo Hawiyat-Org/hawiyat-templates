@@ -9480,7 +9480,7 @@
   {
     "id": "open-webui",
     "name": "Open WebUI",
-    "version": "v0.3.7",
+    "version": "0.3.30",
     "description": "Open WebUI is an OpenSource ChatGPT-style chat interface for running AI models. Self-host it on your own server with Dokploy, which deploys Open WebUI as a Docker Compose service in a few clicks.",
     "logo": "open-webui.png",
     "links": {
@@ -9495,7 +9495,7 @@
   {
     "id": "open_notebook",
     "name": "Open Notebook",
-    "version": "latest",
+    "version": "1.16.0",
     "description": "Open Notebook with SurrealDB for data storage and AI-powered features.",
     "logo": "open_notebook.svg",
     "links": {
@@ -9513,7 +9513,7 @@
   {
     "id": "openalgo",
     "name": "OpenAlgo",
-    "version": "2.0.3.3",
+    "version": "ee12327",
     "description": "OpenAlgo is an open-source algorithmic trading platform with a unified API layer across 38+ broker plugins, a strategy and flow builder, and live trading from the web UI.",
     "logo": "openalgo.png",
     "links": {
@@ -9532,7 +9532,7 @@
   {
     "id": "openanalytics",
     "name": "Open Analytics",
-    "version": "v0.5.0",
+    "version": "0.8.0",
     "description": "Open Analytics is an open-source, AI-native web analytics platform: realtime dashboards, funnels, visitor journeys, custom events, revenue analytics, and an MCP server for AI agents. Deploys the complete official self-hosted stack.",
     "logo": "logo.svg",
     "links": {
@@ -9547,7 +9547,7 @@
   {
     "id": "openarchiver",
     "name": "Open Archiver",
-    "version": "0.6.2",
+    "version": "0.7.0",
     "description": "Open Archiver is an open-source email archiving platform with full-text search, compliance and eDiscovery. Archive inboxes from Google Workspace, Microsoft 365 and generic IMAP servers, and search across every message and attachment.",
     "logo": "openarchiver.png",
     "links": {
@@ -9565,7 +9565,7 @@
   {
     "id": "openbao",
     "name": "OpenBao",
-    "version": "2.7.2",
+    "version": "2.7.4",
     "description": "OpenBao is an open-source, community-driven fork of HashiCorp Vault under the Linux Foundation for managing secrets, encryption keys and certificates. This template runs a single node with persistent Raft storage and the web UI. After deploy, open the UI to initialize OpenBao, store the unseal keys and root token safely, then unseal it (unseal again after every restart).",
     "logo": "openbao.svg",
     "links": {
@@ -9583,7 +9583,7 @@
   {
     "id": "openbot",
     "name": "OpenBot",
-    "version": "0.87.0",
+    "version": "0.95.0",
     "description": "OpenBot is a self-hosted server for your AI agents: run Codex, Claude, Gemini, Grok and other provider agents as a persistent team on your own hardware, each with its own workspace, conversation and memory, and use them from the OpenBot desktop app, phone app or web app. This template runs the official OpenBot container image and serves its sign-in setup page on the domain.",
     "logo": "openbot.png",
     "links": {
@@ -9601,7 +9601,7 @@
   {
     "id": "openclaw",
     "name": "Openclaw",
-    "version": "2026.1.29",
+    "version": "2026.12.19",
     "description": "WhatsApp gateway CLI with Pi RPC agent - self-hosted AI-powered messaging platform",
     "logo": "openclaw.svg",
     "links": {
@@ -9622,7 +9622,7 @@
   {
     "id": "openclaw-qwen",
     "name": "Openclaw Qwen",
-    "version": "latest",
+    "version": "2026.12.19",
     "description": "Self-hosted AI assistant powered by Qwen model with Gemini integration. Supports WhatsApp, Telegram, and web automation. Based on coollabsio/openclaw image.",
     "logo": "openclaw.svg",
     "links": {
@@ -9642,7 +9642,7 @@
   {
     "id": "opencloud",
     "name": "OpenCloud",
-    "version": "7.2",
+    "version": "9.1.2",
     "description": "Open source cloud platform for secure file sync, sharing, and content collaboration",
     "logo": "opencloud.svg",
     "links": {

@@ -1,7 +1,7 @@
 services:
   openalgo:
     # OpenAlgo only publishes commit tags; ee12327 is the 2.0.3.3 release build.
-    image: marketcalls/openalgo:ee12327
+    image: marketcalls/openalgo:ee12327@sha256:8e0ab22718e34f83a1595e1a7fef0f2fc5373453ee0800fbb6a377040512323c
     restart: unless-stopped
     shm_size: 512m
     environment:

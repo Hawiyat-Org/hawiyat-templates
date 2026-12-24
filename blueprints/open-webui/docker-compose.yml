@@ -1,7 +1,7 @@
 # This is the main service for the Open WebUI interface.
 services:
   open-webui:
-    image: ghcr.io/open-webui/open-webui:main
+    image: ghcr.io/open-webui/open-webui:v0.3.30@sha256:15eade1ea1ed2ccef43bb8a6f65b9cbe38db498e6e066272907f6356fa966823
     restart: unless-stopped
     expose:
       - 8080
