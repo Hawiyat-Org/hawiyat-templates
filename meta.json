@@ -11316,6 +11316,41 @@
     ]
   },
   {
+    "id": "prozesswerk",
+    "name": "Prozesswerk",
+    "version": "1.0.0",
+    "description": "Describe business processes in plain language and get editable BPMN 2.0 diagrams. Self-hosted and model-agnostic — works with any OpenAI-compatible LLM.",
+    "logo": "prozesswerk.svg",
+    "links": {
+      "github": "https://github.com/guidoesser/prozesswerk",
+      "website": "",
+      "docs": "https://github.com/guidoesser/prozesswerk#readme"
+    },
+    "tags": [
+      "bpmn",
+      "ai",
+      "automation",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "psitransfer",
+    "name": "PsiTransfer",
+    "version": "2.4.6",
+    "description": "PsiTransfer is a simple open-source self-hosted file sharing solution - upload files and share them through links with expiry, download limits and optional password protection.",
+    "logo": "psitransfer.png",
+    "links": {
+      "github": "https://github.com/psi-4ward/psitransfer",
+      "website": "",
+      "docs": ""
+    },
+    "tags": [
+      "file-sharing",
+      "upload",
+      "sharing"
+    ]
+  },
+  {
     "id": "pterodactyl",
     "name": "Pterodactyl",
     "version": "latest",
@@ -11330,6 +11365,92 @@
       "self-hosted",
       "open-source",
       "management"
+    ]
+  },
+  {
+    "id": "pulse",
+    "name": "Pulse",
+    "version": "latest",
+    "description": "A responsive monitoring platform for Proxmox VE, PBS, and Docker with real-time metrics across nodes and containers.",
+    "logo": "pulse.svg",
+    "links": {
+      "github": "https://github.com/rcourtman/Pulse",
+      "website": "https://pulserelay.pro/",
+      "docs": "https://github.com/rcourtman/Pulse/blob/main/docs/README.md"
+    },
+    "tags": [
+      "monitoring",
+      "proxmox",
+      "docker",
+      "metrics"
+    ]
+  },
+  {
+    "id": "pulse-analytics",
+    "name": "Pulse Analytics",
+    "version": "1.0.2",
+    "description": "Web analytics without cookies, from Ciphera. Self-host it to keep your visitors' data on your own server.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/ciphera-net/pulse-ce",
+      "website": "https://pulse.ciphera.net/self-hosted",
+      "docs": "https://docs.ciphera.net/pulse/self-hosting/install"
+    },
+    "tags": [
+      "analytics",
+      "privacy"
+    ]
+  },
+  {
+    "id": "puppetflow",
+    "name": "Puppetflow",
+    "version": "v2026.11.7",
+    "description": "A self-hosted browser automation platform for building, running, and monitoring JavaScript workflows powered by Puppeteer.",
+    "logo": "puppetflow.png",
+    "links": {
+      "github": "https://github.com/puppetflow/puppetflow",
+      "website": "https://puppetflow.com/",
+      "docs": "https://docs.puppetflow.com/"
+    },
+    "tags": [
+      "automation",
+      "browser",
+      "workflow"
+    ]
+  },
+  {
+    "id": "puppetflow-postgres",
+    "name": "Puppetflow with Postgres",
+    "version": "v2026.11.7",
+    "description": "A self-hosted browser automation platform for building, running, and monitoring JavaScript workflows powered by Puppeteer and PostgreSQL.",
+    "logo": "puppetflow.png",
+    "links": {
+      "github": "https://github.com/puppetflow/puppetflow",
+      "website": "https://puppetflow.com/",
+      "docs": "https://docs.puppetflow.com/"
+    },
+    "tags": [
+      "automation",
+      "browser",
+      "workflow",
+      "postgres"
+    ]
+  },
+  {
+    "id": "pwpush",
+    "name": "Password Pusher",
+    "version": "2.20.0",
+    "description": "Password Pusher is an application for securely sharing passwords and other sensitive data - push a secret, share its one-time URL, and it expires after a set number of views or days.",
+    "logo": "pwpush.png",
+    "links": {
+      "github": "https://github.com/pglombardo/PasswordPusher",
+      "website": "https://pwpush.com/",
+      "docs": "https://docs.pwpush.com/"
+    },
+    "tags": [
+      "passwords",
+      "security",
+      "sharing"
     ]
   },
   {
@@ -11350,6 +11471,22 @@
     ]
   },
   {
+    "id": "pyroscope",
+    "name": "Pyroscope",
+    "version": "1.18.1",
+    "description": "Continuous profiling platform that finds CPU and memory hot paths down to the line of code, with flame-graph visualisation.",
+    "logo": "pyroscope.svg",
+    "links": {
+      "github": "https://github.com/grafana/pyroscope",
+      "website": "https://grafana.com/oss/pyroscope/",
+      "docs": "https://grafana.com/docs/pyroscope/latest/"
+    },
+    "tags": [
+      "observability",
+      "profiling"
+    ]
+  },
+  {
     "id": "qbittorrent",
     "name": "qBittorrent",
     "version": "latest",
@@ -11367,6 +11504,24 @@
     ]
   },
   {
+    "id": "qbitwebui",
+    "name": "qBittorrent Web UI",
+    "version": "latest",
+    "description": "A modern web interface for managing multiple qBittorrent instances. Built with React, Hono, and Bun.",
+    "logo": "qbitwebui.png",
+    "links": {
+      "github": "https://github.com/Maciejonos/qbitwebui",
+      "website": "https://github.com/Maciejonos/qbitwebui",
+      "docs": "https://github.com/Maciejonos/qbitwebui#readme"
+    },
+    "tags": [
+      "torrent",
+      "download",
+      "media",
+      "qbittorrent"
+    ]
+  },
+  {
     "id": "qdrant",
     "name": "Qdrant",
     "version": "latest",
@@ -11381,6 +11536,25 @@
       "vector-db",
       "database",
       "search"
+    ]
+  },
+  {
+    "id": "quant-ux",
+    "name": "Quant-UX",
+    "version": "latest",
+    "description": "Quant-UX is an open-source UX design and prototyping tool that allows you to create interactive prototypes, conduct user research, and analyze user behavior.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/KlausSchaefers/quant-ux",
+      "website": "https://www.quant-ux.com/",
+      "docs": "https://www.quant-ux.com/"
+    },
+    "tags": [
+      "design",
+      "ux",
+      "prototyping",
+      "user-research",
+      "analytics"
     ]
   },
   {
