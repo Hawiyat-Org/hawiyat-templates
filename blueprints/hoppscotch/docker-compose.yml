@@ -1,6 +1,6 @@
 services:
   hoppscotch:
-    image: hoppscotch/hoppscotch:latest
+    image: hoppscotch/hoppscotch:2026.11.1@sha256:a4d0b2292289cee5f182a0952e291df9705834b9124a0423361da5b1807fd3fd
     restart: unless-stopped
     depends_on:
       postgres:
@@ -37,7 +37,7 @@ services:
       - hoppscotch-data:/app/data
 
   postgres:
-    image: postgres:16
+    image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
     restart: unless-stopped
     expose:
       - 5432
@@ -54,7 +54,7 @@ services:
       retries: 5
 
   migrate:
-    image: hoppscotch/hoppscotch:latest
+    image: hoppscotch/hoppscotch:2026.11.1@sha256:a4d0b2292289cee5f182a0952e291df9705834b9124a0423361da5b1807fd3fd
     depends_on:
       postgres:
         condition: service_healthy

@@ -1,6 +1,6 @@
 services:
   honcho:
-    image: ghcr.io/plastic-labs/honcho:v3.0.12
+    image: ghcr.io/plastic-labs/honcho:v3.10.0@sha256:4108e8daaa43e06bc498d616193a775893c6815181c9e1cffbb1cf4664d18c04
     restart: unless-stopped
     entrypoint: ["sh", "docker/entrypoint.sh"]
     depends_on:
@@ -22,7 +22,7 @@ services:
       - "8000"
 
   deriver:
-    image: ghcr.io/plastic-labs/honcho:v3.0.12
+    image: ghcr.io/plastic-labs/honcho:v3.10.0@sha256:4108e8daaa43e06bc498d616193a775893c6815181c9e1cffbb1cf4664d18c04
     restart: unless-stopped
     entrypoint: ["/app/.venv/bin/python", "-m", "src.deriver"]
     depends_on:
@@ -43,7 +43,7 @@ services:
       - AUTH_USE_AUTH=false
 
   database:
-    image: pgvector/pgvector:pg15
+    image: pgvector/pgvector:1.0.0-pg19@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837
     restart: unless-stopped
     command: ["postgres", "-c", "max_connections=200"]
     environment:
@@ -58,7 +58,7 @@ services:
       retries: 10
 
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     volumes:
       - honcho-redis:/data

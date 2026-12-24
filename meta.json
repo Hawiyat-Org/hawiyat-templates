@@ -5602,7 +5602,7 @@
   {
     "id": "homeassistant",
     "name": "Home Assistant",
-    "version": "stable",
+    "version": "2026.12.3",
     "description": "Home Assistant is a home automation platform that makes sure you can control your smart devices locally. Self-host it on your own server with Dokploy, which deploys Home Assistant as a Docker Compose service in a few clicks.",
     "logo": "homeassistant.svg",
     "links": {
@@ -5621,7 +5621,7 @@
   {
     "id": "homebox",
     "name": "Homebox",
-    "version": "latest",
+    "version": "0.27.1",
     "description": "Homebox is a self-hosted home inventory and organization app for tracking belongings, locations, and labels.",
     "logo": "homebox.svg",
     "links": {
@@ -5639,7 +5639,7 @@
   {
     "id": "homebridge",
     "name": "Homebridge",
-    "version": "latest",
+    "version": "2026",
     "description": "Homebridge is a tool that brings Apple HomeKit support to smart home devices that don't support it natively. Self-host it on your own server with Dokploy, which deploys Homebridge as a Docker Compose service in a few clicks.",
     "logo": "homebridge.svg",
     "links": {
@@ -5658,7 +5658,7 @@
   {
     "id": "homelable",
     "name": "Homelable",
-    "version": "3.6.0",
+    "version": "4.0.0",
     "description": "Self-hosted homelab infrastructure visualisation, documentation, network scanning and live monitoring.",
     "logo": "homelable.svg",
     "links": {
@@ -5677,7 +5677,7 @@
   {
     "id": "homepage",
     "name": "Homepage",
-    "version": "1.13.1",
+    "version": "26.10",
     "description": "Homepage is a customizable dashboard and start page for your apps and services. Self-host it on your own server with Dokploy, which deploys Homepage as a Docker Compose service in a few clicks.",
     "logo": "homepage.png",
     "links": {
@@ -5695,7 +5695,7 @@
   {
     "id": "homer",
     "name": "Homer",
-    "version": "26.12.1",
+    "version": "26.12.3",
     "description": "Homer is a very simple static homepage for your server - a dead-simple, fast dashboard for all your services, configured with a single YAML file and searchable from the keyboard.",
     "logo": "homer.png",
     "links": {
@@ -5712,7 +5712,7 @@
   {
     "id": "honcho",
     "name": "Honcho",
-    "version": "3.0.12",
+    "version": "3.10.0",
     "description": "Honcho is an open-source memory infrastructure for building stateful AI agents that understand people, agents and projects over time. It gives agents user-centric memory, reasoning and social cognition through a FastAPI service, with a background deriver that builds representations of peers from their interactions.",
     "logo": "honcho.svg",
     "links": {
@@ -5729,7 +5729,7 @@
   {
     "id": "hoppscotch",
     "name": "Hoppscotch (AIO + Migrations)",
-    "version": "latest",
+    "version": "2026.11.1",
     "description": "Hoppscotch Community Edition (All-in-One) with automatic database migrations. Includes backend, frontend, and admin under unified subpath routing.",
     "logo": "image.png",
     "tags": [
@@ -5748,7 +5748,7 @@
   {
     "id": "hortusfox",
     "name": "HortusFox",
-    "version": "5.0",
+    "version": "6.5",
     "description": "HortusFox is an open source task and photo management app, designed for photographers and creatives to manage projects, tasks, and images effectively.",
     "logo": "image.png",
     "links": {
@@ -5767,7 +5767,7 @@
   {
     "id": "huginn",
     "name": "Huginn",
-    "version": "2026.11.30",
+    "version": "2026.12.21",
     "description": "Build agents that monitor the web and act on your behalf — a self-hosted IFTTT/Zapier alternative.",
     "logo": "huginn.svg",
     "links": {
