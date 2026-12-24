@@ -5456,6 +5456,24 @@
     ]
   },
   {
+    "id": "hermoso",
+    "name": "Hermoso",
+    "version": "0.1.0",
+    "description": "Open-source AI marketing platform. Make image and video ads, post to social channels, run ad campaigns, send email and automate DMs from any AI agent over MCP.",
+    "logo": "hermoso.svg",
+    "links": {
+      "github": "https://github.com/hermoso-ai/hermoso",
+      "website": "https://hermoso.ai/",
+      "docs": "https://github.com/hermoso-ai/hermoso/tree/main/apps/server"
+    },
+    "tags": [
+      "marketing",
+      "ai",
+      "mcp",
+      "social-media"
+    ]
+  },
+  {
     "id": "heyform",
     "name": "HeyForm",
     "version": "latest",
@@ -5475,6 +5493,42 @@
     ]
   },
   {
+    "id": "heym",
+    "name": "Heym Core",
+    "version": "0.0.188",
+    "description": "Heym Core is a free, source-available runtime for AI agents. Build visual workflows, connect models and tools, and inspect each run on your own infrastructure.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/heymrun/heym",
+      "website": "https://heym.run/",
+      "docs": "https://heym.run/docs/getting-started/running-and-deployment"
+    },
+    "tags": [
+      "ai",
+      "agents",
+      "automation",
+      "workflows"
+    ]
+  },
+  {
+    "id": "heyo-docs",
+    "name": "Heyo Docs",
+    "version": "3.4.1",
+    "description": "A themeable documentation toolkit for React Router, Next.js, and Astro with MDX content, search, OpenAPI references, and SEO built in.",
+    "logo": "heyo-docs.svg",
+    "links": {
+      "github": "https://github.com/heyo-sh/heyo-docs",
+      "website": "https://docs.heyo.sh",
+      "docs": "https://docs.heyo.sh"
+    },
+    "tags": [
+      "documentation",
+      "react-router",
+      "mdx",
+      "developer-tools"
+    ]
+  },
+  {
     "id": "hi-events",
     "name": "Hi.events",
     "version": "0.8.0-beta.1",
@@ -5489,6 +5543,23 @@
       "self-hosted",
       "open-source",
       "manager"
+    ]
+  },
+  {
+    "id": "hivemq-ce",
+    "name": "HiveMQ Community Edition",
+    "version": "2026.5",
+    "description": "Open-source MQTT 3.x and MQTT 5 broker with persistent sessions, WebSocket transport, and file-based client authentication.",
+    "logo": "hivemq-ce.svg",
+    "links": {
+      "github": "https://github.com/hivemq/hivemq-community-edition",
+      "website": "https://www.hivemq.com/",
+      "docs": "https://github.com/hivemq/hivemq-community-edition/wiki"
+    },
+    "tags": [
+      "broker",
+      "iot",
+      "mqtt"
     ]
   },
   {
@@ -5544,6 +5615,24 @@
     ]
   },
   {
+    "id": "homebox",
+    "name": "Homebox",
+    "version": "latest",
+    "description": "Homebox is a self-hosted home inventory and organization app for tracking belongings, locations, and labels.",
+    "logo": "homebox.svg",
+    "links": {
+      "github": "https://github.com/sysadminsmedia/homebox",
+      "website": "https://homebox.software/",
+      "docs": "https://homebox.software/en/"
+    },
+    "tags": [
+      "inventory",
+      "home",
+      "organization",
+      "self-hosted"
+    ]
+  },
+  {
     "id": "homebridge",
     "name": "Homebridge",
     "version": "latest",
@@ -5560,6 +5649,77 @@
       "internet-of-things",
       "self-hosted",
       "server"
+    ]
+  },
+  {
+    "id": "homelable",
+    "name": "Homelable",
+    "version": "3.6.0",
+    "description": "Self-hosted homelab infrastructure visualisation, documentation, network scanning and live monitoring.",
+    "logo": "homelable.svg",
+    "links": {
+      "github": "https://github.com/Pouzor/homelable",
+      "website": "https://homelable.net",
+      "docs": "https://github.com/Pouzor/homelable/blob/main/INSTALLATION.md"
+    },
+    "tags": [
+      "homelab",
+      "network",
+      "monitoring",
+      "documentation",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "homepage",
+    "name": "Homepage",
+    "version": "1.13.1",
+    "description": "Homepage is a customizable dashboard and start page for your apps and services. Self-host it on your own server with Dokploy, which deploys Homepage as a Docker Compose service in a few clicks.",
+    "logo": "homepage.png",
+    "links": {
+      "github": "https://github.com/gethomepage/homepage",
+      "website": "https://gethomepage.dev/",
+      "docs": "https://gethomepage.dev/installation/"
+    },
+    "tags": [
+      "dashboard",
+      "startpage",
+      "self-hosted",
+      "productivity"
+    ]
+  },
+  {
+    "id": "homer",
+    "name": "Homer",
+    "version": "26.12.1",
+    "description": "Homer is a very simple static homepage for your server - a dead-simple, fast dashboard for all your services, configured with a single YAML file and searchable from the keyboard.",
+    "logo": "homer.png",
+    "links": {
+      "github": "https://github.com/bastienwirtz/homer",
+      "website": "https://homer-demo.netlify.app/",
+      "docs": "https://github.com/bastienwirtz/homer"
+    },
+    "tags": [
+      "dashboard",
+      "homepage",
+      "startpage"
+    ]
+  },
+  {
+    "id": "honcho",
+    "name": "Honcho",
+    "version": "3.0.12",
+    "description": "Honcho is an open-source memory infrastructure for building stateful AI agents that understand people, agents and projects over time. It gives agents user-centric memory, reasoning and social cognition through a FastAPI service, with a background deriver that builds representations of peers from their interactions.",
+    "logo": "honcho.svg",
+    "links": {
+      "github": "https://github.com/plastic-labs/honcho",
+      "website": "https://honcho.dev",
+      "docs": "https://honcho.dev/docs"
+    },
+    "tags": [
+      "ai",
+      "memory",
+      "api"
     ]
   },
   {
@@ -5599,6 +5759,23 @@
       "task-management",
       "php",
       "mariadb"
+    ]
+  },
+  {
+    "id": "huginn",
+    "name": "Huginn",
+    "version": "2026.11.30",
+    "description": "Build agents that monitor the web and act on your behalf — a self-hosted IFTTT/Zapier alternative.",
+    "logo": "huginn.svg",
+    "links": {
+      "github": "https://github.com/huginn/huginn",
+      "website": "",
+      "docs": "https://github.com/huginn/huginn/tree/master/doc"
+    },
+    "tags": [
+      "automation",
+      "agents",
+      "monitoring"
     ]
   },
   {
