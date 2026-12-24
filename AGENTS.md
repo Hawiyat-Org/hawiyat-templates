@@ -7,6 +7,10 @@
 - `meta.json` - **Array of template objects**, NOT `{templates: [...]}`
 - `process-meta.js` - CLI tool for deduplication/validation (`node process-meta.js --help`)
 - `.github/workflows/deploy.yml` - CI validation, GHCR image build/push, and Hetzner deploy on `main`
+- `.github/workflows/update-templates.yml` - manual catalog update workflow (`workflow_dispatch`, requires `TEMPLATES_BOT_TOKEN`; optional `DOCKERHUB_*` and `REGISTRY_HOST`+`REGISTRY_*` secrets; generic registry creds require explicit `REGISTRY_HOST` allowlist and are never sent to GHCR/Docker Hub; checkout credentials not persisted; opens draft PR only; fails on scanner errors; asserts report `Errors (0)` before PR)
+- `app/scripts/update-templates.mjs` - Node 24 scanner for `appImage` updates (same major/version family + variant preservation, date/build suffix aware), version history, cached registry lookups, GitHub archived status and `set-status`; CLI exits non-zero on errors unless `--allow-errors`
+- `app/scripts/meta-schema.mjs` - shared validation for optional meta fields (`appImage`, `versions`, status fields; manual status requires `statusOverride` when `githubArchived` is absent)
+- **Sequencing:** this branch is based on `main` (328 templates). PR #9 (`feat/dokploy-template-sync`, 857 templates, still draft) must land first; then run `backfill-app-image` before `update-all`.
 - `app/server.mjs` - dependency-free Node static server (`PORT`, default 8080; `/healthz`)
 - `Dockerfile` / `deploy/docker-compose.yml` - static runtime image + Traefik stack for `templates.hawiyat.cloud`
 
@@ -18,8 +22,9 @@ pnpm install
 pnpm run dev      # http://localhost:5173/
 pnpm run validate # validate meta.json, YAML compose, TOML templates
 pnpm run build    # TypeScript + Vite build, copies blueprints/ + meta.json to dist/
-pnpm run test     # static server tests
+pnpm run test     # static server + updater/validator unit tests
 pnpm run serve    # run app/server.mjs against app/dist
+node scripts/update-templates.mjs --help # manual scanner (usually via GitHub workflow)
 ```
 
 ## Template Requirements
@@ -45,6 +50,11 @@ Each `blueprints/<id>/` folder **must** contain:
   "tags": ["category"]
 }
 ```
+
+Optional maintenance fields (legacy entries remain valid):
+- `appImage`: `{ "service", "repository", "tag", "digest" }` matching `services.<service>.image` as `repository:tag@sha256:...`
+- `versions`: newest-first `[{ "tag", "digest" }]`, max 20, unique tags, current `appImage` first
+- `status`, `statusOverride`, `githubArchived`, `statusCheckedAt`: effective status and GitHub archive check metadata (`statusOverride` wins when not `auto`)
 
 ## Adding a Template
 
