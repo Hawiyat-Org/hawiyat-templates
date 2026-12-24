@@ -3521,6 +3521,142 @@
     ]
   },
   {
+    "id": "embystat",
+    "name": "EmbyStat",
+    "version": "0.2.0-beta",
+    "description": "EmbyStat is a personal web server that calculates all kinds of statistics from your local Emby server — library, user and playback statistics presented in a web dashboard.",
+    "logo": "embystat.png",
+    "links": {
+      "github": "https://github.com/mregni/EmbyStat",
+      "website": "https://github.com/mregni/EmbyStat",
+      "docs": "https://github.com/mregni/EmbyStat/wiki"
+    },
+    "tags": [
+      "media",
+      "statistics",
+      "emby"
+    ]
+  },
+  {
+    "id": "emdash",
+    "name": "EmDash",
+    "version": "1.4.0",
+    "description": "EmDash is an Astro-native CMS with a visual editor, structured content, media library, and passkey authentication. This template builds the official blog site with persistent SQLite and local media storage.",
+    "logo": "emdash.svg",
+    "links": {
+      "github": "https://github.com/emdash-cms/emdash",
+      "website": "https://emdashcms.com/",
+      "docs": "https://docs.emdashcms.com/"
+    },
+    "tags": [
+      "cms",
+      "blog",
+      "publishing"
+    ]
+  },
+  {
+    "id": "emqx",
+    "name": "EMQX",
+    "version": "6.0.1",
+    "description": "A scalable and reliable MQTT broker for AI, IoT, IIoT and connected vehicles",
+    "logo": "emqx.svg",
+    "links": {
+      "github": "https://github.com/emqx/emqx",
+      "website": "https://www.emqx.com",
+      "docs": "https://docs.emqx.com"
+    },
+    "tags": [
+      "broker",
+      "iot",
+      "mqtt"
+    ]
+  },
+  {
+    "id": "engram",
+    "name": "Engram",
+    "version": "1.16.3",
+    "description": "Persistent memory for AI coding agents — self-hosted Engram Cloud sync server with a web dashboard, backed by PostgreSQL.",
+    "logo": "engram.png",
+    "links": {
+      "github": "https://github.com/Gentleman-Programming/engram",
+      "website": "",
+      "docs": "https://github.com/Gentleman-Programming/engram/blob/main/docs/engram-cloud/README.md"
+    },
+    "tags": [
+      "ai",
+      "memory",
+      "developer-tools"
+    ]
+  },
+  {
+    "id": "enshrouded",
+    "name": "Enshrouded",
+    "version": "1.0.0",
+    "description": "Enshrouded steam dedicated server.",
+    "logo": "enshrouded.png",
+    "links": {
+      "github": "https://github.com/mornedhels/enshrouded-server",
+      "website": "",
+      "docs": ""
+    },
+    "tags": [
+      "gaming"
+    ]
+  },
+  {
+    "id": "ente",
+    "name": "Ente Photos",
+    "version": "c2e571c",
+    "description": "Ente Photos is an end-to-end encrypted, open-source alternative to Google Photos and iCloud — back up, organize and share your photos and videos with encryption only you control.",
+    "logo": "ente.png",
+    "links": {
+      "github": "https://github.com/ente-io/ente",
+      "website": "https://ente.io",
+      "docs": "https://ente.io/help"
+    },
+    "tags": [
+      "photos",
+      "privacy",
+      "backup"
+    ]
+  },
+  {
+    "id": "enterplace",
+    "name": "Enterplace",
+    "version": "0.2.0",
+    "description": "Enterplace is your organization's AI gateway: an OpenAI and Anthropic compatible endpoint with a name on every call, budgets, guardrails, an MCP gateway and an admin console at /console.",
+    "logo": "enterplace.svg",
+    "links": {
+      "github": "https://github.com/eliransu/enterplace",
+      "website": "https://enterplace.dev",
+      "docs": "https://docs.enterplace.dev"
+    },
+    "tags": [
+      "ai",
+      "gateway",
+      "llm",
+      "mcp"
+    ]
+  },
+  {
+    "id": "erd-builder-pro",
+    "name": "ERD Builder Pro",
+    "version": "3.5.6",
+    "description": "Design database schemas in an ERD canvas or DBML editor, export SQL DDL, and keep flowcharts, notes, and drawings in the same project. Create the administrator account right after deployment: the first account becomes the SuperAdmin. amd64 only.",
+    "logo": "erd-builder-pro.svg",
+    "links": {
+      "github": "https://github.com/hadziqmtqn/erd-builder-pro",
+      "website": "https://www.erdbuilderpro.com/",
+      "docs": "https://docs.erdbuilderpro.com/"
+    },
+    "tags": [
+      "database",
+      "diagram",
+      "documentation",
+      "developer-tools"
+    ]
+  },
+  {
     "id": "erpnext",
     "name": "ERPNext",
     "version": "version-15",
@@ -3539,6 +3675,44 @@
       "sales",
       "pos",
       "hrms"
+    ]
+  },
+  {
+    "id": "erpnext-v16",
+    "name": "ERPNext",
+    "version": "version-16",
+    "description": "100% Open Source and highly customizable ERP software.",
+    "logo": "erpnext.svg",
+    "links": {
+      "github": "https://github.com/frappe/erpnext",
+      "website": "https://frappe.io/erpnext",
+      "docs": "https://docs.frappe.io/erpnext"
+    },
+    "tags": [
+      "frappe",
+      "erp",
+      "accounts",
+      "manufacturing",
+      "retail",
+      "sales",
+      "pos"
+    ]
+  },
+  {
+    "id": "errbit",
+    "name": "Errbit",
+    "version": "0.11.7",
+    "description": "Open-source, self-hosted error catcher, Airbrake API compliant, for collecting and managing application errors.",
+    "logo": "errbit.svg",
+    "links": {
+      "github": "https://github.com/errbit/errbit",
+      "website": "https://errbit.com",
+      "docs": "https://github.com/errbit/errbit/tree/main/docs"
+    },
+    "tags": [
+      "error-tracking",
+      "monitoring",
+      "airbrake"
     ]
   },
   {
