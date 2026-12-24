@@ -8862,6 +8862,23 @@
     ]
   },
   {
+    "id": "nezha",
+    "name": "Nezha",
+    "version": "1.9.10",
+    "description": "Nezha is a lightweight server monitoring and operations tool - a self-hosted dashboard for real-time status, alerts and remote management of all your servers from one place.",
+    "logo": "nezha.png",
+    "links": {
+      "github": "https://github.com/nezhahq/nezha",
+      "website": "https://nezha.wiki/",
+      "docs": "https://nezha.wiki/"
+    },
+    "tags": [
+      "monitoring",
+      "server",
+      "dashboard"
+    ]
+  },
+  {
     "id": "nginx",
     "name": "Nginx",
     "version": "latest",
@@ -8874,6 +8891,59 @@
     },
     "tags": [
       "webserver"
+    ]
+  },
+  {
+    "id": "nightingale",
+    "name": "Nightingale (n9e)",
+    "version": "9.4.0",
+    "description": "Open-Source Alerting for Your Existing Stack. Nightingale (n9e) is an open-source alerting engine. Manage rules across Prometheus, VictoriaMetrics, Elasticsearch and ClickHouse, and send alerts to Slack or PagerDuty. The built-in AI agent helps write and troubleshoot rules.",
+    "logo": "nightingale.png",
+    "links": {
+      "github": "https://github.com/ccfos/nightingale",
+      "website": "https://n9e.io/",
+      "docs": "https://n9e.io/docs/"
+    },
+    "tags": [
+      "monitoring",
+      "alerting",
+      "observability",
+      "prometheus"
+    ]
+  },
+  {
+    "id": "nitropage-postgres",
+    "name": "Nitropage with PostgreSQL",
+    "version": "0.70.3",
+    "description": "Nitropage is a free and open-source, extensible visual page builder based on SolidStart, with reusable presets and layouts, a publishing workflow with revisions and a starter kit of ready-made blocks. This template runs Nitropage with a bundled PostgreSQL database.",
+    "logo": "nitropage-postgres.png",
+    "links": {
+      "github": "https://github.com/nitropage/nitropage",
+      "website": "https://nitropage.org",
+      "docs": "https://nitropage.org"
+    },
+    "tags": [
+      "website-builder",
+      "cms",
+      "page-builder",
+      "postgres"
+    ]
+  },
+  {
+    "id": "nocobase",
+    "name": "NocoBase",
+    "version": "2.2.53",
+    "description": "NocoBase is an open-source no-code / low-code development platform — model your data, then build admin panels, workflows and plugins on top of it, all from the browser.",
+    "logo": "nocobase.png",
+    "links": {
+      "github": "https://github.com/nocobase/nocobase",
+      "website": "https://www.nocobase.com",
+      "docs": "https://docs.nocobase.com"
+    },
+    "tags": [
+      "no-code",
+      "low-code",
+      "admin"
     ]
   },
   {
@@ -8895,6 +8965,96 @@
     ]
   },
   {
+    "id": "nod",
+    "name": "Nod",
+    "version": "0.1.0-9c58eeb",
+    "description": "Nod is n8n's open-source personal agent with its own computer: it works in its own browser and workspace to chase invoices, prep your calls and cancel trials on real websites, and it asks before it acts. It runs entirely on your server, with the AI provider you choose.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/n8n-io/nod",
+      "website": "https://nod.n8n.io",
+      "docs": "https://nod.n8n.io"
+    },
+    "tags": [
+      "ai",
+      "agent",
+      "automation",
+      "assistant",
+      "n8n"
+    ]
+  },
+  {
+    "id": "node-red",
+    "name": "Node-RED",
+    "version": "5.0.10",
+    "description": "Node-RED is a flow-based programming tool for wiring together hardware devices, APIs and online services — drag nodes onto a canvas, connect them, and deploy automations for your smart home, MQTT devices and webhooks.",
+    "logo": "node-red.svg",
+    "links": {
+      "github": "https://github.com/node-red/node-red",
+      "website": "https://nodered.org",
+      "docs": "https://nodered.org/docs/"
+    },
+    "tags": [
+      "automation",
+      "iot",
+      "flows"
+    ]
+  },
+  {
+    "id": "nodebb",
+    "name": "NodeBB",
+    "version": "4.16.9",
+    "description": "NodeBB is a modern forum platform built on Node.js: real-time posting and notifications, categories, tags, chats, plugins and themes — designed as a successor to classic forum software.",
+    "logo": "nodebb.svg",
+    "links": {
+      "github": "https://github.com/NodeBB/NodeBB",
+      "website": "https://nodebb.org",
+      "docs": "https://docs.nodebb.org"
+    },
+    "tags": [
+      "forum",
+      "community",
+      "discussion"
+    ]
+  },
+  {
+    "id": "nodelink",
+    "name": "NodeLink",
+    "version": "3.8.0",
+    "description": "NodeLink is a lightweight Lavalink-compatible audio server built in Node.js for Discord music bots and real-time audio systems.",
+    "logo": "nodelink.svg",
+    "links": {
+      "github": "https://github.com/PerformanC/NodeLink",
+      "website": "https://nodelink.js.org/",
+      "docs": "https://nodelink.js.org/docs/advanced/docker"
+    },
+    "tags": [
+      "audio",
+      "discord",
+      "lavalink",
+      "music"
+    ]
+  },
+  {
+    "id": "nolvi",
+    "name": "Nolvi",
+    "version": "1.4.0",
+    "description": "Self-hosted workspace for agencies and freelancers: CRM, proposals with e-signature, projects, time tracking and Factur-X invoicing.",
+    "logo": "nolvi.svg",
+    "links": {
+      "github": "https://github.com/nolvihq/nolvi",
+      "website": "https://nolvi.solidscale.tech",
+      "docs": "https://github.com/nolvihq/nolvi/blob/main/docs/self-hosting.md"
+    },
+    "tags": [
+      "crm",
+      "finance",
+      "project-management",
+      "business",
+      "self-hosted"
+    ]
+  },
+  {
     "id": "notifuse",
     "name": "Notifuse",
     "version": "latest",
@@ -8910,6 +9070,27 @@
       "email",
       "communication",
       "notifications"
+    ]
+  },
+  {
+    "id": "novu",
+    "name": "Novu",
+    "version": "3.18.0",
+    "description": "Open-source notification infrastructure for multi-channel workflows — in-app Inbox, email, SMS, push, and chat — with a unified API and dashboard.",
+    "logo": "novu.png",
+    "links": {
+      "github": "https://github.com/novuhq/novu",
+      "website": "https://novu.co/",
+      "docs": "https://docs.novu.co/community/self-hosting-novu/deploy-with-docker"
+    },
+    "tags": [
+      "notifications",
+      "email",
+      "sms",
+      "push",
+      "inbox",
+      "self-hosted",
+      "api"
     ]
   },
   {
