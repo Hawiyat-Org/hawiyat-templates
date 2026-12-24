@@ -6323,6 +6323,77 @@
     ]
   },
   {
+    "id": "junctio",
+    "name": "Junctio",
+    "version": "0.3.3",
+    "description": "Self-hosted MCP gateway that puts stdio, Docker and remote MCP servers behind one endpoint per client, with API key or OAuth downstream auth and upstream tokens refreshed before they expire.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/k2so-dev/junctio",
+      "website": "https://junctio.org",
+      "docs": "https://junctio.org/docs/"
+    },
+    "tags": [
+      "ai",
+      "mcp",
+      "gateway",
+      "oauth",
+      "developer-tools"
+    ]
+  },
+  {
+    "id": "jupyter-notebook",
+    "name": "Jupyter Notebook",
+    "version": "7.0.6",
+    "description": "Jupyter Notebook (with JupyterLab) from the official Jupyter Docker Stacks base-notebook image - create and share documents with live Python code, equations, visualizations and narrative text, with persistent storage for your notebooks.",
+    "logo": "jupyter-notebook.svg",
+    "links": {
+      "github": "https://github.com/jupyter/docker-stacks",
+      "website": "https://jupyter.org",
+      "docs": "https://jupyter-notebook.readthedocs.io"
+    },
+    "tags": [
+      "python",
+      "notebook",
+      "development"
+    ]
+  },
+  {
+    "id": "kanbn",
+    "name": "Kanbn",
+    "version": "0.6.0",
+    "description": "The open-source project management alternative to Trello.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/kanbn/kan",
+      "website": "https://kan.bn/",
+      "docs": "https://docs.kan.bn/"
+    },
+    "tags": [
+      "collaboration",
+      "project-management",
+      "kanban-board",
+      "task-management"
+    ]
+  },
+  {
+    "id": "kanboard",
+    "name": "Kanboard",
+    "version": "v1.2.58",
+    "description": "Kanboard is a free and open-source Kanban project management software — visual boards, swimlanes, task automation and no bloat, focused on simplicity and minimalism.",
+    "logo": "kanboard.png",
+    "links": {
+      "github": "https://github.com/kanboard/kanboard",
+      "website": "https://kanboard.org",
+      "docs": "https://docs.kanboard.org"
+    },
+    "tags": [
+      "productivity",
+      "kanban",
+      "projects"
+    ]
+  },
+  {
     "id": "kaneo",
     "name": "Kaneo",
     "version": "latest",
@@ -6356,6 +6427,58 @@
       "search",
       "notes",
       "productivity"
+    ]
+  },
+  {
+    "id": "kavel-image-starter",
+    "name": "Kavel Image Starter",
+    "version": "1.0.1",
+    "description": "One-page text-to-image web app: type a prompt, pick an aspect ratio, get the image back in about a minute. Runs on Kavel's free tier with nothing configured; set KAVEL_API_KEY to use your own account.",
+    "logo": "kavel-image-starter.png",
+    "links": {
+      "github": "https://github.com/hanshs474/kavel-image-starter",
+      "website": "https://www.kavel.ai",
+      "docs": "https://kavel.readthedocs.io/"
+    },
+    "tags": [
+      "ai",
+      "image-generation",
+      "text-to-image"
+    ]
+  },
+  {
+    "id": "kavita",
+    "name": "Kavita",
+    "version": "latest",
+    "description": "Kavita is a digital library server for comics, manga, and ebooks. Self-host it on your own server with Dokploy, which deploys Kavita as a Docker Compose service in a few clicks.",
+    "logo": "kavita.svg",
+    "links": {
+      "github": "https://github.com/Kareadita/Kavita",
+      "website": "https://www.kavitareader.com/",
+      "docs": "https://wiki.kavitareader.com/installation/docker/"
+    },
+    "tags": [
+      "media",
+      "ebooks",
+      "comics",
+      "library"
+    ]
+  },
+  {
+    "id": "keila",
+    "name": "Keila",
+    "version": "0.40.2",
+    "description": "Open-source newsletter tool to manage contacts, build sign-up forms and send email campaigns.",
+    "logo": "keila.svg",
+    "links": {
+      "github": "https://github.com/pentacent/keila",
+      "website": "https://www.keila.io",
+      "docs": "https://www.keila.io/docs/installation"
+    },
+    "tags": [
+      "newsletter",
+      "email",
+      "marketing"
     ]
   },
   {
@@ -6408,6 +6531,58 @@
       "sso",
       "oauth2",
       "openid-connect"
+    ]
+  },
+  {
+    "id": "keydb",
+    "name": "KeyDB",
+    "version": "latest",
+    "description": "KeyDB is a high-performance fork of Redis with multithreading, active replication, and flash storage support.",
+    "logo": "keydb.png",
+    "links": {
+      "github": "https://github.com/Snapchat/KeyDB",
+      "website": "https://docs.keydb.dev/",
+      "docs": "https://docs.keydb.dev/docs/"
+    },
+    "tags": [
+      "database",
+      "cache",
+      "redis",
+      "key-value"
+    ]
+  },
+  {
+    "id": "keygen-ce",
+    "name": "Keygen Community Edition",
+    "version": "1.7.5",
+    "description": "Self-host Keygen's software licensing API and Portal with PostgreSQL and Redis.",
+    "logo": "keygen-ce.svg",
+    "links": {
+      "github": "https://github.com/keygen-sh/keygen-api",
+      "website": "https://keygen.sh/",
+      "docs": "https://keygen.sh/docs/self-hosting/"
+    },
+    "tags": [
+      "licensing",
+      "developer-tools",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "keyzori",
+    "name": "Keyzori",
+    "version": "93b5d75ac8e5a4cd0740bfe1a46b5663674767fb",
+    "description": "Self-hosted software license server with customer management, device access controls, sessions, and usage metering through an HTTP API and CLI.",
+    "logo": "keyzori.png",
+    "links": {
+      "github": "https://github.com/keyzori/keyzori",
+      "website": "",
+      "docs": "https://github.com/keyzori/keyzori/wiki"
+    },
+    "tags": [
+      "licensing",
+      "security",
+      "developer-tools"
     ]
   },
   {
