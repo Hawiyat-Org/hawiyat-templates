@@ -1,6 +1,6 @@
 services:
   blinko-website:
-    image: blinkospace/blinko:latest
+    image: blinkospace/blinko:1.6.3
     environment:
       NODE_ENV: production
       # API Key for NextAuth
@@ -16,9 +16,8 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
-    ports:
+    expose:
       - 1111
-
   blinko-postgres:
     image: postgres:14
     restart: always

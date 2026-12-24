@@ -1,14 +1,10 @@
 # From Conduit's official documentation: https://docs.conduit.rs/deploying/docker.html#docker-compose
-version: '3'
-
 services:
     homeserver:
         image: registry.gitlab.com/famedly/conduit/matrix-conduit:v0.9.0
         restart: unless-stopped
         volumes:
             - db:/var/lib/matrix-conduit/
-        networks:
-            - core-network
         environment:
             CONDUIT_SERVER_NAME: ${MATRIX_SUBDOMAIN}
             CONDUIT_DATABASE_PATH: /var/lib/matrix-conduit/
@@ -25,7 +21,3 @@ services:
             CONDUIT_CONFIG: '' # Ignore this
 volumes:
     db:
-
-networks:
-  core-network:
-    external: true

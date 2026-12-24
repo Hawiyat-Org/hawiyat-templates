@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   slash-app:
     image: yourselfhosted/slash:latest
@@ -29,10 +27,6 @@ services:
       timeout: 5s
       retries: 5
     restart: unless-stopped
-
-networks:
-  core-network:
-    external: true
 
 volumes:
   slash-app-data:

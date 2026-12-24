@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   invoiceshelf-postgres:
     image: postgres:15
@@ -20,8 +18,7 @@ services:
     image: invoiceshelf/invoiceshelf:nightly
 
     volumes:
-      - invoiceshelf-app-data:/data
-      - invoiceshelf-app-conf:/conf
+      - invoiceshelf-storage:/var/www/html/storage
     environment:
       - PHP_TZ=UTC
       - TIMEZONE=UTC
@@ -47,11 +44,6 @@ services:
       invoiceshelf-postgres:
         condition: service_healthy
 
-networks:
-  core-network:
-    external: true
-
 volumes:
   invoiceshelf-postgres-data:
-  invoiceshelf-app-data:
-  invoiceshelf-app-conf: 
+  invoiceshelf-storage:

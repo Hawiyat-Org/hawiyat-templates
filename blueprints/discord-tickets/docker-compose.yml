@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   tickets-postgres:
     image: mysql:8
@@ -44,10 +42,6 @@ services:
       PUBLIC_BOT: "false"
       PUBLISH_COMMANDS: "true"
       SUPER: ${SUPER_USERS}
-
-networks:
-  core-network:
-    external: true
 
 volumes:
   tickets-mysql-data:

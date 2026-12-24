@@ -8,12 +8,6 @@ services:
       MASTERPASS: ${MASTERPASS}
     volumes:
       - drizzle-gateway:/app
-    networks:
-      - core-network
 
 volumes:
   drizzle-gateway:
-
-networks:
-  core-network:
-    external: true

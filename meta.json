@@ -69,7 +69,7 @@
   {
     "id": "activepieces",
     "name": "Activepieces",
-    "version": "0.35.0",
+    "version": "0.91.2",
     "description": "Open-source no-code business automation tool. An alternative to Zapier, Make.com, and Tray.",
     "logo": "activepieces.svg",
     "links": {
@@ -104,7 +104,7 @@
     "id": "adguardhome",
     "name": "AdGuard Home",
     "version": "latest",
-    "description": "AdGuard Home is a comprehensive solution designed to enhance your online browsing experience by eliminating all kinds of ads, from annoying banners and pop-ups to intrusive video ads. It provides privacy protection, browsing security, and parental control features while maintaining website functionality.",
+    "description": "AdGuard Home is a network-wide ad and tracker blocker. Self-host it on your own server with Dokploy, which deploys AdGuard Home as a Docker Compose service in a few clicks.",
     "logo": "logo.svg",
     "links": {
       "github": "https://github.com/AdguardTeam/AdGuardHome",
@@ -122,7 +122,7 @@
     "id": "adminer",
     "name": "Adminer",
     "version": "4.8.1",
-    "description": "Adminer is a comprehensive database management tool that supports MySQL, MariaDB, PostgreSQL, SQLite, MS SQL, Oracle, Elasticsearch, MongoDB and others. It provides a clean interface for efficient database operations, with strong security features and extensive customization options.",
+    "description": "Adminer is a lightweight, web-based database management tool. Self-host it on your own server with Dokploy, which deploys Adminer as a Docker Compose service in a few clicks.",
     "logo": "logo.svg",
     "links": {
       "github": "https://github.com/vrana/adminer",
@@ -145,7 +145,7 @@
     "links": {
       "github": "https://github.com/seanmorley15/adventurelog",
       "website": "https://adventurelog.app/",
-      "docs": "https://adventurelog.app/docs/"
+      "docs": "https://adventurelog.app/docs/intro/adventurelog_overview.html"
     },
     "tags": [
       "activity",
@@ -158,13 +158,13 @@
   {
     "id": "affinepro",
     "name": "Affine Pro",
-    "version": "stable-780dd83",
-    "description": "Affine Pro is a modern, self-hosted platform designed for collaborative content creation and project management. It offers an intuitive interface, seamless real-time collaboration, and powerful tools for organizing tasks, notes, and ideas.",
+    "version": "stable",
+    "description": "AFFiNE is a workspace for notes, docs, and whiteboards, and an alternative to Notion. Self-host it on your own server with Dokploy, which deploys AFFiNE as a Docker Compose service in a few clicks.",
     "logo": "logo.png",
     "links": {
       "github": "https://github.com/toeverything/Affine",
       "website": "https://affine.pro/",
-      "docs": "https://affine.pro/docs"
+      "docs": "https://docs.affine.pro/"
     },
     "tags": [
       "collaboration",
@@ -302,13 +302,13 @@
   {
     "id": "alist",
     "name": "AList",
-    "version": "v3.41.0",
-    "description": "🗂️A file list/WebDAV program that supports multiple storages, powered by Gin and Solidjs.",
+    "version": "v3.55.0",
+    "description": "ðŸ—‚ï¸A file list/WebDAV program that supports multiple storages, powered by Gin and Solidjs.",
     "logo": "alist.svg",
     "links": {
       "github": "https://github.com/AlistGo/alist",
-      "website": "https://alist.nn.ci",
-      "docs": "https://alist.nn.ci/guide/install/docker.html"
+      "website": "https://alistgo.com/",
+      "docs": "https://alistgo.com/guide/install/docker.html"
     },
     "tags": [
       "file",
@@ -432,7 +432,7 @@
       "docs": "https://answer.apache.org/docs"
     },
     "tags": [
-      "q&a",
+      "q-and-a",
       "self-hosted"
     ]
   },
@@ -456,12 +456,12 @@
     "id": "anythingllm",
     "name": "AnythingLLM",
     "version": "latest",
-    "description": "AnythingLLM is a private, self-hosted, and local document chatbot platform that allows you to chat with your documents using various LLM providers.",
+    "description": "AnythingLLM is a private AI chat app for working with your own documents. Self-host it on your own server with Dokploy, which deploys AnythingLLM as a Docker Compose service in a few clicks.",
     "logo": "logo.png",
     "links": {
       "github": "https://github.com/Mintplex-Labs/anything-llm",
-      "website": "https://useanything.com",
-      "docs": "https://github.com/Mintplex-Labs/anything-llm/tree/master/docs"
+      "website": "https://anythingllm.com/",
+      "docs": "https://docs.anythingllm.com/"
     },
     "tags": [
       "ai",
@@ -490,13 +490,13 @@
     "id": "appflowy",
     "name": "App Flowy",
     "version": "0.9.3",
-    "description": "AppFlowy is an open-source alternative to Notion. You are in charge of your data and customizations.",
+    "description": "AppFlowy is a workspace app for notes, docs, and projects, and an open-source alternative to Notion. Self-host it on your own server with Dokploy, which deploys AppFlowy as a Docker Compose service in a few clicks.",
+    "logo": "appflowy.png",
     "links": {
       "github": "https://github.com/AppFlowy-IO/AppFlowy",
       "website": "https://appflowy.io/",
       "docs": "https://docs.appflowy.io/docs"
     },
-    "logo": "appflowy.png",
     "tags": [
       "productivity",
       "self-hosted",
@@ -524,7 +524,7 @@
   {
     "id": "appsmith",
     "name": "Appsmith",
-    "version": "v1.29",
+    "version": "v1.94",
     "description": "Appsmith is a free and open source platform for building internal tools and applications.",
     "logo": "appsmith.png",
     "links": {
@@ -539,18 +539,21 @@
   {
     "id": "appwrite",
     "name": "Appwrite",
-    "version": "1.6.1",
-    "description": "Appwrite is an end-to-end backend server for Web, Mobile, Native, or Backend apps. Appwrite abstracts the complexity and repetitiveness required to build a modern backend API from scratch and allows you to build secure apps faster.\nUsing Appwrite, you can easily integrate your app with user authentication and multiple sign-in methods, a database for storing and querying users and team data, storage and file management, image manipulation, Cloud Functions, messaging, and more services.",
+    "version": "2.8.1",
+    "description": "Appwrite is an end-to-end platform for building Web, Mobile, Native, or Backend apps, packaged as a set of Docker microservices. It includes both a backend server and a fully integrated hosting solution for deploying static and server-side rendered frontends. Appwrite abstracts the complexity and repetitiveness required to build modern apps from scratch and allows you to build secure, full-stack applications faster.\nUsing Appwrite, you can easily integrate your app with user authentication and multiple sign-in methods, a database for storing and querying users and team data, storage and file management, image manipulation, Cloud Functions, messaging, and more services.",
+    "logo": "appwrite.svg",
     "links": {
       "github": "https://github.com/appwrite/appwrite",
       "website": "https://appwrite.io/",
       "docs": "https://appwrite.io/docs"
     },
-    "logo": "appwrite.svg",
     "tags": [
       "database",
       "firebase",
-      "postgres"
+      "postgresql",
+      "mongodb",
+      "hosting",
+      "self-hosted"
     ]
   },
   {
@@ -712,7 +715,7 @@
     "id": "authelia",
     "name": "Authelia",
     "version": "latest",
-    "description": "The Single Sign-On Multi-Factor portal for web apps. An open-source authentication and authorization server providing 2FA and SSO via web portal.",
+    "description": "Authelia is an open-source authentication portal for single sign-on (SSO) and two-factor authentication. Self-host it on your own server with Dokploy, which deploys Authelia as a Docker Compose service in a few clicks.",
     "logo": "authelia.png",
     "links": {
       "github": "https://github.com/authelia/authelia",
@@ -732,14 +735,14 @@
   {
     "id": "authentik",
     "name": "Authentik",
-    "version": "2025.6.3",
-    "description": "Authentik is an open-source Identity Provider for authentication and authorization. It provides a comprehensive solution for managing user authentication, authorization, and identity federation with support for SAML, OAuth2, OIDC, and more.",
+    "version": "2026.8.2",
+    "description": "Authentik is an identity provider for single sign-on (SSO) authorization and authentication, with support for SAML, OAuth2, OIDC, and more. Self-host it on your own server with Dokploy, which deploys Authentik as a Docker Compose service in a few clicks.",
+    "logo": "authentik.svg",
     "links": {
       "github": "https://github.com/goauthentik/authentik",
       "website": "https://goauthentik.io/",
       "docs": "https://goauthentik.io/docs/"
     },
-    "logo": "authentik.svg",
     "tags": [
       "authentication",
       "identity",
@@ -770,14 +773,14 @@
   {
     "id": "autobase",
     "name": "Autobase",
-    "version": "2.3.0",
-    "description": "Autobase for PostgreSQL® is an open-source alternative to cloud-managed databases (DBaaS) such as Amazon RDS, Google Cloud SQL, Azure Database, and more.",
+    "version": "2.11.0",
+    "description": "Autobase for PostgreSQL® is an open-source alternative to cloud-managed databases (self-hosted DBaaS).",
+    "logo": "autobase.svg",
     "links": {
       "github": "https://github.com/vitabaks/autobase",
       "website": "https://autobase.tech/",
       "docs": "https://autobase.tech/docs"
     },
-    "logo": "autobase.svg",
     "tags": [
       "database",
       "postgres",
@@ -806,7 +809,7 @@
   {
     "id": "automatisch",
     "name": "Automatisch",
-    "version": "2.0",
+    "version": "0.15.0",
     "description": "Automatisch is a powerful, self-hosted workflow automation tool designed for connecting your apps and automating repetitive tasks. With Automatisch, you can create workflows to sync data, send notifications, and perform various actions seamlessly across different services.",
     "logo": "logo.png",
     "links": {
@@ -884,7 +887,7 @@
     "links": {
       "github": "https://github.com/babybuddy/babybuddy",
       "website": "https://babybuddy.app",
-      "docs": "https://docs.babybuddy.app"
+      "docs": "https://docs.baby-buddy.net/"
     },
     "tags": [
       "parenting",
@@ -914,8 +917,8 @@
     "description": "Baikal is a lightweight, self-hosted CalDAV and CardDAV server that enables users to manage calendars and contacts efficiently. It provides a simple and effective solution for syncing and sharing events, tasks, and address books across multiple devices.",
     "logo": "logo.png",
     "links": {
+      "github": "https://sabre.io/baikal/",
       "website": "https://sabre.io/baikal/",
-      "github": "https://github.com/sabre-io/Baikal",
       "docs": "https://sabre.io/baikal/install/"
     },
     "tags": [
@@ -966,7 +969,7 @@
     "links": {
       "github": "https://github.com/morpheus65535/bazarr",
       "website": "https://www.bazarr.media/",
-      "docs": "https://www.bazarr.media/docs"
+      "docs": "https://wiki.bazarr.media/"
     },
     "tags": [
       "subtitles",
@@ -998,9 +1001,9 @@
     "description": "BentoPDF is a lightweight PDF conversion microservice that exposes a simple HTTP API for generating PDFs.",
     "logo": "image.png",
     "links": {
-      "github": "https://github.com/bentopdf/bentopdf",
+      "github": "https://github.com/alam00000/bentopdf/",
       "website": "https://bentopdf.com/",
-      "docs": "https://github.com/bentopdf/bentopdf#readme"
+      "docs": "https://www.bentopdf.com/docs/"
     },
     "tags": [
       "pdf",
@@ -1085,7 +1088,7 @@
     "id": "blender",
     "name": "Blender",
     "version": "latest",
-    "description": "Blender is a free and open-source 3D creation suite. It supports the entire 3D pipeline—modeling, rigging, animation, simulation, rendering, compositing and motion tracking, video editing and 2D animation pipeline.",
+    "description": "Blender is a free and open-source 3D creation suite. It supports the entire 3D pipelineâ€”modeling, rigging, animation, simulation, rendering, compositing and motion tracking, video editing and 2D animation pipeline.",
     "logo": "blender.svg",
     "links": {
       "github": "https://github.com/linuxserver/docker-blender",
@@ -1246,7 +1249,7 @@
     "id": "bookstack",
     "name": "BookStack",
     "version": "24.12.1",
-    "description": "BookStack is a self-hosted platform for creating beautiful, feature-rich documentation sites.",
+    "description": "BookStack is a wiki platform for organizing documentation. Self-host it on your own server with Dokploy, which deploys BookStack as a Docker Compose service in a few clicks.",
     "logo": "logo.svg",
     "links": {
       "github": "https://github.com/BookStackApp/BookStack",
@@ -1365,7 +1368,7 @@
   {
     "id": "budibase",
     "name": "Budibase",
-    "version": "3.5.3",
+    "version": "3.23.47",
     "description": "Budibase is an open-source low-code platform that saves engineers 100s of hours building forms, portals, and approval apps, securely.",
     "logo": "budibase.svg",
     "links": {
@@ -1503,14 +1506,14 @@
   {
     "id": "calcom",
     "name": "Calcom",
-    "version": "v2.7.6",
-    "description": "Calcom is a open source alternative to Calendly that allows to create scheduling and booking services.",
+    "version": "v6.2.0",
+    "description": "Cal.com is a scheduling and booking tool and an alternative to Calendly. Self-host it on your own server with Dokploy, which deploys Cal.com as a Docker Compose service in a few clicks.",
+    "logo": "calcom.jpg",
     "links": {
       "github": "https://github.com/calcom/cal.com",
       "website": "https://cal.com/",
       "docs": "https://cal.com/docs"
     },
-    "logo": "calcom.jpg",
     "tags": [
       "scheduling",
       "booking"
@@ -1528,15 +1531,15 @@
       "docs": "https://manual.calibre-ebook.com/"
     },
     "tags": [
-      "Documents",
-      "E-Commerce"
+      "documents",
+      "e-commerce"
     ]
   },
   {
     "id": "calibre-web",
     "name": "Calibre-Web",
     "version": "latest",
-    "description": "Calibre-Web is a web app providing a clean interface for browsing, reading, and managing your eBooks library using an existing Calibre database.",
+    "description": "Calibre-Web is a web interface for browsing, reading, and downloading ebooks from a Calibre library. Self-host it on your own server with Dokploy, which deploys Calibre-Web as a Docker Compose service in a few clicks.",
     "logo": "image.png",
     "links": {
       "github": "https://github.com/janeczku/calibre-web",
@@ -1616,10 +1619,10 @@
       "docs": "https://carbone.io/documentation/design/overview/getting-started.html"
     },
     "tags": [
-      "Document Generation",
-      "Automation",
-      "Reporting",
-      "Productivity"
+      "document-generation",
+      "automation",
+      "reporting",
+      "productivity"
     ]
   },
   {
@@ -1693,9 +1696,9 @@
       "docs": "https://github.com/dgtlmoon/changedetection.io/wiki"
     },
     "tags": [
-      "Monitoring",
-      "Data",
-      "Notifications"
+      "monitoring",
+      "data",
+      "notifications"
     ]
   },
   {
@@ -1719,8 +1722,8 @@
   {
     "id": "chatwoot",
     "name": "Chatwoot",
-    "version": "v3.14.1",
-    "description": "Open-source customer engagement platform that provides a shared inbox for teams, live chat, and omnichannel support.",
+    "version": "v4.20.3",
+    "description": "Chatwoot is an open-source customer support and engagement platform with a shared inbox and live chat. Self-host it on your own server with Dokploy, which deploys Chatwoot as a Docker Compose service in a few clicks.",
     "logo": "chatwoot.svg",
     "links": {
       "github": "https://github.com/chatwoot/chatwoot",
@@ -1759,7 +1762,7 @@
     "links": {
       "github": "https://github.com/bluewave-labs/checkmate",
       "website": "https://checkmate.so/",
-      "docs": "https://docs.checkmate.so"
+      "docs": "https://checkmate.so/docs"
     },
     "tags": [
       "self-hosted",
@@ -1779,11 +1782,11 @@
       "docs": "https://v4-docs.chevereto.com/"
     },
     "tags": [
-      "Image Hosting",
-      "File Management",
-      "Open Source",
-      "Multi-User",
-      "Private Albums"
+      "image-hosting",
+      "file-management",
+      "open-source",
+      "multi-user",
+      "private-albums"
     ]
   },
   {
@@ -1798,7 +1801,7 @@
       "docs": "https://chibisafe.app/docs/intro"
     },
     "tags": [
-      "media system",
+      "media-system",
       "storage",
       "file-sharing"
     ]
@@ -1811,15 +1814,15 @@
     "logo": "logo.png",
     "links": {
       "github": "https://github.com/chiefonboarding/chiefonboarding",
-      "website": "https://demo.chiefonboarding.com/",
+      "website": "https://chiefonboarding.com/",
       "docs": "https://docs.chiefonboarding.com/"
     },
     "tags": [
-      "Employee Onboarding",
-      "HR Management",
-      "Task Tracking",
-      "Role-Based Access",
-      "Document Management"
+      "employee-onboarding",
+      "hr-management",
+      "task-tracking",
+      "role-based-access",
+      "document-management"
     ]
   },
   {
@@ -1988,8 +1991,8 @@
     "logo": "cloudflared.svg",
     "links": {
       "github": "https://github.com/cloudflare/cloudflared",
-      "website": "https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/",
-      "docs": "https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/install-and-setup/"
+      "website": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/",
+      "docs": "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/"
     },
     "tags": [
       "cloud",
@@ -2299,11 +2302,11 @@
   {
     "id": "convex",
     "name": "Convex",
-    "version": "latest",
+    "version": "72ce13c",
     "description": "Convex is an open-source reactive database designed to make life easy for web app developers.",
     "logo": "convex.svg",
     "links": {
-      "github": "https://github.com/get-convex/convex",
+      "github": "https://github.com/convex/convex-backend",
       "website": "https://www.convex.dev/",
       "docs": "https://www.convex.dev/docs"
     },
@@ -2412,9 +2415,9 @@
     "tags": [
       "crawler",
       "scraping",
-      "AI",
-      "LLM",
-      "API"
+      "ai",
+      "llm",
+      "api"
     ]
   },
   {
@@ -2530,8 +2533,8 @@
     "logo": "image.png",
     "links": {
       "github": "https://github.com/sergi0g/cup",
-      "website": "https://cup.sh",
-      "docs": "https://github.com/sergi0g/cup"
+      "website": "https://cup.sergi0g.dev/",
+      "docs": "https://cup.sergi0g.dev/docs"
     },
     "tags": [
       "docker",
@@ -2648,7 +2651,7 @@
     "id": "dashy",
     "name": "Dashy",
     "version": "latest",
-    "description": "A self-hostable personal dashboard built for you. Includes status-checking, widgets, themes, icon packs, a UI editor and tons more!",
+    "description": "Dashy is a customizable dashboard for organizing your apps and services. Self-host it on your own server with Dokploy, which deploys Dashy as a Docker Compose service in a few clicks.",
     "logo": "dashy.png",
     "links": {
       "github": "https://github.com/Lissy93/dashy",
@@ -2896,13 +2899,13 @@
   {
     "id": "directus",
     "name": "Directus",
-    "version": "11.0.2",
-    "description": "Directus is an open source headless CMS that provides an API-first solution for building custom backends.",
+    "version": "12.1.1",
+    "description": "Directus is an open-source headless CMS that adds an API and admin app to your SQL database. Self-host it on your own server with Dokploy, which deploys Directus as a Docker Compose service in a few clicks.",
     "logo": "directus.jpg",
     "links": {
       "github": "https://github.com/directus/directus",
       "website": "https://directus.io/",
-      "docs": "https://docs.directus.io/"
+      "docs": "https://directus.com/docs/"
     },
     "tags": [
       "cms"
@@ -2928,8 +2931,8 @@
   {
     "id": "discourse",
     "name": "Discourse",
-    "version": "3.3.2",
-    "description": "Discourse is a modern forum software for your community. Use it as a mailing list, discussion forum, or long-form chat room.",
+    "version": "2026.1.4",
+    "description": "Discourse is forum software for running online communities. Self-host it on your own server with Dokploy, which deploys Discourse as a Docker Compose service in a few clicks.",
     "logo": "discourse.svg",
     "links": {
       "github": "https://github.com/discourse/discourse",
@@ -3003,8 +3006,7 @@
     "links": {
       "github": "https://github.com/docling-project/docling-serve",
       "website": "https://docling-project.github.io/docling-serve/",
-      "docs": "https://docling-project.github.io/docling-serve/",
-      "dockerhub": "https://quay.io/repository/docling-project/docling-serve"
+      "docs": "https://github.com/docling-project/docling-serve/blob/main/docs/README.md"
     },
     "tags": [
       "document-processing",
@@ -3019,7 +3021,7 @@
     "id": "docmost",
     "name": "Docmost",
     "version": "0.4.1",
-    "description": "Docmost, is an open-source collaborative wiki and documentation software.",
+    "description": "Docmost is a collaborative wiki and documentation tool. Self-host it on your own server with Dokploy, which deploys Docmost as a Docker Compose service in a few clicks.",
     "logo": "docmost.png",
     "links": {
       "github": "https://github.com/docmost/docmost",
@@ -3037,12 +3039,12 @@
     "name": "Documenso",
     "version": "v1.5.6",
     "description": "Documenso is the open source alternative to DocuSign for signing documents digitally",
+    "logo": "documenso.png",
     "links": {
       "github": "https://github.com/documenso/documenso",
       "website": "https://documenso.com/",
-      "docs": "https://documenso.com/docs"
+      "docs": "https://docs.documenso.com/"
     },
-    "logo": "documenso.png",
     "tags": [
       "document-signing"
     ]
@@ -3223,12 +3225,12 @@
     "id": "dozzle",
     "name": "Dozzle",
     "version": "latest",
-    "description": "Dozzle is a lightweight, real-time log viewer for Docker containers.",
+    "description": "Dozzle is a real-time log viewer for Docker containers. Self-host it on your own server with Dokploy, which deploys Dozzle as a Docker Compose service in a few clicks.",
     "logo": "image.png",
     "links": {
       "github": "https://github.com/amir20/dozzle",
       "website": "https://dozzle.dev",
-      "docs": "https://dozzle.dev/docs"
+      "docs": "https://dozzle.dev/guide/what-is-dozzle"
     },
     "tags": [
       "monitoring",
@@ -3260,8 +3262,8 @@
     "logo": "drawio.svg",
     "links": {
       "github": "https://github.com/jgraph/drawio",
-      "website": "https://draw.io/",
-      "docs": "https://www.drawio.com/doc/"
+      "website": "https://www.drawio.com/",
+      "docs": "https://www.drawio.com/docs/"
     },
     "tags": [
       "drawing",
@@ -3275,9 +3277,9 @@
     "description": "Drawnix is an application for generating and managing visual content, powered by pubuzhixing/drawnix Docker image.",
     "logo": "image.png",
     "links": {
-      "github": "https://github.com/pubuzhixing/drawnix",
-      "website": "https://hub.docker.com/r/pubuzhixing/drawnix",
-      "docs": "https://hub.docker.com/r/pubuzhixing/drawnix"
+      "github": "https://github.com/plait-board/drawnix/",
+      "website": "https://drawnix.com/",
+      "docs": "https://github.com/plait-board/drawnix/blob/develop/README_en.md#docker"
     },
     "tags": [
       "visualization",
@@ -3292,8 +3294,8 @@
     "logo": "drizzle-gateway.svg",
     "links": {
       "github": "https://github.com/drizzle-team/drizzle-gateway",
-      "website": "https://drizzle-team.github.io/",
-      "docs": "https://drizzle-team.github.io/docs"
+      "website": "https://gateway.drizzle.team/",
+      "docs": "https://gateway.drizzle.team/docs/railway"
     },
     "tags": [
       "database",
@@ -3325,7 +3327,7 @@
     "logo": "logo.svg",
     "links": {
       "github": "https://github.com/dumbwareio/dumbassets",
-      "website": "https://www.dumbware.io/software/DumbAssets/",
+      "website": "https://dumbware.io/DumbAssets/",
       "docs": "https://github.com/dumbwareio/dumbassets"
     },
     "tags": [
@@ -3341,9 +3343,9 @@
     "description": "DumbBudget is a simple, self-hosted budget tracking service with PIN protection and no database required.",
     "logo": "logo.svg",
     "links": {
-      "github": "https://github.com/dumbwareio/dumbbudget",
-      "website": "https://www.dumbware.io/software/DumbBudget/",
-      "docs": "https://github.com/dumbwareio/dumbbudget"
+      "github": "https://github.com/DumbWareio/DumbBudget",
+      "website": "https://dumbware.io/DumbBudget",
+      "docs": "https://github.com/DumbWareio/DumbBudget/blob/main/README.md"
     },
     "tags": [
       "budget",
@@ -3360,7 +3362,7 @@
     "logo": "logo.svg",
     "links": {
       "github": "https://github.com/dumbwareio/dumbdrop",
-      "website": "https://www.dumbware.io/software/DumbDrop/",
+      "website": "https://dumbware.io/DumbDrop/",
       "docs": "https://github.com/dumbwareio/dumbdrop"
     },
     "tags": [
@@ -3377,7 +3379,7 @@
     "logo": "logo.svg",
     "links": {
       "github": "https://github.com/dumbwareio/dumbpad",
-      "website": "https://www.dumbware.io/software/DumbPad/",
+      "website": "https://dumbware.io/DumbPad/",
       "docs": "https://github.com/dumbwareio/dumbpad"
     },
     "tags": [
@@ -3440,13 +3442,13 @@
   {
     "id": "elastic-search",
     "name": "Elasticsearch",
-    "version": "8.10.2",
+    "version": "9.5.3",
     "description": "Elasticsearch is an open-source search and analytics engine, used for full-text search and analytics on structured data such as text, web pages, images, and videos.",
     "logo": "elasticsearch.svg",
     "links": {
       "github": "https://github.com/elastic/elasticsearch",
       "website": "https://www.elastic.co/elasticsearch/",
-      "docs": "https://docs.elastic.co/elasticsearch/"
+      "docs": "https://www.elastic.co/docs/solutions/search"
     },
     "tags": [
       "search",
@@ -3517,7 +3519,7 @@
     },
     "tags": [
       "media",
-      "media system"
+      "media-system"
     ]
   },
   {
@@ -3660,12 +3662,12 @@
     "id": "erpnext",
     "name": "ERPNext",
     "version": "version-15",
-    "description": "100% Open Source and highly customizable ERP software.",
+    "description": "ERPNext is an ERP system for managing accounting, inventory, sales, and more. Self-host it on your own server with Dokploy, which deploys ERPNext as a Docker Compose service in a few clicks.",
     "logo": "erpnext.svg",
     "links": {
       "github": "https://github.com/frappe/erpnext",
-      "docs": "https://docs.frappe.io/erpnext",
-      "website": "https://erpnext.com"
+      "website": "https://erpnext.com",
+      "docs": "https://docs.frappe.io/erpnext"
     },
     "tags": [
       "erp",
@@ -3802,13 +3804,13 @@
   {
     "id": "evolutionapi",
     "name": "Evolution API",
-    "version": "v2.1.2",
+    "version": "v2.3.7",
     "description": "Evolution API is a robust platform dedicated to empowering small businesses with limited resources, going beyond a simple messaging solution via WhatsApp.",
     "logo": "evolutionapi.png",
     "links": {
-      "github": "https://github.com/EvolutionAPI/evolution-api",
-      "docs": "https://doc.evolution-api.com/v2/en/get-started/introduction",
-      "website": "https://evolution-api.com/opensource-whatsapp-api/"
+      "github": "https://github.com/evolution-foundation/evolution-api",
+      "website": "https://evolutionfoundation.com.br/",
+      "docs": "https://docs.evolutionfoundation.com.br/en"
     },
     "tags": [
       "api",
@@ -3857,7 +3859,7 @@
     "id": "excalidraw",
     "name": "Excalidraw",
     "version": "latest",
-    "description": "Excalidraw is a free and open source online diagramming tool that lets you easily create and share beautiful diagrams.",
+    "description": "Excalidraw is an open-source whiteboard tool for sketching hand-drawn-style diagrams. Self-host it on your own server with Dokploy, which deploys Excalidraw as a Docker Compose service in a few clicks.",
     "logo": "excalidraw.jpg",
     "links": {
       "github": "https://github.com/excalidraw/excalidraw",
@@ -4115,20 +4117,22 @@
   {
     "id": "firecrawl",
     "name": "Firecrawl",
-    "version": "latest",
-    "description": "Firecrawl is an API service that takes a URL, crawls it, and converts it into clean markdown or structured data. It can crawl all accessible subpages and provide clean data for each.",
+    "version": "2.11.230",
+    "description": "Production-ready, authenticated Firecrawl with persistent queues, browser rendering, a generated API key, and interactive OpenAPI documentation.",
     "logo": "firecrawl.svg",
     "links": {
       "github": "https://github.com/firecrawl/firecrawl",
       "website": "https://firecrawl.dev",
-      "docs": "https://github.com/firecrawl/firecrawl"
+      "docs": "https://docs.firecrawl.dev/contributing/self-host"
     },
     "tags": [
       "api",
       "crawler",
       "scraping",
       "data-extraction",
-      "llm"
+      "llm",
+      "automation",
+      "self-hosted"
     ]
   },
   {
@@ -4376,8 +4380,8 @@
       "docs": "https://docs.flowiseai.com/"
     },
     "tags": [
-      "AI",
-      "LLM",
+      "ai",
+      "llm",
       "workflow",
       "automation"
     ]
@@ -4402,7 +4406,7 @@
   {
     "id": "fmd-server",
     "name": "FMD Server",
-    "version": "0.11.0",
+    "version": "0.16.0",
     "description": "A server to communicate with the FMD Android app, to locate and control your devices.",
     "logo": "fmd-server.svg",
     "links": {
@@ -4494,7 +4498,7 @@
   {
     "id": "forgejo",
     "name": "Forgejo",
-    "version": "10",
+    "version": "16",
     "description": "Forgejo is a self-hosted lightweight software forge. Easy to install and low maintenance, it just does the job",
     "logo": "forgejo.svg",
     "links": {
@@ -4511,7 +4515,7 @@
     "id": "formbricks",
     "name": "Formbricks",
     "version": "v3.1.3",
-    "description": "Formbricks is an open-source survey and form platform for collecting user data.",
+    "description": "Formbricks is an open-source survey platform for collecting user and customer feedback. Self-host it on your own server with Dokploy, which deploys Formbricks as a Docker Compose service in a few clicks.",
     "logo": "formbricks.png",
     "links": {
       "github": "https://github.com/formbricks/formbricks",
@@ -4663,7 +4667,7 @@
     "id": "freshrss",
     "name": "FreshRSS",
     "version": "latest",
-    "description": "A free, self-hostable RSS and Atom feed aggregator. Lightweight, easy to work with, powerful, and customizable with themes and extensions.",
+    "description": "FreshRSS is a lightweight RSS and Atom feed aggregator. Self-host it on your own server with Dokploy, which deploys FreshRSS as a Docker Compose service in a few clicks.",
     "logo": "freshrss.svg",
     "links": {
       "github": "https://github.com/FreshRSS/FreshRSS",
@@ -4804,7 +4808,7 @@
     "id": "ghost",
     "name": "Ghost",
     "version": "6.0.0",
-    "description": "Ghost is a free and open source, professional publishing platform built on a modern Node.js technology stack.",
+    "description": "Ghost is an open-source publishing platform for blogs, newsletters, and paid memberships. Self-host it on your own server with Dokploy, which deploys Ghost as a Docker Compose service in a few clicks.",
     "logo": "ghost.jpeg",
     "links": {
       "github": "https://github.com/TryGhost/Ghost",
@@ -4889,8 +4893,8 @@
   {
     "id": "gitea-postgres",
     "name": "Gitea (PostgreSQL)",
-    "version": "1.24.4",
-    "description": "Gitea bundled with PostgreSQL.",
+    "version": "1.27.3",
+    "description": "Gitea is a lightweight Git service for hosting code repositories. Self-host it on your own server with Dokploy, which deploys Gitea as a Docker Compose service in a few clicks.",
     "logo": "gitea.png",
     "links": {
       "github": "https://github.com/go-gitea/gitea",
@@ -4945,8 +4949,8 @@
   {
     "id": "gitlab-ce",
     "name": "GitLab CE",
-    "version": "latest",
-    "description": "GitLab Community Edition is a free and open source platform for managing Git repositories, CI/CD pipelines, and project management.",
+    "version": "19.1.2",
+    "description": "GitLab CE is a platform for Git repositories, CI/CD, and project management. Self-host it on your own server with Dokploy, which deploys GitLab CE as a Docker Compose service in a few clicks.",
     "logo": "gitlab-ce.svg",
     "links": {
       "github": "https://gitlab.com/gitlab-org/gitlab-ce",
@@ -4996,7 +5000,7 @@
   {
     "id": "glitchtip",
     "name": "Glitchtip",
-    "version": "v4.0",
+    "version": "7.0",
     "description": "Glitchtip is simple, open source error tracking",
     "logo": "glitchtip.png",
     "links": {
@@ -5148,8 +5152,8 @@
   {
     "id": "grafana",
     "name": "Grafana",
-    "version": "9.5.20",
-    "description": "Grafana is an open source platform for data visualization and monitoring.",
+    "version": "12.4",
+    "description": "Grafana is an open-source dashboard tool for monitoring and visualizing data. Self-host it on your own server with Dokploy, which deploys Grafana as a Docker Compose service in a few clicks.",
     "logo": "grafana.svg",
     "links": {
       "github": "https://github.com/grafana/grafana",
@@ -5302,7 +5306,7 @@
     "id": "habitica",
     "name": "Habitica",
     "version": "latest",
-    "description": "Habitica is a free habit and productivity app that treats your real life like a game. With in-game rewards and punishments to motivate you and a strong social network to inspire you, Habitica can help you achieve your goals to become healthy and hard-working.",
+    "description": "Habitica is a habit and productivity tracker that works like a role-playing game. Self-host it on your own server with Dokploy, which deploys Habitica as a Docker Compose service in a few clicks.",
     "logo": "image.png",
     "links": {
       "github": "https://github.com/HabitRPG/habitica",
@@ -5476,7 +5480,7 @@
   {
     "id": "heyform",
     "name": "HeyForm",
-    "version": "latest",
+    "version": "v0.1.0",
     "description": "Allows anyone to create engaging conversational forms for surveys, questionnaires, quizzes, and polls. No coding skills required.",
     "logo": "heyform.svg",
     "links": {
@@ -5531,7 +5535,7 @@
   {
     "id": "hi-events",
     "name": "Hi.events",
-    "version": "0.8.0-beta.1",
+    "version": "1.9.0-beta",
     "description": "Hi.Events is a self-hosted event management and ticket selling platform that allows you to create, manage and promote events easily.",
     "logo": "hi-events.svg",
     "links": {
@@ -5583,12 +5587,12 @@
     "id": "homarr",
     "name": "Homarr",
     "version": "latest",
-    "description": "A sleek, modern dashboard that puts all your apps and services in one place with Docker integration.",
+    "description": "Homarr is a dashboard for organizing and accessing all your apps from one place. Self-host it on your own server with Dokploy, which deploys Homarr as a Docker Compose service in a few clicks.",
     "logo": "homarr.png",
     "links": {
       "github": "https://github.com/homarr-labs/homarr",
-      "docs": "https://homarr.dev/docs/getting-started/installation/docker",
-      "website": "https://homarr.dev/"
+      "website": "https://homarr.dev/",
+      "docs": "https://homarr.dev/docs/getting-started/installation/docker"
     },
     "tags": [
       "dashboard",
@@ -5599,7 +5603,7 @@
     "id": "homeassistant",
     "name": "Home Assistant",
     "version": "stable",
-    "description": "Open source home automation that puts local control and privacy first.",
+    "description": "Home Assistant is a home automation platform that makes sure you can control your smart devices locally. Self-host it on your own server with Dokploy, which deploys Home Assistant as a Docker Compose service in a few clicks.",
     "logo": "homeassistant.svg",
     "links": {
       "github": "https://github.com/home-assistant/core",
@@ -5636,7 +5640,7 @@
     "id": "homebridge",
     "name": "Homebridge",
     "version": "latest",
-    "description": "Bringing HomeKit support where there is none. Homebridge allows you to integrate with smart home devices that do not natively support HomeKit.",
+    "description": "Homebridge is a tool that brings Apple HomeKit support to smart home devices that don't support it natively. Self-host it on your own server with Dokploy, which deploys Homebridge as a Docker Compose service in a few clicks.",
     "logo": "homebridge.svg",
     "links": {
       "github": "https://github.com/homebridge/homebridge",
@@ -5750,8 +5754,7 @@
     "links": {
       "github": "https://github.com/danielbrendel/hortusfox-web",
       "website": "https://www.hortusfox.com",
-      "docs": "https://github.com/danielbrendel/hortusfox-web#readme",
-      "discord": "https://discord.gg/kc6xGmjzVS"
+      "docs": "https://github.com/danielbrendel/hortusfox-web#readme"
     },
     "tags": [
       "productivity",
@@ -5782,7 +5785,7 @@
     "id": "huly",
     "name": "Huly",
     "version": "0.6.377",
-    "description": "Huly — All-in-One Project Management Platform (alternative to Linear, Jira, Slack, Notion, Motion)",
+    "description": "Huly is an all-in-one project management platform and an alternative to Linear and Jira. Self-host it on your own server with Dokploy, which deploys Huly as a Docker Compose service in a few clicks.",
     "logo": "huly.svg",
     "links": {
       "github": "https://github.com/hcengineering/huly-selfhost",
@@ -5909,8 +5912,8 @@
   {
     "id": "immich",
     "name": "Immich",
-    "version": "v1.121.0",
-    "description": "High performance self-hosted photo and video backup solution directly from your mobile phone.",
+    "version": "v3.4.2",
+    "description": "Immich is a photo and video backup app and an alternative to Google Photos. Self-host it on your own server with Dokploy, which deploys Immich as a Docker Compose service in a few clicks.",
     "logo": "immich.svg",
     "links": {
       "github": "https://github.com/immich-app/immich",
@@ -5927,7 +5930,7 @@
   {
     "id": "infisical",
     "name": "Infisical",
-    "version": "0.90.1",
+    "version": "0.162.6",
     "description": "All-in-one platform to securely manage application configuration and secrets across your team and infrastructure.",
     "logo": "infisical.jpg",
     "links": {
@@ -6205,7 +6208,7 @@
     "id": "jellyfin",
     "name": "jellyfin",
     "version": "v10.9.7",
-    "description": "Jellyfin is a Free Software Media System that puts you in control of managing and streaming your media. ",
+    "description": "Jellyfin is a Free Software Media System that puts you in control of managing and streaming your media. Self-host it on your own server with Dokploy, which deploys Jellyfin as a Docker Compose service in a few clicks.",
     "logo": "jellyfin.svg",
     "links": {
       "github": "https://github.com/jellyfin/jellyfin",
@@ -6213,7 +6216,7 @@
       "docs": "https://jellyfin.org/docs/"
     },
     "tags": [
-      "media system"
+      "media-system"
     ]
   },
   {
@@ -6396,7 +6399,7 @@
   {
     "id": "kaneo",
     "name": "Kaneo",
-    "version": "latest",
+    "version": "2.35.0",
     "description": "Kaneo - an open source project management platform focused on simplicity and efficiency. Self-host it, customize it, make it yours.",
     "logo": "kaneo.png",
     "links": {
@@ -6405,7 +6408,7 @@
       "docs": "https://kaneo.app/docs/"
     },
     "tags": [
-      "Task Tracking"
+      "task-tracking"
     ]
   },
   {
@@ -6484,7 +6487,7 @@
   {
     "id": "kener",
     "name": "Kener",
-    "version": "latest",
+    "version": "4.2.3",
     "description": "Kener is an open-source status page system for monitoring and alerting. It provides a modern interface for tracking service uptime and sending notifications.",
     "logo": "image.png",
     "links": {
@@ -6518,7 +6521,7 @@
     "id": "keycloak",
     "name": "Keycloak",
     "version": "26.0",
-    "description": "Keycloak is an open source Identity and Access Management solution for modern applications and services.",
+    "description": "Keycloak is an open-source identity and access management tool with single sign-on (SSO). Self-host it on your own server with Dokploy, which deploys Keycloak as a Docker Compose service in a few clicks.",
     "logo": "keycloak.svg",
     "links": {
       "github": "https://github.com/keycloak/keycloak",
@@ -6589,7 +6592,7 @@
     "id": "kimai",
     "name": "Kimai",
     "version": "2.31.0",
-    "description": "Kimai is a web-based multi-user time-tracking application. Works great for everyone: freelancers, companies, organizations - everyone can track their times, generate reports, create invoices and do so much more.",
+    "description": "Kimai is a time-tracking app for freelancers and teams. Self-host it on your own server with Dokploy, which deploys Kimai as a Docker Compose service in a few clicks.",
     "logo": "kimai.svg",
     "links": {
       "github": "https://github.com/kimai/kimai",
@@ -7324,7 +7327,7 @@
     "id": "linkwarden",
     "name": "Linkwarden",
     "version": "2.9.3",
-    "description": "Self-hosted, open-source collaborative bookmark manager to collect, organize and archive webpages.",
+    "description": "Linkwarden is an open-source bookmark manager for saving, organizing, and archiving links. Self-host it on your own server with Dokploy, which deploys Linkwarden as a Docker Compose service in a few clicks.",
     "logo": "linkwarden.png",
     "links": {
       "github": "https://github.com/linkwarden/linkwarden",
@@ -7401,11 +7404,11 @@
       "docs": "https://docs.livekit.io/"
     },
     "tags": [
-      "Video",
-      "Audio",
-      "Real-time",
-      "Streaming",
-      "Webrtc"
+      "video",
+      "audio",
+      "real-time",
+      "streaming",
+      "webrtc"
     ]
   },
   {
@@ -7437,7 +7440,7 @@
       "docs": "https://lobehub.com/docs/self-hosting/platform/docker-compose"
     },
     "tags": [
-      "IA",
+      "ia",
       "chat"
     ]
   },
@@ -7479,7 +7482,7 @@
   {
     "id": "logto",
     "name": "Logto",
-    "version": "1.27.0",
+    "version": "1.41.0",
     "description": "Logto is an open-source Identity and Access Management (IAM) platform designed to streamline Customer Identity and Access Management (CIAM) and Workforce Identity Management.",
     "logo": "logto.png",
     "links": {
@@ -7851,7 +7854,7 @@
     "id": "mattermost",
     "name": "Mattermost",
     "version": "10.6.1",
-    "description": "A single point of collaboration. Designed specifically for digital operations.",
+    "description": "Mattermost is a team chat platform and an alternative to Slack. Self-host it on your own server with Dokploy, which deploys Mattermost as a Docker Compose service in a few clicks.",
     "logo": "mattermost.png",
     "links": {
       "github": "https://github.com/mattermost/mattermost",
@@ -7907,7 +7910,7 @@
     "links": {
       "github": "https://github.com/maybe-finance/maybe",
       "website": "https://maybe.finance/",
-      "docs": "https://docs.maybe.finance/"
+      "docs": "https://github.com/maybe-finance/maybe/blob/main/docs/hosting/docker.md"
     },
     "tags": [
       "finance",
@@ -8075,7 +8078,7 @@
   {
     "id": "meilisearch",
     "name": "Meilisearch",
-    "version": "v1.8.3",
+    "version": "v1.35.1",
     "description": "Meilisearch is a free and open-source search engine that allows you to easily add search functionality to your web applications.",
     "logo": "meilisearch.png",
     "links": {
@@ -8107,8 +8110,8 @@
   {
     "id": "metabase",
     "name": "Metabase",
-    "version": "v0.50.8",
-    "description": "Metabase is an open source business intelligence tool that allows you to ask questions and visualize data.",
+    "version": "v0.63.18",
+    "description": "Metabase is an open-source business intelligence tool for exploring and visualizing data. Self-host it on your own server with Dokploy, which deploys Metabase as a Docker Compose service in a few clicks.",
     "logo": "metabase.png",
     "links": {
       "github": "https://github.com/metabase/metabase",
@@ -8243,13 +8246,13 @@
   {
     "id": "minio",
     "name": "Minio",
-    "description": "Minio is an open source object storage server compatible with Amazon S3 cloud storage service.",
+    "version": "RELEASE.2026-06-18T00-00-00Z",
+    "description": "MinIO is an open-source, S3-compatible object storage server. Self-host it on your own server with Dokploy, which deploys MinIO as a Docker Compose service in a few clicks.",
     "logo": "minio.png",
-    "version": "latest",
     "links": {
-      "github": "https://github.com/minio/minio",
-      "website": "https://minio.io/",
-      "docs": "https://docs.minio.io/"
+      "github": "https://github.com/pgsty/minio",
+      "website": "https://silo.pigsty.io/",
+      "docs": "https://silo.pigsty.io/docs/"
     },
     "tags": [
       "storage"
@@ -8552,7 +8555,7 @@
     "id": "n8n",
     "name": "n8n",
     "version": "1.104.0",
-    "description": "n8n is an open source low-code platform for automating workflows and integrations.",
+    "description": "n8n is an open-source, low-code platform for automating workflows and integrations. Self-host it on your own server with Dokploy, which deploys n8n as a Docker Compose service in minutes.",
     "logo": "n8n.png",
     "links": {
       "github": "https://github.com/n8n-io/n8n",
@@ -8799,9 +8802,9 @@
     "description": "A collection of handy networking utilities by Lissy93, packaged as a self-hostable web app.",
     "logo": "networking-toolbox.png",
     "links": {
-      "github": "https://github.com/lissy93/networking",
-      "website": "https://github.com/lissy93/networking",
-      "docs": "https://github.com/lissy93/networking#readme"
+      "github": "https://github.com/lissy93/networking-toolbox",
+      "website": "https://networkingtoolbox.net",
+      "docs": "https://github.com/lissy93/networking-toolbox#readme"
     },
     "tags": [
       "networking",
@@ -8847,9 +8850,9 @@
   },
   {
     "id": "nextcloud-aio",
-    "name": "Nextcloud All in One",
-    "version": "30.0.2",
-    "description": "Nextcloud (AIO) is a self-hosted file storage and sync platform with powerful collaboration capabilities. It integrates Files, Talk, Groupware, Office, Assistant and more into a single platform for remote work and data protection.",
+    "name": "Nextcloud",
+    "version": "33.0.6",
+    "description": "Nextcloud is a self-hosted file storage and sync platform with powerful collaboration capabilities. It integrates Files, Talk, Groupware, Office, Assistant, and more into a single platform. Self-host it on your own server with Dokploy, which deploys Nextcloud as a Docker Compose service in a few clicks.",
     "logo": "nextcloud-aio.svg",
     "links": {
       "github": "https://github.com/nextcloud/docker",
@@ -8882,7 +8885,7 @@
     "id": "nginx",
     "name": "Nginx",
     "version": "latest",
-    "description": "Nginx is an High performance web server",
+    "description": "Nginx is a high-performance web server and reverse proxy. Self-host it on your own server with Dokploy, which deploys Nginx as a Docker Compose service in a few clicks.",
     "logo": "nginx.png",
     "links": {
       "github": "https://github.com/nginx/nginx",
@@ -8950,13 +8953,13 @@
     "id": "nocodb",
     "name": "NocoDB",
     "version": "latest",
-    "description": "NocoDB is an opensource Airtable alternative that turns any MySQL, PostgreSQL, SQL Server, SQLite & MariaDB into a smart spreadsheet.",
+    "description": "NocoDB is an open-source alternative to Airtable that turns your database into a smart spreadsheet. Self-host it on your own server with Dokploy, which deploys NocoDB as a Docker Compose service in a few clicks.",
+    "logo": "nocodb.png",
     "links": {
       "github": "https://github.com/nocodb/nocodb",
       "website": "https://nocodb.com/",
       "docs": "https://docs.nocodb.com/"
     },
-    "logo": "nocodb.png",
     "tags": [
       "database",
       "spreadsheet",
@@ -9191,8 +9194,8 @@
     "description": "Obsidian LiveSync with CouchDB for real-time note synchronization.",
     "logo": "obsidian.png",
     "links": {
-      "github": "https://github.com/apache/couchdb",
-      "website": "https://couchdb.apache.org/",
+      "github": "https://github.com/vrtmrz/obsidian-livesync",
+      "website": "https://obsidian.md/sync",
       "docs": "https://docs.couchdb.apache.org/"
     },
     "tags": [
@@ -9252,7 +9255,7 @@
     "id": "odoo_19",
     "name": "Odoo",
     "version": "19.0",
-    "description": "Odoo is a free and open source business management software that helps you manage your company's operations.",
+    "description": "Odoo is a suite of business management apps, including ERP, CRM, and accounting. Self-host it on your own server with Dokploy, which deploys Odoo as a Docker Compose service in a few clicks.",
     "logo": "odoo.png",
     "links": {
       "github": "https://github.com/odoo/odoo",
@@ -9478,7 +9481,7 @@
     "id": "open-webui",
     "name": "Open WebUI",
     "version": "v0.3.7",
-    "description": "Open WebUI is a free and open source chatgpt alternative. Open WebUI is an extensible, feature-rich, and user-friendly self-hosted WebUI designed to operate entirely offline. It supports various LLM runners, including Ollama and OpenAI-compatible APIs. The template include ollama and webui services.",
+    "description": "Open WebUI is an OpenSource ChatGPT-style chat interface for running AI models. Self-host it on your own server with Dokploy, which deploys Open WebUI as a Docker Compose service in a few clicks.",
     "logo": "open-webui.png",
     "links": {
       "github": "https://github.com/open-webui/open-webui",
@@ -9598,19 +9601,21 @@
   {
     "id": "openclaw",
     "name": "Openclaw",
-    "version": "latest",
-    "description": "Self-hosted, extensible AI assistant platform with pluggable LLM backends. Supports messaging integrations (WhatsApp, Telegram), web automation, and multiple AI providers including Claude and Gemini.",
+    "version": "2026.1.29",
+    "description": "WhatsApp gateway CLI with Pi RPC agent - self-hosted AI-powered messaging platform",
     "logo": "openclaw.svg",
     "links": {
-      "github": "https://github.com/coollabsio/openclaw",
-      "website": "https://github.com/coollabsio/openclaw",
-      "docs": "https://github.com/coollabsio/openclaw"
+      "github": "https://github.com/openclaw/openclaw",
+      "website": "https://openclaw.ai/",
+      "docs": "https://docs.openclaw.ai/"
     },
     "tags": [
+      "whatsapp",
       "ai",
       "messaging",
-      "whatsapp",
-      "telegram",
+      "chatbot",
+      "gateway",
+      "self-hosted",
       "automation"
     ]
   },
@@ -9860,7 +9865,7 @@
   {
     "id": "openpanel",
     "name": "OpenPanel",
-    "version": "latest",
+    "version": "2.2.1",
     "description": "An open-source web and product analytics platform that combines the power of Mixpanel with the ease of Plausible and one of the best Google Analytics replacements.",
     "logo": "logo.svg",
     "links": {
@@ -10220,13 +10225,13 @@
     "id": "outline",
     "name": "Outline",
     "version": "0.82.0",
-    "description": "Outline is a self-hosted knowledge base and documentation platform that allows you to build and manage your own knowledge base applications.",
+    "description": "Outline is a self-hosted knowledge base for team documentation. Self-host it on your own server with Dokploy, which deploys Outline as a Docker Compose service in a few clicks.",
+    "logo": "outline.png",
     "links": {
       "github": "https://github.com/outline/outline",
       "website": "https://getoutline.com/",
       "docs": "https://docs.getoutline.com/s/guide"
     },
-    "logo": "outline.png",
     "tags": [
       "documentation",
       "knowledge-base",
@@ -10474,7 +10479,7 @@
     "links": {
       "github": "https://github.com/Paymenter/Paymenter",
       "website": "https://paymenter.org/",
-      "docs": "https://paymenter.org/docs/"
+      "docs": "https://paymenter.org/docs/getting-started/introduction"
     },
     "tags": [
       "billing",
@@ -10578,13 +10583,13 @@
     "id": "pgadmin",
     "name": "pgAdmin",
     "version": "8.3",
-    "description": "pgAdmin is the most popular and feature rich Open Source administration and development platform for PostgreSQL, the most advanced Open Source database in the world.",
+    "description": "pgAdmin is an administration and management tool for PostgreSQL databases. Self-host it on your own server with Dokploy, which deploys pgAdmin as a Docker Compose service in a few clicks.",
+    "logo": "pgadmin.webp",
     "links": {
       "github": "https://github.com/pgadmin-org/pgadmin4",
       "website": "https://www.pgadmin.org/",
       "docs": "https://www.pgadmin.org/docs/"
     },
-    "logo": "pgadmin.webp",
     "tags": [
       "database",
       "postgres",
@@ -10613,7 +10618,7 @@
     "id": "photoprism",
     "name": "Photoprism",
     "version": "latest",
-    "description": "PhotoPrism® is an AI-Powered Photos App for the Decentralized Web. It makes use of the latest technologies to tag and find pictures automatically without getting in your way.",
+    "description": "PhotoPrism is an AI-powered app for browsing, organizing, and sharing your photo library. Self-host it on your own server with Dokploy, which deploys PhotoPrism as a Docker Compose service in a few clicks.",
     "logo": "photoprism.svg",
     "links": {
       "github": "https://github.com/photoprism/photoprism",
@@ -10629,8 +10634,8 @@
   {
     "id": "phpmyadmin",
     "name": "Phpmyadmin",
-    "version": "5.2.1",
-    "description": "Phpmyadmin is a free and open-source web interface for MySQL and MariaDB that allows you to manage your databases.",
+    "version": "5.2.3",
+    "description": "phpMyAdmin is an open-source web interface for managing MySQL and MariaDB databases. Self-host it on your own server with Dokploy, which deploys phpMyAdmin as a Docker Compose service in a few clicks.",
     "logo": "phpmyadmin.png",
     "links": {
       "github": "https://github.com/phpmyadmin/phpmyadmin",
@@ -10730,8 +10735,8 @@
   {
     "id": "plane",
     "name": "Plane",
-    "version": "v0.27.1",
-    "description": "Easy, flexible, open source project management software",
+    "version": "v1.3.1",
+    "description": "Plane is a project management tool and an open-source alternative to Jira and Asana. Self-host it on your own server with Dokploy, which deploys Plane as a Docker Compose service in a few clicks.",
     "logo": "plane.png",
     "links": {
       "github": "https://github.com/makeplane/plane",
@@ -10739,7 +10744,8 @@
       "docs": "https://docs.plane.so/"
     },
     "tags": [
-      "kanban"
+      "kanban",
+      "project-management"
     ]
   },
   {
@@ -10796,8 +10802,8 @@
   {
     "id": "plausible",
     "name": "Plausible",
-    "version": "v2.1.5",
-    "description": "Plausible is a open source, self-hosted web analytics platform that lets you track website traffic and user behavior.",
+    "version": "v3.2.1",
+    "description": "Plausible is an open-source, lightweight, and privacy-friendly web analytics tool. Self-host it on your own server with Dokploy, which deploys Plausible as a Docker Compose service in a few clicks.",
     "logo": "logo.svg",
     "links": {
       "github": "https://github.com/plausible/plausible",
@@ -10863,17 +10869,23 @@
   {
     "id": "pocket-id",
     "name": "Pocket ID",
-    "version": "v1",
-    "description": "A simple and easy-to-use OIDC provider that allows users to authenticate with their passkeys to your services.",
+    "version": "2.14.0",
+    "description": "Pocket ID is a simple OpenID Connect and OAuth 2.0 provider that lets users authenticate to applications with passkeys.",
     "logo": "pocket-id.svg",
     "links": {
       "github": "https://github.com/pocket-id/pocket-id",
       "website": "https://pocket-id.org/",
-      "docs": "https://pocket-id.org/docs"
+      "docs": "https://pocket-id.org/docs/"
     },
     "tags": [
+      "authentication",
       "identity",
-      "auth"
+      "sso",
+      "oidc",
+      "oauth2",
+      "passkeys",
+      "security",
+      "self-hosted"
     ]
   },
   {
@@ -10950,9 +10962,9 @@
     "description": "Poke is an open-source, self-hosted alternative to YouTube. A privacy-focused video platform that allows you to watch and share videos without tracking.",
     "logo": "image.png",
     "links": {
-      "github": "https://codeberg.org/ashley/poke",
+      "github": "https://codeberg.org/ashleyirispuppy/poke",
       "website": "https://poketube.fun/",
-      "docs": "https://codeberg.org/ashley/poke"
+      "docs": "https://codeberg.org/ashleyirispuppy/poke"
     },
     "tags": [
       "video",
@@ -11028,7 +11040,7 @@
     "id": "portainer",
     "name": "Portainer",
     "version": "latest",
-    "description": "Portainer is a container management tool for deploying, troubleshooting, and securing applications across cloud, data centers, and IoT.",
+    "description": "Portainer is a container management tool for deploying, troubleshooting, and securing applications across cloud, data centers, and IoT. Self-host it on your own server with Dokploy, which deploys Portainer as a Docker Compose service in a few clicks.",
     "logo": "portainer.png",
     "links": {
       "github": "https://github.com/portainer/portainer",
@@ -11049,8 +11061,7 @@
     "links": {
       "github": "https://bitbucket.org/analogic/mailserver",
       "website": "https://poste.io/",
-      "docs": "https://poste.io/doc/",
-      "docker": "https://hub.docker.com/r/analogic/poste.io"
+      "docs": "https://poste.io/doc/"
     },
     "tags": [
       "email",
@@ -11198,20 +11209,19 @@
   {
     "id": "pre0.22.5-supabase",
     "name": "SupaBase",
-    "version": "1.25.04 / hawiyat < 0.22.5",
-    "description": "The open source Firebase alternative. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications. This is for hawiyat version < 0.22.5.",
+    "version": "1.25.04 / dokploy < 0.22.5",
+    "description": "The open source Firebase alternative. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications. This is for dokploy version < 0.22.5.",
+    "logo": "supabase.svg",
     "links": {
       "github": "https://github.com/supabase/supabase",
       "website": "https://supabase.com/",
       "docs": "https://supabase.com/docs/guides/self-hosting"
     },
-    "logo": "supabase.svg",
     "tags": [
       "database",
       "firebase",
       "postgres"
-    ],
-    "hawiyat_version": "<0.22.5"
+    ]
   },
   {
     "id": "prefect",
@@ -11285,7 +11295,7 @@
     "id": "prometheus",
     "name": "Prometheus",
     "version": "latest",
-    "description": "Prometheus is an open-source monitoring and alerting toolkit designed for reliability and scalability.",
+    "description": "Prometheus is an open-source monitoring and alerting toolkit that collects metrics from your systems. Self-host it on your own server with Dokploy, which deploys Prometheus as a Docker Compose service in a few clicks.",
     "logo": "Prometheus.svg",
     "links": {
       "github": "https://github.com/prometheus/prometheus",
@@ -11353,7 +11363,7 @@
   {
     "id": "pterodactyl",
     "name": "Pterodactyl",
-    "version": "latest",
+    "version": "v2.0.0",
     "description": "A free, open-source game server management panel.",
     "logo": "pterodactyl.png",
     "links": {
@@ -11490,7 +11500,7 @@
     "id": "qbittorrent",
     "name": "qBittorrent",
     "version": "latest",
-    "description": "A free and open-source BitTorrent client with web interface for remote management. Default login: admin (check container logs for temporary password on first startup).",
+    "description": "qBittorrent is an open-source BitTorrent client you can control from a web interface. Self-host it on your own server with Dokploy, which deploys qBittorrent as a Docker Compose service in a few clicks.",
     "logo": "qbittorrent.svg",
     "links": {
       "github": "https://github.com/qbittorrent/qBittorrent",
@@ -11912,7 +11922,7 @@
     "id": "rocketchat",
     "name": "Rocketchat",
     "version": "6.9.2",
-    "description": "Rocket.Chat is a free and open-source web chat platform that allows you to build and manage your own chat applications.",
+    "description": "Rocket.Chat is a team communication platform and an open-source alternative to Slack. Self-host it on your own server with Dokploy, which deploys Rocket.Chat as a Docker Compose service in a few clicks.",
     "logo": "rocketchat.png",
     "links": {
       "github": "https://github.com/RocketChat/Rocket.Chat",
@@ -11997,7 +12007,7 @@
     "id": "rustdesk",
     "name": "RustDesk",
     "version": "latest",
-    "description": "RustDesk is a full-featured open source remote control alternative for self-hosting and security with minimal configuration.",
+    "description": "RustDesk is a remote desktop tool and an open-source alternative to TeamViewer. Self-host it on your own server with Dokploy, which deploys RustDesk as a Docker Compose service in a few clicks.",
     "logo": "rustdesk.png",
     "links": {
       "github": "https://github.com/rustdesk/rustdesk-server",
@@ -12108,7 +12118,7 @@
   {
     "id": "rybbit",
     "name": "Rybbit",
-    "version": "v1.5.1",
+    "version": "v2.7.0",
     "description": "Open-source and privacy-friendly alternative to Google Analytics that is 10x more intuitive",
     "logo": "rybbit.png",
     "links": {
@@ -12227,13 +12237,13 @@
   {
     "id": "seafile",
     "name": "Seafile",
-    "version": "12.0-latest",
-    "description": "Open source cloud storage system for file sync, share and document collaboration",
+    "version": "14.0.9",
+    "description": "Seafile is an open-source file sync and sharing platform. Self-host it on your own server with Dokploy, which deploys Seafile as a Docker Compose service in a few clicks.",
     "logo": "seafile.svg",
     "links": {
       "github": "https://github.com/haiwen/seafile",
       "website": "https://seafile.com",
-      "docs": "https://manual.seafile.com/12.0"
+      "docs": "https://manual.seafile.com/14.0"
     },
     "tags": [
       "file-manager",
@@ -12262,7 +12272,7 @@
     "id": "searxng",
     "name": "SearXNG",
     "version": "latest",
-    "description": "SearXNG is a privacy-respecting, hackable metasearch engine that aggregates results from various search engines without tracking users.",
+    "description": "SearXNG is a privacy-respecting metasearch engine that combines results from many search engines. Self-host it on your own server with Dokploy, which deploys SearXNG as a Docker Compose service in a few clicks.",
     "logo": "searxng.png",
     "links": {
       "github": "https://github.com/searxng/searxng",
@@ -13110,9 +13120,8 @@
     "logo": "storyden.png",
     "links": {
       "github": "https://github.com/Southclaws/storyden",
-      "discord": "https://discord.gg/XF6ZBGF9XF",
-      "docs": "https://www.storyden.org/docs/introduction",
-      "website": "https://www.storyden.org/"
+      "website": "https://www.storyden.org/",
+      "docs": "https://www.storyden.org/docs/introduction"
     },
     "tags": [
       "forum",
@@ -13178,20 +13187,19 @@
   {
     "id": "supabase",
     "name": "SupaBase",
-    "version": "1.25.04 / hawiyat >= 0.22.5",
-    "description": "The open source Firebase alternative. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications. This require at least version 0.22.5 of hawiyat.",
+    "version": "2026.08.03-3 / dokploy >= 0.22.5",
+    "description": "Supabase is a Postgres-based backend platform and an open-source alternative to Firebase. Self-host it on your own server with Dokploy, which deploys Supabase as a Docker Compose service in a few clicks.",
+    "logo": "supabase.svg",
     "links": {
       "github": "https://github.com/supabase/supabase",
       "website": "https://supabase.com/",
       "docs": "https://supabase.com/docs/guides/self-hosting"
     },
-    "logo": "supabase.svg",
     "tags": [
       "database",
       "firebase",
       "postgres"
-    ],
-    "hawiyat_version": ">=0.22.5"
+    ]
   },
   {
     "id": "super-productivity",
@@ -13213,7 +13221,7 @@
   {
     "id": "superset",
     "name": "Superset (Unofficial)",
-    "version": "latest",
+    "version": "6.0.0",
     "description": "Data visualization and data exploration platform.",
     "logo": "superset.svg",
     "links": {
@@ -13641,7 +13649,7 @@
   {
     "id": "tolgee",
     "name": "Tolgee",
-    "version": "v3.80.4",
+    "version": "latest",
     "description": "Developer & translator friendly web-based localization platform",
     "logo": "tolgee.svg",
     "links": {
@@ -13961,7 +13969,7 @@
     "id": "twenty",
     "name": "Twenty CRM",
     "version": "latest",
-    "description": "Twenty is a modern CRM offering a powerful spreadsheet interface and open-source alternative to Salesforce.",
+    "description": "Twenty is a modern CRM and an open-source alternative to Salesforce. Self-host it on your own server with Dokploy, which deploys Twenty as a Docker Compose service in a few clicks.",
     "logo": "twenty.svg",
     "links": {
       "github": "https://github.com/twentyhq/twenty",
@@ -13995,7 +14003,7 @@
     "id": "typecho",
     "name": "Typecho",
     "version": "stable",
-    "description": "Typecho 是一个轻量级的开源博客程序，基于 PHP 开发，支持多种数据库，简洁而强大。",
+    "description": "Typecho æ˜¯ä¸€ä¸ªè½»é‡çº§çš„å¼€æºåšå®¢ç¨‹åºï¼ŒåŸºäºŽ PHP å¼€å‘ï¼Œæ”¯æŒå¤šç§æ•°æ®åº“ï¼Œç®€æ´è€Œå¼ºå¤§ã€‚",
     "logo": "typecho.png",
     "links": {
       "github": "https://github.com/typecho/typecho",
@@ -14026,8 +14034,8 @@
   {
     "id": "umami",
     "name": "Umami",
-    "version": "v2.19.0",
-    "description": "Umami is a simple, fast, privacy-focused alternative to Google Analytics.",
+    "version": "v3.4.1",
+    "description": "Umami is a simple website analytics tool and an alternative to Google Analytics. Self-host it on your own server with Dokploy, which deploys Umami as a Docker Compose service in a few clicks.",
     "logo": "umami.png",
     "links": {
       "github": "https://github.com/umami-software/umami",
@@ -14126,8 +14134,8 @@
   {
     "id": "uptime-kuma",
     "name": "Uptime Kuma",
-    "version": "1.23.15",
-    "description": "Uptime Kuma is a free and open source monitoring tool that allows you to monitor your websites and applications.",
+    "version": "2.5.8",
+    "description": "Uptime Kuma is an open-source monitoring tool that tracks the uptime of your websites and services. Self-host it on your own server with Dokploy, which deploys Uptime Kuma as a Docker Compose service in a few clicks.",
     "logo": "uptime-kuma.png",
     "links": {
       "github": "https://github.com/louislam/uptime-kuma",
@@ -14231,8 +14239,8 @@
   {
     "id": "vaultwarden",
     "name": "Vaultwarden",
-    "version": "1.34.3",
-    "description": "Unofficial Bitwarden compatible server written in Rust, formerly known as bitwarden_rs",
+    "version": "1.37.5",
+    "description": "Vaultwarden is a lightweight password manager that works with Bitwarden apps. Self-host it on your own server with Dokploy, which deploys Vaultwarden as a Docker Compose service in a few clicks.",
     "logo": "vaultwarden.svg",
     "links": {
       "github": "https://github.com/dani-garcia/vaultwarden",
@@ -14319,10 +14327,10 @@
     "id": "vikunja",
     "name": "Vikunja",
     "version": "0.23.0",
-    "description": "Vikunja is a self-hosted, open-source to-do list application to organize tasks, projects, and notes.",
+    "description": "Vikunja is an open-source to-do list and task management app. Self-host it on your own server with Dokploy, which deploys Vikunja as a Docker Compose service in a few clicks.",
     "logo": "image.png",
     "links": {
-      "github": "https://kolaente.dev/vikunja/",
+      "github": "https://github.com/go-vikunja/vikunja",
       "website": "https://vikunja.io/",
       "docs": "https://vikunja.io/docs/"
     },
@@ -14396,7 +14404,7 @@
     "logo": "image.png",
     "links": {
       "github": "https://github.com/flomp/wanderer",
-      "website": "https://wanderer.app",
+      "website": "https://wanderer.to",
       "docs": "https://github.com/flomp/wanderer#readme"
     },
     "tags": [
@@ -14571,8 +14579,8 @@
     "logo": "image.png",
     "links": {
       "github": "https://github.com/wg-easy/wg-easy",
-      "website": "https://wg-easy.github.io/",
-      "docs": "https://github.com/wg-easy/wg-easy/wiki"
+      "website": "https://wg-easy.github.io/wg-easy/latest/",
+      "docs": "https://wg-easy.github.io/wg-easy/latest/getting-started/"
     },
     "tags": [
       "vpn",
@@ -14973,7 +14981,7 @@
   {
     "id": "zipline",
     "name": "Zipline",
-    "version": "v3.7.9",
+    "version": "4.8.4",
     "description": "A ShareX/file upload server that is easy to use, packed with features, and with an easy setup!",
     "logo": "zipline.png",
     "links": {
@@ -14982,14 +14990,14 @@
       "docs": "https://zipline.diced.sh/docs/"
     },
     "tags": [
-      "media system",
+      "media-system",
       "storage"
     ]
   },
   {
     "id": "zitadel",
     "name": "Zitadel",
-    "version": "latest",
+    "version": "4.16.0",
     "description": "Open-source identity and access management platform with multi-tenancy, OpenID Connect, SAML, and OAuth 2.0 support.",
     "logo": "zitadel.png",
     "links": {
