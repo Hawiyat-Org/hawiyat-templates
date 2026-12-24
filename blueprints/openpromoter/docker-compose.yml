@@ -1,6 +1,6 @@
 services:
   openpromoter:
-    image: ghcr.io/openpromoter/openpromoter:0.1.3
+    image: ghcr.io/openpromoter/openpromoter:0.1.3@sha256:165c935a427a01d1fe7276c227c94d577790c67850ea394d8ac9738205ba0065
     restart: unless-stopped
     depends_on:
       postgres:
@@ -16,7 +16,7 @@ services:
       SEED_DEMO: "false"
 
   postgres:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     volumes:
       - openpromoter-db:/var/lib/postgresql/data

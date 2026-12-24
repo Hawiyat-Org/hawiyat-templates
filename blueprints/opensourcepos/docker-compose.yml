@@ -1,6 +1,6 @@
 services:
   opensourcepos:
-    image: jekkos/opensourcepos:master
+    image: jekkos/opensourcepos:762420@sha256:d775f50d87b486590508fe71934879fbf32eb0bc87e5d8a91c8220cfba5b1b80
     restart: unless-stopped
     depends_on:
       opensourcepos-db:
@@ -21,7 +21,7 @@ services:
       - opensourcepos-logs:/app/writable/logs
 
   opensourcepos-db:
-    image: mariadb:10.11
+    image: mariadb:10.11.20@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}

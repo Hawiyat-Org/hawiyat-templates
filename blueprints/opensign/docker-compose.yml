@@ -1,6 +1,6 @@
 services:
   opensign-server:
-    image: opensign/opensignserver:main@sha256:9ea5502a34abf73a1f592f16a6528fe5780ccfe0facbe6569cd60991276a7940
+    image: opensign/opensignserver@sha256:9ea5502a34abf73a1f592f16a6528fe5780ccfe0facbe6569cd60991276a7940
     restart: unless-stopped
     depends_on:
       - opensign-mongo
@@ -20,7 +20,7 @@ services:
     volumes:
       - opensign-files:/usr/src/app/files
   opensign-mongo:
-    image: mongo:6.0.27
+    image: mongo:6.0.28@sha256:8b6d8f5bbedb25cb73517b65cf99f13aeb75ad5b157a56c479287a840bbad3ac
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: opensign
@@ -28,7 +28,7 @@ services:
     volumes:
       - opensign-mongo-data:/data/db
   opensign-client:
-    image: opensign/opensign:main@sha256:af9cb6173cdb40cba70f9608be33a032e37973f34996de0ca70777cef659c1dc
+    image: opensign/opensign@sha256:af9cb6173cdb40cba70f9608be33a032e37973f34996de0ca70777cef659c1dc
     restart: unless-stopped
     depends_on:
       - opensign-server
@@ -37,7 +37,7 @@ services:
       REACT_APP_SERVERURL: https://${main_domain}/api/app
       REACT_APP_APPID: opensign
   opensign-ingress:
-    image: caddy:2.11.9-alpine
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     restart: unless-stopped
     depends_on:
       - opensign-client

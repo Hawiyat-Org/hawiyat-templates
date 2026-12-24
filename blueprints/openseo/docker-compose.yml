@@ -1,6 +1,6 @@
 services:
   openseo:
-    image: ghcr.io/every-app/open-seo:v0.1.6
+    image: ghcr.io/every-app/open-seo:v0.1.37@sha256:83030618f942fd740b963a2c8a5abfab9c119b1cf49427d293b9d7a90bdcdeea
     restart: unless-stopped
     environment:
       - CLOUDFLARE_INCLUDE_PROCESS_ENV=true

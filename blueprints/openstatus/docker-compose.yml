@@ -1,6 +1,6 @@
 services:
   libsql:
-    image: ghcr.io/tursodatabase/libsql-server:v0.24.33
+    image: ghcr.io/tursodatabase/libsql-server:v0.24.33@sha256:f8ca0134cdded747793888e48591aece07647d9d598d3ac229aabfa93159ca88
     restart: unless-stopped
     expose:
       - 8080
@@ -38,7 +38,7 @@ services:
         condition: service_healthy
 
   workflows:
-    image: ghcr.io/openstatushq/openstatus-workflows:e1a9825
+    image: ghcr.io/openstatushq/openstatus-workflows:e1a9825@sha256:8f161f486023877c9534831388e29c9f63c9e11545f2cc303e9450e58e2c8f84
     restart: unless-stopped
     expose:
       - 3000
@@ -66,7 +66,7 @@ services:
       start_period: 30s
 
   server:
-    image: ghcr.io/openstatushq/openstatus-server:e1a9825
+    image: ghcr.io/openstatushq/openstatus-server:e1a9825@sha256:7a9f711d7376f4593f345a2f8a668580c61beb516abf6433a43137d5b287c4db
     restart: unless-stopped
     expose:
       - 3000
@@ -98,7 +98,7 @@ services:
       start_period: 30s
 
   dashboard:
-    image: ghcr.io/openstatushq/openstatus-dashboard:e1a9825
+    image: ghcr.io/openstatushq/openstatus-dashboard:e1a9825@sha256:335808c9ec2f557b27201165f71f817bd2205c57c65e991a3a18dd17f64111e8
     restart: unless-stopped
     expose:
       - 3000
@@ -134,7 +134,7 @@ services:
       start_period: 45s
 
   status-page:
-    image: ghcr.io/openstatushq/openstatus-status-page:e1a9825
+    image: ghcr.io/openstatushq/openstatus-status-page:e1a9825@sha256:5e8be3e6685a05c52251f2d50f9e5e1ce98f6643dac279d96c53295e245ce1d5
     restart: unless-stopped
     expose:
       - 3000
@@ -170,7 +170,7 @@ services:
   # Ingest server for private-location probes (the probe itself,
   # ghcr.io/openstatushq/private-location, runs wherever you monitor from).
   private-location:
-    image: ghcr.io/openstatushq/openstatus-private-location:e1a9825
+    image: ghcr.io/openstatushq/openstatus-private-location:e1a9825@sha256:6a35b3fc9f808ce05a0e53c8974aa38fcf9063bf170403d20b9659bd18ca95f2
     restart: unless-stopped
     expose:
       - 8080

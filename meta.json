@@ -9844,7 +9844,7 @@
   {
     "id": "openobserve",
     "name": "Openobserve",
-    "version": "latest",
+    "version": "1.3.0",
     "description": "OpenObserve (O2) is a cloud-native observability platform that unifies logs, metrics, and traces into one solution. ",
     "logo": "openobserve.svg",
     "links": {
@@ -9865,7 +9865,7 @@
   {
     "id": "openpanel",
     "name": "OpenPanel",
-    "version": "2.2.1",
+    "version": "2.3.0",
     "description": "An open-source web and product analytics platform that combines the power of Mixpanel with the ease of Plausible and one of the best Google Analytics replacements.",
     "logo": "logo.svg",
     "links": {
@@ -9880,7 +9880,7 @@
   {
     "id": "openproject",
     "name": "OpenProject",
-    "version": "17",
+    "version": "18.0.3",
     "description": "OpenProject 17 slim: web, worker, cron, Postgres 17, memcached. Optional IMAP/SMTP and S3.",
     "logo": "logo.svg",
     "links": {
@@ -9914,7 +9914,7 @@
   {
     "id": "openresty-manager",
     "name": "OpenResty Manager",
-    "version": "1.2.0",
+    "version": "2.4.8",
     "description": "The easiest using, powerful and beautiful OpenResty Manager (Nginx Enhanced Version) , open source alternative to OpenResty Edge, which can enable you to easily reverse proxy your websites with security running at home or internet, including Access Control, HTTP Flood Protection, Free SSL, without having to know too much about OpenResty or Let's Encrypt.",
     "links": {
       "github": "https://github.com/Safe3/openresty-manager",
@@ -9934,7 +9934,7 @@
   {
     "id": "openseo",
     "name": "OpenSEO",
-    "version": "0.1.6",
+    "version": "0.1.37",
     "description": "OpenSEO is an open source, self-hosted alternative to Semrush and Ahrefs for keyword research, rank tracking, backlinks, and site audits.",
     "logo": "openseo.png",
     "links": {
@@ -9968,7 +9968,7 @@
   {
     "id": "opensourcepos",
     "name": "OpenSourcePOS",
-    "version": "master",
+    "version": "762420",
     "description": "OpenSourcePOS is a web-based point of sale system for managing sales, inventory, customers, and reports.",
     "logo": "opensourcepos.svg",
     "links": {
@@ -9987,7 +9987,7 @@
   {
     "id": "openspeedtest",
     "name": "OpenSpeedTest",
-    "version": "latest",
+    "version": "2.0.9",
     "description": "OpenSpeedTest is a 100% browser-based HTML5 network performance estimation tool for accurately measuring network speed.",
     "logo": "openspeedtest.png",
     "links": {

@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: unless-stopped
     environment:
       POSTGRES_DB: openproject
@@ -10,11 +10,11 @@ services:
       - pgdata:/var/lib/postgresql/data
 
   cache:
-    image: memcached:1.6-alpine
+    image: memcached:1.6.47-alpine@sha256:6cddaa7796e9322de7ca2778b48ed7878c51b6514acaa68773f3282a75c76f32
     restart: unless-stopped
 
   web:
-    image: openproject/openproject:17-slim
+    image: openproject/openproject:18.0.3-slim@sha256:b7c5caeff6ef5f66799a79deaab1f8cbee6d61fa0709ff0c9a59b0582012b385
     restart: unless-stopped
     command: "./docker/prod/web"
     environment: &openproject-env
@@ -83,7 +83,7 @@ services:
       start_period: 60s
 
   seeder:
-    image: openproject/openproject:17-slim
+    image: openproject/openproject:18.0.3-slim@sha256:b7c5caeff6ef5f66799a79deaab1f8cbee6d61fa0709ff0c9a59b0582012b385
     restart: on-failure
     command: "./docker/prod/seeder"
     environment:
@@ -97,7 +97,7 @@ services:
       - cache
 
   worker:
-    image: openproject/openproject:17-slim
+    image: openproject/openproject:18.0.3-slim@sha256:b7c5caeff6ef5f66799a79deaab1f8cbee6d61fa0709ff0c9a59b0582012b385
     restart: unless-stopped
     command: "./docker/prod/worker"
     environment:
@@ -112,7 +112,7 @@ services:
       - seeder
 
   cron:
-    image: openproject/openproject:17-slim
+    image: openproject/openproject:18.0.3-slim@sha256:b7c5caeff6ef5f66799a79deaab1f8cbee6d61fa0709ff0c9a59b0582012b385
     restart: unless-stopped
     command: "./docker/prod/cron"
     environment:
