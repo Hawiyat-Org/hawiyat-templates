@@ -19,7 +19,7 @@
 
 services:
   passbolt:
-    image: passbolt/passbolt:latest-ce
+    image: passbolt/passbolt:3.11.0@sha256:3c1d1ff6a20d91c58d88fb603dfc4dd2e6f693ea418ba847059f296143932e5a
     environment:
       APP_FULL_BASE_URL: ${PASSBOLT_APP_FULL_BASE_URL}
       DATASOURCES_DEFAULT_HOST: ${PASSBOLT_DB_HOST}
@@ -59,7 +59,7 @@ services:
       retries: 10
 
   mariadb:
-    image: mariadb:11
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     environment:
       MARIADB_ROOT_PASSWORD: ${PASSBOLT_DB_ROOT_PASSWORD}
       MARIADB_DATABASE: ${PASSBOLT_DB_NAME}

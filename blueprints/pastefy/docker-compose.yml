@@ -1,6 +1,6 @@
 services:
   db:
-    image: mariadb:10.11
+    image: mariadb:10.11.20@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
     restart: unless-stopped
     volumes:
       - "../files/db:/var/lib/mysql"
@@ -10,7 +10,7 @@ services:
       MYSQL_USER: ${DB_USER}
       MYSQL_PASSWORD: ${DB_PASSWORD}
   pastefy:
-    image: interaapps/pastefy:latest
+    image: interaapps/pastefy:7.2.7@sha256:ff990286fab282039d7a5c926b3f51d8a20426eca118b653dd7483ec4a67644e
     restart: unless-stopped
     depends_on:
       - db

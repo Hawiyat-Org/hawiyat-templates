@@ -1,6 +1,6 @@
 services:
   parca:
-    image: ghcr.io/parca-dev/parca:v0.30.1
+    image: ghcr.io/parca-dev/parca:v0.28.0@sha256:54813fb7f982c641801e2cdad4688dfaa6747b3b290e39f19164430b5bfc17a6
     restart: unless-stopped
     command: ["/parca", "--http-address=:7070", "--storage-path=/data"]
     expose:

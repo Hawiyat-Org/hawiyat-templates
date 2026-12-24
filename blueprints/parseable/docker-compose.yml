@@ -1,6 +1,6 @@
 services:
   parseable:
-    image: parseable/parseable:v1.6.0
+    image: parseable/parseable:v2.8.0@sha256:6339d0c6f464ce64fc07204a1ea2a23d58ed8cd1072c3c816e9202827457e440
     command: parseable local-store
     restart: unless-stopped
     volumes:

@@ -28,7 +28,7 @@ x-flow-worker-env: &flow-worker-env
 
 services:
   catalog:
-    image: postgres:18-alpine@sha256:eca6fb2d91fda290eb8cfb8ba53dd0dcbf3508a08011e30adb039ea7c8e1e9f2
+    image: postgres:18.7-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
     command: -c config_file=/etc/postgresql.conf
     restart: unless-stopped
     expose:
@@ -61,7 +61,7 @@ services:
       POSTGRES_PWD: ${PEERDB_CATALOG_PASSWORD}
       POSTGRES_SEEDS: catalog
       DYNAMIC_CONFIG_FILE_PATH: config/dynamicconfig/production-sql.yaml
-    image: temporalio/auto-setup:1.29@sha256:5b3502a3b685f9eff1b925af90c57c9e3dbeccbef367cc28a2a9712c63379312
+    image: temporalio/auto-setup:1.29.7@sha256:f14912b699cf73015ad5c4fc18d522d4b014db90e794039214dfb7c022c2644f
     expose:
       - 7233
     volumes:
@@ -95,12 +95,12 @@ services:
       TEMPORAL_ADDRESS: temporal:7233
       TEMPORAL_CORS_ORIGINS: http://localhost:3000
       TEMPORAL_CSRF_COOKIE_INSECURE: "true"
-    image: temporalio/ui:2.43.3@sha256:31f0d8c1ed0bfc49c9c20ea9613ee9dd5c52f5f989bacb8a30210f847028e9cd
+    image: temporalio/ui:2.61.0@sha256:182cf87609221e4629beb63e81642c04933b4527681f2ac0a669188e4cd2901a
     expose:
       - 8080
 
   flow-api:
-    image: ghcr.io/peerdb-io/flow-api:stable-v0.35.5
+    image: ghcr.io/peerdb-io/flow-api:stable-v0.37.19@sha256:bb2eb99655b14db932333148ce745fac06d25e115fbfbcd334adcfb95b22f6be
     restart: unless-stopped
     expose:
       - 8112
@@ -113,7 +113,7 @@ services:
         condition: service_healthy
 
   flow-snapshot-worker:
-    image: ghcr.io/peerdb-io/flow-snapshot-worker:stable-v0.35.5
+    image: ghcr.io/peerdb-io/flow-snapshot-worker:stable-v0.37.19@sha256:6d13b2e24dc23045a6f4fdf73803377df377f97b8a948ed1cb614fa83c62fe00
     restart: unless-stopped
     environment:
       <<: [*catalog-config, *flow-worker-env, *minio-config]
@@ -122,7 +122,7 @@ services:
         condition: service_healthy
 
   flow-worker:
-    image: ghcr.io/peerdb-io/flow-worker:stable-v0.35.5
+    image: ghcr.io/peerdb-io/flow-worker:stable-v0.37.19@sha256:08681ab4e557998f2d44574d6a369bfd67209fb510b882ef5a563c6a5bcf673d
     restart: unless-stopped
     environment:
       <<: [*catalog-config, *flow-worker-env, *minio-config]
@@ -132,7 +132,7 @@ services:
 
   peerdb:
     stop_signal: SIGINT
-    image: ghcr.io/peerdb-io/peerdb-server:stable-v0.35.5
+    image: ghcr.io/peerdb-io/peerdb-server:v8.8.6@sha256:4f2042cacf19a320686c1c5ae686b032b430277cbf6c9a74e7d1693ef162b99b
     restart: unless-stopped
     environment:
       <<: *catalog-config
@@ -147,7 +147,7 @@ services:
         condition: service_healthy
 
   peerdb-ui:
-    image: ghcr.io/peerdb-io/peerdb-ui:stable-v0.35.5
+    image: ghcr.io/peerdb-io/peerdb-ui:stable-v0.37.19@sha256:c571af056f77cf9f552c27edb59a417ab0ce4021e1b6b04b903c3a2d2153dc74
     restart: unless-stopped
     expose:
       - 3000
@@ -164,7 +164,7 @@ services:
       - flow-api
 
   minio:
-    image: minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372
     restart: unless-stopped
     volumes:
       - minio-data:/data

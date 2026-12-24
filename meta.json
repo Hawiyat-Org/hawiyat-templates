@@ -10385,7 +10385,7 @@
   {
     "id": "papra",
     "name": "Papra",
-    "version": "26.7.1",
+    "version": "26.8.0",
     "description": "Papra is a self-hosted document archiving and sharing platform - store, organize, tag and search your documents and share them through secure links.",
     "logo": "papra.png",
     "links": {
@@ -10402,7 +10402,7 @@
   {
     "id": "parca",
     "name": "Parca",
-    "version": "0.30.1",
+    "version": "0.28.0",
     "description": "Continuous profiling for analysis of CPU and memory usage over time, down to the line number.",
     "logo": "parca.svg",
     "links": {
@@ -10419,7 +10419,7 @@
   {
     "id": "parseable",
     "name": "Parseable",
-    "version": "v1.6.5",
+    "version": "2.8.0",
     "description": "Fast observability and log analytics platform on object storage",
     "logo": "logo.svg",
     "links": {
@@ -10437,7 +10437,7 @@
   {
     "id": "passbolt",
     "name": "Passbolt",
-    "version": "latest-ce",
+    "version": "3.11.0",
     "description": "Passbolt is an open-source password manager built for teams. Self-host it on your own server with Dokploy, which deploys Passbolt as a Docker Compose service in a few clicks.",
     "logo": "passbolt.svg",
     "links": {
@@ -10455,7 +10455,7 @@
   {
     "id": "pastefy",
     "name": "Pastefy",
-    "version": "latest",
+    "version": "7.2.7",
     "description": "Pastefy is an open-source pastebin with support for syntax highlighting and OAuth2 authentication.",
     "logo": "image.png",
     "links": {
@@ -10473,7 +10473,7 @@
   {
     "id": "paymenter",
     "name": "Paymenter",
-    "version": "latest",
+    "version": "1.6.1",
     "description": "Paymenter is a modern billing and payment management system for hosting providers, with automation, invoicing, and client management features.",
     "logo": "paymenter.png",
     "links": {
@@ -10494,7 +10494,7 @@
   {
     "id": "peerdb",
     "name": "PeerDB",
-    "version": "v0.35.5",
+    "version": "8.8.6",
     "description": "Data integration platform that synchronizes and federates data across databases with a unified API.",
     "logo": "peerdb.jpeg",
     "links": {
@@ -10513,7 +10513,7 @@
   {
     "id": "peertube",
     "name": "PeerTube",
-    "version": "8.3.2",
+    "version": "9.0.1",
     "description": "PeerTube is a decentralized, federated video platform (ActivityPub) — host and share videos on your own instance, stream with peer-to-peer assistance, and follow channels across the fediverse.",
     "logo": "peertube.png",
     "links": {
@@ -10530,7 +10530,7 @@
   {
     "id": "penpot",
     "name": "Penpot",
-    "version": "2.3.2",
+    "version": "2.20.0",
     "description": "Penpot is the web-based open-source design tool that bridges the gap between designers and developers.",
     "logo": "penpot.svg",
     "links": {
@@ -10546,7 +10546,7 @@
   {
     "id": "peppermint",
     "name": "Peppermint",
-    "version": "latest",
+    "version": "digest-d13932713561",
     "description": "Peppermint is a modern, open-source API development platform that helps you build, test and document your APIs.",
     "logo": "peppermint.svg",
     "links": {

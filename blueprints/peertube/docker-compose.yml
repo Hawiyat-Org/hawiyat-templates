@@ -1,6 +1,6 @@
 services:
   peertube:
-    image: chocobozzz/peertube:v8.3.2
+    image: chocobozzz/peertube:v9.0.1@sha256:a2d9fae39711a24ea8a6448e348e6e1606cc204a5284e54331e0e910ee99eb75
     restart: unless-stopped
     expose:
       - "9000"
@@ -26,7 +26,7 @@ services:
         condition: service_healthy
 
   postgres:
-    image: postgres:15-alpine
+    image: postgres:15.20-alpine@sha256:9b8a3e9df409af98166c2faa940273f65a7a09fe4d5639c12027106aaaf3f8c1
     restart: unless-stopped
     environment:
       - POSTGRES_USER=peertube
@@ -41,7 +41,7 @@ services:
       retries: 20
 
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     volumes:
       - redis-data:/data

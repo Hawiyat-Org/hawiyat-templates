@@ -1,6 +1,6 @@
 services:
   database:
-    image: mariadb:lts
+    image: mariadb:13.1.2@sha256:396c449ce655b679f6abca2ecbcf7c2dfe1df233b3f22d83f2db17d5fcd1006c
     restart: unless-stopped
     command: --default-authentication-plugin=mysql_native_password
     volumes:
@@ -12,13 +12,13 @@ services:
       - MYSQL_PASSWORD=${MYSQL_PASSWORD}
 
   cache:
-    image: redis:alpine
+    image: redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
     restart: unless-stopped
     volumes:
       - paymenter-redis:/data
 
   paymenter:
-    image: ghcr.io/paymenter/paymenter:latest
+    image: ghcr.io/paymenter/paymenter:v1.6.1@sha256:5a18dd5a1384fcf63dfe8880ace152a4fcf15fa3df012ac100e18fb223c85a29
     restart: unless-stopped
     expose:
       - 80
