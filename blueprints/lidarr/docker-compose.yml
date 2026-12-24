@@ -1,6 +1,6 @@
 services:
   lidarr:
-    image: linuxserver/lidarr:3.1.6
+    image: linuxserver/lidarr:196@sha256:d74c2cd8c0a582c175370f94f5010949440e974e4e9e4333d310a2d33fb724b8
     restart: unless-stopped
     expose:
       - 8686

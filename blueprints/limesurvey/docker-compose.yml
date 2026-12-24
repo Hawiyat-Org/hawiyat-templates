@@ -1,6 +1,6 @@
 services:
   db:
-    image: mariadb:10.11
+    image: mariadb:10.11.20@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
     restart: always
     volumes:
       - db_data:/var/lib/mysql
@@ -11,7 +11,7 @@ services:
       - MYSQL_PASSWORD=${MYSQL_PASSWORD}
 
   limesurvey:
-    image: martialblog/limesurvey:latest
+    image: martialblog/limesurvey:7.15.1-261217-fpm@sha256:f813135dc10d1f50279112342921996a05970a30dfd92860bc019b1f525bdc5a
     restart: always
     volumes:
       - limesurvey_upload:/var/www/html/upload

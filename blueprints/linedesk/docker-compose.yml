@@ -1,7 +1,7 @@
 # dokploy: allow-host-ports — phone calls need SIP (5060/tcp) and RTP media (UDP 10000-10100, WebRTC 7881/tcp and 7882/udp) on the host; Traefik cannot route SIP or RTP.
 services:
   postgres:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: unless-stopped
     command: ["postgres", "-c", "wal_level=logical", "-c", "shared_buffers=64MB"]
     environment:
@@ -17,7 +17,7 @@ services:
       retries: 20
 
   electric:
-    image: electricsql/electric:1.8.1
+    image: electricsql/electric:1.8.1@sha256:efb6fa43859d67cb8c73439e0c8bc0f7a3daa467500fb06f2a924bcb2070c139
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
@@ -34,7 +34,7 @@ services:
       retries: 30
 
   api:
-    image: ghcr.io/linedesk/linedesk/api:v0.2.15
+    image: ghcr.io/linedesk/linedesk/api:v0.2.21@sha256:9c7444a9004df443899936cb6f811559f641122302c7de7a7c2d9822b1fcf94a
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
@@ -63,11 +63,11 @@ services:
         condition: service_healthy
 
   web:
-    image: ghcr.io/linedesk/linedesk/web:v0.2.15
+    image: ghcr.io/linedesk/linedesk/web:v0.2.21@sha256:9cc9ead807e3254142ac06310d950093d4aee24a0af4334780cb9012dad4c20a
     restart: unless-stopped
 
   proxy:
-    image: ghcr.io/linedesk/linedesk/proxy:v0.2.15
+    image: ghcr.io/linedesk/linedesk/proxy:v0.2.21@sha256:98649cfb7337385f13cabad6d4225e9ec49232dd6854856ad1ebee6634f799e5
     restart: unless-stopped
     expose:
       - 80
@@ -81,7 +81,7 @@ services:
       - livekit
 
   redis:
-    image: valkey/valkey:9.1.3-alpine
+    image: valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c
     restart: unless-stopped
     command: ["valkey-server", "--appendonly", "yes", "--appendfsync", "everysec"]
     user: "999:1000"
@@ -89,7 +89,7 @@ services:
       - linedesk-redis-data:/data
 
   livekit:
-    image: livekit/livekit-server:v1.13.11
+    image: livekit/livekit-server:v1.14.1@sha256:d5156d09b1053fd51a11d4cb568031185813044ea6a93a19363705fa270b1b3c
     restart: unless-stopped
     command: ["--node-ip", "${LIVEKIT_NODE_IP}"]
     user: "1000:1000"
@@ -115,7 +115,7 @@ services:
       - redis
 
   livekit-sip:
-    image: livekit/sip:v1.23.0
+    image: livekit/sip:v1.30.0@sha256:ef2433f46269281faba544e7d32a1ac48e0384781a0ae413ab12fd4b5504e423
     restart: unless-stopped
     network_mode: "service:livekit"
     user: "1000:1000"
@@ -134,7 +134,7 @@ services:
       - redis
 
   agent:
-    image: ghcr.io/linedesk/linedesk/agent:v0.2.15
+    image: ghcr.io/linedesk/linedesk/agent:v0.2.21@sha256:45fef848f830c132502b71038ce597f4973818f252ca25240cf6d744f7e0ca41
     restart: unless-stopped
     environment:
       AGENT_API_TOKEN: ${AGENT_API_TOKEN}

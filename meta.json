@@ -7186,7 +7186,7 @@
   {
     "id": "libretranslate",
     "name": "LibreTranslate",
-    "version": "1.7.3",
+    "version": "1.11.0",
     "description": "LibreTranslate is a free and open-source machine translation API, powered by Argos Translate. Self-hosted, no external dependencies, and supports multiple languages.",
     "logo": "libretranslate.svg",
     "links": {
@@ -7204,7 +7204,7 @@
   {
     "id": "lidarr",
     "name": "Lidarr",
-    "version": "3.1.6",
+    "version": "196",
     "description": "Lidarr is a music collection manager for Usenet and BitTorrent users — it monitors RSS feeds for new releases from your favourite artists and grabs, sorts and renames them for your media server.",
     "logo": "lidarr.png",
     "links": {
@@ -7239,7 +7239,7 @@
   {
     "id": "limesurvey",
     "name": "LimeSurvey",
-    "version": "6.17.2+260507",
+    "version": "7.15.1",
     "description": "LimeSurvey is an open-source research platform for building and running online surveys. Self-host it on your own server with Dokploy, which deploys LimeSurvey as a Docker Compose service in a few clicks.",
     "logo": "limesurvey.svg",
     "links": {
@@ -7256,7 +7256,7 @@
   {
     "id": "linedesk",
     "name": "Linedesk",
-    "version": "v0.2.15",
+    "version": "0.2.21",
     "description": "Linedesk is the open-source AI phone receptionist for small businesses. Answers incoming calls, books appointments, hands urgent callers to a person, and stores call summaries, transcripts, and recordings in one inbox.",
     "logo": "linedesk.svg",
     "links": {
@@ -7292,7 +7292,7 @@
   {
     "id": "linkding",
     "name": "Linkding",
-    "version": "latest",
+    "version": "1.47.0",
     "description": "Linkding is a self-hosted bookmark manager with a clean and simple interface.",
     "logo": "linkding.svg",
     "links": {
@@ -7308,7 +7308,7 @@
   {
     "id": "linkstack",
     "name": "LinkStack",
-    "version": "latest",
+    "version": "4.8.8",
     "description": "LinkStack is an open-source link-in-bio platform for sharing multiple links using a customizable landing page.",
     "logo": "logo.svg",
     "links": {
@@ -7326,7 +7326,7 @@
   {
     "id": "linkwarden",
     "name": "Linkwarden",
-    "version": "2.9.3",
+    "version": "2.18.0",
     "description": "Linkwarden is an open-source bookmark manager for saving, organizing, and archiving links. Self-host it on your own server with Dokploy, which deploys Linkwarden as a Docker Compose service in a few clicks.",
     "logo": "linkwarden.png",
     "links": {
@@ -7342,7 +7342,7 @@
   {
     "id": "listmonk",
     "name": "Listmonk",
-    "version": "v3.0.0",
+    "version": "6.2.0",
     "description": "High performance, self-hosted, newsletter and mailing list manager with a modern dashboard.",
     "logo": "listmonk.png",
     "links": {

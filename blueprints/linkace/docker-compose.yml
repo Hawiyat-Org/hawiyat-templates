@@ -1,6 +1,6 @@
 services:
   linkace-db:
-    image: mariadb:11.4
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     restart: unless-stopped
     environment:
       - MARIADB_DATABASE=linkace
@@ -15,7 +15,7 @@ services:
       timeout: 5s
       retries: 10
   linkace:
-    image: linkace/linkace:v2.6.5
+    image: linkace/linkace:v2.6.5@sha256:1663fc1eac8c3662fd0213eb6c57275669c5e1eac484b5e2cce0afc5bed82130
     restart: unless-stopped
     expose:
       - "80"
