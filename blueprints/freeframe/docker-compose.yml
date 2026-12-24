@@ -23,7 +23,7 @@
 
 services:
   freeframe-postgres:
-    image: postgres:15-alpine
+    image: postgres:15.20-alpine@sha256:9b8a3e9df409af98166c2faa940273f65a7a09fe4d5639c12027106aaaf3f8c1
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -38,7 +38,7 @@ services:
       retries: 5
 
   freeframe-redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     # Password-protected and AOF-persisted: this holds the Celery queues (video
     # transcodes survive a restart) and the login magic codes.
@@ -57,7 +57,7 @@ services:
   # Object storage. FreeFrame has no local-filesystem backend: uploads, the
   # HLS renditions, posters and avatars all live in a bucket.
   freeframe-silo:
-    image: pgsty/silo:RELEASE.2026-09-16T00-00-00Z
+    image: pgsty/silo:RELEASE.2026-12-16T00-00-00Z-distroless-arm64@sha256:3d25af07ce319afe50a36bf279712986ed59153a5cfe839f64bb5ab0d1bafb9a
     restart: unless-stopped
     command: server /data --console-address ":9001"
     environment:
@@ -72,7 +72,7 @@ services:
       retries: 5
 
   freeframe-api:
-    image: ghcr.io/techiebutler/freeframe-api:1.22.0
+    image: ghcr.io/techiebutler/freeframe-api:v1.24.1@sha256:c5f1c4752f6aecd6e7f40b70967ffbd9799d09594c390d086e749e540b122550
     restart: unless-stopped
     environment:
       DATABASE_URL: ${DATABASE_URL}
@@ -131,7 +131,7 @@ services:
 
   # Video transcoding. CPU-bound, and the reason a 4+ core box is recommended.
   freeframe-worker:
-    image: ghcr.io/techiebutler/freeframe-api:1.22.0
+    image: ghcr.io/techiebutler/freeframe-api:v1.24.1@sha256:c5f1c4752f6aecd6e7f40b70967ffbd9799d09594c390d086e749e540b122550
     restart: unless-stopped
     environment:
       DATABASE_URL: ${DATABASE_URL}
@@ -168,7 +168,7 @@ services:
     command: sh -c "celery -A apps.api.tasks.celery_app worker -Q transcoding -c $${TRANSCODING_CONCURRENCY:-2} --loglevel=INFO"
 
   freeframe-email-worker:
-    image: ghcr.io/techiebutler/freeframe-api:1.22.0
+    image: ghcr.io/techiebutler/freeframe-api:v1.24.1@sha256:c5f1c4752f6aecd6e7f40b70967ffbd9799d09594c390d086e749e540b122550
     restart: unless-stopped
     environment:
       DATABASE_URL: ${DATABASE_URL}
@@ -205,7 +205,7 @@ services:
   # (a magic code queued behind a bucket listing is a login someone waits on).
   # These tasks hard-delete past their retention windows.
   freeframe-maintenance-worker:
-    image: ghcr.io/techiebutler/freeframe-api:1.22.0
+    image: ghcr.io/techiebutler/freeframe-api:v1.24.1@sha256:c5f1c4752f6aecd6e7f40b70967ffbd9799d09594c390d086e749e540b122550
     restart: unless-stopped
     environment:
       DATABASE_URL: ${DATABASE_URL}
@@ -242,7 +242,7 @@ services:
     command: sh -c "celery -A apps.api.tasks.celery_app worker -Q maintenance -c 1 --loglevel=INFO"
 
   freeframe-beat:
-    image: ghcr.io/techiebutler/freeframe-api:1.22.0
+    image: ghcr.io/techiebutler/freeframe-api:v1.24.1@sha256:c5f1c4752f6aecd6e7f40b70967ffbd9799d09594c390d086e749e540b122550
     restart: unless-stopped
     environment:
       DATABASE_URL: ${DATABASE_URL}
@@ -275,7 +275,7 @@ services:
     command: sh -c "celery -A apps.api.tasks.celery_app beat --loglevel=INFO -s /tmp/celerybeat-schedule"
 
   freeframe:
-    image: ghcr.io/techiebutler/freeframe-web:1.22.0
+    image: ghcr.io/techiebutler/freeframe-web:v1.24.1@sha256:7b25cc273f4952b2d127ceb09a1c55c9e7450ce8bb1d2a87e4fa18ecc8cc3f97
     restart: unless-stopped
     environment:
       # Server-to-server, for the branding Next renders into the first byte. It

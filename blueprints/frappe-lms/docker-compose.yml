@@ -1,5 +1,5 @@
 x-custom-image: &custom_image
-  image: ${IMAGE_NAME:-ghcr.io/frappe/lms}:${VERSION:-v2.52.0}
+  image: ghcr.io/frappe/lms:v16.8.0@sha256:1e1e10d342024c0c09ba676eea7da0f8aeae8aca7d9bc695c82d34deea471a39
   pull_policy: ${PULL_POLICY:-always}
   deploy:
     restart_policy:
@@ -241,7 +241,7 @@ services:
       - sites:/home/frappe/frappe-bench/sites
 
   db:
-    image: mariadb:${DB_VERSION:-11.8.6}
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     deploy:
       mode: replicated
       replicas: ${ENABLE_DB:-0}
@@ -266,7 +266,7 @@ services:
     deploy:
       restart_policy:
         condition: always
-    image: redis:6.2-alpine
+    image: redis:6.2.24-alpine@sha256:3f9c6e23ed6bea3b41d0ef709fc164c1a0b7c00d5a21a60e0e9c33ada5496881
     volumes:
       - redis-cache-data:/data
     healthcheck:
@@ -279,7 +279,7 @@ services:
     deploy:
       restart_policy:
         condition: always
-    image: redis:6.2-alpine
+    image: redis:6.2.24-alpine@sha256:3f9c6e23ed6bea3b41d0ef709fc164c1a0b7c00d5a21a60e0e9c33ada5496881
     volumes:
       - redis-queue-data:/data
     healthcheck:
@@ -292,7 +292,7 @@ services:
     deploy:
       restart_policy:
         condition: always
-    image: redis:6.2-alpine
+    image: redis:6.2.24-alpine@sha256:3f9c6e23ed6bea3b41d0ef709fc164c1a0b7c00d5a21a60e0e9c33ada5496881
     volumes:
       - redis-socketio-data:/data
     healthcheck:
