@@ -11,7 +11,7 @@ port = 6060
 host = "${main_domain}"
 
 [config.env]
-BOOKLORE_IMAGE_TAG = "latest"
+BOOKLORE_IMAGE_TAG = "v2.4.0"
 PUID = "1000"
 PGID = "1000"
 TZ = "Etc/UTC"

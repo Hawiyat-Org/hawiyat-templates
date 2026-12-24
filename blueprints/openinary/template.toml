@@ -1,6 +1,6 @@
 [variables]
 main_domain = "${domain}"
-image_tag = "latest"
+image_tag = "core-v1.3.0"
 better_auth_secret = "${password:64}"
 better_auth_url = "http://${main_domain}"
 allowed_origin = "http://${main_domain}"

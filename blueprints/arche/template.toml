@@ -21,8 +21,8 @@ env = [
   "ARCHE_SEED_ADMIN_EMAIL=${seed_admin_email}",
   "ARCHE_SEED_ADMIN_PASSWORD=${seed_admin_password}",
   "ARCHE_SEED_ADMIN_SLUG=admin",
-  "ARCHE_WEB_IMAGE=ghcr.io/peaberry-studio/arche/web:latest",
-  "ARCHE_WORKSPACE_IMAGE=ghcr.io/peaberry-studio/arche/workspace:latest",
+  "ARCHE_WEB_IMAGE=ghcr.io/peaberry-studio/arche/web:v6.0.0@sha256:e0c853dcd8a64e4e39735b06aa7d8b026264208314d22b1ec18fbea40c4c987a",
+  "ARCHE_WORKSPACE_IMAGE=ghcr.io/peaberry-studio/arche/workspace:v6.0.0@sha256:f64d9851567ce582a5acaa7e42ec161a9980511a7822a357b995cb2acdf7a15d",
   "OPENCODE_NETWORK=",
 ]
 mounts = []

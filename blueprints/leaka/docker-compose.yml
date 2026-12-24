@@ -138,7 +138,7 @@ services:
     image: ghcr.io/ary0520/leaka-demo-app:0.1.1@sha256:c66d7d6acf9083692e61bd2850b5200abc4063d58a3a29c53cad941af8efb3e9
     restart: unless-stopped
   postgres:
-    image: pgvector/pgvector:1.0.0-pg19@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837
+    image: pgvector/pgvector:1.0.0-pg16@sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30
     restart: unless-stopped
     environment:
       POSTGRES_PASSWORD: postgres

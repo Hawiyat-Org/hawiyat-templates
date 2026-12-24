@@ -40,7 +40,7 @@ services:
   # - https://github.com/emqx/MQTTX/tree/main/web
   #
   # mqttx-web:
-  #   image: emqx/mqttx-web:latest
+  #   image: emqx/mqttx-web:<pinned>
   #   expose:
   #     - 80
   #

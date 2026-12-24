@@ -43,7 +43,7 @@ services:
       - AUTH_USE_AUTH=false
 
   database:
-    image: pgvector/pgvector:1.0.0-pg19@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837
+    image: pgvector/pgvector:1.0.0-pg15@sha256:a5d6858530e7969de86f546e075b1abb7fb875d002a7b3053154576ab7811a1a
     restart: unless-stopped
     command: ["postgres", "-c", "max_connections=200"]
     environment:

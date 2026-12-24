@@ -18,7 +18,7 @@ host = "${links_domain}"
 https = true
 
 [config.env]
-RELOOP_VERSION = "latest"
+RELOOP_VERSION = "0.10.0"
 BASE_URL = "https://${main_domain}"
 HOST_DOMAIN = "${main_domain}"
 SMTP_HOSTNAME = "${main_domain}"

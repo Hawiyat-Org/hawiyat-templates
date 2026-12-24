@@ -21,8 +21,8 @@
 #   Default tags target linux/amd64. For ARM64 hosts (Apple Silicon,
 #   Ampere, Graviton), override both images to the `-arm64` variants in
 #   Dokploy → Environment:
-#     ARCHE_WEB_IMAGE=ghcr.io/peaberry-studio/arche/web:latest-arm64
-#     ARCHE_WORKSPACE_IMAGE=ghcr.io/peaberry-studio/arche/workspace:latest-arm64
+#     ARCHE_WEB_IMAGE=ghcr.io/peaberry-studio/arche/web:release-arm64
+#     ARCHE_WORKSPACE_IMAGE=ghcr.io/peaberry-studio/arche/workspace:release-arm64
 
 services:
   web:
@@ -55,7 +55,7 @@ services:
 
       CONTAINER_PROXY_HOST: docker-socket-proxy
       CONTAINER_PROXY_PORT: "2375"
-      OPENCODE_IMAGE: ${ARCHE_WORKSPACE_IMAGE:-ghcr.io/peaberry-studio/arche/workspace:latest}
+      OPENCODE_IMAGE: ${ARCHE_WORKSPACE_IMAGE:-ghcr.io/peaberry-studio/arche/workspace:v6.0.0@sha256:f64d9851567ce582a5acaa7e42ec161a9980511a7822a357b995cb2acdf7a15d}
       OPENCODE_NETWORK: ${OPENCODE_NETWORK}
 
       KB_CONTENT_HOST_PATH: /opt/arche/kb-content

@@ -8499,7 +8499,7 @@
   {
     "id": "multica",
     "name": "Multica",
-    "version": "digest-982950097fbc",
+    "version": "digest-5b07d56d9dff",
     "description": "Multica is an open-source managed agents platform for teams. Assign tasks to AI coding agents (Claude Code, Codex, OpenClaw and more) that execute autonomously, report progress, and build reusable skills over time.",
     "logo": "multica.svg",
     "links": {

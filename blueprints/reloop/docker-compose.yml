@@ -1,6 +1,6 @@
 # dokploy: allow-host-ports
 x-backend-env: &backend-env
-  RELOOP_VERSION: ${RELOOP_VERSION:-latest}
+  RELOOP_VERSION: ${RELOOP_VERSION:-0.10.0}
   NODE_ENV: production
   BASE_URL: ${BASE_URL}
   HOST_DOMAIN: ${HOST_DOMAIN}

@@ -17,7 +17,7 @@ env = [
   "REGENERATE_APPS_TXT=1",
   "INSTALL_APP_ARGS=--install-app erpnext --install-app lending",
   "IMAGE_NAME=frappe/erpnext",
-  "VERSION=latest",
+  "VERSION=16.64.0",
   "FRAPPE_SITE_NAME_HEADER=",
   "MAIN_DOMAIN=${main_domain}",
 ]

@@ -44,7 +44,7 @@ services:
   postgres:
     # pgvector NO es opcional: la migración baseline hace
     # `CREATE EXTENSION "vector"` y falla contra un postgres:16 estándar.
-    image: pgvector/pgvector:1.0.0-pg19@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837
+    image: pgvector/pgvector:1.0.0-pg16@sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30
     restart: unless-stopped
     env_file:
       - .env

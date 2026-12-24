@@ -39,7 +39,7 @@ services:
     stop_grace_period: 30s
 
   postgres:
-    image: pgvector/pgvector:1.0.0-pg19@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837
+    image: pgvector/pgvector:1.0.0-pg18@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d
     restart: unless-stopped
     environment:
       - POSTGRES_USER=${POSTGRES_USER}

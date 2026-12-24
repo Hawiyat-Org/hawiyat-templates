@@ -35,7 +35,7 @@ services:
   ###     Domain or Subdomain for the communication between Element and conduwuit
   ### Config-Docs: https://github.com/vector-im/element-web/blob/develop/docs/config.md
   # element-web:
-  #   image: vectorim/element-web:latest
+  #   image: vectorim/element-web:<pinned>
   #   restart: unless-stopped
   #   ports:
   #     - 8009:80

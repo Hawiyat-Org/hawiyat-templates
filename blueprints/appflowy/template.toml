@@ -199,12 +199,12 @@ env = [
   # =============================================================================
   # 🛠️ VERSION TAGS (Easily Configurable)
   # =============================================================================
-  "GOTRUE_VERSION=latest",
-  "APPFLOWY_CLOUD_VERSION=latest",
-  "APPFLOWY_ADMIN_FRONTEND_VERSION=latest",
-  "APPFLOWY_AI_VERSION=latest",
-  "APPFLOWY_WORKER_VERSION=latest",
-  "APPFLOWY_WEB_VERSION=latest",
+  "GOTRUE_VERSION=0.23.2",
+  "APPFLOWY_CLOUD_VERSION=0.23.3",
+  "APPFLOWY_ADMIN_FRONTEND_VERSION=0.23.4",
+  "APPFLOWY_AI_VERSION=0.23.3",
+  "APPFLOWY_WORKER_VERSION=0.23.3",
+  "APPFLOWY_WEB_VERSION=0.23.2",
 ]
 
 [[config.domains]]

@@ -68,9 +68,9 @@ env = [
   "POSTGRES_PASSWORD=${postgres_password}",
   "SEMANTIUS_AUTHENTICATOR_PASSWORD=${authenticator_password}",
   "POSTGRES_DB=semantius",
-  "SEMANTIUS_DB_VERSION=latest",
-  "SEMANTIUS_APP_VERSION=latest",
-  "SEMANTIUS_IDP_VERSION=latest",
+  "SEMANTIUS_DB_VERSION=0.5.0-pg18",
+  "SEMANTIUS_APP_VERSION=0.3.22",
+  "SEMANTIUS_IDP_VERSION=0.6.9",
   # What the OpenAPI spec ADVERTISES (PGRST_OPENAPI_SERVER_PROXY_URI) —
   # absolute by necessity, PostgREST parses it into the spec's host/basePath.
   # The docs page loads the spec RELATIVELY, so on a later-attached domain the

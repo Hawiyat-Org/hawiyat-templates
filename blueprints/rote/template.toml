@@ -2,7 +2,7 @@
 frontend_domain = "${domain}"
 backend_domain = "${domain}"
 postgres_password = "${password:32}"
-image_tag = "latest"
+image_tag = "v2.7.0"
 
 [config]
 mounts = []

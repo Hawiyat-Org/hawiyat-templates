@@ -1,6 +1,6 @@
 [variables]
 main_domain = "${domain}"
-image_tag = "latest"
+image_tag = "1.2.3"
 mysql_root_password = "${password:32}"
 mysql_password = "${password:32}"
 better_auth_secret = "${base64:32}"

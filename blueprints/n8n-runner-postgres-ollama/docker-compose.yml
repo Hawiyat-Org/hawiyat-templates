@@ -109,7 +109,7 @@ services:
       - OLLAMA_HOST=ollama:11434
     command:
       - "-c"
-      - "sleep 3; ollama pull llama3.2:latest; ollama pull gemma3:latest"
+      - "sleep 3; ollama pull llama3.2:3b; ollama pull gemma3:4b"
 
   redis:
     image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe

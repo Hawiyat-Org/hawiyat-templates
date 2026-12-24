@@ -29,7 +29,7 @@ services:
     environment:
       # The docker:cli image defaults to tcp://docker:2375.
       - DOCKER_HOST=unix:///var/run/docker.sock
-      - NAKAMA_IMAGE=ghcr.io/ahmadrosid/nakama:${NAKAMA_VERSION:-latest}
+      - NAKAMA_IMAGE=ghcr.io/ahmadrosid/nakama:0.4.84@sha256:991415d891c5f32b4aba19e2b89201945fce2580a3a6e264c2b6d52955b238f7
     # The script ships inside the Nakama image, so it updates with Nakama.
     entrypoint:
       - sh
