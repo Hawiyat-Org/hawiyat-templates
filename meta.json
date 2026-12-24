@@ -7813,6 +7813,41 @@
     ]
   },
   {
+    "id": "martin",
+    "name": "Martin",
+    "version": "1.16.1",
+    "description": "Martin is a fast, lightweight tile server from the MapLibre project that generates and serves vector tiles (MVT) from PostGIS databases in real time, with a built-in web UI and catalog of tile sources, styles, fonts and sprites.",
+    "logo": "martin.png",
+    "links": {
+      "github": "https://github.com/maplibre/martin",
+      "website": "https://maplibre.org/martin/",
+      "docs": "https://maplibre.org/martin/"
+    },
+    "tags": [
+      "maps",
+      "gis",
+      "tileserver"
+    ]
+  },
+  {
+    "id": "matomo",
+    "name": "Matomo",
+    "version": "5.1-apache",
+    "description": "Matomo is an open-source web analytics platform that gives you full ownership of your data. Self-host it on your own server with Dokploy, which deploys Matomo as a Docker Compose service in a few clicks.",
+    "logo": "matomo.png",
+    "links": {
+      "github": "https://github.com/matomo-org/matomo",
+      "website": "https://matomo.org",
+      "docs": "https://matomo.org/docs"
+    },
+    "tags": [
+      "analytics",
+      "metrics",
+      "privacy",
+      "self-hosted"
+    ]
+  },
+  {
     "id": "mattermost",
     "name": "Mattermost",
     "version": "10.6.1",
@@ -7826,6 +7861,41 @@
     "tags": [
       "chat",
       "self-hosted"
+    ]
+  },
+  {
+    "id": "mautic",
+    "name": "Mautic",
+    "version": "5.1.1",
+    "description": "Mautic is the world's largest open-source marketing automation project. It allows you to automate the process of finding and nurturing contacts through landing pages and forms, sending email, text messages, web notifications, and tracking your contacts.",
+    "logo": "mautic.svg",
+    "links": {
+      "github": "https://github.com/mautic/mautic",
+      "website": "https://www.mautic.org/",
+      "docs": "https://docs.mautic.org/en"
+    },
+    "tags": [
+      "marketing",
+      "automation",
+      "email",
+      "crm"
+    ]
+  },
+  {
+    "id": "maxio",
+    "name": "MaxIO",
+    "version": "0.2.1",
+    "description": "MaxIO is a lightweight, single-binary S3-compatible object storage server written in Rust",
+    "logo": "maxio.svg",
+    "links": {
+      "github": "https://github.com/coollabsio/maxio",
+      "website": "https://github.com/coollabsio/maxio",
+      "docs": "https://github.com/coollabsio/maxio/blob/main/README.md"
+    },
+    "tags": [
+      "s3",
+      "storage",
+      "object-storage"
     ]
   },
   {
@@ -7864,6 +7934,75 @@
     ]
   },
   {
+    "id": "mc-controller",
+    "name": "MC Controller",
+    "version": "1.0.2",
+    "description": "A self-hosted Minecraft control panel for creating and managing multiple Vanilla, Fabric, Forge, NeoForge, Paper, Spigot, Bukkit, and CurseForge servers.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/Nargor/mc-controller",
+      "website": "",
+      "docs": "https://github.com/Nargor/mc-controller#readme"
+    },
+    "tags": [
+      "gaming",
+      "minecraft",
+      "management"
+    ]
+  },
+  {
+    "id": "mcp-inspector",
+    "name": "MCP Inspector",
+    "version": "2.18.0",
+    "description": "Visual testing tool for Model Context Protocol servers, with a web UI to inspect tools, resources and prompts.",
+    "logo": "mcp-inspector.svg",
+    "links": {
+      "github": "https://github.com/modelcontextprotocol/inspector",
+      "website": "https://modelcontextprotocol.io",
+      "docs": "https://modelcontextprotocol.io/docs/tools/inspector"
+    },
+    "tags": [
+      "mcp",
+      "developer-tools",
+      "debugging"
+    ]
+  },
+  {
+    "id": "mcpspan",
+    "name": "mcpspan",
+    "version": "0.17.0",
+    "description": "mcpspan is open-source analytics for MCP servers: which tools agents call, how often they fail and why, which clients call them, and how fast they answer. Add one line with an SDK in any of eight languages, or none at all behind its proxy, and see it in the dashboard. Parameter values never leave your server.",
+    "logo": "mcpspan.svg",
+    "links": {
+      "github": "https://github.com/mcpspan/mcpspan",
+      "website": "https://mcpspan.com",
+      "docs": "https://mcpspan.com/docs/self-hosting/"
+    },
+    "tags": [
+      "analytics",
+      "monitoring",
+      "mcp"
+    ]
+  },
+  {
+    "id": "mcsmanager",
+    "name": "MCSManager",
+    "version": "latest",
+    "description": "A modern dashboard for managing Minecraft servers. Primarily focused on Minecraft, but also supports other games and features a UI that's easy for beginners to use and supports i18n.",
+    "logo": "mcsmanager.png",
+    "links": {
+      "github": "https://github.com/MCSManager/MCSManager",
+      "website": "https://github.com/MCSManager/MCSManager",
+      "docs": "https://github.com/MCSManager/MCSManager#readme"
+    },
+    "tags": [
+      "minecraft",
+      "game-server",
+      "management",
+      "dashboard"
+    ]
+  },
+  {
     "id": "mealie",
     "name": "Mealie (sqlite version)",
     "version": "latest",
@@ -7878,6 +8017,42 @@
       "recipes",
       "shopping-list",
       "meal-planning"
+    ]
+  },
+  {
+    "id": "mediacms",
+    "name": "MediaCMS",
+    "version": "latest",
+    "description": "MediaCMS is an open-source video and media CMS. It is a modern, full-featured solution for managing and streaming media content.",
+    "logo": "mediacms.svg",
+    "links": {
+      "github": "https://github.com/mediacms/mediacms",
+      "website": "https://mediacms.io/",
+      "docs": "https://docs.mediacms.io/"
+    },
+    "tags": [
+      "media",
+      "video",
+      "cms",
+      "streaming",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "mediafetch",
+    "name": "MediaFetch",
+    "version": "1.1.1",
+    "description": "A tiny, self-hosted web wrapper for yt-dlp to download video and audio. Optional basic auth.",
+    "logo": "mediafetch.svg",
+    "links": {
+      "github": "https://github.com/lukedunsmoto/mediafetch",
+      "website": "https://www.lukedunsmore.com/mediafetch",
+      "docs": "https://docs.lukedunsmore.com/docs/self-hosted/mediafetch/"
+    },
+    "tags": [
+      "utilities",
+      "media",
+      "downloader"
     ]
   },
   {
