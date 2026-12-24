@@ -12509,6 +12509,42 @@
     ]
   },
   {
+    "id": "shopware",
+    "name": "Shopware",
+    "version": "6.7.8.2",
+    "description": "One-click Shopware 6 blueprint with bundled MySQL, Redis, bootstrap, init, worker, and scheduler services.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/shopware/shopware",
+      "website": "https://www.shopware.com/",
+      "docs": "https://developer.shopware.com/"
+    },
+    "tags": [
+      "e-commerce",
+      "shop",
+      "php",
+      "mysql",
+      "redis"
+    ]
+  },
+  {
+    "id": "shoutrrr",
+    "name": "Shoutrrr",
+    "version": "1.5.4",
+    "description": "Shoutrrr is an open source social media scheduler for drafting, scheduling, and publishing posts across multiple accounts and workspaces.",
+    "logo": "shoutrrr.svg",
+    "links": {
+      "github": "https://github.com/coollabsio/shoutrrr",
+      "website": "https://shoutrrr.com",
+      "docs": "https://shoutrrr.com/docs/getting-started"
+    },
+    "tags": [
+      "social-media",
+      "marketing",
+      "scheduling"
+    ]
+  },
+  {
     "id": "signoz",
     "name": "SigNoz",
     "version": "v0.97.1",
@@ -12530,6 +12566,77 @@
     ]
   },
   {
+    "id": "silentsuite",
+    "name": "SilentSuite",
+    "version": "v0.5.26-beta",
+    "description": "SilentSuite is an end-to-end encrypted calendar, contacts, tasks and notes suite: your browser encrypts the data before it reaches this server. It needs a domain with HTTPS, and syncs with the SilentSuite Android app and the Bridge for CalDAV/CardDAV apps.",
+    "logo": "silentsuite.svg",
+    "links": {
+      "github": "https://github.com/silentsuite-io/silentsuite",
+      "website": "https://silentsuite.io",
+      "docs": "https://github.com/silentsuite-io/silentsuite/blob/main/self-host/dokploy/README.md"
+    },
+    "tags": [
+      "calendar",
+      "contacts",
+      "privacy",
+      "self-hosted",
+      "productivity"
+    ]
+  },
+  {
+    "id": "silex",
+    "name": "Silex",
+    "version": "3.7.0",
+    "description": "Silex is a free and open-source website builder for professional designers. It lets you create static websites visually with a drag-and-drop editor, custom CSS and JavaScript, and publish them anywhere.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/silexlabs/Silex",
+      "website": "https://www.silex.me",
+      "docs": "https://docs.silex.me"
+    },
+    "tags": [
+      "website-builder",
+      "no-code",
+      "static-site"
+    ]
+  },
+  {
+    "id": "sillytavern",
+    "name": "SillyTavern",
+    "version": "1.19.1",
+    "description": "SillyTavern is a web interface for interacting with large language models, with character cards, chat history, and support for many model APIs. This template runs it with basic authentication enabled.",
+    "logo": "sillytavern.svg",
+    "links": {
+      "github": "https://github.com/SillyTavern/SillyTavern",
+      "website": "https://sillytavern.app",
+      "docs": "https://docs.sillytavern.app"
+    },
+    "tags": [
+      "ai",
+      "llm",
+      "chat",
+      "frontend"
+    ]
+  },
+  {
+    "id": "silo",
+    "name": "Silo",
+    "version": "RELEASE.2026-08-06T00-00-00Z",
+    "description": "S3-Compatible Object Storage. A MinIO fork maintained by PGSTY",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/pgsty/silo",
+      "website": "https://silo.pgsty.com",
+      "docs": "https://silo.pgsty.com/docs/"
+    },
+    "tags": [
+      "s3",
+      "file",
+      "storage"
+    ]
+  },
+  {
     "id": "silverbullet",
     "name": "SilverBullet",
     "version": "v2",
@@ -12548,6 +12655,58 @@
     ]
   },
   {
+    "id": "sim",
+    "name": "Sim",
+    "version": "latest",
+    "description": "Open-source visual workflow builder for building and deploying AI agent workflows.",
+    "logo": "sim.svg",
+    "links": {
+      "github": "https://github.com/simstudioai/sim",
+      "website": "https://sim.ai",
+      "docs": "https://docs.sim.ai"
+    },
+    "tags": [
+      "ai",
+      "automation",
+      "workflow"
+    ]
+  },
+  {
+    "id": "sitewatcher",
+    "name": "SiteWatcher",
+    "version": "0.4.0",
+    "description": "Website uptime and response-time monitoring with TLS certificate and domain expiry warnings and public status pages.",
+    "logo": "sitewatcher.svg",
+    "links": {
+      "github": "https://github.com/NikKurkov/sitewatcher",
+      "website": "https://github.com/NikKurkov/sitewatcher",
+      "docs": "https://github.com/NikKurkov/sitewatcher#readme"
+    },
+    "tags": [
+      "monitoring",
+      "uptime",
+      "status-page"
+    ]
+  },
+  {
+    "id": "siyuan",
+    "name": "SiYuan",
+    "version": "3.8.12",
+    "description": "SiYuan is a privacy-first, self-hosted personal knowledge management system: block-based notes with bidirectional links, a visual graph, flashcards and rich export — your own local-first notebook, synced through your server.",
+    "logo": "siyuan.svg",
+    "links": {
+      "github": "https://github.com/siyuan-note/siyuan",
+      "website": "https://siyuan.io",
+      "docs": "https://siyuan.io"
+    },
+    "tags": [
+      "notes",
+      "knowledge-management",
+      "productivity",
+      "pkm"
+    ]
+  },
+  {
     "id": "slash",
     "name": "Slash",
     "version": "latest",
@@ -12562,6 +12721,23 @@
       "bookmarks",
       "link-shortener",
       "self-hosted"
+    ]
+  },
+  {
+    "id": "smtp4dev",
+    "name": "smtp4dev",
+    "version": "3.16",
+    "description": "Fake SMTP email server for development and testing, with a web UI to inspect received mail.",
+    "logo": "smtp4dev.svg",
+    "links": {
+      "github": "https://github.com/rnwood/smtp4dev",
+      "website": "",
+      "docs": ""
+    },
+    "tags": [
+      "smtp",
+      "email",
+      "testing"
     ]
   },
   {
