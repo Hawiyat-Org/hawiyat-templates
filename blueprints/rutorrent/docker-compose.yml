@@ -1,13 +1,11 @@
-version: "3.8"
-
 services:
   rutorrent:
-    image: crazymax/rtorrent-rutorrent:latest
+    image: crazymax/rtorrent-rutorrent:5.3.29-0.16.29@sha256:e4667da47a43ad304caca26a80e205540076dcae2cc57ff1fb39de272d09974e
     restart: unless-stopped
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
-      # Optional: keep defaults, Hawiyat will route 8080 via domain
+      # Optional: keep defaults, Dokploy will route 8080 via domain
       - RUTORRENT_PORT=8080
       - XMLRPC_PORT=8000
       # You can customize these if you like:
@@ -17,7 +15,7 @@ services:
       - rutorrent-data:/data
       - rutorrent-downloads:/downloads
       - rutorrent-passwd:/passwd
-    # Expose only P2P-related ports; Hawiyat domain will handle the web UI.
+    # Expose only P2P-related ports; Dokploy domain will handle the web UI.
     ports:
       - "${INCOMING_PORT:-50000}:50000/tcp"
       - "${DHT_PORT:-6881}:6881/udp"

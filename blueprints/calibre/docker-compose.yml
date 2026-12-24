@@ -1,15 +1,13 @@
-version: '3.8'
-
 services:
   calibre:
-    image: linuxserver/calibre:7.26.0
+    image: linuxserver/calibre:9.21.0@sha256:b5fe87a9d43d88f309972ab1a45a963883405ab35913d1d80854aeeb210e41a6
     restart: unless-stopped
     environment:
       - PASSWORD=${PASSWORD}
       - TZ=Etc/UTC
       - PUID=1000
       - PGID=1000
-    ports:
+    expose:
       - 8080
     volumes:
       - books:/books

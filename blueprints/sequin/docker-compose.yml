@@ -1,0 +1,45 @@
+services:
+  sequin:
+    image: sequin/sequin:v0.14.6@sha256:336759c1c632ebdc87939bcea70b26b46df6593e666088e1bf29058209437d3e
+    environment:
+      - PG_HOSTNAME=postgres
+      - PG_DATABASE=sequin
+      - PG_PORT=5432
+      - PG_USERNAME=postgres
+      - PG_PASSWORD=${PG_PASSWORD}
+      - PG_POOL_SIZE=20
+      - SECRET_KEY_BASE=${SECRET_KEY_BASE}
+      - VAULT_KEY=${VAULT_KEY}
+      - REDIS_URL=redis://redis:6379
+      - SERVER_HOST=${APP_DOMAIN}
+    expose:
+      - "7376"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+  postgres:
+    image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+    environment:
+      - POSTGRES_DB=sequin
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${PG_PASSWORD}
+    command: ["postgres", "-c", "wal_level=logical"]
+    volumes:
+      - sequin-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d sequin"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+  redis:
+    image: redis:7.4.12@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
+    volumes:
+      - sequin-redisdata:/data
+    restart: unless-stopped
+volumes:
+  sequin-pgdata:
+  sequin-redisdata:

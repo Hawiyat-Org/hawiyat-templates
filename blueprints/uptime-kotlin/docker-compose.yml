@@ -1,0 +1,35 @@
+services:
+  uptime-kotlin:
+    image: ghcr.io/theomeunier/uptime-kotlin:1.7.0@sha256:085cda38223e2f71f7b14953c54fa92ded36c47707d0267cd177bb515242353c
+    restart: unless-stopped
+    mem_limit: 512m
+    expose:
+      - 8080
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+      QUARKUS_DATASOURCE_USERNAME: uptime-kotlin
+      QUARKUS_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      QUARKUS_DATASOURCE_JDBC_URL: jdbc:postgresql://postgres:5432/uptime-kotlin
+      ENCRYPTION_MASTER_KEY: ${ENCRYPTION_MASTER_KEY:?ENCRYPTION_MASTER_KEY is required}
+      MP_JWT_VERIFY_ISSUER: ${MP_JWT_VERIFY_ISSUER}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:18.7-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: uptime-kotlin
+      POSTGRES_USER: uptime-kotlin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    volumes:
+      - uptime-kotlin-db:/var/lib/postgresql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U uptime-kotlin -d uptime-kotlin" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  uptime-kotlin-db:

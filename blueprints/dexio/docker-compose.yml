@@ -1,0 +1,16 @@
+services:
+  dexio:
+    image: ghcr.io/dexio-wiki/dexio:1.0.0@sha256:8124288b59d08f39debd9f3ea88edb8d93303e609d00aff58c93d25566cca5b3
+    restart: unless-stopped
+    environment:
+      - DEXIO_PUBLIC_URL=${DEXIO_PUBLIC_URL}
+      - DEXIO_SECRET_KEY=${DEXIO_SECRET_KEY}
+      - DEXIO_DB=/data/dexio.db
+      - DEXIO_FILES_DIR=/data/files
+    expose:
+      - 8080
+    volumes:
+      - dexio-data:/data
+
+volumes:
+  dexio-data:

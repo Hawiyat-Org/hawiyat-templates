@@ -1,0 +1,12 @@
+services:
+  spacetimedb:
+    image: clockworklabs/spacetime:v2.19.0@sha256:e6a8b497e73dfe359dde92bd7e6d0fcc6f871f0efd979f45e833ee5afa4539f8
+    restart: unless-stopped
+    command: start
+    expose:
+      - 3000
+    volumes:
+      - spacetimedb-data:/home/spacetime
+
+volumes:
+  spacetimedb-data: {}

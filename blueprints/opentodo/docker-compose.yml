@@ -1,0 +1,22 @@
+services:
+  opentodo:
+    image: ghcr.io/opentodoapp/opentodo:1.28.0@sha256:1e29abd76f32826b165c61853f3ae07bf1b19ec1107115a88816758c09e35362
+    restart: unless-stopped
+    expose:
+      - 8080
+    environment:
+      - OPENTODO_BASE_URL=${OPENTODO_BASE_URL:-}
+      - OPENTODO_SETUP_TOKEN=${OPENTODO_SETUP_TOKEN:-}
+      - OPENTODO_ALLOW_SIGNUP=${OPENTODO_ALLOW_SIGNUP:-false}
+      - OPENTODO_TRUSTED_PROXIES=${OPENTODO_TRUSTED_PROXIES:-}
+    volumes:
+      - opentodo-data:/data
+    healthcheck:
+      test: ["CMD", "/opentodo", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  opentodo-data:

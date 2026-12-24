@@ -1,6 +1,6 @@
 services:
   twenty-change-vol-ownership:
-    image: ubuntu
+    image: ubuntu:tenacious-20261214.1@sha256:b64697216c22662a1a233b17efe743e2776cc7f2f01dfa708741ecff17e263a1
     user: root
 
     volumes:
@@ -12,7 +12,7 @@ services:
       && chown -R 1000:1000 /tmp/docker-data"
 
   twenty-server:
-    image: twentycrm/twenty:latest
+    image: twentycrm/twenty:v2.75.0@sha256:9f3ee89cc9c002ac83a2d71e08dd7b2574b26ca5fed6fe197a02e665c4180653
 
     volumes:
       - twenty-server-local-data:/app/packages/twenty-server/${STORAGE_LOCAL_PATH:-.local-storage}
@@ -47,7 +47,7 @@ services:
     restart: always
 
   twenty-worker:
-    image: twentycrm/twenty:latest
+    image: twentycrm/twenty:v2.75.0@sha256:9f3ee89cc9c002ac83a2d71e08dd7b2574b26ca5fed6fe197a02e665c4180653
 
     command: ["yarn", "worker:prod"]
     environment:
@@ -66,7 +66,7 @@ services:
     restart: always
 
   twenty-postgres:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
 
     volumes:
       - twenty-postgres-data:/var/lib/postgresql/data
@@ -82,7 +82,7 @@ services:
     restart: always
 
   twenty-redis:
-    image: redis:latest
+    image: redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
 
     volumes:
       - twenty-redis-data:/data

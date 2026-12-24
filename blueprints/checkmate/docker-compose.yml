@@ -1,9 +1,8 @@
-version: "3.8"
 services:
   server:
-    image: ghcr.io/bluewave-labs/checkmate-backend-mono:latest
+    image: ghcr.io/bluewave-labs/checkmate-backend-mono:v4.4.0@sha256:38891a648e065e87e8230c5401f0739ec1e720e6f16bf0e3dccd5337324c6808
     restart: always
-    ports:
+    expose:
       - 52345
     environment:
       - UPTIME_APP_API_BASE_URL=${UPTIME_APP_API_BASE_URL}
@@ -15,7 +14,7 @@ services:
     depends_on:
       - mongodb
   mongodb:
-    image: ghcr.io/bluewave-labs/checkmate-mongo:latest
+    image: ghcr.io/bluewave-labs/checkmate-mongo:v3.9.2@sha256:f6947013b737a96be73d22e5cfe61f0e4fdf38cb38652bf0b116257b74efbd94
     restart: always
     command: ["mongod", "--quiet", "--replSet", "rs0", "--bind_ip_all"]
     volumes:

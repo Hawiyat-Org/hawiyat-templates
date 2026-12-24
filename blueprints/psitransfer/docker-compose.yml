@@ -1,0 +1,10 @@
+services:
+  psitransfer:
+    image: ghcr.io/psi-4ward/psitransfer:v2.4.8@sha256:36efbaa5b41154e2212a7035cd3f656ff2a74a15195fef0f2b0d1a8cdaa1a07c
+    restart: unless-stopped
+    expose:
+      - "3000"
+    volumes:
+      - psitransfer-data:/data
+volumes:
+  psitransfer-data:

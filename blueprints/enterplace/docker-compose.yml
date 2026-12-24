@@ -1,0 +1,15 @@
+services:
+  enterplace:
+    image: ghcr.io/eliransu/enterplace:1.0.4@sha256:b1c521e1dafab1d1fd1b8d6cad0607af622167c28354ee8970182c2764309a54
+    restart: unless-stopped
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    volumes:
+      - enterplace-data:/var/lib/enterplace
+    expose:
+      - "8080"
+
+volumes:
+  enterplace-data:

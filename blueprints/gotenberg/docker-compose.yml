@@ -1,9 +1,9 @@
 services:
   gotenberg:
-    image: gotenberg/gotenberg:latest
+    image: gotenberg/gotenberg:9.16.0@sha256:bb1516dc41ef6cfdea4a38101db56613d21238c6e7bd4cc0066c054a83634c1d
     environment:
       # NOTE: requires the --api-enable-basic-auth option in "command"
-      #       make sure to also change the credentials in Hawiyat environment
+      #       make sure to also change the credentials in Dokploy environment
       GOTENBERG_API_BASIC_AUTH_USERNAME: ${GOTENBERG_API_BASIC_AUTH_USERNAME}
       GOTENBERG_API_BASIC_AUTH_PASSWORD: ${GOTENBERG_API_BASIC_AUTH_PASSWORD}
     command:

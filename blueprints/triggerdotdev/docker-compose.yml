@@ -14,61 +14,49 @@ volumes:
   postgres-data:
   redis-data:
 
-networks:
-  webapp:
-
 services:
   webapp:
-    image: ghcr.io/triggerdotdev/trigger.dev:${TRIGGER_IMAGE_TAG:-v3}
+    image: ghcr.io/triggerdotdev/trigger.dev:hotfix-2024-10-06.2@sha256:4fa1cccf42fef51f60089ddae72cc2f75dde569338069ddb4c0da8714e158ef8
     restart: ${RESTART_POLICY:-unless-stopped}
     env_file:
       - .env
     environment:
       <<: *webapp-env
-    ports:
+    expose:
       - 3000
     depends_on:
       - postgres
       - redis
-    networks:
-      - webapp
 
   postgres:
-    image: postgres:${POSTGRES_IMAGE_TAG:-16}
+    image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
     restart: ${RESTART_POLICY:-unless-stopped}
     volumes:
       - postgres-data:/var/lib/postgresql/data/
     env_file:
       - .env
-    networks:
-      - webapp
-    ports:
+    expose:
       - 5432
     command:
       - -c
       - wal_level=logical
 
   redis:
-    image: redis:${REDIS_IMAGE_TAG:-7}
+    image: redis:7.4.12@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
     restart: ${RESTART_POLICY:-unless-stopped}
     volumes:
       - redis-data:/data
-    networks:
-      - webapp
-    ports:
+    expose:
       - 6379
-
   docker-provider:
-    image: ghcr.io/triggerdotdev/provider/docker:${TRIGGER_IMAGE_TAG:-v3}
+    image: ghcr.io/triggerdotdev/provider/docker:v4.5.1@sha256:4582765604e0fd3ea2360c03bdd4c0af4256038a2eb39b6aab55aae685c86674
     restart: ${RESTART_POLICY:-unless-stopped}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     user: root
-    networks:
-      - webapp
     depends_on:
       - webapp
-    ports:
+    expose:
       - 9020
     env_file:
       - .env
@@ -77,16 +65,14 @@ services:
       PLATFORM_SECRET: $PROVIDER_SECRET
 
   coordinator:
-    image: ghcr.io/triggerdotdev/coordinator:${TRIGGER_IMAGE_TAG:-v3}
+    image: ghcr.io/triggerdotdev/coordinator:v4.5.1@sha256:8be0c9856149fe4b340034b373d8ed521cc67d3e512add2ac3c0c1d6e95f95bf
     restart: ${RESTART_POLICY:-unless-stopped}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     user: root
-    networks:
-      - webapp
     depends_on:
       - webapp
-    ports:
+    expose:
       - 9020
     env_file:
       - .env
@@ -95,13 +81,11 @@ services:
       PLATFORM_SECRET: $COORDINATOR_SECRET
 
   electric:
-    image: electricsql/electric:${ELECTRIC_IMAGE_TAG:-latest}
+    image: electricsql/electric:1.8.1@sha256:efb6fa43859d67cb8c73439e0c8bc0f7a3daa467500fb06f2a924bcb2070c139
     restart: ${RESTART_POLICY:-unless-stopped}
     environment:
       DATABASE_URL: ${DATABASE_URL}?sslmode=disable
-    networks:
-      - webapp
     depends_on:
       - postgres
-    ports:
+    expose:
       - 3000

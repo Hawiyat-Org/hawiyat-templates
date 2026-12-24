@@ -1,8 +1,6 @@
-version: "3.9"
-
 services:
   backend:
-    image: ghcr.io/leonmuscoden/letterfeed-backend:latest
+    image: ghcr.io/leonmuscoden/letterfeed-backend:0.5.4@sha256:29e5c53520c4a1750674c3f02f5a463cbe6726f73c0580c9fb58e93314e36594
     restart: unless-stopped
     environment:
       LETTERFEED_APP_BASE_URL: ${LETTERFEED_APP_BASE_URL}
@@ -23,7 +21,7 @@ services:
       - letterfeed_data:/data
 
   frontend:
-    image: ghcr.io/leonmuscoden/letterfeed-frontend:latest
+    image: ghcr.io/leonmuscoden/letterfeed-frontend:0.5.4@sha256:ea31228f1b398e43a14724acb126b07083bfe79b5e28b2adc602a85473bb0716
     restart: unless-stopped
     environment:
       LETTERFEED_APP_BASE_URL: ${LETTERFEED_APP_BASE_URL}

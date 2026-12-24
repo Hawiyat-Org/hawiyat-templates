@@ -1,8 +1,6 @@
-version: "3.8"
-
 services:
   yamtrack:
-    image: ghcr.io/fuzzygrim/yamtrack
+    image: ghcr.io/fuzzygrim/yamtrack:0.26.3@sha256:78497b454b2b52d3b1062f6fd238351d714cff0895db4369e49ace36f4622e75
     restart: unless-stopped
     depends_on:
       - redis
@@ -16,7 +14,7 @@ services:
       - 8000
 
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     volumes:
       - redis_data:/data

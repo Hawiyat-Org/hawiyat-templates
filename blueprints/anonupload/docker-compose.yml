@@ -1,9 +1,8 @@
-version: "3.8"
 services:
   anonupload:
-    image: ghcr.io/supernova3339/anonfiles:1
+    image: ghcr.io/supernova3339/anonfiles:1.0.0@sha256:60e498d44acc875ef3a1a65ee52e51b98bbd549569d1159761526ba8cda9f119
     restart: unless-stopped
-    ports:
+    expose:
       - 80
     environment:
       - ADMIN_EMAIL=${ADMIN_EMAIL}

@@ -1,0 +1,39 @@
+services:
+  obscura-cdp:
+    image: h4ckf0r0day/obscura:0.2.9@sha256:75d13c945fd13596575cc26ac256944650834d7dea343a1a0b4f94d2098afe0d
+    restart: unless-stopped
+    command: ["serve", "--host", "0.0.0.0", "--port", "9222", "--stealth", "--storage-dir", "/data"]
+    expose:
+      - "9222"
+    volumes:
+      - obscura-data:/data
+
+  obscura-mcp:
+    image: h4ckf0r0day/obscura:0.2.9@sha256:75d13c945fd13596575cc26ac256944650834d7dea343a1a0b4f94d2098afe0d
+    restart: unless-stopped
+    command: ["mcp", "--http", "--host", "0.0.0.0", "--port", "3000", "--stealth"]
+    environment:
+      OBSCURA_MCP_ALLOWED_ORIGINS: https://${OBSCURA_HOST}
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    environment:
+      OBSCURA_HOST: ${OBSCURA_HOST}
+      OBSCURA_API_TOKEN: ${OBSCURA_API_TOKEN}
+    volumes:
+      - ../files/Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - obscura-cdp
+      - obscura-mcp
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  obscura-data:

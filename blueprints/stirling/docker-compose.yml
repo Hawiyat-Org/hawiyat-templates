@@ -1,7 +1,7 @@
 services:
   stirling-pdf:
-    image: docker.stirlingpdf.com/stirlingtools/stirling-pdf:latest
-    ports:
+    image: stirlingtools/stirling-pdf:3.6.3@sha256:140fb187a1a4d6b3fc2d10713c24c52eced6f0898743ce277a77d14ca57d8667
+    expose:
       - 8080
     volumes:
       - stirling_pdf_trainingdata:/usr/share/tessdata # Required for extra OCR languages

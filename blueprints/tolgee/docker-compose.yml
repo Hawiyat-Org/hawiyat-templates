@@ -1,12 +1,11 @@
-version: "3"
 
 services:
   app:
-    image: tolgee/tolgee:v3.80.4
+    image: tolgee/tolgee:v3.269.4@sha256:feed96e7d3eb25bcd60d55fa0f4106637a43c7b9b071515aec6d7a3c8d8cbfcf
     volumes:
       - ./data:/data
       - ./config.yaml:/config.yaml
-    ports:
+    expose:
       - '8080'
     environment:
       TOLGEE_FRONT_END_URL: ${TOLGEE_HOST}
@@ -22,3 +21,4 @@ services:
       TOLGEE_SMTP_PORT: ${TOLGEE_SMTP_PORT}
       TOLGEE_SMTP_SSL_ENABLED: ${TOLGEE_SMTP_SSL_ENABLED}
       TOLGEE_SMTP_USERNAME: ${TOLGEE_SMTP_USERNAME}
+

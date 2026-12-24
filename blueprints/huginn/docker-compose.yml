@@ -1,0 +1,46 @@
+services:
+  huginn-init:
+    image: busybox:buildroot-2014.02@sha256:f8cdcf3eb8fac77a9b24f37bc440feea024a5d3ec9a33f1d0a4c42c5df6a49c3
+    user: "0:0"
+    entrypoint: ["sh", "-c", "mkdir -p /var/lib/mysql && chown -R 1001:1001 /var/lib/mysql"]
+    volumes:
+      - huginn-mysql:/var/lib/mysql
+  huginn:
+    image: ghcr.io/huginn/huginn:v2026.12.25.2@sha256:5eb7b66e11aa8a69cac4e48cfd07a91dab50635cf77579daa4fe6069ec1beac6
+    restart: unless-stopped
+    depends_on:
+      huginn-init:
+        condition: service_completed_successfully
+    expose:
+      - "3000"
+    environment:
+      DOMAIN: ${main_domain}
+      FORCE_SSL: "true"
+      APP_SECRET_TOKEN: ${app_secret}
+      SEED_USERNAME: admin
+      SEED_PASSWORD: ${admin_password}
+      REQUIRE_INVITATION_CODE: "true"
+      INVITATION_CODE: ${invitation_code}
+      ENABLE_SMOKESCREEN: "true"
+    volumes:
+      - huginn-mysql:/var/lib/mysql
+  proxy:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    depends_on:
+      - huginn
+    expose:
+      - "8080"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat > /etc/caddy/Caddyfile <<'EOF'
+        :8080 {
+            reverse_proxy huginn:3000 {
+                header_up X-Forwarded-Proto https
+            }
+        }
+        EOF
+        exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+volumes:
+  huginn-mysql:

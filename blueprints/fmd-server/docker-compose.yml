@@ -1,7 +1,7 @@
 services:
   fmd-server:
-    image: registry.gitlab.com/fmd-foss/fmd-server:v0.11.0
-    ports:
+    image: registry.gitlab.com/fmd-foss/fmd-server:0.17.1@sha256:0946db6326f1bb1f2ee50f47518c842e7a8a9e3246e0f554149536f60d7bb27b
+    expose:
      - 8080
     environment:
       # View all configurations at:

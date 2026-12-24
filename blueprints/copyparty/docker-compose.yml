@@ -1,0 +1,26 @@
+services:
+  copyparty:
+    image: copyparty/ac:1.20.29@sha256:49ce86721f5506dbc4338c565a9a078c93d3ea5d582bfce6b2f0575cffa7b9b1
+    restart: unless-stopped
+    expose:
+      - "3923"
+    volumes:
+      - copyparty-data:/w
+    configs:
+      - source: cpconf
+        target: /cfg/trial.conf
+volumes:
+  copyparty-data:
+configs:
+  cpconf:
+    content: |
+      [global]
+        rproxy: -1
+        xff-src: lan
+      [accounts]
+        admin: ${COPYPARTY_ADMIN_PASSWORD}
+      [/]
+        /w
+        accs:
+          r: *
+          rwmda: admin

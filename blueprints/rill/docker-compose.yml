@@ -1,0 +1,44 @@
+services:
+  rill-init:
+    image: busybox:buildroot-2014.02@sha256:f8cdcf3eb8fac77a9b24f37bc440feea024a5d3ec9a33f1d0a4c42c5df6a49c3
+    user: "0:0"
+    entrypoint: ["sh", "-c", "chown -R 1001:1001 /project"]
+    volumes:
+      - rill-project:/project
+  rill:
+    image: rilldata/rill:v0.93.7@sha256:8007f4f93980e12919a3500fbe9f81db6503e89a2dee650a5d60647654fc385d
+    restart: unless-stopped
+    depends_on:
+      rill-init:
+        condition: service_completed_successfully
+    command: ["start", "--no-open", "--port", "9009", "--allowed-origins", "https://${main_domain}", "/project"]
+    expose:
+      - "9009"
+    volumes:
+      - rill-project:/project
+  proxy:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    depends_on:
+      - rill
+    expose:
+      - "8080"
+    environment:
+      RILL_USERNAME: ${rill_username}
+      RILL_PASSWORD: ${rill_password}
+    # Rill Developer has no login: Caddy puts HTTP basic auth in front of it.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        HASH=$$(caddy hash-password --plaintext "$$RILL_PASSWORD")
+        cat > /etc/caddy/Caddyfile <<EOF
+        :8080 {
+            basic_auth {
+                $$RILL_USERNAME $$HASH
+            }
+            reverse_proxy rill:9009
+        }
+        EOF
+        exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+volumes:
+  rill-project:

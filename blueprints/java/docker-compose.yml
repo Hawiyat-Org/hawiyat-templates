@@ -1,6 +1,6 @@
 services:
   java-app:
-    image: ghcr.io/pterodactyl/yolks:java_${JAVA_VERSION}
+    image: ghcr.io/pterodactyl/yolks:ubuntu_24.04@sha256:e7930980f76e13f1bef8c289196995179e5adc13f77810fd6694c29023d95698
     restart: unless-stopped
     stdin_open: true
     tty: true
@@ -11,7 +11,7 @@ services:
       - STARTUP=${STARTUP_COMMAND}
       - SERVER_JARFILE=${SERVER_JARFILE}
       - JAVA_VERSION=${JAVA_VERSION}
-    ports:
+    expose:
       - ${SERVER_PORT}
     user: container
 

@@ -1,0 +1,25 @@
+services:
+  openinary:
+    image: openinary/openinary:core-v1.3.0@sha256:6b69607aa7111a6a02d8fe2d8935402f9b03152f9da8dcf17ae051039075a029
+    pull_policy: always
+    restart: unless-stopped
+    expose:
+      - 3000
+    environment:
+      NODE_ENV: production
+      MODE: fullstack
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-/api}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL}
+      ALLOWED_ORIGIN: ${ALLOWED_ORIGIN:-http://${domain}}
+      DOCKER_CONTAINER: "true"
+    volumes:
+      - cache-data:/app/apps/api/cache
+      - public-files:/app/apps/api/public
+      - db-data:/app/data
+      - db-data:/app/web-standalone/data
+
+volumes:
+  cache-data:
+  public-files:
+  db-data:

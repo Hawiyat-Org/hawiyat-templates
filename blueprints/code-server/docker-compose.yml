@@ -1,0 +1,15 @@
+services:
+  code-server:
+    image: codercom/code-server:39@sha256:54faf9b6c44b6a0d81e1b82998c741e21684a1116dc8ade725c4c7f6d3aa146b
+    restart: unless-stopped
+    expose:
+      - 8080
+    volumes:
+      - code-server-home:/home/coder
+    environment:
+      - PASSWORD=${PASSWORD}
+      - TZ=${TZ}
+    user: "1000:1000"
+
+volumes:
+  code-server-home:

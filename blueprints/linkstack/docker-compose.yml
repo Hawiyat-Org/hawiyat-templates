@@ -1,8 +1,6 @@
-version: "3.8"
-
 services:
   linkstack:
-    image: linkstackorg/linkstack:latest
+    image: linkstackorg/linkstack:v4.8.8@sha256:deba986fc1f7391af629c0bbcca67a1508284176bd3accf69d041ecc887dc7dd
     environment:
       TZ: "Europe/Berlin"
       SERVER_ADMIN: "${admin_email}"
@@ -18,7 +16,7 @@ services:
       - mysql
 
   mysql:
-    image: mysql:8
+    image: mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
     environment:
       MYSQL_ROOT_PASSWORD: ${mysql_root_password}
     volumes:

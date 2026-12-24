@@ -1,9 +1,7 @@
-version: "3"
-
 services:
   cloud9:
-    image: lscr.io/linuxserver/cloud9:1.29.2
-    ports:
+    image: lscr.io/linuxserver/cloud9:2021.12.16@sha256:36f5805ddb032922c7542b2c3271f7e214f89d4634745bc0a84af4029626b2cb
+    expose:
       - "8000"
     environment:
       - PUID=1000

@@ -1,7 +1,6 @@
-version: "3"
 services:
   pinchflat:
-    image: ghcr.io/kieraneglin/pinchflat:latest
+    image: ghcr.io/kieraneglin/pinchflat:v2025.6.6@sha256:4e975edf58f0861a5cbfe8fc6aac4851ff5a02dfc3f05ffeea4982e3084a5a4a
     volumes:
       - ../files/config:/config
       - ../files/downloads:/downloads

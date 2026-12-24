@@ -1,8 +1,6 @@
-version: "3.8"
-
 services:
   windmill-postgres:
-    image: postgres:16
+    image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
     shm_size: 1g
     restart: unless-stopped
     volumes:
@@ -18,7 +16,7 @@ services:
       retries: 5
 
   windmill-server:
-    image: ghcr.io/windmill-labs/windmill:main
+    image: ghcr.io/windmill-labs/windmill:1.919.1@sha256:840e9cbc6efb79aeed31d6094e1e30a9cda027b51efb203c3db50bd5a0fe9306
 
     restart: unless-stopped
     environment:
@@ -32,7 +30,7 @@ services:
       - windmill-worker-logs:/tmp/windmill/logs
 
   windmill-worker:
-    image: ghcr.io/windmill-labs/windmill:main
+    image: ghcr.io/windmill-labs/windmill:1.918.0@sha256:db76a6401a14392b3e0148c2532d71834edeb4ccbffd7c5028ff0d2c6038291b
     deploy:
       replicas: 3
       resources:
@@ -54,7 +52,7 @@ services:
       - windmill-worker-logs:/tmp/windmill/logs
 
   windmill-worker-native:
-    image: ghcr.io/windmill-labs/windmill:main
+    image: ghcr.io/windmill-labs/windmill:1.918.0@sha256:db76a6401a14392b3e0148c2532d71834edeb4ccbffd7c5028ff0d2c6038291b
     deploy:
       replicas: 1
       resources:
@@ -76,14 +74,14 @@ services:
       - windmill-worker-logs:/tmp/windmill/logs
 
   windmill-lsp:
-    image: ghcr.io/windmill-labs/windmill-lsp:latest
+    image: ghcr.io/windmill-labs/windmill-lsp:1.603.4@sha256:4e76621383915a938b8d45a9fab4bf4b8769068a73c079fccbbbc23be8da092e
     restart: unless-stopped
 
     volumes:
       - windmill-lsp-cache:/root/.cache
 
   windmill-caddy:
-    image: ghcr.io/windmill-labs/caddy-l4:latest
+    image: ghcr.io/windmill-labs/caddy-l4:2.11.4-1@sha256:b227ae6ddf8ca0c1862360b2c9394aac1deb2e0db43f4bafa104aa5df04224b5
     restart: unless-stopped
 
     volumes:
@@ -94,9 +92,6 @@ services:
       - windmill-server
       - windmill-lsp
 
-networks:
-  core-network:
-    external: true
 
 volumes:
   windmill-postgres-data:

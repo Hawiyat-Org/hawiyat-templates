@@ -1,0 +1,14 @@
+services:
+  lanraragi:
+    image: difegue/lanraragi:v.0.9.82@sha256:168916c6b34afc743db2311ee4254c00910e2e5f7f741a1813c81a90c2019fa2
+    restart: unless-stopped
+    expose:
+      - "3000"
+    volumes:
+      - content:/home/koyomi/lanraragi/content
+      - thumb:/home/koyomi/lanraragi/thumb
+      - database:/home/koyomi/lanraragi/database
+volumes:
+  content:
+  thumb:
+  database:

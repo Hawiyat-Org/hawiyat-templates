@@ -1,0 +1,15 @@
+services:
+  archivebox:
+    image: archivebox/archivebox:dependabot-npm_and_yarn-ws-5.2.3@sha256:9321a56baf1088b29d32e5cf3dfe092c2aa6640c4c82ad7525fa07d6c78a63d9
+    restart: unless-stopped
+    command: server --quick-init 0.0.0.0:8000
+    environment:
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS}
+      PUBLIC_INDEX: ${PUBLIC_INDEX}
+      PUBLIC_SNAPSHOTS: ${PUBLIC_SNAPSHOTS}
+    volumes:
+      - archivebox_data:/data
+    expose:
+      - "8000"
+volumes:
+  archivebox_data:

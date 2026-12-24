@@ -1,8 +1,6 @@
-version: "3.8"
-
 services:
   flatnotes:
-    image: dullage/flatnotes:latest
+    image: dullage/flatnotes:v5.5.5@sha256:ca4b40ee7491aabf6b52bbb20ab140145cb96981d4b3fe96ab1e797ac6cd93e5
     restart: unless-stopped
     environment:
       PUID: ${PUID}

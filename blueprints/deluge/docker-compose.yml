@@ -1,0 +1,16 @@
+services:
+  deluge:
+    image: linuxserver/deluge:146@sha256:fb13bf04bcd846484103ee5180864fdf40591b842797bd2bb0d403582f605bab
+    restart: unless-stopped
+    expose:
+      - 8112
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    volumes:
+      - config:/config
+      - ${DOWNLOADS_PATH}:/downloads
+
+volumes:
+  config: {}

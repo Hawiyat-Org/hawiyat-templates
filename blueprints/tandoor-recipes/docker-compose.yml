@@ -1,0 +1,36 @@
+services:
+  tandoor-db:
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - tandoor_db_data:/var/lib/postgresql/data
+
+  tandoor-recipes:
+    image: vabene1111/recipes:dependabot-pip-drf-spectacular-sidecar-2025.10.1@sha256:f7aaf8fc1ab61a69cce74b3691aca0a95869e425d845969d15b3b3658063c850
+    restart: unless-stopped
+    depends_on:
+      - tandoor-db
+    environment:
+      SECRET_KEY: ${SECRET_KEY}
+      TANDOOR_PORT: "8080"
+      DB_ENGINE: django.db.backends.postgresql
+      POSTGRES_HOST: tandoor-db
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS}
+      CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS}
+    volumes:
+      - tandoor_staticfiles:/opt/recipes/staticfiles
+      - tandoor_mediafiles:/opt/recipes/mediafiles
+    expose:
+      - "8080"
+volumes:
+  tandoor_db_data:
+  tandoor_staticfiles:
+  tandoor_mediafiles:

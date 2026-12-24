@@ -1,6 +1,7 @@
+# dokploy: allow-host-ports — the UniFi controller serves its portal over HTTPS with a self-signed certificate on 8443 and this template defines no Traefik domain; users and UniFi devices reach the controller directly on the host.
 services:
   unifi-network-application:
-    image: lscr.io/linuxserver/unifi-network-application:latest
+    image: lscr.io/linuxserver/unifi-network-application:10.6.111@sha256:cddabd63d5a1a4f11f476e26e889b679b368131b968047a26d4b81cc3c513f91
     environment:
       - PUID=1000 # User ID
       - PGID=1000 # Group ID
@@ -18,29 +19,18 @@ services:
       - ../files/config:/config # Map host directory to container directory
     ports:
       - 8443:8443 # HTTPS portal
-      # - 3478:3478/udp # STUN service
-      # - 10001:10001/udp # UniFi AP discovery
-      # - 8080:8080 # HTTP portal
-      # - 1900:1900/udp #optional  # For DLNA
-      # - 8843:8843 #optional  # HTTPS guest portal
-      # - 8880:8880 #optional  # HTTP guest portal
-      # - 6789:6789 #optional  # Mobile speed test port
-      # - 5514:5514/udp #optional  # Remote syslog port
     restart: unless-stopped
     depends_on:
       - unifi-db
 
 
   unifi-db:
-    image: mongo:4.4
+    image: mongo:4.4.30@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
     volumes:
       - ../files/db/data:/data/db
       - ../files/init-mongo.sh:/docker-entrypoint-initdb.d/init-mongo.sh:ro
-    ports:
+    expose:
       - 27017
     restart: unless-stopped
 
 
-networks:
-  core-network:
-    external: true

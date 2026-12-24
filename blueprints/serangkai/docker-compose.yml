@@ -1,0 +1,19 @@
+services:
+  serangkai:
+    image: ghcr.io/sewadahapp/serangkai:0.9.0@sha256:c2e7cefdcdb027a46ec96fc9b64f31b756abc6bf260a4bec38c89918c2b6376a
+    restart: always
+    environment:
+      - ADMIN_USERNAME=${ADMIN_USERNAME}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - JWT_SECRET=${JWT_SECRET}
+      - SHARE_SECRET=${SHARE_SECRET}
+      - PUBLIC_BASE_URL=${PUBLIC_BASE_URL}
+      - STORAGE_PATH=/data/storage
+      - DATABASE_PATH=/data/serangkai.db
+    volumes:
+      - serangkai_data:/data
+    expose:
+      - 3000
+
+volumes:
+  serangkai_data:

@@ -1,9 +1,9 @@
 # This is the main service for the Open WebUI interface.
 services:
   open-webui:
-    image: ghcr.io/open-webui/open-webui:main
+    image: ghcr.io/open-webui/open-webui:v0.6.18@sha256:ff87dd7605720f33411d87ed5550357b665cec4880378176f2f95bfe751f5e32
     restart: unless-stopped
-    ports:
+    expose:
       - 8080
     environment:
       # This should point to your Ollama instance.
@@ -38,7 +38,7 @@ services:
 # To enable local AI model hosting with Ollama, uncomment the following service.
 # services:
 #   ollama:
-#     image: ollama/ollama:latest
+#     image: ollama/ollama:<pinned>
 #     restart: unless-stopped
 #     volumes:
 #       - ollama:/root/.ollama
@@ -67,7 +67,7 @@ services:
 # To enable image generation, uncomment this service. (Note: AMD64/x86_64 only)
 # stable-diffusion-webui:
 #   platform: linux/amd64
-#   image: ghcr.io/neggles/sd-webui-docker:latest
+#   image: ghcr.io/neggles/sd-webui-docker:<pinned>
 #   restart: unless-stopped
 #   environment:
 #     CLI_ARGS: "--api --use-cpu all --precision full --no-half --skip-torch-cuda-test --ckpt /empty.pt --do-not-download-clip --disable-nan-check --disable-opt-split-attention"

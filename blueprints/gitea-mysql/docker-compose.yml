@@ -1,8 +1,6 @@
-version: "3.8"
-
 services:
   gitea:
-    image: docker.gitea.com/gitea:1.24.4
+    image: docker.gitea.com/gitea:28.5.0@sha256:619803f3608fee9d3689e7747343f09ca341230a0c32122740802609b097fa3d
     restart: unless-stopped
     environment:
       - USER_UID=1000
@@ -26,7 +24,7 @@ services:
       retries: 10
 
   mysql:
-    image: docker.io/library/mysql:8
+    image: docker.io/library/mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
     restart: unless-stopped
     environment:
       - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-gitea}

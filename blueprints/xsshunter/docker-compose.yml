@@ -1,8 +1,6 @@
-#version: '3.8'
-
 services:
   xsshunterexpress-db:
-    image: postgres:15-alpine
+    image: postgres:15.20-alpine@sha256:9b8a3e9df409af98166c2faa940273f65a7a09fe4d5639c12027106aaaf3f8c1
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-xsshunterexpress}
@@ -20,7 +18,7 @@ services:
       - postgres_data:/var/lib/postgresql/data/pgdata
 
   xsshunterexpress-service:
-    build: https://github.com/rs-loves-bugs/xsshunter.git
+    build: https://github.com/rs-loves-bugs/xsshunter.git#4a78080a1367164e16ccbed9df4b7082db55b1f5
     restart: unless-stopped
     environment:
       # Core Configuration
@@ -74,7 +72,7 @@ services:
 
   xsshunterexpress-trufflehog:
     build:
-      context: https://github.com/rs-loves-bugs/xsshunter.git
+      context: https://github.com/rs-loves-bugs/xsshunter.git#4a78080a1367164e16ccbed9df4b7082db55b1f5
       dockerfile: Dockerfile.trufflehog
     restart: unless-stopped
     expose:

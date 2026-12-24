@@ -1,6 +1,6 @@
 services:
     mixpost:
-        image: inovector/mixpost:latest
+        image: inovector/mixpost:v3.0.1@sha256:eea79a3ed70cd83382c430b3f900d3421ba51f29f7cc89cdb38de5fae10b4e6d
         environment:
             APP_NAME: ${APP_NAME}
             APP_KEY: ${APP_KEY}
@@ -18,7 +18,7 @@ services:
             - redis 
         restart: unless-stopped
     mysql:
-        image: 'mysql/mysql-server:8.0'
+        image: 'mysql/mysql-server:8.0.32@sha256:d6c8301b7834c5b9c2b733b10b7e630f441af7bc917c74dba379f24eeeb6a313'
         environment:
             MYSQL_DATABASE: ${DB_DATABASE}
             MYSQL_USER: ${DB_USERNAME}
@@ -31,7 +31,7 @@ services:
             timeout: 5s
         restart: unless-stopped
     redis:
-        image: 'redis:latest'
+        image: 'redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71'
         command: redis-server --appendonly yes --replica-read-only no
         volumes:
             - 'redis:/data'

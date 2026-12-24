@@ -1,8 +1,6 @@
-version: '3.8'
-
 services:
   chevereto:
-    image: chevereto/chevereto:4
+    image: chevereto/chevereto:5.0.3@sha256:9c22c83043cf2c7ed730c36debfad9312fcbfbd8bf45478cd182191f3c8c9e41
     restart: unless-stopped
     environment:
       - CHEVERETO_DB_HOST=mysql
@@ -15,7 +13,7 @@ services:
       - CHEVERETO_HTTPS=0
       - CHEVERETO_MAX_POST_SIZE=2G
       - CHEVERETO_MAX_UPLOAD_SIZE=2G
-    ports:
+    expose:
       - 80
     volumes:
       - storage:/var/www/html/images/
@@ -23,7 +21,7 @@ services:
       - mysql
 
   mysql:
-    image: mysql:8
+    image: mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
     restart: unless-stopped
     environment:
       - MYSQL_ROOT_PASSWORD=${DB_PASSWORD}

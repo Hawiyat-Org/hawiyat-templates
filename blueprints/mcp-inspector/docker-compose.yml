@@ -1,0 +1,36 @@
+services:
+  mcp-inspector:
+    image: ghcr.io/modelcontextprotocol/inspector:2.20.0@sha256:3f0059ccf9504abe8341e39576812e3886cd40b581509fbf9b907a6f3e3616ac
+    restart: unless-stopped
+    expose:
+      - "6274"
+      - "6275"
+    environment:
+      HOST: 0.0.0.0
+      MCP_INSPECTOR_API_TOKEN: ${api_token}
+      ALLOWED_ORIGINS: https://${main_domain}
+  proxy:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    depends_on:
+      - mcp-inspector
+    expose:
+      - "8080"
+    environment:
+      INSPECTOR_USERNAME: ${inspector_username}
+      INSPECTOR_PASSWORD: ${inspector_password}
+    # The inspector hands its API token to anyone who loads GET /, and it can spawn
+    # stdio MCP servers (arbitrary commands): Caddy puts HTTP basic auth in front of it.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        HASH=$$(caddy hash-password --plaintext "$$INSPECTOR_PASSWORD")
+        cat > /etc/caddy/Caddyfile <<EOF
+        :8080 {
+            basic_auth {
+                $$INSPECTOR_USERNAME $$HASH
+            }
+            reverse_proxy mcp-inspector:6274
+        }
+        EOF
+        exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile

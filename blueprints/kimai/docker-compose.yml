@@ -1,6 +1,6 @@
 services:
   app:
-    image: kimai/kimai2:apache-2.31.0
+    image: kimai/kimai2:2.77.0@sha256:757118290f3b1a8434d58ceb8b7b1a00d36f94bb36288c902061f370f9c7d849
     restart: unless-stopped
     environment:
       APP_ENV: prod
@@ -18,7 +18,7 @@ services:
         condition: service_healthy
 
   db:
-    image: mariadb:10.11
+    image: mariadb:10.11.20@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
     restart: unless-stopped
     environment:
       - MYSQL_DATABASE=kimai
@@ -39,10 +39,6 @@ services:
       retries: 5
       start_period: 30s
 
-
-networks:
-  core-network:
-    external: true
 
 volumes:
   kimai-data:

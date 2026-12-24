@@ -1,0 +1,25 @@
+services:
+  seanime-init:
+    image: busybox:buildroot-2014.02@sha256:f8cdcf3eb8fac77a9b24f37bc440feea024a5d3ec9a33f1d0a4c42c5df6a49c3
+    user: "0:0"
+    volumes:
+      - ./seanime-config:/mnt/config
+      - ./anime:/mnt/anime
+      - ./downloads:/mnt/downloads
+    command:
+      [ "sh", "-c", "chown -R 1000:1000 /mnt/config && find /mnt/config -type d -exec chmod 755 {} + && find /mnt/config -type f -exec chmod 644 {} +",]
+
+  seanime:
+    image: umagistr/seanime:v3.10.5-rootless@sha256:eb64057174d9329d540b689cb529ce47408c98c59a94849de1237c7916835f4b
+    depends_on:
+      seanime-init:
+        condition: service_completed_successfully
+    environment:
+      - SEANIME_SERVER_HOST=0.0.0.0
+    expose: 
+      - "43211"
+    volumes:
+      - ./seanime-config:/home/seanime/.config/Seanime
+      - ./anime:/anime
+      - ./downloads:/downloads
+    restart: unless-stopped

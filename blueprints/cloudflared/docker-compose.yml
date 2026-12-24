@@ -1,16 +1,16 @@
 services:
   cloudflared:
-    image: 'cloudflare/cloudflared:latest'
+    image: 'cloudflare/cloudflared:2026.12.2@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4'
     environment:
-      # Don't forget to set this in your Hawiyat Environment
-      - 'TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}'
+      # Don't forget to set this in your Dokploy Environment
+      - 'TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN:?}'
     network_mode: host
     restart: unless-stopped
     command: [
       "tunnel",
 
       # More tunnel run parameters here:
-      # https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/configure-tunnels/tunnel-run-parameters/
+      # https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/cloudflared-parameters/run-parameters/
       "--no-autoupdate",
       #"--protocol", "http2",
 

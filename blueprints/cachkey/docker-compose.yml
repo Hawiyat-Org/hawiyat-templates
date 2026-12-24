@@ -1,0 +1,56 @@
+services:
+  # Web app (public): named after the template, as Dokploy requires.
+  cachkey:
+    image: ghcr.io/joyboy-dy/cachkey-web:0.2.0@sha256:cbab9f2f73863fca1c0947c65f90ea26af1b74d2a0aa9ebe54d474cdbb93c96c
+    restart: unless-stopped
+    expose:
+      - 3000
+    environment:
+      APP_URL: ${APP_URL}
+      # Unique name: Dokploy also attaches this service to its shared network, where a
+      # plain `api` could resolve to another application's container.
+      API_INTERNAL_URL: http://cachkey-api:3001
+    depends_on:
+      cachkey-api:
+        condition: service_healthy
+
+  # Applies pending database migrations at startup, then serves /api.
+  cachkey-api:
+    image: ghcr.io/joyboy-dy/cachkey-api:0.2.0@sha256:321b088ffd7b862b4b80c941c11a819fe40607862e0c0592a74d2a2ee95c524b
+    restart: unless-stopped
+    expose:
+      - 3001
+    environment:
+      APP_URL: ${APP_URL}
+      DATABASE_URL: postgresql://cachkey:${POSTGRES_PASSWORD}@postgres:5432/cachkey
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER}
+      EMAIL_FROM: ${EMAIL_FROM}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_SECURE: ${SMTP_SECURE}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      RESEND_API_KEY: ${RESEND_API_KEY}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cachkey
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: cachkey
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cachkey -d cachkey"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  postgres-data: {}

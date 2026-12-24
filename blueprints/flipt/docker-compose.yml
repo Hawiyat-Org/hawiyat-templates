@@ -1,0 +1,13 @@
+services:
+  flipt:
+    image: ghcr.io/flipt-io/flipt:v2.14.3@sha256:bb5979c890d57695423d794cf62947173c087408827baf839f3c9ad7804ede56
+    restart: unless-stopped
+    volumes:
+      # Flag state (a local Git-backed store), configuration and data.
+      - flipt-data:/var/opt/flipt
+    expose:
+      - "8080"
+      - "9000"
+
+volumes:
+  flipt-data:

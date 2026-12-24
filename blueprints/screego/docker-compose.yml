@@ -1,0 +1,13 @@
+services:
+  screego:
+    image: screego/server:1.12.6@sha256:5c3efb60f39dec062db9187feef26ec8b8c0e324f2056d21c132ab2548c653f1
+    restart: unless-stopped
+    expose:
+      - "5050"
+      - "3478"
+    environment:
+      SCREEGO_EXTERNAL_IP: dns:${main_domain}
+      SCREEGO_SECRET: ${secret}
+      SCREEGO_SERVER_ADDRESS: 0.0.0.0:5050
+      SCREEGO_AUTH_MODE: none
+      SCREEGO_TRUST_PROXY_HEADERS: "true"

@@ -1,10 +1,10 @@
 services:
   grimoire:
-    image: goniszewski/grimoire:latest
+    image: goniszewski/grimoire:1.6.2@sha256:eab931a30a02a8da065180e0033a9eba210facf5de44032b8c79d098d60ec964
     restart: unless-stopped
     volumes:
       - grimoire_data:/app/data
-    ports:
+    expose:
       - "5173"
 volumes:
   grimoire_data: {}

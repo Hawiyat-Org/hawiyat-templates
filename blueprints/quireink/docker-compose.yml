@@ -1,0 +1,13 @@
+services:
+  quireink:
+    image: quireink/quireink:2.2.23@sha256:e9380cab58063f4309e056d0cbe9ae219fca0e132ac6cd2096e081dfa9ecce7c
+    restart: unless-stopped
+    environment:
+      SITE_URL: https://${QUIREINK_HOST}
+    volumes:
+      - quireink-data:/var/lib/quire/data
+      - quireink-uploads:/var/lib/quire/uploads
+
+volumes:
+  quireink-data: {}
+  quireink-uploads: {}

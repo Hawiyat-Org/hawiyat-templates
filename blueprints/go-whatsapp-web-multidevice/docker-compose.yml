@@ -1,8 +1,8 @@
 services:
   whatsapp:
-    image: aldinokemal2104/go-whatsapp-web-multidevice
+    image: aldinokemal2104/go-whatsapp-web-multidevice:v10.9.0@sha256:6e0f8cdf62596cfa805449dca3e90175cb94d99256f448510e8ddf823269523c
     restart: always
-    ports:
+    expose:
       - "3080"
     volumes:
       - whatsapp:/app/storages

@@ -1,0 +1,15 @@
+services:
+  itemized:
+    image: ghcr.io/itemizedapp/itemized:1.22.0@sha256:22ecf76657a610c9f82fbd4a7efd89c712c897a54590667d5c2d094b5860a1cc
+    restart: unless-stopped
+    expose:
+      - "8080"
+    environment:
+      - BASE_URL=${BASE_URL}
+      - TRUST_PROXY=${TRUST_PROXY}
+      - TZ=${TZ}
+    volumes:
+      - itemized-data:/data
+
+volumes:
+  itemized-data:

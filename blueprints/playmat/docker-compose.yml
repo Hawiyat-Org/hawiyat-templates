@@ -1,0 +1,17 @@
+services:
+  playmat:
+    image: ghcr.io/arcanite24/playmat:v0.5.0@sha256:141444ca0d837f435b390df0b22f2c4b93c2bcd55d1dccff38f8e0193ab38bf0
+    restart: unless-stopped
+    volumes:
+      - playmat_data:/data
+    environment:
+      - XMAGE_MEMORY=${XMAGE_MEMORY:-2g}
+      - XMAGE_ADMIN_PASSWORD=${XMAGE_ADMIN_PASSWORD}
+      - XMAGE_SERVER_NAME=${XMAGE_SERVER_NAME:-Playmat}
+      - XMAGE_PUBLIC_URL=https://${MAIN_DOMAIN}
+      - XMAGE_ALLOWED_ORIGINS=https://${MAIN_DOMAIN}
+    expose:
+      - 8080
+
+volumes:
+  playmat_data:

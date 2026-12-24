@@ -1,0 +1,13 @@
+services:
+  lfsx:
+    image: ghcr.io/ferrlabs/lfsx:1.26.153@sha256:9d39da1b5bfcdf03490519d501a5b25372046ab0c8088e46a9ca191bbc30c735
+    restart: unless-stopped
+    environment:
+      - LFSX_AUTH=github
+    volumes:
+      - lfsx-data:/var/lib/lfsx
+    expose:
+      - "8080"
+
+volumes:
+  lfsx-data: {}

@@ -1,10 +1,10 @@
 services:
   web:
-    image: ghcr.io/hoarder-app/hoarder:0.22.0
+    image: ghcr.io/hoarder-app/hoarder:0.36.0@sha256:b6edd18580d4db13093fcddc6cd1fafc9787524a265c4060352f34c91ca8c9d2
     restart: unless-stopped
     volumes:
       - hoarder-data:/data
-    ports:
+    expose:
       - 3000
     environment:
       - DISABLE_SIGNUPS
@@ -15,7 +15,7 @@ services:
       - DATA_DIR=/data
       - MEILI_MASTER_KEY
   chrome:
-    image: gcr.io/zenika-hub/alpine-chrome:124
+    image: zenika/alpine-chrome:124@sha256:eb3378c1ed0079f94db054a5fe1aaa790a254ec0d6bbc67eda052420d86a179d
     restart: unless-stopped
     command:
       - --no-sandbox
@@ -25,7 +25,7 @@ services:
       - --remote-debugging-port=9222
       - --hide-scrollbars
   meilisearch:
-    image: getmeili/meilisearch:v1.6
+    image: getmeili/meilisearch:v1.60.2@sha256:b157ba34b1b66bd0a9bfe88a67b50bcd75048a33eea23d5b3a421b42de9fcc64
     restart: unless-stopped
     environment:
       - MEILI_MASTER_KEY

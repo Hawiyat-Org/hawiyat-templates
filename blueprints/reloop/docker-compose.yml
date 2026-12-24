@@ -1,0 +1,311 @@
+# dokploy: allow-host-ports
+x-backend-env: &backend-env
+  RELOOP_VERSION: ${RELOOP_VERSION:-0.10.0}
+  NODE_ENV: production
+  BASE_URL: ${BASE_URL}
+  HOST_DOMAIN: ${HOST_DOMAIN}
+  TRACKING_DOMAIN: ${TRACKING_DOMAIN}
+  TRACKING_BASE_URL: ${TRACKING_BASE_URL}
+  INBOUND_HOSTNAME: inbound.${HOST_DOMAIN}
+  SMTP_HOSTNAME: ${SMTP_HOSTNAME}
+  AUTH_INTERNAL_BASE_URL: http://auth:8000
+  PG_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-reloop}
+  REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+  NATS_URL: nats://nats:4222
+  BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+  RELOOP_INTERNAL_SECRET: ${RELOOP_INTERNAL_SECRET}
+  TRACKING_SECRET: ${TRACKING_SECRET}
+  PREFERENCES_SECRET: ${PREFERENCES_SECRET}
+  WEBHOOK_ENCRYPTION_KEY: ${WEBHOOK_ENCRYPTION_KEY}
+  WORKBENCH_USER: ${WORKBENCH_USER}
+  WORKBENCH_PASS: ${WORKBENCH_PASS}
+  APP_NAME: ${APP_NAME:-Reloop}
+  DISABLE_SIGNUP: ${DISABLE_SIGNUP:-true}
+  DISABLE_ORG_CREATION: ${DISABLE_ORG_CREATION:-false}
+  DKIM_SELECTOR: ${DKIM_SELECTOR:-reloop}
+  DNS_RESOLVERS: ${DNS_RESOLVERS:-8.8.8.8,8.8.4.4}
+  RELOOP_API_KEY: ${RELOOP_API_KEY}
+  RELOOP_SENDER_DOMAIN: ${RELOOP_SENDER_DOMAIN}
+  SMTP_HOST: ${SMTP_HOST}
+  SMTP_PORT: ${SMTP_PORT:-587}
+  SMTP_USER: ${SMTP_USER}
+  SMTP_PASSWORD: ${SMTP_PASSWORD}
+  SMTP_SECURE: ${SMTP_SECURE:-false}
+  S3_ENDPOINT: ${S3_ENDPOINT}
+  S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+  S3_SECRET_KEY: ${S3_SECRET_KEY}
+  S3_BUCKET: ${S3_BUCKET:-reloop-uploads}
+  S3_REGION: ${S3_REGION:-us-east-1}
+  S3_FORCE_PATH_STYLE: "true"
+  KUMOMTA_HTTP_URL: http://smtp:8000
+  KUMOMTA_WEBHOOK_URL: http://domain:8011/api/domain
+  KUMOMTA_CHECK_RECIPIENT_URL: http://domain:8011/api/domain
+  KUMOMTA_RSPAMD_URL: http://spam:11333/checkv2
+  KUMOMTA_MIN_FREE_SPACE: ${KUMOMTA_MIN_FREE_SPACE:-5%}
+  KUMOMTA_MIN_FREE_INODES: ${KUMOMTA_MIN_FREE_INODES:-0}
+
+x-backend-depends: &backend-depends
+  postgres:
+    condition: service_healthy
+  redis:
+    condition: service_healthy
+  nats:
+    condition: service_healthy
+  migrate:
+    condition: service_completed_successfully
+
+services:
+  proxy:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    volumes:
+      - ../files/Caddyfile:/etc/caddy/Caddyfile:ro
+
+  links:
+    image: reloopsh/fe-links:0.10.0@sha256:1b0911e61fcd8847ed3f986f4065c95c2c73b7ef5a75ed433b7b68683bb4f065
+    restart: unless-stopped
+    environment:
+      - HOSTNAME=0.0.0.0
+      - PORT=3005
+      - INTERNAL_API_URL=http://contacts:8014/api/contacts
+      - INTERNAL_MAIL_API_URL=http://mail:8015/api/mail
+
+  dashboard:
+    image: reloopsh/fe-dashboard:0.10.0@sha256:f22947c106f5ec1c08fc16b9852513806c3990991f9d579c15ea7ee86b805a23
+    restart: unless-stopped
+    environment:
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+      SMTP_HOSTNAME: ${SMTP_HOSTNAME}
+
+  postgres:
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-reloop}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  redis:
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --requirepass
+      - ${REDIS_PASSWORD}
+      - --appendonly
+      - "yes"
+      - --dir
+      - /data
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli --no-auth-warning -a \"$${REDIS_PASSWORD}\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  nats:
+    image: nats:2.15.4-alpine@sha256:fa092d225d8f01cf6a2e8dd0cb51f2dc9457a4cabc47996c18eb1c0bd79aa523
+    restart: unless-stopped
+    command: ["-js", "-sd", "/data", "-m", "8222"]
+    volumes:
+      - nats-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8222/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  migrate:
+    image: reloopsh/be-auth:0.10.0@sha256:aa0125a2263bd6792514d679e5edd77e6d9b6572864d2967ef7ade75aaa7e451
+    restart: "no"
+    working_dir: /app/packages/db
+    entrypoint: ["/app/node_modules/.bin/drizzle-kit"]
+    command: ["push", "--force"]
+    environment:
+      PG_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-reloop}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  auth:
+    image: reloopsh/be-auth:0.10.0@sha256:aa0125a2263bd6792514d679e5edd77e6d9b6572864d2967ef7ade75aaa7e451
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PORT: 8000
+      SETUP_MODE: ${SETUP_MODE:-true}
+      ADMIN_SETUP_KEY: ${ADMIN_SETUP_KEY}
+    volumes:
+      - reloop-setup:/run/reloop
+    depends_on: *backend-depends
+
+  domain:
+    image: reloopsh/be-domain:2.1.0@sha256:286b91732b33321d530d8ce635e06a1d9b8f82ddc5600fcd2ea327ab3377882a
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PORT: 8011
+    depends_on: *backend-depends
+
+  api-key:
+    image: reloopsh/be-api-key:2.0.2@sha256:4d16d49e7883cf869d9dcc27eee7ccb712c82914f35c1e702e87489d343804fb
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PORT: 8012
+    depends_on: *backend-depends
+
+  webhook:
+    image: reloopsh/be-webhook:2.0.0@sha256:b987a445ad7a04aef9b02562be1fecd820608d7522e832954e91c4efeb5dc566
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PORT: 8013
+    depends_on: *backend-depends
+
+  contacts:
+    image: reloopsh/be-contacts:2.0.0@sha256:52e1f4755827be6adddfc9c439909ff07fcdc0cb89e2d34a1791578b854622eb
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PORT: 8014
+    depends_on: *backend-depends
+
+  mail:
+    image: reloopsh/be-mail:2.1.1@sha256:9190cb69474c6417c3bd9ca391c32486acfae1489058f8c7e1af49499e7cf9d1
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PORT: 8015
+    depends_on: *backend-depends
+
+  logs:
+    image: reloopsh/be-logs:2.0.1@sha256:3daa5f0aaab03d99d57ec8b208ff8d133046f382bc18fbf10ad0980ae906e3c0
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PORT: 8016
+    depends_on: *backend-depends
+
+  workflow:
+    image: reloopsh/be-workflow:2.0.0@sha256:b01408d80938323b3ce646b7d645b85a129ec742ccddefe148d9d7bbfc5ecc10
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PORT: 8017
+    depends_on: *backend-depends
+
+  upload:
+    image: reloopsh/be-upload:2.0.4@sha256:36375af628d162809a1f984644fb1b7e33a9a5e9bcc34e6ea5aae9e6f3d035d1
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PORT: 8018
+    depends_on: *backend-depends
+
+  template:
+    image: reloopsh/be-template:2.0.0@sha256:ac03bf5c856df15a0127c1feb63c8eb6f7c8e3f55a74c4fed24b1a95961a0782
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PORT: 8019
+    depends_on: *backend-depends
+
+  campaigns:
+    image: reloopsh/be-campaigns:2.0.0@sha256:7150c069000e5f1957b7d97fa1daa8198dfdfb0f4706534aff7def8156407c6b
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PORT: 8027
+    depends_on: *backend-depends
+
+  inbox:
+    image: reloopsh/be-inbox:2.0.1@sha256:ec71e8d534e14f15f872f2c30682f8cceef9d2cca9d33b1a0b45aa42a14e7672
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PORT: 8028
+    depends_on: *backend-depends
+
+  email:
+    image: reloopsh/be-email:2.1.1@sha256:25254bce0587ed35149b38967bb3ca755b51df330708af2cb5d8f39344a7a72d
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      PORT: 8022
+    depends_on: *backend-depends
+
+  spam:
+    image: reloopsh/be-spam:0.10.0@sha256:4300b1af043780d201d1013b08e18c224b4b9013a0b534c85bc3e83cba42f0fd
+    restart: unless-stopped
+    environment:
+      RSPAMD_REDIS_SERVERS: redis:6379
+      RSPAMD_REDIS_PASSWORD: ${REDIS_PASSWORD}
+    volumes:
+      - rspamd-data:/var/lib/rspamd
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  smtp:
+    image: reloopsh/be-smtp:0.10.0@sha256:c186b4d267841819af1b0019b527bb6c10b453cf000915a004c8d7863a4980d8
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      HOSTNAME: ${SMTP_HOSTNAME}
+    ports:
+      - "465:465"
+      - "587:587"
+    volumes:
+      - smtp-data:/var/spool/kumomta/data
+      - smtp-meta:/var/spool/kumomta/meta
+    depends_on:
+      nats:
+        condition: service_healthy
+      domain:
+        condition: service_started
+      logs:
+        condition: service_started
+      contacts:
+        condition: service_started
+
+  inbound:
+    image: reloopsh/be-inbound:0.10.0@sha256:a466f6d28996a60befebe72afee6e47de372ab554cfcea68512d252a7ac3985b
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+    ports:
+      - "25:25"
+    volumes:
+      - inbound-data:/var/spool/kumomta/data
+      - inbound-meta:/var/spool/kumomta/meta
+    depends_on:
+      nats:
+        condition: service_healthy
+      spam:
+        condition: service_started
+
+volumes:
+  postgres-data:
+  redis-data:
+  nats-data:
+  reloop-setup:
+  rspamd-data:
+  smtp-data:
+  smtp-meta:
+  inbound-data:
+  inbound-meta:

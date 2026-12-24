@@ -1,6 +1,9 @@
-version: "3.8"
 services:
   appsmith:
-    image: index.docker.io/appsmith/appsmith-ee:v1.29
+    image: appsmith/appsmith-ee:v2.8.4@sha256:94a286f09e5941cc7d94f63b0ad52ba5b61adcb0c55af3724e2fe61ea1e3281d
     volumes:
-      - ../files/stacks:/appsmith-stacks
+      - appsmith-data:/appsmith-stacks
+    restart: unless-stopped
+
+volumes:
+  appsmith-data:

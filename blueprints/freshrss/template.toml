@@ -3,7 +3,7 @@ main_domain = "${domain}"
 timezone = "UTC"
 
 [config.env]
-FRESHRSS_VERSION = "latest"
+FRESHRSS_VERSION = "9536"
 TZ = "${timezone}"
 CRON_MIN = "13,43"
 FRESHRSS_ENV = "production"

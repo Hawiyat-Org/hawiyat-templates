@@ -1,6 +1,6 @@
 services:
   agentdvr:
-    image: mekayelanik/ispyagentdvr:latest
+    image: mekayelanik/ispyagentdvr:8.4.4.0-22122026@sha256:8617baf407c3cd543e7953a5e80ad4ad913c13e5b821ed3ec9bd5d8ecfdc0092
     restart: unless-stopped
     environment:
       - PUID=1000
@@ -11,11 +11,10 @@ services:
       - agentdvr-config:/AgentDVR/Media/XML/
       - agentdvr-media:/AgentDVR/Media/WebServerRoot/Media/
       - agentdvr-commands:/AgentDVR/Commands/
-    ports:
+    expose:
       - 8090
       - 3478/udp
       - 50000-50100/udp
-
 volumes:
   agentdvr-config: {}
   agentdvr-media: {}

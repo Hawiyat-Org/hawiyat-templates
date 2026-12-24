@@ -1,0 +1,16 @@
+services:
+  wise-mcp:
+    image: ghcr.io/blanketbyte/wise-mcp:1.1.1@sha256:2164ecb18df0113b6305caf75b6fe43180da4b1352ce3df02aeff975a48f67d7
+    restart: unless-stopped
+    expose:
+      - 3000
+    environment:
+      - PUBLIC_URL=${PUBLIC_URL}
+      - TOKEN_ENCRYPTION_KEY=${TOKEN_ENCRYPTION_KEY}
+      - ALLOWED_WISE_USERS=${ALLOWED_WISE_USERS}
+      - WRITES_ENABLED=${WRITES_ENABLED}
+    volumes:
+      - wise-mcp-data:/data
+
+volumes:
+  wise-mcp-data: {}

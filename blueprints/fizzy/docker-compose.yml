@@ -1,0 +1,14 @@
+services:
+  fizzy:
+    image: ghcr.io/basecamp/fizzy@sha256:bf7a897fbdd1b075dbc3ee0163004ad840f977fa75fe9fd7adc8c6ee2c09c929
+    restart: unless-stopped
+    environment:
+      - SECRET_KEY_BASE=${SECRET_KEY_BASE}
+      - BASE_URL=${BASE_URL}
+    volumes:
+      - fizzy_storage:/rails/storage
+    expose:
+      - "80"
+
+volumes:
+  fizzy_storage:

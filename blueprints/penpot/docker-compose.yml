@@ -33,12 +33,11 @@ volumes:
 services:
 
   penpot-frontend:
-    image: "penpotapp/frontend:2.6.1"
+    image: "penpotapp/frontend:2.20.0@sha256:5b4669098f62e3d4dffc1fb692322bb3a2e9ba2c9c8f314ae093e45841e2306e"
     restart: always
-    ports:
+    expose:
       - 8080
       - 9001
-
     volumes:
       - penpot_assets:/opt/data/assets
 
@@ -52,7 +51,7 @@ services:
       PENPOT_FLAGS: disable-email-verification enable-smtp enable-prepl-server disable-secure-session-cookies
 
   penpot-backend:
-    image: "penpotapp/backend:2.6.1"
+    image: "penpotapp/backend:2.20.0@sha256:0a851b670861bc58386c352bfa3b951af3b55842510951cb44a2c8019f7e5291"
     restart: always
 
     volumes:
@@ -139,7 +138,7 @@ services:
       PENPOT_SMTP_SSL: false
 
   penpot-exporter:
-    image: "penpotapp/exporter:2.6.1"
+    image: "penpotapp/exporter:2.20.0@sha256:0f9594701fbdf085a1c143baf3660ff0c17db864201b4c2a7657651a29a5fe75"
     restart: always
 
 
@@ -152,7 +151,7 @@ services:
       PENPOT_REDIS_URI: redis://penpot-redis/0
 
   penpot-postgres:
-    image: "postgres:15"
+    image: "postgres:15.20@sha256:dc4093953f104054d485ef4829eb20b7e72d7aec8851de75408333d4002f9dcd"
     restart: always
     stop_signal: SIGINT
 
@@ -168,7 +167,7 @@ services:
       - POSTGRES_PASSWORD=penpot
 
   penpot-redis:
-    image: redis:7.2
+    image: redis:7.4.12@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
     restart: always
 
 
@@ -177,31 +176,8 @@ services:
   ## temporal solution while no real SMTP provider is configured.
 
   penpot-mailcatch:
-    image: sj26/mailcatcher:latest
+    image: sj26/mailcatcher:v0.11.0@sha256:572048324658d2198e0a96785cca4f0260f2c4cadb2cb057bd837b9ee0c60533
     restart: always
     expose:
       - '1025'
-    ports:
-      - 1080
-
-
-  ## Example configuration of MiniIO (S3 compatible object storage service); If you don't
-  ## have preference, then just use filesystem, this is here just for the completeness.
-
-  # minio:
-  #   image: "minio/minio:latest"
-  #   command: minio server /mnt/data --console-address ":9001"
-  #   restart: always
-  #
-  #   volumes:
-  #     - "penpot_minio:/mnt/data"
-  #
-  #   environment:
-  #     - MINIO_ROOT_USER=minioadmin
-  #     - MINIO_ROOT_PASSWORD=minioadmin
-  #
-  #   ports:
-  #     - 9000:9000
-  #     - 9001:9001
-
-
+      - '1080'

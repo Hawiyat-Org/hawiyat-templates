@@ -1,0 +1,22 @@
+services:
+  databasus:
+    image: databasus/databasus:v3.85.0@sha256:a187f79ffdfa97e4c5bdffb22b26ef7e8f5a3addc3d78d655d8f88717e026425
+    expose:
+      - "4005"
+    volumes:
+      # Persistent data storage
+      - databasus-data:/databasus-data
+    restart: unless-stopped
+    environment:
+      # Optional: Set timezone
+      - TZ=UTC
+    healthcheck:
+      test: [ "CMD", "databasus", "healthcheck" ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  databasus-data:
+    driver: local

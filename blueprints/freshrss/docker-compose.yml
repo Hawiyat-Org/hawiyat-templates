@@ -1,13 +1,13 @@
 services:
   freshrss:
-    image: freshrss/freshrss:${FRESHRSS_VERSION:-latest}
+    image: freshrss/freshrss:9536@sha256:1189899fc02dba428f57cd85998c564496723a0a9a42b69ea7dfda29c06dad9a
     restart: unless-stopped
     volumes:
       # FreshRSS persistent data such as configuration and SQLite databases
       - freshrss_data:/var/www/FreshRSS/data
       # Optional volume for storing third-party extensions
       - freshrss_extensions:/var/www/FreshRSS/extensions
-    ports:
+    expose:
       - "80"
     environment:
       # Server timezone

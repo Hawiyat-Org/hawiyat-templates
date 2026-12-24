@@ -1,0 +1,27 @@
+services:
+  jotty-init:
+    image: busybox:buildroot-2014.02@sha256:f8cdcf3eb8fac77a9b24f37bc440feea024a5d3ec9a33f1d0a4c42c5df6a49c3
+    command: ["sh","-c","mkdir -p /data/users /data/checklists /data/notes /data/sharing /data/encryption /config /cache && chown -R 1000:1000 /data /config /cache"]
+    volumes:
+      - jotty-data:/data
+      - jotty-config:/config
+      - jotty-cache:/cache
+  jotty:
+    image: ghcr.io/fccview/jotty:1.32.0@sha256:120aa34a66ae5a496c9a56810737199a9df394b268ea657a9945537b8a93936a
+    restart: unless-stopped
+    user: "1000:1000"
+    expose:
+      - "3000"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - jotty-data:/app/data
+      - jotty-config:/app/config
+      - jotty-cache:/app/.next/cache
+    depends_on:
+      jotty-init:
+        condition: service_completed_successfully
+volumes:
+  jotty-data:
+  jotty-config:
+  jotty-cache:

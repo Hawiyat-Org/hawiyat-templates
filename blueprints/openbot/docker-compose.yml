@@ -1,0 +1,18 @@
+services:
+  openbot:
+    image: ghcr.io/nightly-labs/openbot:v0.96.2@sha256:6950c140abbf584ccd9837c143f6bfb7fbdaf2dd0be91e4f414ff4fef6361a91
+    restart: unless-stopped
+    security_opt:
+      - seccomp=../files/seccomp.json
+      - no-new-privileges:true
+    shm_size: 1g
+    stop_grace_period: 60s
+    environment:
+      - OPENBOT_SETUP_PAGE_PORT=8080
+    expose:
+      - "8080"
+    volumes:
+      - data:/data
+
+volumes:
+  data:

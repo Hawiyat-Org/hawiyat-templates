@@ -1,0 +1,18 @@
+services:
+  webtop:
+    image: lscr.io/linuxserver/webtop:2021.12.12@sha256:bed297c713fd70cc3a58a716db392f107c1637d6726ebd7e180833745c946af9
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Africa/Cairo
+    expose:
+      - "3000"
+    volumes:
+      - webtop_config:/config
+    shm_size: "1gb"
+    security_opt:
+      - seccomp:unconfined
+
+volumes:
+  webtop_config:

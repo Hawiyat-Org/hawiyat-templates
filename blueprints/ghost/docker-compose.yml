@@ -1,7 +1,6 @@
-version: "3.8"
 services:
   ghost:
-    image: ghost:6-alpine
+    image: ghost:6.85.0-alpine@sha256:da2b390ea846189117828a85531ce9720ae25823e179815c1e2dbe6241945ceb
     restart: always
     environment:
       database__client: mysql
@@ -15,7 +14,7 @@ services:
       - ghost:/var/lib/ghost/content
 
   db:
-    image: mysql:8.0
+    image: mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
     restart: always
 
     environment:

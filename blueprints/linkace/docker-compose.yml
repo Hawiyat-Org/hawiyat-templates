@@ -1,0 +1,40 @@
+services:
+  linkace-db:
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
+    restart: unless-stopped
+    environment:
+      - MARIADB_DATABASE=linkace
+      - MARIADB_USER=linkace
+      - MARIADB_PASSWORD=${db_password}
+      - MARIADB_RANDOM_ROOT_PASSWORD=yes
+    volumes:
+      - linkace-db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  linkace:
+    image: linkace/linkace:v2.6.5@sha256:1663fc1eac8c3662fd0213eb6c57275669c5e1eac484b5e2cce0afc5bed82130
+    restart: unless-stopped
+    expose:
+      - "80"
+    environment:
+      - APP_URL=${app_url}
+      - TRUSTED_PROXIES=*
+      - TRUSTED_HOSTS=${trusted_hosts}
+      - APP_KEY=${app_key}
+      - DB_CONNECTION=mysql
+      - DB_HOST=linkace-db
+      - DB_PORT=3306
+      - DB_DATABASE=linkace
+      - DB_USERNAME=linkace
+      - DB_PASSWORD=${db_password}
+    volumes:
+      - linkace-data:/app/storage
+    depends_on:
+      linkace-db:
+        condition: service_healthy
+volumes:
+  linkace-db:
+  linkace-data:

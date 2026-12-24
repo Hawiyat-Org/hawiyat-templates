@@ -1,0 +1,13 @@
+services:
+  octoprint:
+    image: octoprint/octoprint:2.0.2@sha256:8966e455ba4f4b17ab7cd7d7430c78329f141cab228e6d5194da593df8802aa8
+    restart: unless-stopped
+    expose:
+      - 5000
+    environment:
+      - TZ=UTC
+    volumes:
+      - octoprint_data:/octoprint
+
+volumes:
+  octoprint_data: {}

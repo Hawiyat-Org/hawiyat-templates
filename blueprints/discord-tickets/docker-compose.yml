@@ -1,8 +1,6 @@
-version: "3.8"
-
 services:
   tickets-postgres:
-    image: mysql:8
+    image: mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
     restart: unless-stopped
 
     volumes:
@@ -19,7 +17,7 @@ services:
       retries: 5
 
   tickets-app:
-    image: eartharoid/discord-tickets:4.0.21
+    image: eartharoid/discord-tickets:4.0.52@sha256:37ba357ceb2d5c3a513678cb5c044c61d328595b897e4dc7cec2e3122d10974e
     depends_on:
       tickets-postgres:
         condition: service_healthy
@@ -44,10 +42,6 @@ services:
       PUBLIC_BOT: "false"
       PUBLISH_COMMANDS: "true"
       SUPER: ${SUPER_USERS}
-
-networks:
-  core-network:
-    external: true
 
 volumes:
   tickets-mysql-data:

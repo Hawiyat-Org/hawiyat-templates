@@ -7,7 +7,7 @@ volumes:
 
 services:
   postgres:
-    image: postgres:15.5-alpine
+    image: postgres:15.20-alpine@sha256:9b8a3e9df409af98166c2faa940273f65a7a09fe4d5639c12027106aaaf3f8c1
     environment:
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
       POSTGRES_DB: flagsmith
@@ -21,7 +21,7 @@ services:
       start_period: 20s
 
   flagsmith:
-    image: docker.flagsmith.com/flagsmith/flagsmith:2.177.1
+    image: docker.flagsmith.com/flagsmith/flagsmith:2.301.2@sha256:9dbfbf42f03dffa03d1a6248dccfb7d67d2c71fb6a3ef30af00714525f2ac660
     environment:
       # All environments variables are available here:
       # API: https://docs.flagsmith.com/deployment/locally-api#environment-variables
@@ -54,7 +54,7 @@ services:
       # EMAIL_HOST_PASSWORD: smtp_account_password
       # EMAIL_PORT: 587 # optional
       # EMAIL_USE_TLS: 'true' # optional
-    ports:
+    expose:
       - 8000
     depends_on:
       postgres:
@@ -63,13 +63,13 @@ services:
   # The flagsmith_processor service is only needed if TASK_RUN_METHOD set to TASK_PROCESSOR
   # in the application environment
   flagsmith-task-processor:
-    image: docker.flagsmith.com/flagsmith/flagsmith:2.177.1
+    image: docker.flagsmith.com/flagsmith/flagsmith:2.301.1@sha256:d02754517f5f4babdee3b0b61ab40d76663f7e7cedb74b375e9cef6b8200f912
     environment:
       DATABASE_URL: postgresql://postgres:${DATABASE_PASSWORD}@postgres:5432/flagsmith
       USE_POSTGRES_FOR_ANALYTICS: "true"
       DJANGO_ALLOWED_HOSTS: "*"
       PROMETHEUS_ENABLED: "true"
-    ports:
+    expose:
       - 8000
     depends_on:
       - flagsmith

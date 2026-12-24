@@ -1,0 +1,10 @@
+services:
+  mikrodash:
+    image: ghcr.io/secops-7/mikrodash:0.9.6@sha256:a330f50aa055662b94b1799a24db591128037f4c6aa0c89f672e9e97b9f6d8eb
+    restart: unless-stopped
+    expose:
+      - "3081"
+    volumes:
+      - mikrodash-data:/data
+volumes:
+  mikrodash-data:

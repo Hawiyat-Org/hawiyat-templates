@@ -1,6 +1,6 @@
 services:
   navidrome:
-    image: deluan/navidrome:latest
+    image: deluan/navidrome:0.66.0@sha256:3df0fca81d2b81d3ccff31ab654dff091f87925aaf88ff1724fc4a6baed2e04f
     restart: unless-stopped
     environment:
       - ND_SCANSCHEDULE=1h
@@ -9,9 +9,8 @@ services:
     volumes:
       - navidrome-data:/data
       - navidrome-music:/music:ro
-    ports:
+    expose:
       - 4533
-
 volumes:
   navidrome-data: {}
   navidrome-music: {}

@@ -1,6 +1,6 @@
 services:
   drizzle-gateway:
-    image: ghcr.io/drizzle-team/gateway:latest
+    image: ghcr.io/drizzle-team/gateway:1.8.0@sha256:aa4043b95d7668905415db777c20f7255eb80e469fc07d6c4a5a176eb6f572bb
     restart: always
     environment:
       PORT: "4983"
@@ -8,12 +8,6 @@ services:
       MASTERPASS: ${MASTERPASS}
     volumes:
       - drizzle-gateway:/app
-    networks:
-      - core-network
 
 volumes:
   drizzle-gateway:
-
-networks:
-  core-network:
-    external: true

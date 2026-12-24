@@ -1,0 +1,109 @@
+services:
+  buzz:
+    image: ghcr.io/block/buzz:debug-0.3.0@sha256:718f8338cbeb7678d1addfef96f6f9040439dbdf10c0897ba05de06f3927d4b5
+    environment:
+      - BUZZ_BIND_ADDR=0.0.0.0:3000
+      - BUZZ_HEALTH_PORT=8080
+      - BUZZ_METRICS_PORT=9102
+      - DATABASE_URL=postgres://buzz:${PG_PASSWORD}@postgres:5432/buzz
+      - REDIS_URL=redis://:${REDIS_PASSWORD}@redis:6379
+      - BUZZ_S3_ENDPOINT=http://minio:9000
+      - BUZZ_S3_ADDRESSING_STYLE=path
+      - BUZZ_S3_ACCESS_KEY=${S3_ACCESS_KEY}
+      - BUZZ_S3_SECRET_KEY=${S3_SECRET_KEY}
+      - BUZZ_S3_BUCKET=buzz-media
+      - BUZZ_GIT_REPO_PATH=/data/git
+      - BUZZ_AUTO_MIGRATE=true
+      - BUZZ_GIT_CONFORMANCE_PROBE=true
+      - BUZZ_DOMAIN=${APP_DOMAIN}
+      - RELAY_URL=wss://${APP_DOMAIN}
+      - BUZZ_MEDIA_BASE_URL=${APP_URL}/media
+      - BUZZ_MEDIA_SERVER_DOMAIN=${APP_DOMAIN}
+      - BUZZ_CORS_ORIGINS=${APP_URL}
+      - BUZZ_REQUIRE_AUTH_TOKEN=true
+      - BUZZ_REQUIRE_RELAY_MEMBERSHIP=true
+      - BUZZ_ALLOW_NIP_OA_AUTH=true
+      - BUZZ_PUSH_ENABLED=false
+      - RELAY_OWNER_PUBKEY=${RELAY_OWNER_PUBKEY}
+      - BUZZ_RELAY_PRIVATE_KEY=${BUZZ_RELAY_PRIVATE_KEY}
+      - BUZZ_GIT_HOOK_HMAC_SECRET=${BUZZ_GIT_HOOK_HMAC_SECRET}
+      - RUST_LOG=info
+    expose:
+      - "3000"
+    volumes:
+      - buzz-git-data:/data/git
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "bash -ec 'exec 3<>/dev/tcp/127.0.0.1/8080; printf \"GET /_readiness HTTP/1.1\\r\\nHost: 127.0.0.1\\r\\nConnection: close\\r\\n\\r\\n\" >&3; grep -q \"200 OK\" <&3'"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+  postgres:
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    environment:
+      - POSTGRES_DB=buzz
+      - POSTGRES_USER=buzz
+      - POSTGRES_PASSWORD=${PG_PASSWORD}
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - buzz-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U buzz -d buzz"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+  redis:
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD}"]
+    volumes:
+      - buzz-redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a ${REDIS_PASSWORD} ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+    restart: unless-stopped
+  minio:
+    image: pgsty/silo:RELEASE.2026-12-16T00-00-00Z-distroless-arm64@sha256:3d25af07ce319afe50a36bf279712986ed59153a5cfe839f64bb5ab0d1bafb9a
+    command: server /data --console-address ":9001"
+    environment:
+      - MINIO_ROOT_USER=${S3_ACCESS_KEY}
+      - MINIO_ROOT_PASSWORD=${S3_SECRET_KEY}
+    volumes:
+      - buzz-minio-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+  minio-init:
+    image: pgsty/mc:RELEASE.2026-12-16T00-00-00Z-arm64@sha256:22036352bebf331905ee5b47919d38d68ebeb6a1a631139578a37ff53908a995
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      - BUZZ_S3_ACCESS_KEY=${S3_ACCESS_KEY}
+      - BUZZ_S3_SECRET_KEY=${S3_SECRET_KEY}
+      - BUZZ_S3_BUCKET=buzz-media
+    entrypoint: ["/bin/sh", "-euc", "mc alias set local http://minio:9000 ${S3_ACCESS_KEY} ${S3_SECRET_KEY} && mc mb --ignore-existing local/buzz-media && mc anonymous set none local/buzz-media"]
+    restart: "no"
+volumes:
+  buzz-git-data:
+  buzz-postgres-data:
+  buzz-redis-data:
+  buzz-minio-data:

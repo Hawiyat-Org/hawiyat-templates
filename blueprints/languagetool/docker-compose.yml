@@ -1,0 +1,6 @@
+services:
+  languagetool:
+    image: collabora/languagetool:6.8@sha256:0594b4bbd84e1f0402d13c98509e47f7c2d54257cceec1c9b49dfae5bb2ed26f
+    restart: unless-stopped
+    expose:
+      - "8010"

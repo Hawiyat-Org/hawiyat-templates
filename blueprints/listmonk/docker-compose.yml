@@ -1,7 +1,7 @@
 services:
   db:
-    image: postgres:17-alpine
-    ports:
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    expose:
       - 5432
     environment:
       - POSTGRES_USER=listmonk
@@ -18,7 +18,7 @@ services:
 
   app:
     restart: unless-stopped
-    image: listmonk/listmonk:v5.0.0
+    image: listmonk/listmonk:v6.2.0@sha256:f535d59e14991337a9f2d570273685378ae86b0d7698c3e00da444e3bc205286
     environment:
       - LISTMONK_app__address=0.0.0.0:9000
       - LISTMONK_db__user=listmonk

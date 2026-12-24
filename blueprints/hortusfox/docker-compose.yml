@@ -1,8 +1,6 @@
-version: "3.8"
-
 services:
   app:
-    image: ghcr.io/danielbrendel/hortusfox-web:latest
+    image: ghcr.io/danielbrendel/hortusfox-web:v6.5@sha256:796588177b3a2e1df500362aeb2618e2447e98ed2926e3dc0415177fd4de0a6b
     restart: unless-stopped
     volumes:
       - app_images:/var/www/html/public/img
@@ -24,7 +22,7 @@ services:
       - db
 
   db:
-    image: mariadb:11
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     restart: unless-stopped
     environment:
       MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}

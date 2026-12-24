@@ -1,0 +1,45 @@
+services:
+  windshift:
+    image: ghcr.io/windshiftapp/windshift:v0.9.6@sha256:23fda10d3763c4c0cabc47411e543b658a901f26e940786ba3b85ae28e7970f8
+    restart: unless-stopped
+    environment:
+      - BASE_URL=https://${DOMAIN}
+      - PORT=8080
+      - USE_PROXY=true
+      # Dokploy assigns Traefik a dynamic private IP.
+      - PROXY_TRUST_MODE=${PROXY_TRUST_MODE:-legacy}
+      - ADDITIONAL_PROXIES=${ADDITIONAL_PROXIES:-}
+      - SSO_SECRET=${SSO_SECRET}
+      - ATTACHMENT_PATH=/data/attachments
+      - DB_TYPE=postgres
+      - POSTGRES_HOST=db
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - LOG_LEVEL=info
+      - LOG_FORMAT=json
+    volumes:
+      - windshift-data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17.12@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  windshift-data: {}
+  postgres-data: {}

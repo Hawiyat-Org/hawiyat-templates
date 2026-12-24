@@ -1,0 +1,11 @@
+services:
+  steedos:
+    image: steedos/steedos-community:2022.6.16@sha256:76b6c3a4da66959f86274ce14bb3ec73aa6c9520e64e68951ce4b11e36feb34c
+    restart: always
+    environment:
+      - ROOT_URL=http://${STEEDOS_HOST}
+    volumes:
+      - steedos-data:/steedos-storage
+
+volumes:
+  steedos-data:

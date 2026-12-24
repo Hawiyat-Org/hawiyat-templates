@@ -1,7 +1,7 @@
-version: "3.8"
+# dokploy: allow-host-ports — mail protocols (SMTP 25/465/587, POP3 110/995, IMAP 143/993, Sieve 4190) are not HTTP; mail servers and clients must reach them directly on the host.
 services:
   mailserver:
-    image: analogic/poste.io
+    image: analogic/poste.io:2.5.29@sha256:96403d463f97b08be33d52e0d44ecdc93bd8428cb48b4b9030a9830f5cc91126
     restart: unless-stopped
     hostname: mail.${DOMAIN}
     ports:

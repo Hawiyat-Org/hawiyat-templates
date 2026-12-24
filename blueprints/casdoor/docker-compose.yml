@@ -1,6 +1,6 @@
 services:
   casdoor:
-    image: casbin/casdoor:latest
+    image: casbin/casdoor:v4.38.0@sha256:7c7113de5b67a69cdb3cd2986219eb7fa603678ef52d0dc85818759395cf3720
     environment:
       - RUNNING_IN_DOCKER=true
     volumes:
@@ -13,7 +13,7 @@ services:
     restart: unless-stopped
 
   casdoor-db:
-    image: postgres:16
+    image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
     environment:
       - POSTGRES_USER=casdoor
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}

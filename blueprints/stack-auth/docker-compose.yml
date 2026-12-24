@@ -1,8 +1,6 @@
-version: '3.8'
-
 services:
   stack-auth-db:
-    image: postgres:17
+    image: postgres:17.12@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
     environment:
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
@@ -17,8 +15,7 @@ services:
       start_period: 80s
       
   stack-auth:
-    image: stackauth/server:latest
-    container_name: stack-auth
+    image: stackauth/server:9978049@sha256:be239ec28bd4ddab7579874f9d5af2d150a065afa131af79f05a6ac71265d21e
     environment:
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}

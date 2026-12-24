@@ -1,0 +1,15 @@
+services:
+  kavel-image-starter:
+    image: san8888/kavel-image-starter:1.1.0@sha256:a8ed98f73fadc89fff89c5bc8c942f0a944e8ead9a569490a7316eb8a2aafcf8
+    restart: unless-stopped
+    expose:
+      - 3000
+    environment:
+      - PORT=3000
+      - KAVEL_API_KEY=${KAVEL_API_KEY}
+      - KAVEL_MODEL=${KAVEL_MODEL}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

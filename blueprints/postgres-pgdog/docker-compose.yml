@@ -1,0 +1,33 @@
+services:
+  postgres-pgdog:
+    image: ghcr.io/pgdogdev/pgdog:v0.1.69@sha256:09ca303e578b8cf281f6d45fc3acadd37f501ea6bd7112d7a292fa6b6d64a995
+    restart: unless-stopped
+    # Uncomment 'ports' settings below to enable external access
+    # ports:
+    #   - "6432:6432"
+    volumes:
+      - ../files/pgdog.toml:/pgdog/pgdog.toml
+      - ../files/users.toml:/pgdog/users.toml
+    environment:
+      - RUST_LOG=${RUST_LOG}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:18.7-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres-data:

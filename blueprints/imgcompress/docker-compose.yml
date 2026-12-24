@@ -1,0 +1,8 @@
+services:
+  imgcompress:
+    image: karimz1/imgcompress:1.0.0@sha256:384c1a99c9ba20580bc09d2ef10f8ef9f38f4d07e58dd73c09efb5bb98047a47
+    restart: unless-stopped
+    environment:
+      MAX_UPLOAD_SIZE_MB: "1024"
+    expose:
+      - "5000"

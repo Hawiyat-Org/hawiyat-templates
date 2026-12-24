@@ -1,9 +1,8 @@
 services:
   directory-lister:
-    image: directorylister/directorylister:latest
+    image: directorylister/directorylister:5.8.4@sha256:6cf4df8989b4d9a1ca799bac3a95c1ef374fdeec9e6bb50ab573eec177562ff0
     restart: unless-stopped
-    ports:
-      # The internal port of the application.
+    expose:
       - 80
     volumes:
       # Mounts a persistent named volume to store directory data.

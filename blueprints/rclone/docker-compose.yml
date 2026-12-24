@@ -1,0 +1,52 @@
+services:
+  rclone:
+    image: rclone/rclone:dependabot-go_modules-github.com-golang-jwt-jwt-v5-5.2.2@sha256:ea973b1840c49c0889fedc916c297dc5631a847faa15dbe1d16c183c024c7c22
+    restart: unless-stopped
+    expose:
+      - "5572"
+      - "5573"
+    command:
+      - gui
+      - --no-open-browser
+      - --addr
+      - :5572
+      - --api-addr
+      - :5573
+      - --user
+      - admin
+      - --pass
+      - ${admin_password}
+    volumes:
+      - rclone-config:/config
+      - rclone-data:/data
+      - rclone-cache:/root/.cache
+  proxy:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    depends_on:
+      - rclone
+    expose:
+      - "8080"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat > /etc/caddy/Caddyfile <<'EOF'
+        :8080 {
+            @login {
+                path /login
+                not query url=*
+            }
+            redir @login /login?url=/api 302
+            handle_path /api/* {
+                reverse_proxy rclone:5573
+            }
+            handle {
+                reverse_proxy rclone:5572
+            }
+        }
+        EOF
+        exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+volumes:
+  rclone-config:
+  rclone-data:
+  rclone-cache:

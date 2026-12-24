@@ -1,0 +1,44 @@
+services:
+  nocobase:
+    image: nocobase/nocobase:2.2.65@sha256:1e2b31e44161dd95b51d022c25ea69d893a6fc5dd22318936eebd754a56924d2
+    restart: unless-stopped
+    expose:
+      - "13000"
+    environment:
+      - APP_KEY=${APP_KEY}
+      - APP_URL=${APP_URL}
+      - DB_DIALECT=postgres
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_DATABASE=nocobase
+      - DB_USER=nocobase
+      - DB_PASSWORD=${DB_PASSWORD}
+      - INIT_ROOT_EMAIL=${ADMIN_EMAIL}
+      - INIT_ROOT_PASSWORD=${ADMIN_PASSWORD}
+      - INIT_ROOT_USERNAME=admin
+      - INIT_ROOT_NICKNAME=Admin
+      - TZ=UTC
+    volumes:
+      - app-storage:/app/nocobase/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=nocobase
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=nocobase
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nocobase -d nocobase"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  app-storage: {}
+  pg-data: {}

@@ -3,6 +3,112 @@ This is the official repository for the Hawiyat Open Source Templates.
 
 **Live catalog:** [templates.hawiyat.cloud](https://templates.hawiyat.cloud)
 
+### Automated template updates
+
+Maintainers can run the manual **Update template catalog** workflow
+(`Actions → Update template catalog → Run workflow`). It scans the registry for
+stable app image versions, pins the primary `appImage` service by digest,
+updates `meta.json`, checks GitHub for archived repositories, and (in
+`set-status` mode) applies a manual status override.
+
+Workflow inputs:
+- `mode`: `update-all` (update templates with `appImage` and refresh GitHub
+  status), `backfill-app-image` (add `appImage` to unambiguous legacy
+  templates and report ambiguous ones), or `set-status` (set `statusOverride`
+  for one template).
+- `templateId`: required for `set-status`; optional filter for the update modes.
+- `statusOverride`: `auto`, `active`, `deprecated`, or `archived` (used by
+  `set-status`).
+
+The workflow requires a repository Actions secret named `TEMPLATES_BOT_TOKEN`.
+Create a fine-grained personal access token (or GitHub App installation token)
+scoped to this repository with **Contents: Read and write** and **Pull
+requests: Read and write**, then add it under
+`Settings → Secrets and variables → Actions → New repository secret`. If the
+secret is missing, the workflow fails before making changes with a setup
+message. The workflow creates a unique `chore/template-update-*` branch, commits
+changes in batches, validates (`validate`, `build`, `check:dist`, `test`),
+pushes the branch, and opens a **draft PR** to `main`. It never pushes to
+`main`, force-pushes, merges, or auto-merges; failed runs clean up pushed
+branches/draft PRs. PR CI runs again before merge.
+
+Checkout uses `persist-credentials: false`; the token is only supplied to the
+scanner step (GitHub API) and to push authentication inside the final push step
+via a temporary mode-700 askpass helper removed on exit. The token is not
+available to install/build/test steps.
+
+Optional registry credential secrets can be added to raise rate limits:
+`DOCKERHUB_USERNAME` + `DOCKERHUB_TOKEN` (Basic auth sent only over HTTPS to
+the `auth.docker.io` Docker Hub token endpoint, with a Basic-challenge fallback
+only against `registry-1.docker.io`), and/or, for another registry,
+`REGISTRY_HOST` (required explicit allowlist; comma-separated exact registry
+hostnames) plus `REGISTRY_USERNAME` + `REGISTRY_TOKEN`. Generic credentials are
+attached only when the upstream registry equals an allowlisted host, only over
+HTTPS, and only to token/Basic endpoints on that same host; they are never sent
+to GHCR, Docker Hub, or any other host. All token realms must use HTTPS.
+Locally, set the same environment variables for the scanner. Registry tag/digest responses are cached
+per repository for the run; rate-limit exhaustion (HTTP 429) or any other
+scanner error makes the CLI/workflow fail instead of opening a partial PR
+(`--allow-errors` is the explicit local opt-out; the workflow never uses it).
+Workflow also asserts the generated report shows `Errors (0)` before creating a
+PR.
+
+Status checks: a scan only writes `githubArchived`, `status`,
+`statusCheckedAt`, or bumps the timestamp when the status/archive state
+actually changes, so a no-op second scan produces no commit and
+`has_changes=false`. Manual non-GitHub status requires an explicit
+`statusOverride` (validated); if a scanner run encounters a manual `status`
+without one, it preserves it by recording `statusOverride` equal to that
+status. Broad GitHub status-check failures (e.g. an exhausting rate limit or
+half or more of attempts failing) become a global error and fail the run.
+
+#### Integration sequencing (PR #9)
+
+This branch is based on `main` (currently **328** templates). PR #9
+(`feat/dokploy-template-sync`, draft) reconciles and pins the catalog to **857**
+templates but is not merged into `main` yet. The manual workflow always checks
+out `main`. Do not expect `backfill-app-image`/`update-all` on current `main`
+to cover the 857-template catalog; after PR #9 lands (or this branch is rebased
+and the workflow branch workflow merged), run `backfill-app-image` first, review
+its ambiguity report, then run `update-all`.
+
+#### Optional metadata fields
+
+Legacy `meta.json` entries remain valid. Maintained entries can add:
+
+- `appImage`: `{ "service", "repository", "tag", "digest" }` — the primary
+  compose service updated by the scanner. The service's `services.<service>.image`
+  must match `repository:tag@digest`, and `digest` is a `sha256:` 64-character
+  lowercase hex digest.
+- `versions`: `[{ "tag", "digest" }]` — newest-first history, max 20 entries,
+  unique tags, with the current `appImage` entry first.
+- `status`: effective status `active`, `deprecated`, or `archived`. A manual
+  `status` without GitHub state requires an explicit `statusOverride`.
+- `statusOverride`: `auto`, `active`, `deprecated`, or `archived`; a manual
+  non-`auto` value takes precedence over GitHub archival state.
+- `githubArchived`: boolean result of the GitHub repository check.
+- `statusCheckedAt`: ISO-8601 UTC timestamp of the last status/archive change
+  check (not bumped on no-op scans).
+
+Version policy: the scanner never jumps major/version family. A tag with one
+component (e.g. `16`) stays on the same major (`16.x`); a short
+major.minor tag (e.g. `1.2`) stays on `1.2.x`; a full version (e.g. `1.2.3`)
+may update minor/patch within the same major. Variants such as `-alpine` are
+preserved; date/build suffixes like `2026.1.24-1` are parsed as build revisions
+(not variants) and compared with the same major year. Prerelease, `latest`,
+dynamic, ambiguous tied tags, and shared YAML anchors are rejected/reported
+instead of guessed.
+
+Local scanner usage (Node 24+):
+
+```bash
+node app/scripts/update-templates.mjs --mode update-all --dry-run
+node app/scripts/update-templates.mjs --mode backfill-app-image --dry-run
+node app/scripts/update-templates.mjs --mode set-status --template-id <id> --status-override deprecated
+node app/scripts/update-templates.mjs --allow-errors --mode update-all --dry-run
+node app/scripts/update-templates.mjs --help
+```
+
 ### How to add a new template
 1. Fork the repository
 2. Create a new branch

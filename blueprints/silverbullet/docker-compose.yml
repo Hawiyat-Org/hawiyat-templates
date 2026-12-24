@@ -1,8 +1,6 @@
-version: "3.8"
-
 services:
   silverbullet:
-    image: ghcr.io/silverbulletmd/silverbullet:v2
+    image: ghcr.io/silverbulletmd/silverbullet:3.0.1@sha256:c6604f0daef79a842bbee366abb843f88723c4b0504549078da56778a9d854b4
     restart: unless-stopped
     environment:
       - SB_USER=${SB_USER}
@@ -12,7 +10,7 @@ services:
       - 3000
 
   watchtower:
-    image: containrrr/watchtower
+    image: containrrr/watchtower:i386-1.7.1@sha256:f772af6854833009c203b1f5d816714b307213989cdfdc0a1797a9e60e5f6cc7
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock

@@ -1,0 +1,10 @@
+services:
+  jenkins:
+    image: jenkins/jenkins:2.596-1@sha256:53c188531242e1dcb685b5ba7cc7989bef20dd1e799137433c18e47b3c795350
+    volumes:
+      - jenkins-home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    expose:
+      - 8080
+volumes:
+  jenkins-home: {}

@@ -1,0 +1,17 @@
+services:
+  sonarr:
+    image: linuxserver/sonarr:176@sha256:da13ef0d9d5f86d533523540be117d7e691ce346b010313ae1f0aa884ce903a9
+    restart: unless-stopped
+    expose:
+      - 8989
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    volumes:
+      - config:/config
+      - ${TV_PATH}:/tv
+      - ${DOWNLOADS_PATH}:/downloads
+
+volumes:
+  config: {}

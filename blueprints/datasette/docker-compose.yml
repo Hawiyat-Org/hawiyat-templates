@@ -1,0 +1,7 @@
+services:
+  datasette:
+    image: datasetteproject/datasette:0.65.7@sha256:6df4504c1fc76f8439a2deb906f2587c3290b6881bef4a8870b79afd2bf50709
+    restart: unless-stopped
+    command: ["datasette", "serve", "--host", "0.0.0.0", "--port", "8001", "--memory"]
+    expose:
+      - "8001"

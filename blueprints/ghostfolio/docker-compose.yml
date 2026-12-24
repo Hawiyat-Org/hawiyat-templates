@@ -1,0 +1,36 @@
+services:
+  ghostfolio:
+    image: ghostfolio/ghostfolio:3.108.0@sha256:00693f77fe5490b73242bf02db8ef12ef8afa13fafe9b72053f0445238afc46e
+    restart: unless-stopped
+    expose:
+      - 3333
+    environment:
+      - DATABASE_URL=postgresql://ghostfolio:${DB_PASSWORD}@ghostfolio-db:5432/ghostfolio?sslmode=disable
+      - REDIS_HOST=ghostfolio-redis
+      - REDIS_PORT=6379
+      - ACCESS_TOKEN_SALT=${ACCESS_TOKEN_SALT}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY}
+    depends_on:
+      - ghostfolio-db
+      - ghostfolio-redis
+
+  ghostfolio-db:
+    image: postgres:15.20-alpine@sha256:9b8a3e9df409af98166c2faa940273f65a7a09fe4d5639c12027106aaaf3f8c1
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=ghostfolio
+      - POSTGRES_USER=ghostfolio
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  ghostfolio-redis:
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+
+volumes:
+  db_data: {}
+  redis_data: {}

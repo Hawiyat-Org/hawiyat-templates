@@ -1,23 +1,22 @@
 services:
   garage:
-    image: dxflrs/garage:v2.0.0
+    image: dxflrs/garage:v2.6.0@sha256:4b5a318fc9fe2fbec5d3af590eeafe05d83492e6411266fa0b9e215c20264013
     volumes:
       - ../files/garage.toml:/etc/garage.toml
       - garage-storage:/var/lib/garage
       - garage-storage:/var/lib/garage
     restart: unless-stopped
-    ports:
+    expose:
       - 3900
       - 3901
       - 3902
       - 3903
-
   garage-webui:
-    image: khairul169/garage-webui:1.1.0
+    image: khairul169/garage-webui:1.1.0@sha256:17c793551873155065bf9a022dabcde874de808a1f26e648d4b82e168806439c
     restart: unless-stopped
     volumes:
       - ../files/garage.toml:/etc/garage.toml:ro
-    ports:
+    expose:
       - 3909
     environment:
       - AUTH_USER_PASS

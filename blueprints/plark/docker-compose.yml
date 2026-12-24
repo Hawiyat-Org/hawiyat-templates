@@ -1,9 +1,9 @@
 services:
   plark:
-    image: plarkinc/plark:latest
+    image: plarkinc/plark:1.2.1@sha256:b28fd19eec1f5bcc88865016aa230c7c7bbf51874f71d64f191d1d461f151e8d
     pull_policy: always
     restart: unless-stopped
-    ports:
+    expose:
       - "80"
     volumes:
       - plark-data:/var/data

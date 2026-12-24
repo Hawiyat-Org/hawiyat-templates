@@ -3,7 +3,7 @@
 
 services:
   homeserver:
-    image: girlbossceo/conduwuit:latest
+    image: girlbossceo/conduwuit:2025-02-06@sha256:92c2c72c7c8ba31e00e2f0118f02041e7a50e193bee7040321cb902d9defcf2a
     restart: unless-stopped
     ports:
       - 8448:6167
@@ -35,7 +35,7 @@ services:
   ###     Domain or Subdomain for the communication between Element and conduwuit
   ### Config-Docs: https://github.com/vector-im/element-web/blob/develop/docs/config.md
   # element-web:
-  #   image: vectorim/element-web:latest
+  #   image: vectorim/element-web:<pinned>
   #   restart: unless-stopped
   #   ports:
   #     - 8009:80

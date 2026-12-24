@@ -1,0 +1,14 @@
+services:
+  trackhop:
+    image: ghcr.io/xlollx/trackhop:2.4.6@sha256:15b5ff87dceda72c90be01fb04ad416c8fa349f2dad87c9be005590041fdba7d
+    restart: unless-stopped
+    environment:
+      - SONGPORT_URL=${SONGPORT_URL}
+      - SONGPORT_PASSWORD=${SONGPORT_PASSWORD}
+    volumes:
+      - trackhop-data:/data
+    expose:
+      - "8080"
+
+volumes:
+  trackhop-data:

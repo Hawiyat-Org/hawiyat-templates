@@ -1,6 +1,6 @@
 services:
   trmnl-byos-laravel:
-    image: ghcr.io/usetrmnl/byos_laravel:0.14.0
+    image: ghcr.io/usetrmnl/byos_laravel:0.52.2@sha256:c5de66aee859a44b745d2f1bd1a308e2504f035cc7708975875f0f250bfbb961
     environment:
       - APP_URL=${APP_URL}
       - PHP_OPCACHE_ENABLE=${PHP_OPCACHE_ENABLE}

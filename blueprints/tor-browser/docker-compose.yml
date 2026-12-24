@@ -1,8 +1,6 @@
-version: "3.9"
-
 services:
   tor:
-    image: domistyle/tor-browser
+    image: domistyle/tor-browser:15.0.13@sha256:0dd03f518271f17e19e3c186a6a52f55e316ea189d8d001bb7820ad33fa300e9
     restart: always
     expose:
       - 5800

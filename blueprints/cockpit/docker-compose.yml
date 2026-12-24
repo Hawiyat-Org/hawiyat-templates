@@ -1,9 +1,7 @@
-version: "3"
-
 services:
   cockpit:
-    image: cockpithq/cockpit:core-2.11.0
-    ports:
+    image: cockpithq/cockpit:pro-2.14.2@sha256:403fdc24986a3e0b43404656820d8c0903cd4735a8c58a3123917091c413010b
+    expose:
       - "80"
     environment:
       - COCKPIT_SESSION_NAME=cockpit
@@ -11,13 +9,13 @@ services:
       - COCKPIT_DATABASE_SERVER=mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongo:27017
       - COCKPIT_DATABASE_NAME=cockpit
     volumes:
-      - html:/var/www/html
-      - data:/var/www/html/storage/data
+      - config:/var/www/html/config
+      - storage:/var/www/html/storage
     depends_on:
       - mongo
 
   mongo:
-    image: mongo:4
+    image: mongo:4.4.30@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
     environment:
       - MONGO_INITDB_ROOT_PASSWORD=${MONGO_PASSWORD}
       - MONGO_INITDB_ROOT_USERNAME=${MONGO_USERNAME}
@@ -25,6 +23,6 @@ services:
       - mongo-data:/data/db
 
 volumes:
-  html:
-  data:
+  config:
+  storage:
   mongo-data: 

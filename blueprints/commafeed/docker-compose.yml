@@ -1,9 +1,8 @@
-version: "3.8"
 services:
   commafeed:
-    image: athou/commafeed:latest-h2
+    image: athou/commafeed:8.0.0@sha256:90080b0b032ff2b7c2dc7f0008cb2eeb56ed5eb9b56a28e2704365390c830018
     restart: unless-stopped
     volumes:
       - ../files/commafeed-data:/commafeed/data
-    ports:
+    expose:
       - 8082

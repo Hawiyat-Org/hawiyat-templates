@@ -1,9 +1,8 @@
-version: "3.8"
 services:
   anythingllm:
-    image: mintplexlabs/anythingllm:latest
+    image: mintplexlabs/anythingllm:render-1.21.0@sha256:ed6f8175fb4262d11cbc5bb6593127b29c5327463ec29610ff1c7c12e15cbc32
     restart: unless-stopped
-    ports:
+    expose:
       - 3001
     environment:
       - STORAGE_DIR=/app/server/storage

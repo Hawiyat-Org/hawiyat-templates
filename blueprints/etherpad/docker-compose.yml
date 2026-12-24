@@ -1,8 +1,7 @@
-version: "3.8"
 services:
   app:
     user: "0:0"
-    image: etherpad/etherpad:latest
+    image: etherpad/etherpad:3.3.31@sha256:6120af0f1a8882c0927681eb9d54be257664b86a92a3b9bf0dd7ef5dbfecbffd
     tty: true
     stdin_open: true
     volumes:
@@ -28,7 +27,7 @@ services:
     expose:
       - 9001
   postgres:
-    image: postgres:15-alpine
+    image: postgres:15.20-alpine@sha256:9b8a3e9df409af98166c2faa940273f65a7a09fe4d5639c12027106aaaf3f8c1
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}

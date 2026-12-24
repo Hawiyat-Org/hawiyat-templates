@@ -1,0 +1,20 @@
+services:
+  junctio:
+    image: ghcr.io/k2so-dev/junctio:0.3.5@sha256:0be7bb69d15374aaa6210c1845b3ca0c5158f157bf6fc4bd8aee00cda9f299e2
+    restart: unless-stopped
+    expose:
+      - 3000
+    environment:
+      JUNCTIO_SECRET: ${JUNCTIO_SECRET}
+      JUNCTIO_BASE_URL: ${JUNCTIO_BASE_URL}
+      JUNCTIO_TRUST_PROXY: ${JUNCTIO_TRUST_PROXY}
+    volumes:
+      - junctio-data:/data
+      - junctio-cache:/cache
+    tmpfs:
+      - /tmp
+    read_only: true
+
+volumes:
+  junctio-data: {}
+  junctio-cache: {}

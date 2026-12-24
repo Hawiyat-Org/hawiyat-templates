@@ -1,0 +1,16 @@
+services:
+  wakapi:
+    image: ghcr.io/muety/wakapi:2.20.0@sha256:aae8ad1fcc0c369ed38d3ba0bcac66169b02c6b0773712249a297b36b9729a9c
+    restart: unless-stopped
+    expose:
+      - "3000"
+    environment:
+      - WAKAPI_PASSWORD_SALT=${WAKAPI_PASSWORD_SALT}
+      - WAKAPI_DB_TYPE=sqlite3
+      - WAKAPI_DB_NAME=/data/wakapi.db
+      - WAKAPI_LISTEN_IPV4=0.0.0.0
+    volumes:
+      - wakapi-data:/data
+
+volumes:
+  wakapi-data:

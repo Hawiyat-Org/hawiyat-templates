@@ -1,0 +1,17 @@
+services:
+  radarr:
+    image: linuxserver/radarr:151@sha256:89d6cbcb5e84b14f44701f661d143a330b00b6bae134858710e5744730c53c64
+    restart: unless-stopped
+    expose:
+      - 7878
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    volumes:
+      - config:/config
+      - ${MOVIES_PATH}:/movies
+      - ${DOWNLOADS_PATH}:/downloads
+
+volumes:
+  config: {}

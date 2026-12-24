@@ -1,7 +1,6 @@
-version: "3.8"
 services:
   baserow:
-    image: baserow/baserow:1.25.2
+    image: baserow/baserow:3.0.2@sha256:0e69c80d50a508ad39b12837523b02ed86c95fd707ab757c9defcadf04411977
     environment:
       BASEROW_PUBLIC_URL: "http://${BASEROW_HOST}"
     volumes:

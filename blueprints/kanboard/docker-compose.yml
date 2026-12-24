@@ -1,0 +1,15 @@
+services:
+  kanboard:
+    image: kanboard/kanboard:v1.2.60@sha256:b6f8947d588fdb71e2bd7bca22cd9f07ca8b04366265fa20b81ca41b2cd628ce
+    restart: unless-stopped
+    expose:
+      - 80
+    environment:
+      - TZ=UTC
+    volumes:
+      - data:/var/www/app/data
+      - plugins:/var/www/app/plugins
+
+volumes:
+  data: {}
+  plugins: {}

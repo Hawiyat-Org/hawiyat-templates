@@ -1,0 +1,29 @@
+services:
+  web:
+    image: githubyumao/mcsmanager-web:v10.22.3@sha256:bfdbe7d18fd93bb00de729265cc8d2393c7d3cf46d8feb0aea713c916f931e24
+    restart: unless-stopped
+    expose:
+      - 23333
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - mcsmanager-web-data:/opt/mcsmanager/web/data
+      - mcsmanager-web-logs:/opt/mcsmanager/web/logs
+  daemon:
+    image: githubyumao/mcsmanager-daemon:v10.22.3@sha256:97014eeb16e9884643679285bfe81a3c0c3eb433db11a7ff4643374f4d977993
+    restart: unless-stopped
+    expose:
+      - 24444
+    environment:
+      - MCSM_DOCKER_WORKSPACE_PATH=/opt/mcsmanager/daemon/data/InstanceData
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - mcsmanager-daemon-data:/opt/mcsmanager/daemon/data
+      - mcsmanager-daemon-logs:/opt/mcsmanager/daemon/logs
+      - /var/run/docker.sock:/var/run/docker.sock
+
+volumes:
+  mcsmanager-web-data:
+  mcsmanager-web-logs:
+  mcsmanager-daemon-data:
+  mcsmanager-daemon-logs:
+

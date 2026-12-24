@@ -1,0 +1,28 @@
+services:
+  backend:
+    image: ketbom/minepanel-backend:1.14.9@sha256:4a1e8285baa61c45eb9fc7d53bcfd5bb73c5cfe5a99c8f27a45d826923caff78
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - FRONTEND_URL=${FRONTEND_URL}
+      - JWT_SECRET=${JWT_SECRET}
+      - CLIENT_PASSWORD=${CLIENT_PASSWORD}
+      - CLIENT_USERNAME=${CLIENT_USERNAME}
+      - BASE_DIR=${BASE_DIR}
+    volumes:
+      - minepanel-servers:/app/servers
+      - minepanel-data:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  frontend:
+    image: ketbom/minepanel-frontend:1.14.9@sha256:536487b35161339101a69aa8b56e070b221815bd6e8a68f0bdc09ac3549604a0
+    restart: unless-stopped
+    environment:
+      - NEXT_PUBLIC_BACKEND_URL=${NEXT_PUBLIC_BACKEND_URL}
+      - NEXT_PUBLIC_DEFAULT_LANGUAGE=${NEXT_PUBLIC_DEFAULT_LANGUAGE}
+    depends_on:
+      - backend
+
+volumes:
+  minepanel-servers:
+  minepanel-data:

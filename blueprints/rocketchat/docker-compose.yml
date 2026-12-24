@@ -1,7 +1,6 @@
-version: "3.8"
 services:
   rocketchat:
-    image: registry.rocket.chat/rocketchat/rocket.chat:6.9.2
+    image: rocketchat/rocket.chat:9.1.2@sha256:1c6164e0587097b6942d4f4aae32150775cfa18d1b2508e24b195fca08a9cc4b
     restart: always
     environment:
       MONGO_URL: "mongodb://mongodb:27017/rocketchat?replicaSet=rs0"
@@ -15,7 +14,7 @@ services:
       - mongodb
 
   mongodb:
-    image: docker.io/bitnami/mongodb:5.0
+    image: bitnamilegacy/mongodb:5.0@sha256:e56a75744316419cd150400ccd8d985c6b0762f03c7a3b015f233524d043731f
     restart: always
     volumes:
       - mongodb_data:/bitnami/mongodb

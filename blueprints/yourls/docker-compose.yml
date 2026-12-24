@@ -1,8 +1,6 @@
-version: '3.7'
-
 services:
   yourls-app:
-    image: yourls:1.9.2
+    image: yourls:1.10.6@sha256:3d82a209390147e8493cfc7ac36e4d28fd0d8a822aadd92ab9598a4d18156cf9
 
     environment:
       YOURLS_SITE: https://${YOURLS_HOST}
@@ -20,7 +18,7 @@ services:
     restart: always
 
   yourls-mysql:
-    image: mysql:5.7
+    image: mysql:5.7.44@sha256:4bc6bc963e6d8443453676cae56536f4b8156d78bae03c0145cbe47c2aad73bb
 
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}

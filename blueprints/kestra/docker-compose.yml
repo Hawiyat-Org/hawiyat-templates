@@ -6,7 +6,7 @@ volumes:
 
 services:
   postgres:
-    image: postgres
+    image: postgres:19.0@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8
     volumes:
       - postgres-data:/var/lib/postgresql/data
     environment:
@@ -20,7 +20,7 @@ services:
       retries: 10
 
   kestra:
-    image: kestra/kestra:latest
+    image: kestra/kestra:v2.1.2@sha256:f0ff7fd41efe39550f4b1c28fa39a01f3e98538ef9be1fa7b9c7d9e00ace889a
     pull_policy: always
     # Note that this setup with a root user is intended for development purpose.
     # Our base image runs without root, but the Docker Compose implementation needs root to access the Docker socket
@@ -57,7 +57,7 @@ services:
             tmpDir:
               path: /tmp/kestra-wd/tmp
           url: http://localhost:8080/
-    ports:
+    expose:
       - "8080"
       - "8081"
     depends_on:

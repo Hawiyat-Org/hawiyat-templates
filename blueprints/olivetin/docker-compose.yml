@@ -1,0 +1,10 @@
+services:
+  olivetin:
+    image: jamesread/olivetin:3000.24.3@sha256:de356c9a512934da4918266e9c0aa0045c004aeaabb895c4fe7cc108a1ed5864
+    restart: unless-stopped
+    expose:
+      - "1337"
+    volumes:
+      - olivetin-config:/config
+volumes:
+  olivetin-config:

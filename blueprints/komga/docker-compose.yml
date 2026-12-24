@@ -1,0 +1,14 @@
+services:
+  komga:
+    image: gotson/komga:1.30.3@sha256:3585021bc37f2a6dd4247c7501c918cf5d760f4e20aaded6cbdc02730369e115
+    restart: unless-stopped
+    expose:
+      - 25600
+    environment:
+      - TZ=UTC
+    volumes:
+      - config:/config
+      - ${BOOKS_PATH}:/data
+
+volumes:
+  config: {}

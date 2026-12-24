@@ -1,0 +1,18 @@
+services:
+  cryptgeon:
+    image: cupcakearmy/cryptgeon:2.9.3@sha256:0344b34ba5375b9cb5bc6740fd35d075d2a581ddb0fcd30e0494c62ba3408e87
+    restart: unless-stopped
+    depends_on:
+      - redis
+    environment:
+      - SIZE_LIMIT=4 MiB
+    expose:
+      - "8000"
+
+  redis:
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    restart: unless-stopped
+    # Upstream requires Redis to stay RAM-only (notes are ephemeral by design).
+    command: redis-server --save "" --appendonly no
+    tmpfs:
+      - /data

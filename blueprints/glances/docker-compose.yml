@@ -1,0 +1,14 @@
+services:
+  glances:
+    image: nicolargo/glances:ubuntu-5.0.0.1-full@sha256:198a05592658414c5a75a43301b5b1a373de1f133ca551a4abdb74b076ca0277
+    restart: unless-stopped
+    # pid:host is required so Glances can see host-level processes
+    pid: host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - glances-data:/glances/exports
+    environment:
+      GLANCES_OPT: "-w"
+
+volumes:
+  glances-data:

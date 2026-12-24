@@ -5,8 +5,8 @@ services:
       - NEXTAUTH_URL
       - DATABASE_URL=postgresql://linkwarden:${POSTGRES_PASSWORD}@postgres:5432/linkwarden
     restart: unless-stopped
-    image: ghcr.io/linkwarden/linkwarden:v2.9.3
-    ports:
+    image: ghcr.io/linkwarden/linkwarden:v2.18.0@sha256:10136c166f73e45e7db677bec1a8051353fff44dbef45875621719464f52da0d
+    expose:
       - 3000
     volumes:
       - linkwarden-data:/data/data
@@ -20,7 +20,7 @@ services:
       timeout: 15s
 
   postgres:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: unless-stopped
     user: postgres
     environment:

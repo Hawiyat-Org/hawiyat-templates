@@ -1,0 +1,56 @@
+services:
+  wrenlore:
+    image: ghcr.io/wrenlore/wrenlore:0.2.1@sha256:e85b6018fa99242f166b78375ad2e6f0d260e9ecc6749bd256c0775b405fe434
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      APP_URL: ${APP_URL}
+      APP_SECRET: ${APP_SECRET}
+      DATABASE_URL: postgresql://wrenlore:${POSTGRES_PASSWORD}@db:5432/wrenlore
+      REDIS_URL: redis://redis:6379
+      MAIL_DRIVER: log
+    volumes:
+      - wrenlore-storage:/app/data/storage
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  db:
+    image: pgvector/pgvector:1.0.0-pg18@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wrenlore
+      POSTGRES_USER: wrenlore
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - wrenlore-postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "wrenlore", "-d", "wrenlore"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - wrenlore-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  wrenlore-storage: {}
+  wrenlore-postgres: {}
+  wrenlore-redis: {}

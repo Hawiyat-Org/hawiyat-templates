@@ -1,9 +1,7 @@
-version: "3"
-
 services:
   chromium:
-    image: lscr.io/linuxserver/chromium:5f5dd27e-ls102
-    ports:
+    image: lscr.io/linuxserver/chromium:version-98239515@sha256:1e23ccb324be74aec817165d31d7ad55cfbdb813306b7a1b86b70dde6172be7a
+    expose:
       - "3000"
     environment:
       - PUID=1000

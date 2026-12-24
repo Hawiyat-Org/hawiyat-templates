@@ -1,0 +1,10 @@
+services:
+  nezha:
+    image: ghcr.io/nezhahq/nezha:v2.13.0@sha256:a4406bdc52c9cf778dd481a2de30ddc2c011e47d157df71b7bfcc7623e1ffcb5
+    restart: unless-stopped
+    expose:
+      - "8008"
+    volumes:
+      - nezha-data:/dashboard/data
+volumes:
+  nezha-data:

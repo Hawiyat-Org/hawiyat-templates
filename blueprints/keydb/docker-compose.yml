@@ -1,0 +1,10 @@
+services:
+  keydb:
+    image: eqalpha/keydb:x86_64_v6.3.4@sha256:eceb1806730c7850395b8262300182c2e15a6e5dacbf0b72cbab110518caf43f
+    restart: unless-stopped
+    command: keydb-server /etc/keydb/keydb.conf --server-threads 2 --requirepass ${KEYDB_PASSWORD}
+    volumes:
+      - keydb-data:/data
+
+volumes:
+  keydb-data: {}

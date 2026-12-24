@@ -1,10 +1,8 @@
-version: '3.8'
-
 services:
   bytestash:
-    image: ghcr.io/jordan-dalby/bytestash:1.5.6
+    image: ghcr.io/jordan-dalby/bytestash:1.6.3@sha256:2eaa8009da4a308273dc73c3e61e92430b406d7c4eee8182ce1a8ca345d4fab0
     restart: unless-stopped
-    ports:
+    expose:
       - "5000"
     environment:
       - BASE_PATH=

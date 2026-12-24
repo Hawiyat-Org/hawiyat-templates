@@ -1,6 +1,6 @@
 services:
   web:
-    image: odoo:19.0
+    image: odoo:20.0-20261215@sha256:6db78f0b6876775dca62bd693b847e589b0c6b9c49ff5dea3a805c0f614d0655
     depends_on:
       - db
     environment:
@@ -13,7 +13,7 @@ services:
       - ../files/addons:/mnt/extra-addons
 
   db:
-    image: postgres:17
+    image: postgres:17.12@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
     environment:
       - POSTGRES_DB=postgres
       - POSTGRES_USER=odoo

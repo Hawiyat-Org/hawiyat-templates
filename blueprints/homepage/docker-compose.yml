@@ -1,0 +1,8 @@
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:feature-fileflows-26.10@sha256:a78696d6f5b4e85ca8e4043d4c02813db5dfa833f1a7bb552cd793a5d9088d47
+    restart: unless-stopped
+    expose:
+      - 3000
+    volumes:
+      - ../files/homepage-config:/app/config

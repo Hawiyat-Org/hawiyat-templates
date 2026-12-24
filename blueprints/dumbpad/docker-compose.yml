@@ -1,9 +1,8 @@
-version: "3.8"
 services:
   dumbpad:
-    image: dumbwareio/dumbpad:latest
+    image: dumbwareio/dumbpad:1.0.5@sha256:495a109141c28d990fedb9ed06e2d68db08a898b493479cdb12132d90f99d708
     restart: unless-stopped
-    ports:
+    expose:
       - 3000
     volumes:
       - dumbpad-data:/app/data

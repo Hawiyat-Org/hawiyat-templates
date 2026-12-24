@@ -1,0 +1,157 @@
+# dokploy: allow-container-names
+x-puppetflow-environment: &puppetflow-environment
+  APP_ENV: production
+  LOG_STACK: single,stderr
+  LANG: ${LANG}
+  LANGUAGE: ${LANGUAGE}
+  CONNECTION_TIMEOUT_MS: ${CONNECTION_TIMEOUT_MS}
+  APP_URL: ${APP_URL}
+  APP_KEY: ${APP_KEY}
+  APP_QUEUES_COUNTER: "2"
+  DB_CONNECTION: sqlite
+  DB_DATABASE: /app/storage/database.sqlite
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  PINOKIO_HOST: pinokio
+  PINOKIO_PORT: "3000"
+  PINOKIO_TOKEN: ${PINOKIO_TOKEN}
+  RUNNER_API_INTERNAL_URL: http://puppetflow:8000/api/internal/runner
+  BROWSER_STREAM_INTERNAL_URL: http://stream-server:6080
+  BROWSER_STREAM_PUBLIC_URL: ${BROWSER_STREAM_PUBLIC_URL}
+  BROWSER_STREAM_ALLOWED_ORIGINS: ${APP_URL}
+  BROWSER_STREAM_SECRET: ${BROWSER_STREAM_SECRET}
+
+services:
+  puppetflow:
+    image: ghcr.io/puppetflow/puppetflow:v2026.12.1@sha256:d69a0d8ccec2c8ec5152df6b8937df5c953e67bb2dc2dfed12ca2a37c6393355
+    restart: unless-stopped
+    expose:
+      - 8000
+    volumes:
+      - puppetflow-framework:/app/storage
+      - puppetflow-execution:/app/data/execution
+      - puppetflow-uploads:/app/data/storage
+    environment: *puppetflow-environment
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/up"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      pinokio:
+        condition: service_started
+      stream-server:
+        condition: service_started
+
+  migrate:
+    image: ghcr.io/puppetflow/puppetflow:v2026.12.1@sha256:d69a0d8ccec2c8ec5152df6b8937df5c953e67bb2dc2dfed12ca2a37c6393355
+    command: ["php", "artisan", "migrate", "--force"]
+    restart: "no"
+    volumes:
+      - puppetflow-framework:/app/storage
+    environment: *puppetflow-environment
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
+
+  queue-1:
+    image: ghcr.io/puppetflow/puppetflow:v2026.12.1@sha256:d69a0d8ccec2c8ec5152df6b8937df5c953e67bb2dc2dfed12ca2a37c6393355
+    command: ["php", "artisan", "queue:work", "--queue=1", "--tries=1", "--timeout=630", "--sleep=3", "--max-jobs=500", "--max-time=3600"]
+    restart: unless-stopped
+    volumes:
+      - puppetflow-framework:/app/storage
+      - puppetflow-execution:/app/data/execution
+      - puppetflow-uploads:/app/data/storage
+    environment: *puppetflow-environment
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      stream-server:
+        condition: service_started
+
+  queue-2:
+    image: ghcr.io/puppetflow/puppetflow:v2026.12.1@sha256:d69a0d8ccec2c8ec5152df6b8937df5c953e67bb2dc2dfed12ca2a37c6393355
+    command: ["php", "artisan", "queue:work", "--queue=2", "--tries=1", "--timeout=630", "--sleep=3", "--max-jobs=500", "--max-time=3600"]
+    restart: unless-stopped
+    volumes:
+      - puppetflow-framework:/app/storage
+      - puppetflow-execution:/app/data/execution
+      - puppetflow-uploads:/app/data/storage
+    environment: *puppetflow-environment
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      stream-server:
+        condition: service_started
+
+  scheduler:
+    image: ghcr.io/puppetflow/puppetflow:v2026.12.1@sha256:d69a0d8ccec2c8ec5152df6b8937df5c953e67bb2dc2dfed12ca2a37c6393355
+    command: ["php", "artisan", "schedule:work"]
+    restart: unless-stopped
+    volumes:
+      - puppetflow-framework:/app/storage
+      - puppetflow-execution:/app/data/execution
+      - puppetflow-uploads:/app/data/storage
+    environment: *puppetflow-environment
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  stream-server:
+    image: ghcr.io/puppetflow/puppetflow-stream-server:v2026.12.1@sha256:151594e6009941f56843df54e41abe7ff93275fc79bd5c10d4e3a5c7c0ab98f0
+    restart: unless-stopped
+    stop_grace_period: 30s
+    expose:
+      - 6080
+    environment: *puppetflow-environment
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  init-volumes:
+    image: busybox:buildroot-2014.02@sha256:f8cdcf3eb8fac77a9b24f37bc440feea024a5d3ec9a33f1d0a4c42c5df6a49c3
+    command: ["sh", "-c", "touch /framework/database.sqlite && chown -R 33:33 /framework /execution /uploads /browsers"]
+    restart: "no"
+    volumes:
+      - puppetflow-framework:/framework
+      - puppetflow-execution:/execution
+      - puppetflow-uploads:/uploads
+      - pinokio-downloads:/browsers
+
+  pinokio:
+    image: ghcr.io/puppetflow/pinokio:v2026.11.1@sha256:dafcb5adb823272730d0ae448cf3dcec9254852f3e13f5207845908c688c0d61
+    restart: unless-stopped
+    user: "33:33"
+    shm_size: "1gb"
+    volumes:
+      - puppetflow-execution:/app/data/execution
+      - pinokio-downloads:/opt/browsers
+    environment:
+      TOKEN: ${PINOKIO_TOKEN}
+      HOME: /tmp
+      XDG_CONFIG_HOME: /tmp/.config
+      XDG_CACHE_HOME: /tmp/.cache
+      LANG: ${LANG}
+      LANGUAGE: ${LANGUAGE}
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
+
+  redis:
+    image: redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  puppetflow-framework:
+  puppetflow-uploads:
+  puppetflow-execution:
+  pinokio-downloads:

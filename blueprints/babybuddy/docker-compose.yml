@@ -1,9 +1,8 @@
-version: "3.8"
 services:
   babybuddy:
-    image: linuxserver/babybuddy:2.7.0
+    image: linuxserver/babybuddy:2.11.0@sha256:89f3703442eb2767ef5486e2b7a00c9ef7c1ee90ec7626030cacdb0ef647ff36
     restart: unless-stopped
-    ports:
+    expose:
       - 8000
     environment:
       - PUID=1000

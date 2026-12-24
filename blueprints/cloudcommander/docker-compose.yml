@@ -1,9 +1,7 @@
-version: "3"
-
 services:
   cloudcmd:
-    image: coderaiser/cloudcmd:18.5.1
-    ports:
+    image: coderaiser/cloudcmd:20.0.2@sha256:6e427317dcad6b608dbfa4e14fe6bfcb04082882cefa1ee1d236d689005dcf5b
+    expose:
       - "80"
     environment:
       - CLOUDCMD_ROOT=/mnt/fs

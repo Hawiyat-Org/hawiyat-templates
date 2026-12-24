@@ -1,0 +1,274 @@
+name: Update template catalog
+
+# Manual maintenance workflow.
+# Required repository secret: TEMPLATES_BOT_TOKEN
+#   A fine-grained PAT (or GitHub App installation token) for this repository with:
+#   - Contents: Read and write
+#   - Pull requests: Read and write
+# The workflow only pushes a unique chore/template-update-* branch and opens a DRAFT PR.
+# It never pushes main, never force-pushes, and never merges or auto-merges.
+# Checkout does not persist the token; push authentication is configured only in the
+# final push step (temporary askpass helper removed on exit).
+# Optional registry credential secrets: DOCKERHUB_USERNAME/DOCKERHUB_TOKEN and/or
+# REGISTRY_HOST (required allowlist) + REGISTRY_USERNAME/REGISTRY_TOKEN (used only by
+# the scanner step; generic credentials never go to GHCR/Docker Hub/other hosts).
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Operation to run"
+        required: true
+        default: update-all
+        type: choice
+        options:
+          - update-all
+          - backfill-app-image
+          - set-status
+      templateId:
+        description: "Template id (required for set-status; optional filter for update modes)"
+        required: false
+        default: ""
+        type: string
+      statusOverride:
+        description: "Manual status override for set-status mode"
+        required: false
+        default: auto
+        type: choice
+        options:
+          - auto
+          - active
+          - deprecated
+          - archived
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-templates-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Require TEMPLATES_BOT_TOKEN secret
+        env:
+          TEMPLATES_BOT_TOKEN: ${{ secrets.TEMPLATES_BOT_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TEMPLATES_BOT_TOKEN:-}" ]; then
+            echo "::error::Missing repository secret TEMPLATES_BOT_TOKEN. Add a token with Contents: Read and write and Pull requests: Read and write as an Actions secret named TEMPLATES_BOT_TOKEN. See README.md."
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+          token: ${{ secrets.TEMPLATES_BOT_TOKEN }}
+
+      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
+        with:
+          version: 10.34.9
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: app
+        run: pnpm install --frozen-lockfile
+
+      - name: Guard against an existing open update PR
+        env:
+          GH_TOKEN: ${{ secrets.TEMPLATES_BOT_TOKEN }}
+        run: |
+          set -euo pipefail
+          existing="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --base main --limit 100 \
+            --json number,headRefName \
+            --jq '.[] | select(.headRefName | startswith("chore/template-update-")) | "#\(.number) \(.headRefName)"')"
+          if [ -n "$existing" ]; then
+            echo "::error::An open template update PR already exists: $existing"
+            exit 1
+          fi
+
+      - name: Create unique update branch
+        id: branch
+        run: |
+          set -euo pipefail
+          branch="chore/template-update-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          if [ -z "$branch" ] || [ "$branch" = "main" ] || [ "$branch" = "master" ]; then
+            echo "::error::Refusing to create an unsafe branch name"
+            exit 1
+          fi
+          git config user.name "hawiyat-template-bot"
+          git config user.email "hawiyat-template-bot@users.noreply.github.com"
+          git checkout -b "$branch"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+
+      - name: Scan and update templates
+        id: scan
+        env:
+          GITHUB_TOKEN: ${{ secrets.TEMPLATES_BOT_TOKEN }}
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          REGISTRY_HOST: ${{ secrets.REGISTRY_HOST }}
+          REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          MODE: ${{ inputs.mode }}
+          TEMPLATE_ID: ${{ inputs.templateId }}
+          STATUS_OVERRIDE: ${{ inputs.statusOverride }}
+          REPORT_FILE: ${{ runner.temp }}/template-update-report.md
+        run: |
+          set -euo pipefail
+          args=(--mode "$MODE" --report-file "$REPORT_FILE" --commit-batches --batch-size 25)
+          if [ -n "${TEMPLATE_ID:-}" ]; then
+            args+=(--template-id "$TEMPLATE_ID")
+          fi
+          if [ "$MODE" = "set-status" ]; then
+            args+=(--status-override "${STATUS_OVERRIDE:-auto}")
+          fi
+          set +e
+          node app/scripts/update-templates.mjs "${args[@]}"
+          scanner_exit=$?
+          set -e
+          if [ -f "$REPORT_FILE" ]; then
+            cat "$REPORT_FILE" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "scanner_exit=$scanner_exit" >> "$GITHUB_OUTPUT"
+          if [ "$scanner_exit" -ne 0 ]; then
+            echo "::error::Template scanner exited with status $scanner_exit"
+            exit "$scanner_exit"
+          fi
+          if git diff --quiet origin/main HEAD; then
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Assert scanner report has no errors
+        if: steps.scan.outputs.has_changes == 'true'
+        env:
+          REPORT_FILE: ${{ runner.temp }}/template-update-report.md
+        run: |
+          set -euo pipefail
+          if [ ! -f "$REPORT_FILE" ]; then
+            echo "::error::Scanner report file is missing"
+            exit 1
+          fi
+          errors="$(sed -n 's/^### Errors (\([0-9][0-9]*\)).*/\1/p' "$REPORT_FILE" | head -n 1)"
+          if [ "${errors:-1}" != "0" ]; then
+            echo "::error::Scanner report contains ${errors:-unknown} error(s); refusing to open a PR"
+            exit 1
+          fi
+
+      - name: Verify scanner committed all changes
+        if: steps.scan.outputs.has_changes == 'true'
+        run: |
+          set -euo pipefail
+          if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+            echo "::error::Scanner left tracked files uncommitted"
+            git status --short
+            exit 1
+          fi
+
+      - name: Validate blueprints and metadata
+        if: steps.scan.outputs.has_changes == 'true'
+        working-directory: app
+        run: pnpm run validate
+
+      - name: Build static site
+        if: steps.scan.outputs.has_changes == 'true'
+        working-directory: app
+        run: pnpm run build
+
+      - name: Check built catalog
+        if: steps.scan.outputs.has_changes == 'true'
+        working-directory: app
+        run: pnpm run check:dist
+
+      - name: Test static server and updater
+        if: steps.scan.outputs.has_changes == 'true'
+        working-directory: app
+        run: pnpm test
+
+      - name: Push branch and open draft PR
+        if: steps.scan.outputs.has_changes == 'true'
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.TEMPLATES_BOT_TOKEN }}
+          BRANCH: ${{ steps.branch.outputs.branch }}
+          MODE: ${{ inputs.mode }}
+          TEMPLATE_ID: ${{ inputs.templateId }}
+          REPORT_FILE: ${{ runner.temp }}/template-update-report.md
+        run: |
+          set -euo pipefail
+          if [ -z "${BRANCH:-}" ] || [ "$BRANCH" = "main" ] || [ "$BRANCH" = "master" ]; then
+            echo "::error::Refusing to push to $BRANCH"
+            exit 1
+          fi
+          current_branch="$(git branch --show-current)"
+          if [ "$current_branch" != "$BRANCH" ]; then
+            echo "::error::Current branch $current_branch does not match $BRANCH"
+            exit 1
+          fi
+          if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+            echo "::error::Refusing to push with uncommitted tracked changes"
+            git status --short
+            exit 1
+          fi
+
+          PUSHED=0
+          PR_URL=""
+          ASKPASS="$RUNNER_TEMP/git-askpass.sh"
+          cleanup() {
+            status=$?
+            trap - EXIT
+            if [ "$status" -ne 0 ]; then
+              if [ -n "$PR_URL" ]; then
+                gh pr close "$PR_URL" --repo "$GITHUB_REPOSITORY" --delete-branch --comment "Automatic cleanup: template update workflow failed." || true
+              elif [ "$PUSHED" = "1" ]; then
+                GIT_ASKPASS="$ASKPASS" GIT_TERMINAL_PROMPT=0 git push origin --delete "$BRANCH" || true
+              fi
+            fi
+            rm -f "$ASKPASS"
+            exit "$status"
+          }
+          trap cleanup EXIT
+
+          cat > "$ASKPASS" <<'ASKPASS_EOF'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' "x-access-token" ;;
+            *Password*) printf '%s\n' "$GH_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          ASKPASS_EOF
+          chmod 700 "$ASKPASS"
+          GIT_ASKPASS="$ASKPASS" GIT_TERMINAL_PROMPT=0 git push --set-upstream origin "refs/heads/$BRANCH:refs/heads/$BRANCH"
+          PUSHED=1
+
+          body="$RUNNER_TEMP/template-update-pr-body.md"
+          {
+            printf '%s\n\n' "## Automated template catalog update"
+            printf -- '- Mode: `%s`\n' "$MODE"
+            if [ -n "${TEMPLATE_ID:-}" ]; then
+              printf -- '- Template: `%s`\n' "$TEMPLATE_ID"
+            fi
+            printf -- '- Triggered by: @%s\n' "$GITHUB_ACTOR"
+            printf -- '- Workflow run: %s/%s/actions/runs/%s\n\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+            cat "$REPORT_FILE"
+            printf '\n---\n\n'
+            printf '%s\n' "This draft PR was opened by the manual template update workflow. Validation (validate, build, check:dist, test) ran before push; PR CI runs again. Review the report and merge manually."
+          } > "$body"
+
+          PR_URL="$(gh pr create --repo "$GITHUB_REPOSITORY" --draft --base main --head "$BRANCH" \
+            --title "chore(templates): ${MODE} update $(date -u +%Y-%m-%d)" \
+            --body-file "$body")"
+          echo "Opened draft PR: $PR_URL"
+          echo "pr_url=$PR_URL" >> "$GITHUB_OUTPUT"

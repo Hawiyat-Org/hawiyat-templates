@@ -1,0 +1,72 @@
+services:
+  artex:
+    image: ghcr.io/baarai/artex:v0.7.2@sha256:0ce5e399e215a98cc071cca93f26eeb44fbcf2636aad65e6566e7b35770e3dae
+    restart: unless-stopped
+    security_opt:
+      - "no-new-privileges:true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      artex-runner:
+        condition: service_healthy
+    environment:
+      - ARTEX_PG_HOST=postgres
+      - ARTEX_PG_PORT=5432
+      - ARTEX_PG_USER=artex
+      - ARTEX_PG_PASSWORD=${POSTGRES_PASSWORD}
+      - ARTEX_PG_DBNAME=artex
+      - ARTEX_PG_SSLMODE=disable
+      - ARTEX_JWT_KEY_DIR=/app/keys
+      - ARTEX_SANDBOX=required
+      - ARTEX_RUNNER_URL=http://artex-runner:8789
+      - ARTEX_RUNNER_TOKEN=${ARTEX_RUNNER_TOKEN}
+    expose:
+      - "8787"
+    volumes:
+      - artex_data:/app/data
+      - artex_keys:/app/keys
+  artex-runner:
+    image: ghcr.io/baarai/artex-runner:v0.7.2@sha256:8817f93d55d30b6e2d87da41e1e45be9d0063896c19af8e9676e1f4afaa60cee
+    restart: unless-stopped
+    environment:
+      - DOCKER_SOCK=/var/run/docker.sock
+      - ARTEX_RUNNER_TOKEN=${ARTEX_RUNNER_TOKEN}
+      - ARTEX_WORKER_IMAGE=ghcr.io/baarai/artex-worker:0.7.1
+      - ARTEX_EGRESS_PROXY_IMAGE=ghcr.io/baarai/artex-egress-proxy:0.7.1
+      - ARTEX_WORKSPACE_ROOT=/app/data/tasks
+      - ARTEX_HOST_WORKSPACE_ROOT=./data/tasks
+      - ARTEX_AUDIT_ROOT=/app/data/egress-audit
+      - ARTEX_HOST_AUDIT_ROOT=./data/egress-audit
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - artex_data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -H \"Authorization: Bearer $$ARTEX_RUNNER_TOKEN\" http://127.0.0.1:8789/v1/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  postgres:
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=artex
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=artex
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U artex -d artex"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  artex-worker:
+    image: ghcr.io/baarai/artex-worker:v0.7.2@sha256:a245e0c91c412c9bfdd0f19052f7f6a212775a9ab752344a97e852eaf0dd78b8
+    profiles: ["build-only"]
+  artex-egress-proxy:
+    image: ghcr.io/baarai/artex-egress-proxy:v0.7.2@sha256:dfbdeed180e0cbf67d42f95c02927eb2efbb1a1ceccc83e1826301bdb1393540
+    profiles: ["build-only"]
+
+volumes:
+  artex_data:
+  artex_keys:
+  pgdata:

@@ -1,0 +1,29 @@
+services:
+  electricsql:
+    image: electricsql/electric:1.8.1@sha256:efb6fa43859d67cb8c73439e0c8bc0f7a3daa467500fb06f2a924bcb2070c139
+    environment:
+      - DATABASE_URL=postgresql://postgres:${PG_PASSWORD}@postgres:5432/electric?sslmode=disable
+      - ELECTRIC_SECRET=${ELECTRIC_SECRET}
+    expose:
+      - "3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+  postgres:
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+    environment:
+      - POSTGRES_DB=electric
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${PG_PASSWORD}
+    command: ["postgres", "-c", "wal_level=logical"]
+    volumes:
+      - electric-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d electric"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+volumes:
+  electric-pgdata:

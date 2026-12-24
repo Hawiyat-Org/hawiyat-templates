@@ -1,9 +1,8 @@
-version: "3.8"
 services:
   apprise-api:
-    image: linuxserver/apprise-api:latest
+    image: linuxserver/apprise-api:2.4.0@sha256:eeff48dc1ce0b15ab75a84fff7db7b3ee60324e7fc91dc71e08997f9d7fdedea
     restart: unless-stopped
-    ports:
+    expose:
       - 8000
     environment:
       - PUID=1000

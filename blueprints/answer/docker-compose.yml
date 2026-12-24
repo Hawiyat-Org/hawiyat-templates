@@ -1,7 +1,7 @@
 services:
   answer:
-    image: apache/answer:1.4.1
-    ports:
+    image: apache/answer:2.0.4@sha256:3ac15158b418508290f1ea5d1494b6f528fdb92463a307dd0ac7a57cb8eefa33
+    expose:
       - '80'
     restart: on-failure
     volumes:
@@ -10,7 +10,7 @@ services:
       db:
         condition: service_healthy
   db:
-    image: postgres:16
+    image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
     restart: always
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]

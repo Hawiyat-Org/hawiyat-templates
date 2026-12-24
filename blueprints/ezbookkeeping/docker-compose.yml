@@ -1,7 +1,6 @@
-version: "3.8"
 services:
   mysql:
-    image: mysql:8.0
+    image: mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
     restart: unless-stopped
     environment:
       - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
@@ -11,7 +10,7 @@ services:
     volumes:
       - mysql-data:/var/lib/mysql
   ezbookkeeping:
-    image: mayswind/ezbookkeeping
+    image: mayswind/ezbookkeeping:2.2.0@sha256:3ffc7b62ac20ccafa6c09c4cd69ba197e257c0dc0adaa0655a0532264c41f982
     restart: unless-stopped
     depends_on:
       - mysql

@@ -1,6 +1,6 @@
 services:
   pg-compeng:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: always
     environment:
       POSTGRES_PASSWORD: "postgres"
@@ -8,7 +8,7 @@ services:
       POSTGRES_USER: postgres
 
   control-api:
-    image: ghcr.io/datalens-tech/datalens-control-api:0.2192.0
+    image: ghcr.io/datalens-tech/datalens-control-api:0.2695.0@sha256:6440b0d0ed8e7daec7ca688418413431cd6f1642cd16c47124c3f607d801d45d
     restart: always
     environment:
       BI_API_UWSGI_WORKERS_COUNT: 4
@@ -23,8 +23,7 @@ services:
       - us
 
   data-api:
-    container_name: datalens-data-api
-    image: ghcr.io/datalens-tech/datalens-data-api:0.2192.0
+    image: ghcr.io/datalens-tech/datalens-data-api:0.2695.0@sha256:654286eaddc00788882fb9c1cb072710581352a2185748bfc1cb2131ca653f8a
     restart: always
     environment:
       GUNICORN_WORKERS_COUNT: 5
@@ -43,8 +42,7 @@ services:
       - pg-compeng
 
   pg-us:
-    container_name: datalens-pg-us
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: always
     environment:
       POSTGRES_DB: us-db-ci_purgeable
@@ -54,7 +52,7 @@ services:
       - ${VOLUME_US:-./metadata}:/var/lib/postgresql/data
 
   us:
-    image: ghcr.io/datalens-tech/datalens-us:0.310.0
+    image: ghcr.io/datalens-tech/datalens-us:v1.196.0@sha256:9de9e037ff78a64928d1edb7dd11ef754986fa2bc3f462b232765d739de11f35
     restart: always
     depends_on:
       - pg-us
@@ -73,10 +71,10 @@ services:
       - ./certs:/certs
 
   datalens:
-    image: ghcr.io/datalens-tech/datalens-ui:0.2601.0
+    image: ghcr.io/datalens-tech/datalens-ui:v1.65.0@sha256:2eb361da9a80d9457622398a6c6bedb9620748f4fd264684571a0283acf88b70
     restart: always
-    ports:
-      - ${UI_PORT:-8080}:8080
+    expose:
+      - 8080 # web UI — routed through Traefik via the template domain
     depends_on:
       - us
       - control-api

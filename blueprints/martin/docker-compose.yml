@@ -1,0 +1,29 @@
+services:
+  martin:
+    image: ghcr.io/maplibre/martin:dependabot-npm_and_yarn-demo-frontend-cross-spawn-7.0.5@sha256:c09d71e70f5c2bbc81ce3da7444759dd0f683d97c915263db254d8164d71086c
+    command: ["--webui", "enable-for-all"]
+    environment:
+      - DATABASE_URL=postgres://martin:${PG_PASSWORD}@postgis:5432/martin
+      - RUST_LOG=info
+    expose:
+      - "3000"
+    depends_on:
+      postgis:
+        condition: service_healthy
+    restart: unless-stopped
+  postgis:
+    image: postgis/postgis:16-3.4-alpine@sha256:681931a625df344215e9b8998bf34daf146b6a395ceacee4439eb9c85869239f
+    environment:
+      - POSTGRES_DB=martin
+      - POSTGRES_USER=martin
+      - POSTGRES_PASSWORD=${PG_PASSWORD}
+    volumes:
+      - martin-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U martin -d martin"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+volumes:
+  martin-pgdata:

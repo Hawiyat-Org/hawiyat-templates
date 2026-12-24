@@ -1,7 +1,7 @@
 services:
   doublezero:
     restart: always
-    image: liltechnomancer/double-zero:0.2.1
+    image: liltechnomancer/double-zero:0.2.1@sha256:b0d9c2bd3d442f797b50c194d8c96537d997e4000468f33d84f914c2f8c67a7b
     volumes:
       - db-data:/var/lib/doublezero/data
     environment:

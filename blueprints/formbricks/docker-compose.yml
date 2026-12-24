@@ -13,7 +13,7 @@ x-environment: &environment
 services:
   postgres:
     restart: always
-    image: pgvector/pgvector:pg17
+    image: pgvector/pgvector:1.0.0-pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
     volumes:
       - postgres:/var/lib/postgresql/data
     environment:
@@ -22,10 +22,10 @@ services:
 
   formbricks:
     restart: always
-    image: ghcr.io/formbricks/formbricks:v3.1.5
+    image: ghcr.io/formbricks/formbricks:6.3.2@sha256:ddc80b2d2183d9139cd310aff28bf0d3cefe089821c17e47a57136abffab0dbf
     depends_on:
       - postgres
-    ports:
+    expose:
       - 3000
     volumes:
       - ../files/uploads:/home/nextjs/apps/web/uploads/

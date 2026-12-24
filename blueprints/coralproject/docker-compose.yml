@@ -1,9 +1,7 @@
-version: "3"
-
 services:
   coral:
-    image: coralproject/talk:9.7.0
-    ports:
+    image: coralproject/talk:10.0.2@sha256:0d8c0e9a6ff61e8852c103b072db97955e870bdf302d6562c86df6e5b1323576
+    expose:
       - "3000"
     environment:
       - MONGODB_URI=${MONGODB_URI}
@@ -15,7 +13,7 @@ services:
       - redis
 
   mongo:
-    image: mongo:4
+    image: mongo:4.4.30@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
     environment:
       - MONGO_INITDB_ROOT_PASSWORD=${MONGO_PASSWORD}
       - MONGO_INITDB_ROOT_USERNAME=${MONGO_USER}
@@ -23,7 +21,7 @@ services:
       - mongo-data:/data/db
 
   redis:
-    image: redis:6
+    image: redis:6.2.24@sha256:c1198c5ef10fbd0fefe26662bf27eec3fec17dbae77b025e1a45aeb6b9a4f231
     command: redis-server --requirepass ${REDIS_PASSWORD}
     volumes:
       - redis-data:/data

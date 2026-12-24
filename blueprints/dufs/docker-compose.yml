@@ -1,0 +1,11 @@
+services:
+  dufs:
+    image: sigoden/dufs:v0.48.0@sha256:edaa694b073a502b040d2c6cb5ba3aa2115c385ea42baf4f1a24c1c707ec082d
+    restart: unless-stopped
+    command: /data --auth admin:${DUFS_ADMIN_PASSWORD}@/:rw --allow-all
+    expose:
+      - "5000"
+    volumes:
+      - dufs-data:/data
+volumes:
+  dufs-data:

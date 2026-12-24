@@ -1,0 +1,15 @@
+services:
+  seq:
+    image: datalust/seq:2026.2.17959@sha256:5203348922f57af4b7e69a32b72dc6b3e154a3d6865eff81439abaab3bbe1a62
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      SEQ_API_CANONICALURI: ${SEQ_API_CANONICALURI}
+      SEQ_FIRSTRUN_ADMINPASSWORD: ${SEQ_FIRSTRUN_ADMINPASSWORD}
+    expose:
+      - "80"
+    volumes:
+      - seq-data:/data
+
+volumes:
+  seq-data: {}

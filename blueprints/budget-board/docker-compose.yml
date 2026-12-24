@@ -1,8 +1,7 @@
-version: "3.8"
 services:
   budget-board-server:
     restart: unless-stopped
-    image: ghcr.io/teelur/budget-board/server:release
+    image: ghcr.io/teelur/budget-board/server:v3.9.5@sha256:406dcb0def2761633a19abef4e9e20fe8d77735be1ed67464f7f205acc686349
 
     environment:
       Logging__LogLevel__Default: Information
@@ -18,16 +17,16 @@ services:
         condition: service_healthy
   budget-board-client:
     restart: unless-stopped
-    image: ghcr.io/teelur/budget-board/client:release
+    image: ghcr.io/teelur/budget-board/client:v3.9.5@sha256:81f47c766c000857c0dffa372542707e83046fcc8ec98715d0571d2b1253fa33
     environment:
       VITE_API_URL: http://budget-board-server
       PORT: 6253
-    ports:
+    expose:
       - 6253
     depends_on:
       - budget-board-server
   budget-board-db:
-    image: postgres:16
+    image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres

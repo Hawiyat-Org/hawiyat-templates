@@ -1,0 +1,11 @@
+services:
+  solidping:
+    image: ghcr.io/fclairamb/solidping:0.78.0@sha256:83e5e97a8b1acdda7a34b517e020a33b61dce737f4defb64746811c7cbf41c72
+    restart: unless-stopped
+    expose:
+      - 4000
+    volumes:
+      - solidping-data:/data
+
+volumes:
+  solidping-data: {}

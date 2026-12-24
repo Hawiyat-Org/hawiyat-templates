@@ -1,8 +1,6 @@
-version: "3.8"
-
 services:
   kuno:
-    image: ictrun/kuno:latest
+    image: ictrun/kuno:1.5.1@sha256:27437c661699e85c7f0e7ce05703df614f66438c30e7533074aeb3e37174824e
     restart: unless-stopped
     environment:
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}

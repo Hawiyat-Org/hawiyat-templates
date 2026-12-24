@@ -1,0 +1,38 @@
+services:
+  app:
+    image: ghcr.io/tj-coding/life-console:0.2.0@sha256:8a3d7dfc1642f85118886b7a1bb02be2960cd4c5ae76218ae36cf2718b9f34a8
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://lifeconsole:${DB_PASSWORD}@db:5432/lifeconsole
+      APP_URL: ${APP_URL}
+      TRUST_PROXY: "1"
+      SIGNUPS: open
+      AUTH_PASSWORD: "on"
+      UPDATE_CHECK: "off"
+      BACKUP_DIR: /backups
+    expose:
+      - 8080
+    volumes:
+      - backups:/backups
+
+  db:
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lifeconsole
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: lifeconsole
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - db:/var/lib/postgresql/data
+
+volumes:
+  db:
+  backups:

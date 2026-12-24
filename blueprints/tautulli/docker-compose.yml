@@ -1,0 +1,15 @@
+services:
+  tautulli:
+    image: tautulli/tautulli:v2.19.2@sha256:ace097d989148687f565cf752fb587fba98e2fdda45448667e8ab3f95322b811
+    restart: unless-stopped
+    expose:
+      - 8181
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    volumes:
+      - config:/config
+
+volumes:
+  config: {}
