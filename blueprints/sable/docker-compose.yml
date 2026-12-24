@@ -3,7 +3,7 @@
 # To serve DNS on the standard port, free port 53 on the host and set SABLE_DNS_PORT=53.
 services:
   sable:
-    image: ghcr.io/drudge/sable:1.6.1
+    image: ghcr.io/drudge/sable:1.10.0@sha256:724a448fe177bf2a7cced82115746fa4d12a7eacc53250735f5a2c44b12c6aec
     restart: unless-stopped
     dns:
       - 1.1.1.1

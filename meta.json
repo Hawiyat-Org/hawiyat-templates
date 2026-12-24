@@ -11989,7 +11989,7 @@
   {
     "id": "rsshub",
     "name": "RSSHub",
-    "version": "1.0.0",
+    "version": "2026",
     "description": "RSSHub is the world's largest RSS network, consisting of over 5,000 global instances.RSSHub delivers millions of contents aggregated from all kinds of sources, our vibrant open source community is ensuring the deliver of RSSHub's new routes, new features and bug fixes.",
     "logo": "rsshub.png",
     "links": {
@@ -12006,7 +12006,7 @@
   {
     "id": "rustdesk",
     "name": "RustDesk",
-    "version": "latest",
+    "version": "1.1.16",
     "description": "RustDesk is a remote desktop tool and an open-source alternative to TeamViewer. Self-host it on your own server with Dokploy, which deploys RustDesk as a Docker Compose service in a few clicks.",
     "logo": "rustdesk.png",
     "links": {
@@ -12023,7 +12023,7 @@
   {
     "id": "rustfs",
     "name": "RustFS",
-    "version": "latest",
+    "version": "digest-37af67947eb2",
     "description": "RustFS is a high-performance, S3-compatible distributed object storage system built in Rust. 2.3x faster than MinIO for small objects, with full S3 API compatibility.",
     "logo": "logo.svg",
     "links": {
@@ -12041,7 +12041,7 @@
   {
     "id": "rustrak",
     "name": "Rustrak",
-    "version": "latest",
+    "version": "0.40.2",
     "description": "Self-hosted error tracking compatible with Sentry SDKs. Server only, written in Rust: 32 MB of memory at idle, with SQLite storage. No external database required.",
     "logo": "rustrak.svg",
     "links": {
@@ -12060,7 +12060,7 @@
   {
     "id": "rustrak-full",
     "name": "Rustrak (Full Stack)",
-    "version": "latest",
+    "version": "0.40.2",
     "description": "Self-hosted error tracking compatible with Sentry SDKs. Full stack: Rust server, web dashboard and PostgreSQL.",
     "logo": "rustrak.svg",
     "links": {
@@ -12080,7 +12080,7 @@
   {
     "id": "rustrak-sqlite",
     "name": "Rustrak (Full Stack SQLite)",
-    "version": "latest",
+    "version": "0.40.2",
     "description": "Self-hosted error tracking compatible with Sentry SDKs. Full stack with the Rust server, web dashboard and built-in SQLite storage. No external database required.",
     "logo": "rustrak.svg",
     "links": {
@@ -12100,7 +12100,7 @@
   {
     "id": "rutorrent",
     "name": "ruTorrent",
-    "version": "latest",
+    "version": "5.3.29",
     "description": "ruTorrent + rTorrent BitTorrent client (crazy-max image). Web UI on 8080, XMLRPC on 8000, with P2P ports exposed for seeding.",
     "logo": "rutorrent.svg",
     "links": {
@@ -12118,7 +12118,7 @@
   {
     "id": "rybbit",
     "name": "Rybbit",
-    "version": "v2.7.0",
+    "version": "2.10.0",
     "description": "Open-source and privacy-friendly alternative to Google Analytics that is 10x more intuitive",
     "logo": "rybbit.png",
     "links": {
@@ -12133,7 +12133,7 @@
   {
     "id": "ryot",
     "name": "Ryot",
-    "version": "v7.10",
+    "version": "10.7.0",
     "description": "A self-hosted platform for tracking various media types including movies, TV shows, video games, books, audiobooks, and more.",
     "logo": "ryot.png",
     "links": {
@@ -12150,7 +12150,7 @@
   {
     "id": "sable",
     "name": "Sable",
-    "version": "1.6.1",
+    "version": "1.10.0",
     "description": "Sable is a modern, high-performance DNS platform with recursive and authoritative DNS, blocking, DNSSEC, observability, clustering, and a polished web console.",
     "logo": "logo.svg",
     "links": {

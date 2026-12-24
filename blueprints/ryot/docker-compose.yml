@@ -1,6 +1,6 @@
 services:
   ryot-app:
-    image: ignisda/ryot:v7.10
+    image: ignisda/ryot:v10.7.0@sha256:699b104dc2dce7d84e17920c086935e4052c21c0592751eee08d16a0e6d3231e
 
     environment:
       - DATABASE_URL=postgres://postgres:${POSTGRES_PASSWORD}@ryot-db:5432/postgres
@@ -15,7 +15,7 @@ services:
     pull_policy: always
 
   ryot-db:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
 
     volumes:
       - ryot-postgres-data:/var/lib/postgresql/data

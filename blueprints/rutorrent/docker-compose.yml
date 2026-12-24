@@ -1,6 +1,6 @@
 services:
   rutorrent:
-    image: crazymax/rtorrent-rutorrent:latest
+    image: crazymax/rtorrent-rutorrent:5.3.29-0.16.29@sha256:e4667da47a43ad304caca26a80e205540076dcae2cc57ff1fb39de272d09974e
     restart: unless-stopped
     environment:
       - PUID=${PUID:-1000}

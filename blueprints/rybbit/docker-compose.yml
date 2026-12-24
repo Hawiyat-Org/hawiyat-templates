@@ -11,7 +11,7 @@
 
 services:
   rybbit_clickhouse:
-    image: clickhouse/clickhouse-server:25.5
+    image: clickhouse/clickhouse-server:25.12.11.4@sha256:8a790dd3468db22b1d4e7b18a176f378ff5ff6053b9c48dd4ea1fa71a24c5ba6
     volumes:
       - clickhouse_data:/var/lib/clickhouse
       - ../files/clickhouse_config:/etc/clickhouse-server/config.d
@@ -36,7 +36,7 @@ services:
     restart: unless-stopped
 
   rybbit_postgres:
-    image: postgres:17.5
+    image: postgres:17.12@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
     environment:
       - POSTGRES_DB=${POSTGRES_DB}
       - POSTGRES_USER=${POSTGRES_USER}
@@ -51,7 +51,7 @@ services:
     restart: unless-stopped
 
   rybbit_redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     volumes:
       - redis_data:/data
     # Backs session tracking and the BullMQ queues. noeviction is required by
@@ -84,7 +84,7 @@ services:
     restart: unless-stopped
 
   rybbit_backend:
-    image: ghcr.io/rybbit-io/rybbit-backend:v2.7.0
+    image: ghcr.io/rybbit-io/rybbit-backend:v2.10.0@sha256:5e965d50ce7c541c086d246387a86412902670508a074a9e2a6ff170804f17ce
     environment:
       - NODE_ENV=production
       - CLICKHOUSE_HOST=http://rybbit_clickhouse:8123
@@ -119,7 +119,7 @@ services:
     restart: unless-stopped
 
   rybbit_client:
-    image: ghcr.io/rybbit-io/rybbit-client:v2.7.0
+    image: ghcr.io/rybbit-io/rybbit-client:v2.10.0@sha256:24e8b0d6f8008f6f58c1ee34845a87ec2d3e3ce2578ea18a076f7396fef5f7f3
     environment:
       - NODE_ENV=production
       - NEXT_PUBLIC_BACKEND_URL=${BASE_URL}

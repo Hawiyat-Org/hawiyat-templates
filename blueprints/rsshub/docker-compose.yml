@@ -3,7 +3,7 @@ services:
         # two ways to enable puppeteer:
         # * comment out marked lines, then use this image instead: diygod/rsshub:chromium-bundled
         # * (consumes more disk space and memory) leave everything unchanged
-        image: diygod/rsshub
+        image: diygod/rsshub:2026-12-24@sha256:9137a9ff89fc5b26f0349f9c2fe123a6e736f180562f8f793d1909a3f6b81a2b
         restart: always
         expose:
             - 1200
@@ -22,7 +22,7 @@ services:
             - browserless # marked
 
     browserless: # marked
-        image: browserless/chrome # marked
+        image: browserless/chrome:release-puppeteer-1.11.0@sha256:74412a897c6991a89439263777ff173bc1bcfe851757298cd188ec73879a9311 # marked
         restart: always # marked
         ulimits: # marked
             core: # marked
@@ -35,7 +35,7 @@ services:
             retries: 3
 
     redis:
-        image: redis:alpine
+        image: redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
         restart: always
         volumes:
             - redis-data:/data
