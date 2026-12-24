@@ -7618,6 +7618,23 @@
     ]
   },
   {
+    "id": "mailcatcher-ng",
+    "name": "MailCatcher NG",
+    "version": "1.6.8",
+    "description": "MailCatcher NG runs a super simple SMTP server which catches any message sent to it to display in a web interface. Point your app's SMTP settings at mailcatcher-ng:1025 and inspect every captured email in the browser.",
+    "logo": "mailcatcher-ng.svg",
+    "links": {
+      "github": "https://github.com/spaquet/mailcatcher",
+      "website": "https://spaquet.github.io/mailcatcher/",
+      "docs": "https://spaquet.github.io/docker-alpine-mailcatcher/"
+    },
+    "tags": [
+      "email",
+      "smtp",
+      "development"
+    ]
+  },
+  {
     "id": "mailpit",
     "name": "Mailpit",
     "version": "v1.22.3",
@@ -7631,6 +7648,168 @@
     "tags": [
       "email",
       "smtp"
+    ]
+  },
+  {
+    "id": "mailu",
+    "name": "Mailu",
+    "version": "2024.06",
+    "description": "Full-featured open-source mail server as a set of Docker containers: SMTP (Postfix), IMAP (Dovecot), Rspamd antispam, admin UI with DKIM management and Roundcube webmail.",
+    "logo": "mailu.svg",
+    "links": {
+      "github": "https://github.com/Mailu/Mailu",
+      "website": "https://mailu.io/",
+      "docs": "https://mailu.io/2024.06/"
+    },
+    "tags": [
+      "email",
+      "mail-server",
+      "smtp",
+      "imap",
+      "antispam",
+      "webmail"
+    ]
+  },
+  {
+    "id": "maily",
+    "name": "Maily",
+    "version": "0.9.1",
+    "description": "Temporary email REST API gateway with multi-provider rotation, real-time SSE streaming, and persistent storage.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/stormsia/maily",
+      "website": "https://github.com/stormsia/maily",
+      "docs": "https://github.com/stormsia/maily#readme"
+    },
+    "tags": [
+      "email",
+      "api",
+      "gateway",
+      "temporary-email"
+    ]
+  },
+  {
+    "id": "maintainerr",
+    "name": "Maintainerr",
+    "version": "3.34.0",
+    "description": "Rule-based collection manager that automatically cleans up watched media on Plex, Jellyfin and Emby.",
+    "logo": "maintainerr.svg",
+    "links": {
+      "github": "https://github.com/Maintainerr/Maintainerr",
+      "website": "https://maintainerr.info",
+      "docs": "https://docs.maintainerr.info"
+    },
+    "tags": [
+      "media",
+      "plex",
+      "jellyfin"
+    ]
+  },
+  {
+    "id": "maintenant",
+    "name": "maintenant",
+    "version": "1.10.1",
+    "description": "Self-hosted monitoring for Docker, Swarm and Kubernetes in a single Go binary that uses about 100 MB of RAM. maintenant has no login of its own, so this template puts an nginx basic-auth proxy in front of it: the user is admin and the password is the AUTH_PASSWORD variable in the Environment tab. Heartbeat pings and the public status page stay reachable without auth.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/kolapsis/maintenant",
+      "website": "https://maintenant.dev",
+      "docs": "https://docs.maintenant.dev/"
+    },
+    "tags": [
+      "monitoring",
+      "docker",
+      "alerts"
+    ]
+  },
+  {
+    "id": "marblesend",
+    "name": "MarbleSend Community",
+    "version": "1.10.7",
+    "description": "Self-hosted email marketing: contacts and groups, email design, campaigns sent through your own SMTP service, opens and clicks.",
+    "logo": "marblesend.svg",
+    "links": {
+      "github": "https://github.com/marblesend/marblesend",
+      "website": "https://marblesend.com/",
+      "docs": "https://marblesend.com/en/docs/"
+    },
+    "tags": [
+      "email",
+      "newsletter",
+      "marketing"
+    ]
+  },
+  {
+    "id": "marimo",
+    "name": "marimo",
+    "version": "0.25.2",
+    "description": "marimo is an open-source reactive Python notebook: notebooks are stored as pure Python files that version cleanly with git, cells automatically re-run when their inputs change, and any notebook can also be executed as a script or deployed as an interactive web app.",
+    "logo": "marimo.svg",
+    "links": {
+      "github": "https://github.com/marimo-team/marimo",
+      "website": "https://marimo.io",
+      "docs": "https://docs.marimo.io"
+    },
+    "tags": [
+      "python",
+      "notebook",
+      "data-science",
+      "development"
+    ]
+  },
+  {
+    "id": "marketing-dashboard",
+    "name": "Marketing Dashboard",
+    "version": "latest",
+    "description": "Self-hosted marketing operations dashboard for product-led growth, checkout analytics, paid media, SEO signals, and Stripe readiness.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/abel-yelin/marketing-dashboard",
+      "website": "https://github.com/abel-yelin/marketing-dashboard",
+      "docs": "https://github.com/abel-yelin/marketing-dashboard/blob/main/docs/production-deployment.md"
+    },
+    "tags": [
+      "analytics",
+      "marketing",
+      "self-hosted",
+      "postgresql",
+      "nextjs"
+    ]
+  },
+  {
+    "id": "markup",
+    "name": "Markup",
+    "version": "main",
+    "description": "Markup is a fast, keyboard-first markdown workspace with live preview, graph view, whiteboards, mind maps, and PostgreSQL-powered cloud sync.",
+    "logo": "markup.svg",
+    "links": {
+      "github": "https://github.com/pphilfre/markup",
+      "website": "https://home.markup.freddiephilpot.dev/",
+      "docs": "https://docs.markup.freddiephilpot.dev/"
+    },
+    "tags": [
+      "markdown",
+      "notes",
+      "editor",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "marqius-kern",
+    "name": "Marqius Kern",
+    "version": "0.12.20",
+    "description": "Gotenberg-compatible PDF API: HTML, Word, Excel, PowerPoint and emails to PDF. Gotenberg 8 and 9 on one server, from a 41 MB image.",
+    "logo": "marqius-kern.svg",
+    "links": {
+      "github": "https://github.com/marqiushq/gotenberg-compatibility",
+      "website": "https://marqius.com/gotenberg/",
+      "docs": "https://marqius.com/gotenberg/guide/"
+    },
+    "tags": [
+      "api",
+      "backend",
+      "pdf",
+      "tools"
     ]
   },
   {
