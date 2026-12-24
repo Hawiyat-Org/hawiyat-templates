@@ -6621,6 +6621,61 @@
     ]
   },
   {
+    "id": "kividb",
+    "name": "KiviDB",
+    "version": "1.2.0",
+    "description": "KiviDB is a Redis-compatible in-memory database written in Rust, with full-text and vector search (FT.*) built in.",
+    "logo": "kividb.png",
+    "links": {
+      "github": "https://github.com/kividbio/kividb",
+      "website": "https://kividb.io/",
+      "docs": "https://kividb.io/docs"
+    },
+    "tags": [
+      "database",
+      "cache",
+      "redis",
+      "in-memory",
+      "vector-database"
+    ]
+  },
+  {
+    "id": "koel",
+    "name": "Koel",
+    "version": "10.0.0",
+    "description": "Personal music streaming server: stream your own music library from a web player and companion apps.",
+    "logo": "koel.svg",
+    "links": {
+      "github": "https://github.com/koel/koel",
+      "website": "https://koel.dev",
+      "docs": "https://docs.koel.dev"
+    },
+    "tags": [
+      "music",
+      "streaming",
+      "media"
+    ]
+  },
+  {
+    "id": "kokoro-tts",
+    "name": "Kokoro TTS",
+    "version": "latest",
+    "description": "Dockerized FastAPI wrapper for the Kokoro-82M text-to-speech model with multi-language support and OpenAI-compatible endpoints.",
+    "logo": "kokoro-tts.svg",
+    "links": {
+      "github": "https://github.com/remsky/Kokoro-FastAPI",
+      "website": "https://github.com/remsky/Kokoro-FastAPI",
+      "docs": "https://github.com/remsky/Kokoro-FastAPI#readme"
+    },
+    "tags": [
+      "text-to-speech",
+      "ai",
+      "voice",
+      "fastapi",
+      "openai-compatible"
+    ]
+  },
+  {
     "id": "kokoro-web",
     "name": "Kokoro Web",
     "version": "latest",
@@ -6639,6 +6694,108 @@
     ]
   },
   {
+    "id": "komari-monitor",
+    "name": "Komari Monitor",
+    "version": "latest",
+    "description": "A lightweight, self-hosted server monitoring tool for tracking server performance.",
+    "logo": "komari-monitor.ico",
+    "links": {
+      "github": "https://github.com/komari-monitor/komari",
+      "website": "https://github.com/komari-monitor/komari",
+      "docs": "https://github.com/komari-monitor/komari#readme"
+    },
+    "tags": [
+      "monitoring",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "komga",
+    "name": "Komga",
+    "version": "1.30.1",
+    "description": "Komga is a media server for comics and mangas — it serves CBZ, CBR, EPUB and PDF libraries with a web reader, OPDS support and smart collections.",
+    "logo": "komga.png",
+    "links": {
+      "github": "https://github.com/gotson/komga",
+      "website": "https://komga.org",
+      "docs": "https://komga.org/docs/introduction/"
+    },
+    "tags": [
+      "media",
+      "comics",
+      "books"
+    ]
+  },
+  {
+    "id": "kopia",
+    "name": "Kopia",
+    "version": "0.23.1",
+    "description": "Fast, encrypted, deduplicated backups with a web UI for snapshots, policies and restores.",
+    "logo": "kopia.svg",
+    "links": {
+      "github": "https://github.com/kopia/kopia",
+      "website": "https://kopia.io",
+      "docs": "https://kopia.io/docs/"
+    },
+    "tags": [
+      "backup",
+      "storage"
+    ]
+  },
+  {
+    "id": "kortix",
+    "name": "Kortix",
+    "version": "0.14.19",
+    "description": "Kortix is an open source AI Operating System: AI agents that do real work for your team, with your own models and tools. Self-host it on your own server with Dokploy in a few clicks.",
+    "logo": "kortix.svg",
+    "links": {
+      "github": "https://github.com/kortix-ai/suna",
+      "website": "https://kortix.com",
+      "docs": "https://kortix.com/docs/developers#self-hosting"
+    },
+    "tags": [
+      "ai",
+      "agents",
+      "automation",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "kotonoba",
+    "name": "Kotonoba",
+    "version": "1.0.19",
+    "description": "A high-performance, self-hosted, multi-tenant blog CMS built with Next.js 16, SQLite, Tailwind CSS v4, and Docker.",
+    "logo": "icon.svg",
+    "links": {
+      "github": "https://github.com/trixtylab/kotonoba",
+      "website": "https://github.com/trixtylab/kotonoba",
+      "docs": "https://github.com/TrixtyLab/kotonoba/tree/master/docs"
+    },
+    "tags": [
+      "blog",
+      "i18n",
+      "nextjs",
+      "web"
+    ]
+  },
+  {
+    "id": "kroki",
+    "name": "Kroki",
+    "version": "0.38.0",
+    "description": "Kroki renders diagrams from text for many diagram languages (PlantUML, Graphviz, BlockDiag and more) through a web UI and an HTTP API. This template runs the core Kroki image.",
+    "logo": "kroki.svg",
+    "links": {
+      "github": "https://github.com/yuzutech/kroki",
+      "website": "https://kroki.io",
+      "docs": "https://docs.kroki.io"
+    },
+    "tags": [
+      "diagrams",
+      "plantuml",
+      "graphviz"
+    ]
+  },
+  {
     "id": "kutt",
     "name": "Kutt",
     "version": "latest",
@@ -6652,6 +6809,23 @@
     "tags": [
       "link-shortener",
       "link-sharing"
+    ]
+  },
+  {
+    "id": "kuukura",
+    "name": "kuukura",
+    "version": "2026.10.13",
+    "description": "kuukura is a self-hosted secrets vault for small teams: values are decrypted only on your server, reveals require a passkey, and every access is audit-logged. Requires a Google OAuth client ID and secret, set in the Environment tab before deploying.",
+    "logo": "kuukura.svg",
+    "links": {
+      "github": "https://github.com/victorlunam/kuukura",
+      "website": "https://kuukura-main-landing.neodev-f72.workers.dev",
+      "docs": "https://github.com/victorlunam/kuukura/blob/main/docs/deploy.md"
+    },
+    "tags": [
+      "security",
+      "secrets",
+      "self-hosted"
     ]
   },
   {
