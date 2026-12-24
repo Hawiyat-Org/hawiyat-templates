@@ -1823,6 +1823,43 @@
     ]
   },
   {
+    "id": "chirpstack",
+    "name": "ChirpStack",
+    "version": "4",
+    "description": "Open-source LoRaWAN Network Server for IoT applications. Complete stack with gateway bridges, REST API, and web interface for managing LoRaWAN devices and gateways.",
+    "logo": "chirpstack.png",
+    "links": {
+      "github": "https://github.com/chirpstack/chirpstack",
+      "website": "https://www.chirpstack.io/",
+      "docs": "https://www.chirpstack.io/docs/"
+    },
+    "tags": [
+      "iot",
+      "lorawan",
+      "network-server",
+      "gateway",
+      "monitoring"
+    ]
+  },
+  {
+    "id": "chroma",
+    "name": "Chroma",
+    "version": "1.5.6",
+    "description": "Chroma is an open-source embedding database for AI applications, with persistent vector storage and a simple HTTP API.",
+    "logo": "chroma.svg",
+    "links": {
+      "github": "https://github.com/chroma-core/chroma",
+      "website": "https://www.trychroma.com/",
+      "docs": "https://docs.trychroma.com/"
+    },
+    "tags": [
+      "ai",
+      "vector-database",
+      "embeddings",
+      "database"
+    ]
+  },
+  {
     "id": "chromium",
     "name": "Chromium",
     "version": "5f5dd27e-ls102",
@@ -1857,6 +1894,25 @@
     ]
   },
   {
+    "id": "clickhouse",
+    "name": "ClickHouse",
+    "version": "latest",
+    "description": "ClickHouse is a fast, open-source columnar database built for real-time analytics. Self-host it on your own server with Dokploy, which deploys ClickHouse as a Docker Compose service in a few clicks.",
+    "logo": "clickhouse_logo.png",
+    "links": {
+      "github": "https://github.com/ClickHouse/ClickHouse",
+      "website": "https://clickhouse.com/",
+      "docs": "https://clickhouse.com/docs"
+    },
+    "tags": [
+      "self-hosted",
+      "open-source",
+      "database",
+      "olap",
+      "analytics"
+    ]
+  },
+  {
     "id": "cloud9",
     "name": "Cloud9",
     "version": "1.29.2",
@@ -1874,6 +1930,23 @@
     ]
   },
   {
+    "id": "cloudbeaver",
+    "name": "CloudBeaver",
+    "version": "26.2.5",
+    "description": "CloudBeaver Community is a free, open-source web database manager from the DBeaver team. Connect to PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, ClickHouse and many other databases right from the browser: browse schemas, view and edit data, and run SQL queries.",
+    "logo": "cloudbeaver.svg",
+    "links": {
+      "github": "https://github.com/dbeaver/cloudbeaver",
+      "website": "https://cloudbeaver.io",
+      "docs": "https://cloudbeaver.io/docs/"
+    },
+    "tags": [
+      "database",
+      "sql",
+      "admin"
+    ]
+  },
+  {
     "id": "cloudcommander",
     "name": "Cloud Commander",
     "version": "18.5.1",
@@ -1888,6 +1961,23 @@
       "file-manager",
       "web-based",
       "console"
+    ]
+  },
+  {
+    "id": "cloudflare-ddns",
+    "name": "Cloudflare DDNS",
+    "version": "1.15.1",
+    "description": "A small, feature-rich, and robust Cloudflare DDNS updater.",
+    "logo": "cloudflare-ddns.svg",
+    "links": {
+      "github": "https://github.com/favonia/cloudflare-ddns",
+      "website": "https://github.com/favonia/cloudflare-ddns",
+      "docs": "https://github.com/favonia/cloudflare-ddns"
+    },
+    "tags": [
+      "cloud",
+      "networking",
+      "ddns"
     ]
   },
   {
@@ -1909,6 +1999,24 @@
     ]
   },
   {
+    "id": "cloudreve",
+    "name": "Cloudreve",
+    "version": "4.10.1",
+    "description": "Self-hosted file management and sharing system with multi-cloud storage support. Compatible with local, OneDrive, S3, and various cloud providers.",
+    "logo": "cloudreve.png",
+    "links": {
+      "github": "https://github.com/cloudreve/Cloudreve",
+      "website": "https://cloudreve.org",
+      "docs": "https://docs.cloudreve.org"
+    },
+    "tags": [
+      "storage",
+      "file-sharing",
+      "cloud",
+      "self-hosted"
+    ]
+  },
+  {
     "id": "cockpit",
     "name": "Cockpit",
     "version": "core-2.11.0",
@@ -1923,6 +2031,24 @@
       "cms",
       "content-management",
       "api"
+    ]
+  },
+  {
+    "id": "code-server",
+    "name": "code-server",
+    "version": "4.121.0",
+    "description": "code-server is a version of VS Code that runs in your browser. Self-host it on your own server with Dokploy, which deploys code-server as a Docker Compose service in a few clicks.",
+    "logo": "code-server.png",
+    "links": {
+      "github": "https://github.com/coder/code-server",
+      "website": "https://coder.com/docs/code-server",
+      "docs": "https://coder.com/docs/code-server"
+    },
+    "tags": [
+      "ide",
+      "development",
+      "vscode",
+      "self-hosted"
     ]
   },
   {
@@ -1957,6 +2083,24 @@
       "documentation",
       "development",
       "collaboration"
+    ]
+  },
+  {
+    "id": "coinio",
+    "name": "Coinio",
+    "version": "0.4.1",
+    "description": "Self-hosted subscription and bill tracker: reminders before every charge, totals in your own currency, shared family plans, two-way Firefly III sync, passkeys, eight languages and a built-in MCP server for AI assistants.",
+    "logo": "coinio.svg",
+    "links": {
+      "github": "https://github.com/getcoinio/coinio",
+      "website": "https://getcoinio.me",
+      "docs": "https://docs.getcoinio.me/docs/installation/dokploy"
+    },
+    "tags": [
+      "finance",
+      "subscription",
+      "budgeting",
+      "self-hosted"
     ]
   },
   {
@@ -2095,6 +2239,44 @@
       "documentation",
       "productivity",
       "project-management"
+    ]
+  },
+  {
+    "id": "container-monitoring",
+    "name": "Container Monitoring",
+    "version": "13.2.4",
+    "description": "Per-container and host monitoring with cAdvisor, node-exporter, Prometheus and Grafana. Ships two ready dashboards: a cluster overview and a container detail view with project/container filters.",
+    "logo": "container-monitoring.svg",
+    "links": {
+      "github": "https://github.com/google/cadvisor",
+      "website": "https://prometheus.io/",
+      "docs": "https://prometheus.io/docs/introduction/overview/"
+    },
+    "tags": [
+      "monitoring",
+      "observability",
+      "metrics",
+      "prometheus",
+      "grafana",
+      "docker"
+    ]
+  },
+  {
+    "id": "converter-studio",
+    "name": "Converter Studio Workbench",
+    "version": "1.0.0",
+    "description": "Self-hosted file conversion workbench with offline tabular and CLI conversions, watched-folder NAS automation, and optional Converter Studio Cloud API support for 615 formats.",
+    "logo": "converter-studio.svg",
+    "links": {
+      "github": "https://github.com/tariksucu/converter-studio-workbench",
+      "website": "https://converter.studio",
+      "docs": "https://converter.studio/developers"
+    },
+    "tags": [
+      "pdf",
+      "tools",
+      "productivity",
+      "file-conversion"
     ]
   },
   {
