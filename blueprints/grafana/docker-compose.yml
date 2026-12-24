@@ -1,6 +1,6 @@
 services:
   grafana:
-    image: grafana/grafana-enterprise:12.4
+    image: grafana/grafana-enterprise:13.4.1@sha256:402b92f4afb108b7b802aac4494c3d0978bbc0013ff4bbc4243a8babf19c5539
     restart: unless-stopped
     volumes:
       - grafana-storage:/var/lib/grafana

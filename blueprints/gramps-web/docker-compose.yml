@@ -1,6 +1,6 @@
 services:
   gramps-web:
-    image: ghcr.io/gramps-project/grampsweb:26.11.3
+    image: ghcr.io/gramps-project/grampsweb:26.12.1@sha256:f56a7e70b249b7cf2c740ae18efe90a736f9c1405e9e29656447cc84956bdba0
     restart: unless-stopped
     expose:
       - "5000"
@@ -23,7 +23,7 @@ services:
       - gramps_media:/app/media
       - gramps_tmp:/tmp
   gramps-web-celery:
-    image: ghcr.io/gramps-project/grampsweb:26.11.3
+    image: ghcr.io/gramps-project/grampsweb:26.12.1@sha256:f56a7e70b249b7cf2c740ae18efe90a736f9c1405e9e29656447cc84956bdba0
     restart: unless-stopped
     command: celery -A gramps_webapi.celery worker --loglevel=INFO --concurrency=2
     environment:
@@ -46,7 +46,7 @@ services:
       - gramps_media:/app/media
       - gramps_tmp:/tmp
   gramps-web-redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     volumes:
       - gramps_redis:/data

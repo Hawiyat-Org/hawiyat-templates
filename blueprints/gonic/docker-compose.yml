@@ -1,11 +1,11 @@
 services:
   gonic-init:
-    image: busybox:1.37
+    image: busybox:buildroot-2014.02@sha256:f8cdcf3eb8fac77a9b24f37bc440feea024a5d3ec9a33f1d0a4c42c5df6a49c3
     command: ["sh", "-c", "mkdir -p /music/sample && [ -f /music/sample/song1.mp3 ] || wget -q -O /music/sample/song1.mp3 https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3; ls -la /music/sample"]
     volumes:
       - gonic-music:/music
   gonic:
-    image: sentriz/gonic:v0.23.0
+    image: sentriz/gonic:v0.23.0@sha256:7b2298d905149ecb7e57cdd3bf7a40082758b9bda2e24454b41c17c99bf25e8f
     restart: unless-stopped
     expose:
       - "80"

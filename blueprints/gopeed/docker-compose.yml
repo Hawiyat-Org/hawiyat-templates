@@ -1,6 +1,6 @@
 services:
   gopeed:
-    image: liwei2633/gopeed:v2.0.0
+    image: liwei2633/gopeed:v2.0.0@sha256:f56c1943709b0e7219f5a802cbce0ae23fdddc601c4864f86aa54d9038af1f22
     restart: unless-stopped
     environment:
       - GOPEED_USERNAME=${GOPEED_USERNAME}

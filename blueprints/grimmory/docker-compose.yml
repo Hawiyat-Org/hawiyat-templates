@@ -1,6 +1,6 @@
 services:
   grimmory:
-    image: grimmory/grimmory:v3.5.1
+    image: grimmory/grimmory:v3.7.0@sha256:aab055e8fe7ab34d5821b7ab3ad7b2b118f9aa8dfdd7e74764f9ea3aa35cc241
     restart: unless-stopped
     environment:
       USER_ID: "1000"
@@ -17,7 +17,7 @@ services:
     depends_on:
       - mariadb
   mariadb:
-    image: lscr.io/linuxserver/mariadb:11.4.5
+    image: lscr.io/linuxserver/mariadb:arm64v8-11.8.10@sha256:9cd6f047421d7b5885d31774c19756747c3c7e1804fdca466c00f05ab1187ded
     restart: unless-stopped
     environment:
       PUID: "1000"

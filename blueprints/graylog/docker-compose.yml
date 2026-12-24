@@ -1,6 +1,6 @@
 services:
   graylog:
-    image: graylog/graylog:7.1.9
+    image: graylog/graylog:7.2.3@sha256:6aa8a8f968b1599118c8d0a11cff39ed0863b93b228ff27811466a46d56ad77a
     restart: unless-stopped
     depends_on:
       mongodb:
@@ -39,7 +39,7 @@ services:
       start_period: 120s
 
   mongodb:
-    image: mongo:8.0.29
+    image: mongo:8.3.18@sha256:34be06c7f5c32c92e765027e9a06b6dd7765906e724a809e3e988155695bf236
     restart: unless-stopped
     command: ["mongod", "--wiredTigerCacheSizeGB", "0.25"]
     volumes:
@@ -53,7 +53,7 @@ services:
       start_period: 30s
 
   opensearch:
-    image: opensearchproject/opensearch:2.19.5
+    image: opensearchproject/opensearch:2.19.9@sha256:a18d1ba5245830372a50c159074e35caefbd9bf8300a3183815a5b6bae181b43
     restart: unless-stopped
     environment:
       discovery.type: single-node

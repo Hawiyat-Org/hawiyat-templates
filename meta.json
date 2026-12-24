@@ -5117,7 +5117,7 @@
   {
     "id": "gotenberg",
     "name": "Gotenberg",
-    "version": "latest",
+    "version": "digest-bb1516dc41ef",
     "description": "Gotenberg is a Docker-powered stateless API for PDF files.",
     "logo": "gotenberg.png",
     "links": {
@@ -5135,7 +5135,7 @@
   {
     "id": "gotify",
     "name": "Gotify",
-    "version": "2.9.1",
+    "version": "3.2.0",
     "description": "Gotify is a simple server for sending and receiving self-hosted push notifications.",
     "logo": "gotify.svg",
     "links": {
@@ -5152,7 +5152,7 @@
   {
     "id": "grafana",
     "name": "Grafana",
-    "version": "12.4",
+    "version": "13.4.1",
     "description": "Grafana is an open-source dashboard tool for monitoring and visualizing data. Self-host it on your own server with Dokploy, which deploys Grafana as a Docker Compose service in a few clicks.",
     "logo": "grafana.svg",
     "links": {
@@ -5167,7 +5167,7 @@
   {
     "id": "gramps-web",
     "name": "Gramps Web",
-    "version": "26.11.3",
+    "version": "26.12.1",
     "description": "Gramps Web is a self-hosted web interface for the Gramps genealogy system - build, browse and share your family tree online, with bidirectional sync to Gramps Desktop.",
     "logo": "gramps-web.svg",
     "links": {
@@ -5184,7 +5184,7 @@
   {
     "id": "grav",
     "name": "Grav",
-    "version": "2.2.32",
+    "version": "8.5",
     "description": "Grav is a modern, fast, flat-file CMS: content lives in Markdown files, no database needed. This template runs the official Grav image with the Admin panel; Grav auto-installs into a persistent volume on first start.",
     "logo": "grav.png",
     "links": {
@@ -5201,7 +5201,7 @@
   {
     "id": "graylog",
     "name": "Graylog",
-    "version": "7.1.9",
+    "version": "7.2.3",
     "description": "Graylog Open collects, indexes, and searches logs, with dashboards and alerts. Includes MongoDB and OpenSearch.",
     "logo": "graylog.png",
     "links": {
@@ -5217,7 +5217,7 @@
   {
     "id": "grimmory",
     "name": "Grimmory",
-    "version": "3.5.1",
+    "version": "3.7.0",
     "description": "Grimmory is a self-hosted digital library for your ebooks, comics, and audiobooks, with smart shelves, metadata lookup, a built-in reader, BookDrop imports, and Kobo, KOReader and OPDS sync, backed by a MariaDB database.",
     "logo": "grimmory.png",
     "links": {
@@ -5236,7 +5236,7 @@
   {
     "id": "grimoire",
     "name": "Grimoire",
-    "version": "latest",
+    "version": "1.6.2",
     "description": "Grimoire is a self-hosted bookmarking app designed for speed and simplicity.",
     "logo": "logo.webp",
     "links": {

@@ -1,6 +1,6 @@
 services:
   grav:
-    image: getgrav/grav:php8.4
+    image: getgrav/grav:php8.5@sha256:520374132d6ba01ab6c40fdc1e482d8cf73f2b4fbb9fa73c4c4a6b1f1ca4e050
     restart: unless-stopped
     volumes:
       - grav_site:/var/www/html
