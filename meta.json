@@ -14591,7 +14591,7 @@
   {
     "id": "whatomate",
     "name": "Whatomate",
-    "version": "0.1.1-beta-0.16.1",
+    "version": "0.1.1",
     "description": "Modern, open-source WhatsApp Business Platform with real-time chat, chatbot automation, bulk campaigns, template management, and voice calling via Meta's Cloud API.",
     "logo": "whatomate.svg",
     "links": {
@@ -14608,7 +14608,7 @@
   {
     "id": "wikijs",
     "name": "Wiki.js",
-    "version": "2.5",
+    "version": "3.12.0",
     "description": "The most powerful and extensible open source Wiki software.",
     "logo": "wikijs.svg",
     "links": {
@@ -14625,7 +14625,7 @@
   {
     "id": "windmill",
     "name": "Windmill",
-    "version": "latest",
+    "version": "1.918.0",
     "description": "A developer platform to build production-grade workflows and internal apps. Open-source alternative to Airplane, Retool, and GitHub Actions.",
     "logo": "windmill.svg",
     "links": {
@@ -14642,7 +14642,7 @@
   {
     "id": "windows",
     "name": "Windows (dockerized)",
-    "version": "4.00",
+    "version": "6.06",
     "description": "Windows inside a Docker container.",
     "logo": "windows.png",
     "links": {
@@ -14659,7 +14659,7 @@
   {
     "id": "windshift",
     "name": "Windshift",
-    "version": "v1.0.0-rc3",
+    "version": "0.9.6",
     "description": "Self-hosted work management platform with projects, tasks, sprints, and team collaboration.",
     "logo": "windshift.png",
     "links": {
@@ -14694,7 +14694,7 @@
   {
     "id": "wizarr",
     "name": "Wizarr",
-    "version": "2026.12.0",
+    "version": "2026.12.2",
     "description": "Invitation and user onboarding manager for Plex, Jellyfin and Emby media servers.",
     "logo": "wizarr.svg",
     "links": {
@@ -14712,7 +14712,7 @@
   {
     "id": "wordpress",
     "name": "Wordpress",
-    "version": "latest",
+    "version": "8.6",
     "description": "Wordpress is a free and open source content management system (CMS) for publishing and managing websites.",
     "logo": "wordpress.png",
     "links": {
@@ -14727,7 +14727,7 @@
   {
     "id": "wrenlore",
     "name": "WrenLore",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "A self-hosted team wiki for people and AI agents with real-time editing, SAML and a built-in MCP server. For public use, enable HTTPS and match APP_URL to your domain before signing in.",
     "logo": "wrenlore.svg",
     "links": {

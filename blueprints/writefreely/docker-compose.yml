@@ -1,6 +1,6 @@
 services:
   writefreely-init:
-    image: ghcr.io/writefreely/writefreely:v0.17.3
+    image: ghcr.io/writefreely/writefreely:v0.17.3@sha256:cf82aaddd1de1618c3a6c6804810b88d7799977f763671ac877b67e47502c784
     restart: "no"
     user: "0:0"
     entrypoint: /bin/sh
@@ -38,7 +38,7 @@ services:
     volumes:
       - writefreely-data:/data
   writefreely:
-    image: ghcr.io/writefreely/writefreely:v0.17.3
+    image: ghcr.io/writefreely/writefreely:v0.17.3@sha256:cf82aaddd1de1618c3a6c6804810b88d7799977f763671ac877b67e47502c784
     restart: unless-stopped
     command: ["-c", "/data/config.ini"]
     expose:

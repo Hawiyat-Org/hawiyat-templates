@@ -1,6 +1,6 @@
 services:
   wrenlore:
-    image: ghcr.io/wrenlore/wrenlore:0.2.0
+    image: ghcr.io/wrenlore/wrenlore:0.2.1@sha256:e85b6018fa99242f166b78375ad2e6f0d260e9ecc6749bd256c0775b405fe434
     restart: unless-stopped
     depends_on:
       db:
@@ -24,7 +24,7 @@ services:
       start_period: 30s
 
   db:
-    image: pgvector/pgvector:pg18@sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782
+    image: pgvector/pgvector:1.0.0-pg19@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837
     restart: unless-stopped
     environment:
       POSTGRES_DB: wrenlore
@@ -39,7 +39,7 @@ services:
       retries: 20
 
   redis:
-    image: redis:8-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
+    image: redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
     volumes:
