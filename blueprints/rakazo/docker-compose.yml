@@ -4,7 +4,7 @@
 # the database, since it holds the encryption key.
 services:
   postgres:
-    image: ${POSTGRES_IMAGE:-postgres:16@sha256:e17e86066e5ef83e0952a9347f5c792b7ece00972e2aa787a6986f471b3dd3d5}
+    image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
@@ -34,13 +34,13 @@ services:
       secrets:
         condition: service_completed_successfully
   computer:
-    image: ${RAKAZO_COMPUTER_IMAGE:-ghcr.io/elie222/rakazo/computer}:${RAKAZO_COMPUTER_IMAGE_TAG:-v0.15.0}
+    image: ghcr.io/elie222/rakazo/computer:v0.30.0@sha256:e4b08e8606e47e83cb862def52124e9b25bee314c267ba72fc82d7628db4c306
     pull_policy: missing
     command:
       - "true"
     restart: "no"
   data-init:
-    image: ${BUSYBOX_IMAGE:-busybox:1}
+    image: busybox:buildroot-2014.02@sha256:f8cdcf3eb8fac77a9b24f37bc440feea024a5d3ec9a33f1d0a4c42c5df6a49c3
     command:
       - find
       - /data
@@ -61,7 +61,7 @@ services:
     volumes:
       - appdata:/data
   supervisor:
-    image: ${RAKAZO_IMAGE:-ghcr.io/elie222/rakazo/app}:${RAKAZO_IMAGE_TAG:-v0.15.0}
+    image: ghcr.io/elie222/rakazo/app:v0.26.0@sha256:252f03f5e4cabf6bffb8ff21a130f507f8cacb179028f5d76723a6ec5a3626f9
     restart: unless-stopped
     command:
       - pnpm
@@ -129,7 +129,7 @@ services:
       - /run/rakazo-secrets/start
       - docker-entrypoint.sh
   migrate:
-    image: ${RAKAZO_IMAGE:-ghcr.io/elie222/rakazo/app}:${RAKAZO_IMAGE_TAG:-v0.15.0}
+    image: ghcr.io/elie222/rakazo/app:v0.26.0@sha256:252f03f5e4cabf6bffb8ff21a130f507f8cacb179028f5d76723a6ec5a3626f9
     working_dir: /app/apps/api
     command:
       - pnpm
@@ -156,7 +156,7 @@ services:
     volumes:
       - secrets-migrate:/run/rakazo-secrets:ro
   api:
-    image: ${RAKAZO_IMAGE:-ghcr.io/elie222/rakazo/app}:${RAKAZO_IMAGE_TAG:-v0.15.0}
+    image: ghcr.io/elie222/rakazo/app:v0.26.0@sha256:252f03f5e4cabf6bffb8ff21a130f507f8cacb179028f5d76723a6ec5a3626f9
     restart: unless-stopped
     working_dir: /app/apps/api
     command:
@@ -576,7 +576,7 @@ services:
       - /run/rakazo-secrets/start
       - docker-entrypoint.sh
   worker:
-    image: ${RAKAZO_IMAGE:-ghcr.io/elie222/rakazo/app}:${RAKAZO_IMAGE_TAG:-v0.15.0}
+    image: ghcr.io/elie222/rakazo/app:v0.26.0@sha256:252f03f5e4cabf6bffb8ff21a130f507f8cacb179028f5d76723a6ec5a3626f9
     restart: unless-stopped
     working_dir: /app/apps/worker
     command:
@@ -947,7 +947,7 @@ services:
       - /run/rakazo-secrets/start
       - docker-entrypoint.sh
   web:
-    image: ${RAKAZO_IMAGE:-ghcr.io/elie222/rakazo/app}:${RAKAZO_IMAGE_TAG:-v0.15.0}
+    image: ghcr.io/elie222/rakazo/app:v0.26.0@sha256:252f03f5e4cabf6bffb8ff21a130f507f8cacb179028f5d76723a6ec5a3626f9
     restart: unless-stopped
     working_dir: /app/apps/web
     command:
@@ -993,7 +993,7 @@ services:
     expose:
       - "5173"
   secrets:
-    image: ${BUSYBOX_IMAGE:-busybox:1}
+    image: busybox:buildroot-2014.02@sha256:f8cdcf3eb8fac77a9b24f37bc440feea024a5d3ec9a33f1d0a4c42c5df6a49c3
     command:
       - sh
       - -c

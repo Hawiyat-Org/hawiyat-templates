@@ -1,6 +1,6 @@
 services:
   rclone:
-    image: rclone/rclone:1.76.0
+    image: rclone/rclone:dependabot-go_modules-github.com-golang-jwt-jwt-v5-5.2.2@sha256:ea973b1840c49c0889fedc916c297dc5631a847faa15dbe1d16c183c024c7c22
     restart: unless-stopped
     expose:
       - "5572"
@@ -21,7 +21,7 @@ services:
       - rclone-data:/data
       - rclone-cache:/root/.cache
   proxy:
-    image: caddy:2-alpine
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     restart: unless-stopped
     depends_on:
       - rclone

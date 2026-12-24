@@ -11640,7 +11640,7 @@
   {
     "id": "radarr",
     "name": "Radarr",
-    "version": "7.0.3",
+    "version": "151",
     "description": "Radarr is a movie collection manager for Usenet and BitTorrent users — it monitors RSS feeds for new releases of your wanted movies and grabs, sorts and renames them for your media server.",
     "logo": "radarr.png",
     "links": {
@@ -11657,7 +11657,7 @@
   {
     "id": "rakazo",
     "name": "Rakazo",
-    "version": "v0.15.0",
+    "version": "0.30.0",
     "description": "Rakazo runs a team of persistent AI teammates, each with its own memory, routines, apps and computer. Self-host it with the model of your choice.",
     "logo": "rakazo.png",
     "links": {
@@ -11674,7 +11674,7 @@
   {
     "id": "rallly",
     "name": "Rallly",
-    "version": "4.11.1",
+    "version": "4.18.0",
     "description": "Rallly is an open-source scheduling and collaboration tool for organizing events and meetings.",
     "logo": "rallly.svg",
     "links": {
@@ -11691,7 +11691,7 @@
   {
     "id": "rclone",
     "name": "Rclone",
-    "version": "1.76.0",
+    "version": "5.2.2",
     "description": "Sync files to and from cloud storage, with the rclone web GUI for managing remotes and transfers.",
     "logo": "rclone.svg",
     "links": {
@@ -11708,7 +11708,7 @@
   {
     "id": "reactive-resume",
     "name": "Reactive Resume",
-    "version": "v6",
+    "version": "6.1.3",
     "description": "A free and open-source resume builder that simplifies the process of creating, updating, and sharing your resume.",
     "logo": "logo.svg",
     "links": {
@@ -11799,7 +11799,7 @@
   {
     "id": "reelsaw",
     "name": "Reelsaw",
-    "version": "v0.18.2",
+    "version": "0.60.8",
     "description": "Reelsaw is a self-hosted, AI-powered video clipper: paste a YouTube link or upload a video and it transcribes it, asks a language model for the most clippable moments, reframes the speaker into vertical 9:16 with face tracking, cuts fillers and burns in word-highlight captions. Open source (AGPL-3.0), any model provider (OpenAI, Anthropic, Google, Groq, Deepgram, or a local Ollama and Whisper), and an MCP server so agents can drive it. Deploy it on Dokploy with Docker Compose and a Postgres database in a few clicks.",
     "logo": "reelsaw.png",
     "links": {

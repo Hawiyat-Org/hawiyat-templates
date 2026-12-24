@@ -1,6 +1,6 @@
 services:
   reef-dev-cluster:
-    image: anukulpandey/reef-chain-node:latest
+    image: anukulpandey/reef-chain-node@sha256:d71b2ed9839c1a1d4a19d0f1344437571c6f4eb743c47177f675e0a3cb99edc0
     restart: unless-stopped
     working_dir: /workspace
 
@@ -89,7 +89,7 @@ services:
           /workspace/run-cluster.sh
 
   reef-dev-cluster-eth-rpc:
-    image: anukulpandey/reef-chain-eth-rpc:latest
+    image: anukulpandey/reef-chain-eth-rpc@sha256:7c3305945a9e15f8caede306206500303fc57d2dfa3234559477cf683a90978a
     restart: unless-stopped
     working_dir: /workspace
 

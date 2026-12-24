@@ -1,6 +1,6 @@
 services:
   rallly:
-    image: lukevella/rallly:4.11.1
+    image: lukevella/rallly:4.18.0@sha256:bd50a353f0f2a568c7e19ac36724d0b6e26268f51186f01fd890a1a094d0e081
     restart: unless-stopped
     depends_on:
       - db
@@ -25,7 +25,7 @@ services:
       INITIAL_ADMIN_EMAIL: ${INITIAL_ADMIN_EMAIL}
 
   db:
-    image: postgres:14-alpine
+    image: postgres:14.25-alpine@sha256:e7d9e6aac7fe3232f7661da103aebc0ce38b04105b46af5e9edd5ef6bc343f20
     restart: unless-stopped
     environment:
       POSTGRES_DB: rallly
@@ -39,7 +39,7 @@ services:
       retries: 5
 
   minio:
-    image: minio/minio:latest
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372
     restart: unless-stopped
     command: server /data
     environment:
@@ -49,7 +49,7 @@ services:
       - rallly-minio:/data
 
   minio-init:
-    image: minio/mc:latest
+    image: pgsty/mc:RELEASE.2026-12-16T00-00-00Z@sha256:6dbd022bd3c11bad8242646240b8fcd28f6facc1121b3616f6d0a49771f05080
     depends_on:
       - minio
     restart: "no"

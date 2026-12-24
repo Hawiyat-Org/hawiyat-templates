@@ -1,6 +1,6 @@
 services:
   reelsaw:
-    image: ghcr.io/osbytes/reelsaw:0.18.2
+    image: ghcr.io/osbytes/reelsaw:0.60.8@sha256:915205e7a25d0deccfa318f5c6f021ca14deba795e27f01ba9d9a07c3c60d01e
     restart: always
     # a deploy waits for running renders instead of killing them (SHUTDOWN_GRACE_SECONDS=300)
     stop_grace_period: 330s
@@ -36,7 +36,7 @@ services:
       - data:/data
 
   db:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: always
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
