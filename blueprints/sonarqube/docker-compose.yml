@@ -1,6 +1,6 @@
 services:
   sonarqube:
-    image: sonarqube:26.12.0.136340-community
+    image: sonarqube:26.12.0.136340-community@sha256:823d10b1fb7b1524c9abd339f13caefbe52a5d1e26f5b3d436099b0aa7e941dc
     restart: unless-stopped
     depends_on:
       - db
@@ -19,7 +19,7 @@ services:
         soft: 131072
         hard: 131072
   db:
-    image: postgres:15-alpine
+    image: postgres:15.20-alpine@sha256:9b8a3e9df409af98166c2faa940273f65a7a09fe4d5639c12027106aaaf3f8c1
     restart: unless-stopped
     environment:
       - POSTGRES_USER=${SONAR_JDBC_USERNAME}

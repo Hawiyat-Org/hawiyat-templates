@@ -1,6 +1,6 @@
 services:
   smtp4dev:
-    image: rnwood/smtp4dev:v3.16
+    image: rnwood/smtp4dev:linux-arm64-3.20.0@sha256:1c35705042d95d8b31325ab9a6f43ecdf94b414d0c64ee45487e7a7f2549534f
     restart: unless-stopped
     expose:
       - "80"

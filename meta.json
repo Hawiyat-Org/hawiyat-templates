@@ -12701,7 +12701,7 @@
   {
     "id": "siyuan",
     "name": "SiYuan",
-    "version": "3.8.12",
+    "version": "3.9.0",
     "description": "SiYuan is a privacy-first, self-hosted personal knowledge management system: block-based notes with bidirectional links, a visual graph, flashcards and rich export — your own local-first notebook, synced through your server.",
     "logo": "siyuan.svg",
     "links": {
@@ -12719,7 +12719,7 @@
   {
     "id": "slash",
     "name": "Slash",
-    "version": "latest",
+    "version": "0.5.3",
     "description": "Slash is a modern, self-hosted bookmarking service and link shortener that helps you organize and share your favorite links.",
     "logo": "slash.png",
     "links": {
@@ -12736,7 +12736,7 @@
   {
     "id": "smtp4dev",
     "name": "smtp4dev",
-    "version": "3.16",
+    "version": "3.20.0",
     "description": "Fake SMTP email server for development and testing, with a web UI to inspect received mail.",
     "logo": "smtp4dev.svg",
     "links": {
@@ -12753,7 +12753,7 @@
   {
     "id": "snapp",
     "name": "Snapp",
-    "version": "0.9-rc-020",
+    "version": "0.8.9",
     "description": "Snapp is a self-hosted screenshot sharing service with user management and authentication.",
     "logo": "logo.png",
     "links": {
@@ -12771,7 +12771,7 @@
   {
     "id": "snipe-it",
     "name": "Snipe-IT",
-    "version": "v8.5.0",
+    "version": "8.8.7",
     "description": "Snipe-IT is an open-source IT asset management system for tracking hardware, software licenses, and more. Self-host it on your own server with Dokploy, which deploys Snipe-IT as a Docker Compose service in a few clicks.",
     "logo": "snipe-it.png",
     "links": {
@@ -12789,7 +12789,7 @@
   {
     "id": "soft-serve",
     "name": "Soft Serve",
-    "version": "v0.11.6",
+    "version": "0.12.4",
     "description": "Soft Serve is a self-hosted Git server with an SSH TUI, HTTP Git access, Git LFS support, and simple repository management.",
     "logo": "soft-serve.svg",
     "links": {
@@ -12807,7 +12807,7 @@
   {
     "id": "soketi",
     "name": "Soketi",
-    "version": "v1.6.1-16",
+    "version": "1.6.1",
     "description": "Soketi is your simple, fast, and resilient open-source WebSockets server.",
     "logo": "soketi.png",
     "links": {
@@ -12822,7 +12822,7 @@
   {
     "id": "solidping",
     "name": "SolidPing",
-    "version": "0.41.0",
+    "version": "0.78.0",
     "description": "Distributed, self-hostable uptime monitoring: 40+ check types, multi-region workers, private agents, status pages, incidents and on-call escalation, in a single Go binary.",
     "logo": "solidping.svg",
     "links": {
@@ -12841,7 +12841,7 @@
   {
     "id": "solidtime",
     "name": "solidtime",
-    "version": "0.24.0",
+    "version": "0.25.0",
     "description": "Modern open-source time tracking for freelancers and agencies, with projects, clients and billable rates.",
     "logo": "solidtime.svg",
     "links": {
@@ -12858,7 +12858,7 @@
   {
     "id": "sonarqube",
     "name": "SonarQube",
-    "version": "26.12.0",
+    "version": "26.12.0.136340",
     "description": "SonarQube is a self-hosted platform for continuous inspection of code quality and security - static analysis that finds bugs, vulnerabilities and code smells across many languages, with quality gates for pull requests.",
     "logo": "sonarqube.svg",
     "links": {

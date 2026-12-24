@@ -1,6 +1,6 @@
 services:
   snipe-it:
-    image: snipe/snipe-it:v8.5.0
+    image: snipe/snipe-it:v8.8.7@sha256:9e28c4fb0da8d4f55f542eab2ebb854fa6010efa0517d70a6a2be86cbbf31846
     restart: unless-stopped
     expose:
       - 80
@@ -46,7 +46,7 @@ services:
         condition: service_healthy
 
   snipe-it-db:
-    image: mariadb:11.4.7
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     restart: unless-stopped
     volumes:
       - snipe-it-db-data:/var/lib/mysql

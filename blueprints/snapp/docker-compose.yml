@@ -1,6 +1,6 @@
 services:
   snapp:
-    image: uraniadev/snapp:0.9-rc-020
+    image: uraniadev/snapp:0.8.9@sha256:648e0ff80d4bb8f6ad06a9f79537fdc2b3fe10a8094894e1ab9d44c21acf3e73
     expose:
       - 3000
     environment:

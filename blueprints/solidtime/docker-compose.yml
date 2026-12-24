@@ -1,12 +1,12 @@
 services:
   solidtime-init:
-    image: busybox:1.37.0
+    image: busybox:buildroot-2014.02@sha256:f8cdcf3eb8fac77a9b24f37bc440feea024a5d3ec9a33f1d0a4c42c5df6a49c3
     user: "0:0"
     entrypoint: ["sh", "-c", "mkdir -p /storage && chown -R 1000:1000 /storage"]
     volumes:
       - solidtime-storage:/storage
   solidtime:
-    image: solidtime/solidtime:0.24.0
+    image: solidtime/solidtime:0.25.0@sha256:0d88211a0ca44ace202127e6dc603fdba3a175a1f314771fe10e28608e06242f
     restart: unless-stopped
     user: "1000:1000"
     depends_on:
@@ -46,7 +46,7 @@ services:
     volumes:
       - solidtime-storage:/var/www/html/storage
   solidtime-scheduler:
-    image: solidtime/solidtime:0.24.0
+    image: solidtime/solidtime:0.25.0@sha256:0d88211a0ca44ace202127e6dc603fdba3a175a1f314771fe10e28608e06242f
     restart: unless-stopped
     user: "1000:1000"
     healthcheck:
@@ -88,7 +88,7 @@ services:
     volumes:
       - solidtime-storage:/var/www/html/storage
   solidtime-worker:
-    image: solidtime/solidtime:0.24.0
+    image: solidtime/solidtime:0.25.0@sha256:0d88211a0ca44ace202127e6dc603fdba3a175a1f314771fe10e28608e06242f
     restart: unless-stopped
     user: "1000:1000"
     healthcheck:
@@ -131,7 +131,7 @@ services:
     volumes:
       - solidtime-storage:/var/www/html/storage
   solidtime-admin-init:
-    image: solidtime/solidtime:0.24.0
+    image: solidtime/solidtime:0.25.0@sha256:0d88211a0ca44ace202127e6dc603fdba3a175a1f314771fe10e28608e06242f
     restart: "no"
     user: "1000:1000"
     depends_on:
@@ -179,7 +179,7 @@ services:
     volumes:
       - solidtime-storage:/var/www/html/storage
   solidtime-postgres:
-    image: postgres:15-alpine
+    image: postgres:15.20-alpine@sha256:9b8a3e9df409af98166c2faa940273f65a7a09fe4d5639c12027106aaaf3f8c1
     restart: unless-stopped
     environment:
       POSTGRES_DB: solidtime
@@ -193,10 +193,10 @@ services:
       timeout: 3s
       retries: 15
   solidtime-gotenberg:
-    image: gotenberg/gotenberg:8
+    image: gotenberg/gotenberg:9.16.0@sha256:bb1516dc41ef6cfdea4a38101db56613d21238c6e7bd4cc0066c054a83634c1d
     restart: unless-stopped
   solidtime-proxy:
-    image: caddy:2-alpine
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     restart: unless-stopped
     depends_on:
       - solidtime
