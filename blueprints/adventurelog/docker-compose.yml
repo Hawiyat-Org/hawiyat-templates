@@ -1,6 +1,6 @@
 services:
   web:
-    image: ghcr.io/seanmorley15/adventurelog-frontend:latest
+    image: ghcr.io/seanmorley15/adventurelog-frontend:v0.14.0@sha256:f3f4642d8d09ebd04e23d54aa61f5892a5d6e20bd4285e34e1b761ee4935d23e
     restart: unless-stopped
     depends_on:
       - server
@@ -11,7 +11,7 @@ services:
       BODY_SIZE_LIMIT: ${BODY_SIZE_LIMIT}
 
   db:
-    image: postgis/postgis:16-3.5
+    image: postgis/postgis:16-3.5@sha256:94146ac37bc61e2322f88016056c5920729cb8c64c8542ed590af8fc2abdac07
     restart: unless-stopped
     volumes:
       - postgres_data:/var/lib/postgresql/data/
@@ -21,7 +21,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
 
   server:
-    image: ghcr.io/seanmorley15/adventurelog-backend:latest
+    image: ghcr.io/seanmorley15/adventurelog-backend:v0.14.0@sha256:741a11ab16f53de555149f9750178873dd75b5ff1cb189fc6d55b577f26fbdc6
     restart: unless-stopped
     depends_on:
       - db

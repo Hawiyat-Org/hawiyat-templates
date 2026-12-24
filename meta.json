@@ -2,7 +2,7 @@
   {
     "id": "2fauth",
     "name": "2FAuth",
-    "version": "9.0.1",
+    "version": "10.0.0",
     "description": "2FAuth is a self-hosted web app for managing two-factor authentication tokens: organize all your 2FA accounts, generate codes in the browser, and sign in with passkeys or WebAuthn.",
     "logo": "2fauth.svg",
     "links": {
@@ -36,7 +36,7 @@
   {
     "id": "9router",
     "name": "9Router",
-    "version": "0.5.59",
+    "version": "0.6.5",
     "description": "Self-hosted AI model router that rotates requests across 40+ providers with automatic fallback, exposing an OpenAI-compatible endpoint for coding agents.",
     "logo": "9router.png",
     "links": {
@@ -53,7 +53,7 @@
   {
     "id": "ackee",
     "name": "Ackee",
-    "version": "latest",
+    "version": "3.7.3",
     "description": "Ackee is a self-hosted analytics tool for your website.",
     "logo": "logo.png",
     "links": {
@@ -69,7 +69,7 @@
   {
     "id": "activepieces",
     "name": "Activepieces",
-    "version": "0.91.2",
+    "version": "0.95.0",
     "description": "Open-source no-code business automation tool. An alternative to Zapier, Make.com, and Tray.",
     "logo": "activepieces.svg",
     "links": {
@@ -86,7 +86,7 @@
   {
     "id": "actualbudget",
     "name": "Actual Budget",
-    "version": "latest",
+    "version": "26.12.0",
     "description": "A super fast and privacy-focused app for managing your finances.",
     "logo": "actualbudget.png",
     "links": {
@@ -103,7 +103,7 @@
   {
     "id": "adguardhome",
     "name": "AdGuard Home",
-    "version": "latest",
+    "version": "1.0.3",
     "description": "AdGuard Home is a network-wide ad and tracker blocker. Self-host it on your own server with Dokploy, which deploys AdGuard Home as a Docker Compose service in a few clicks.",
     "logo": "logo.svg",
     "links": {
@@ -121,7 +121,7 @@
   {
     "id": "adminer",
     "name": "Adminer",
-    "version": "4.8.1",
+    "version": "6.3.2",
     "description": "Adminer is a lightweight, web-based database management tool. Self-host it on your own server with Dokploy, which deploys Adminer as a Docker Compose service in a few clicks.",
     "logo": "logo.svg",
     "links": {
@@ -139,7 +139,7 @@
   {
     "id": "adventurelog",
     "name": "AdventureLog",
-    "version": "latest",
+    "version": "0.14.0",
     "description": "AdventureLog is an open-source activity tracker with maps, journaling, and Strava integration.",
     "logo": "adventurelog.svg",
     "links": {
@@ -158,7 +158,7 @@
   {
     "id": "affinepro",
     "name": "Affine Pro",
-    "version": "stable",
+    "version": "2.26.2",
     "description": "AFFiNE is a workspace for notes, docs, and whiteboards, and an alternative to Notion. Self-host it on your own server with Dokploy, which deploys AFFiNE as a Docker Compose service in a few clicks.",
     "logo": "logo.png",
     "links": {

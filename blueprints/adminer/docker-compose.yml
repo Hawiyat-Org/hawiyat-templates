@@ -1,6 +1,6 @@
 services:
   adminer:
-    image: adminer:4.8.1
+    image: adminer:6.3.2@sha256:9e38317aec122ba839744361d2d05d0ada789a2374973c78692473cb7b3785ae
     restart: unless-stopped
     expose:
       - 8080 

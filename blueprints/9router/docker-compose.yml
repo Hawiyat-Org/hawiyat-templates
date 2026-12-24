@@ -1,6 +1,6 @@
 services:
   9router:
-    image: decolua/9router:0.5.59
+    image: decolua/9router:0.6.5@sha256:3bca9fc1dfde6986ec6b018b079c66a49848d2b372d68501c6a9793ee3790bb5
     restart: unless-stopped
     environment:
       DATA_DIR: /app/data
@@ -31,7 +31,7 @@ services:
   # Optional token-reduction proxy that 9Router calls through HEADROOM_URL.
   # Shipped as a sidecar because the 9Router image does not bundle it.
   headroom:
-    image: ghcr.io/chopratejas/headroom:0.6.7
+    image: ghcr.io/chopratejas/headroom:0.27.0@sha256:10fe505b1bcc7d0ff15daad62ccc1cdea53fafa2ad72ae870f1781bcbb948ebd
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8787/health')"]
