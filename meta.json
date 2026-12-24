@@ -10925,7 +10925,7 @@
   {
     "id": "pocketrun",
     "name": "PocketRun",
-    "version": "1.8.0",
+    "version": "1.8.8",
     "description": "PocketRun is a self-hosted backend for personal projects. One instance gives every project a JSON key-value store with access tokens and roles, HTML micro-pages on short slugs and short links with QR codes and visit analytics, all managed from a web panel.",
     "logo": "pocketrun.svg",
     "links": {
@@ -10943,7 +10943,7 @@
   {
     "id": "podfetch",
     "name": "PodFetch",
-    "version": "v5.2.2",
+    "version": "6.1.1",
     "description": "PodFetch is a sleek, self-hosted podcast manager that automatically downloads new episodes, offers a web UI for listening and managing podcasts, and provides a GPodder-compatible sync API for mobile apps like AntennaPod.",
     "logo": "logo.png",
     "links": {
@@ -10958,7 +10958,7 @@
   {
     "id": "poke",
     "name": "Poke",
-    "version": "latest",
+    "version": "amd64",
     "description": "Poke is an open-source, self-hosted alternative to YouTube. A privacy-focused video platform that allows you to watch and share videos without tracking.",
     "logo": "image.png",
     "links": {
@@ -10977,7 +10977,7 @@
   {
     "id": "ponos",
     "name": "Ponos",
-    "version": "0.2.0",
+    "version": "1.0.1",
     "description": "A harness around Claude Code that runs your tasks — code or not — from Notion or its own board: a ticket comes back as a pull request on GitHub, a text, an action carried out or a post, and nothing ships until you say yes. Web console, Telegram and Slack.",
     "logo": "ponos.svg",
     "links": {
@@ -10998,7 +10998,7 @@
   {
     "id": "portabase",
     "name": "Portabase",
-    "version": "latest",
+    "version": "1.39.2",
     "description": "A free, open-source and self-hosted tool from a non-profit organization that helps you automate backups and restore your databases on demand.",
     "logo": "portabase.svg",
     "links": {
@@ -11039,7 +11039,7 @@
   {
     "id": "portainer",
     "name": "Portainer",
-    "version": "latest",
+    "version": "2.45.6",
     "description": "Portainer is a container management tool for deploying, troubleshooting, and securing applications across cloud, data centers, and IoT. Self-host it on your own server with Dokploy, which deploys Portainer as a Docker Compose service in a few clicks.",
     "logo": "portainer.png",
     "links": {
@@ -11055,7 +11055,7 @@
   {
     "id": "poste.io",
     "name": "Poste.io",
-    "version": "latest",
+    "version": "2.5.29",
     "description": "Complete mail server solution with SMTP, IMAP, POP3, antispam, antivirus, web administration and webmail client.",
     "logo": "poste.io.svg",
     "links": {
@@ -11099,7 +11099,7 @@
   {
     "id": "postgres-pgadmin",
     "name": "PostgreSQL + pgAdmin",
-    "version": "18-alpine",
+    "version": "9.20.0",
     "description": "PostgreSQL 18 Alpine with pgAdmin 4 web UI, persistent volumes and healthchecks for easy database administration.",
     "logo": "postgres-pgadmin.svg",
     "links": {

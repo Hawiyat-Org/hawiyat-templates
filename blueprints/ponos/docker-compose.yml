@@ -1,6 +1,6 @@
 services:
   ponos:
-    image: ghcr.io/hermez-agency/ponos:0.2.0
+    image: ghcr.io/hermez-agency/ponos:1.0.1@sha256:c830d1ba9cf277adc54a7f8b99f673e9c54b706aa23b25af809bba8a836106c4
     restart: unless-stopped
     # The image's own user, said again so that nothing runs it as root: Claude
     # Code refuses bypassPermissions to root.

@@ -1,7 +1,7 @@
 services:
   pocketpress:
     build:
-      context: "https://github.com/312-Technologies/pocketpress.git#v0.1.0-beta.8"
+      context: "https://github.com/312-Technologies/pocketpress.git#3a15d5088cb5d0f4d0891eab627a5d04f65adb7f"
       args:
         VERSION: "0.1.0-beta.8"
     environment:

@@ -1,6 +1,6 @@
 services:
   podfetch:
-    image: samuel19982/podfetch:v5.2.2
+    image: samuel19982/podfetch:v6.1.1@sha256:f8b06bfcff49e35ea050a7ad8fc1b5101084ca026dbb3d40b81e8ff8b878986a
     restart: unless-stopped
     environment:
       - DATABASE_URL=sqlite:///app/db/podcast.db

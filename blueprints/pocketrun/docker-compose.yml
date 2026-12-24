@@ -1,6 +1,6 @@
 services:
   pocketrun:
-    image: odutradev/pocketrun-ui:1.8.0
+    image: odutradev/pocketrun-ui:1.8.8@sha256:6411b257396571bd90f66fc8b5c87d53fa2fa1f4f79841a0b1af944916335896
     restart: unless-stopped
     expose:
       - 80
@@ -12,7 +12,7 @@ services:
         condition: service_healthy
 
   pocketrun-api:
-    image: odutradev/pocketrun-api:1.8.0
+    image: odutradev/pocketrun-api:1.8.8@sha256:fd993c0f6ee21c107889de33c40f19c06ca7243f3ffc07cb5d37c1cfce90b71d
     restart: unless-stopped
     expose:
       - 80
@@ -33,7 +33,7 @@ services:
         condition: service_healthy
 
   mongo:
-    image: mongo:7.0
+    image: mongo:7.0.50@sha256:2e7d41a1f44c2298ee549ab9be485f1e09fc80864b39d55b2a738d7bd8651208
     restart: unless-stopped
     volumes:
       - mongo-data:/data/db

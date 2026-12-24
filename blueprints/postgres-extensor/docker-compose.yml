@@ -1,6 +1,6 @@
 services:
   postgres-extensor:
-    image: ruxwez/postgres:18-v1.1.0
+    image: ruxwez/postgres:18-v1.1.0@sha256:b1a7c29638c6e869bf7f05596c75e841bfe0467ba8e8be78fb18fedfdde38f17
     restart: unless-stopped
     # Libraries loaded at startup. pg_cron and the other "preload" extensions
     # need to be listed here before CREATE EXTENSION works.
