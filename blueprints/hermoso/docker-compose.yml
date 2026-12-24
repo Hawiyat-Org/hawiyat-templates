@@ -1,6 +1,6 @@
 services:
   hermoso:
-    image: ghcr.io/hermoso-ai/hermoso:0.1.0
+    image: ghcr.io/hermoso-ai/hermoso:0.1.0@sha256:c1d0f451722ffb3208a263b7a48981483e16c3299b42aea3e9ffa96d3e01c99d
     restart: unless-stopped
     expose:
       - 3000

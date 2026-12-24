@@ -1,6 +1,6 @@
 services:
   heyform:
-    image: heyform/community-edition:v0.1.0
+    image: heyform/community-edition:v3.0.8@sha256:695ad2a1dbe756a2592c674a61c9b06cecedee8b04bf0b9c9f7594aaca22818f
     restart: always
     volumes:
       # Persist uploaded images
@@ -25,14 +25,14 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD}
 
   mongo:
-    image: percona/percona-server-mongodb:4.4
+    image: percona/percona-server-mongodb:9.0.9@sha256:65de32ff0c267ecfa498392730327b626dbca53d5b563e5dbf4788f24a18b502
     restart: always
     volumes:
       # Persist MongoDB data
       - mongo-data:/data/db
 
   keydb:
-    image: eqalpha/keydb:alpine
+    image: eqalpha/keydb:x86_64_v6.3.4@sha256:eceb1806730c7850395b8262300182c2e15a6e5dacbf0b72cbab110518caf43f
     restart: always
     command: keydb-server --appendonly yes --protected-mode no
     volumes:

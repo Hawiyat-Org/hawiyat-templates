@@ -3,7 +3,7 @@
 # cd /app/backend && .venv/bin/python -m app.bootstrap_admin "$HEYM_ADMIN_EMAILS"
 services:
   heym:
-    image: ghcr.io/heymrun/heym:0.0.188
+    image: ghcr.io/heymrun/heym:0.0.194@sha256:90864145ea81696cb68d14267b7a423499308fcef8460072fe909056a96b97c4
     restart: unless-stopped
     depends_on:
       postgres:
@@ -37,7 +37,7 @@ services:
       retries: 6
 
   postgres:
-    image: pgvector/pgvector:pg16
+    image: pgvector/pgvector:1.0.0-pg19@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837
     restart: unless-stopped
     environment:
       POSTGRES_DB: heym

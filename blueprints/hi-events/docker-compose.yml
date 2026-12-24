@@ -1,6 +1,6 @@
 services:
   all-in-one:
-    image: daveearley/hi.events-all-in-one:v1.9.0-beta
+    image: daveearley/hi.events-all-in-one:v2.2.0@sha256:435728539250541d69f4161804056aeb52e5b9d99ecd44960f7a1a2fb44e3b74
     restart: always
     environment:
       - VITE_FRONTEND_URL=https://${DOMAIN}
@@ -28,7 +28,7 @@ services:
       - postgres
 
   postgres:
-    image: elestio/postgres:16
+    image: elestio/postgres:16@sha256:afa907f618c70d3c93ccbdd76f177760c65f9754bc20733243023d18fe63a782
     restart: always
 
     environment:

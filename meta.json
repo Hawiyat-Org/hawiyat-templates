@@ -5427,7 +5427,7 @@
   {
     "id": "heimdall",
     "name": "Heimdall",
-    "version": "2.8.4",
+    "version": "2021.11.28",
     "description": "Heimdall is an application dashboard and launcher for your self-hosted services: organise links into a clean start page with icons, categories, search and optional per-app status pings.",
     "logo": "heimdall.svg",
     "links": {
@@ -5444,7 +5444,7 @@
   {
     "id": "hermes",
     "name": "Hermes",
-    "version": "stable",
+    "version": "2026.9.24",
     "description": "Hermes is an open agent runtime from Nous Research, exposing an OpenAI-compatible gateway API and a supervised web dashboard for building and running AI agents.",
     "logo": "logo.png",
     "links": {
@@ -5480,7 +5480,7 @@
   {
     "id": "heyform",
     "name": "HeyForm",
-    "version": "v0.1.0",
+    "version": "3.0.8",
     "description": "Allows anyone to create engaging conversational forms for surveys, questionnaires, quizzes, and polls. No coding skills required.",
     "logo": "heyform.svg",
     "links": {
@@ -5499,7 +5499,7 @@
   {
     "id": "heym",
     "name": "Heym Core",
-    "version": "0.0.188",
+    "version": "0.0.194",
     "description": "Heym Core is a free, source-available runtime for AI agents. Build visual workflows, connect models and tools, and inspect each run on your own infrastructure.",
     "logo": "logo.svg",
     "links": {
@@ -5535,7 +5535,7 @@
   {
     "id": "hi-events",
     "name": "Hi.events",
-    "version": "1.9.0-beta",
+    "version": "2.2.0",
     "description": "Hi.Events is a self-hosted event management and ticket selling platform that allows you to create, manage and promote events easily.",
     "logo": "hi-events.svg",
     "links": {
@@ -5552,7 +5552,7 @@
   {
     "id": "hivemq-ce",
     "name": "HiveMQ Community Edition",
-    "version": "2026.5",
+    "version": "8.24.0",
     "description": "Open-source MQTT 3.x and MQTT 5 broker with persistent sessions, WebSocket transport, and file-based client authentication.",
     "logo": "hivemq-ce.svg",
     "links": {
@@ -5569,7 +5569,7 @@
   {
     "id": "hoarder",
     "name": "Hoarder",
-    "version": "0.22.0",
+    "version": "0.36.0",
     "description": "Hoarder is an open source \"Bookmark Everything\" app that uses AI for automatically tagging the content you throw at it.",
     "logo": "hoarder.svg",
     "links": {
@@ -5586,7 +5586,7 @@
   {
     "id": "homarr",
     "name": "Homarr",
-    "version": "latest",
+    "version": "2.17.1",
     "description": "Homarr is a dashboard for organizing and accessing all your apps from one place. Self-host it on your own server with Dokploy, which deploys Homarr as a Docker Compose service in a few clicks.",
     "logo": "homarr.png",
     "links": {
