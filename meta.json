@@ -9441,6 +9441,22 @@
     ]
   },
   {
+    "id": "open-design",
+    "name": "Open Design",
+    "version": "0.16.1",
+    "description": "Open Design is a local-first, open-source design tool with native desktop apps, a large library of design systems, and an extensible plugin ecosystem that runs across many coding agents.",
+    "logo": "open-design.svg",
+    "links": {
+      "github": "https://github.com/nexu-io/open-design",
+      "website": "https://open-design.ai",
+      "docs": "https://open-design.ai"
+    },
+    "tags": [
+      "design",
+      "self-hosted"
+    ]
+  },
+  {
     "id": "open-fiesta",
     "name": "Open Fiesta",
     "version": "latest",
@@ -9492,6 +9508,94 @@
     ]
   },
   {
+    "id": "openalgo",
+    "name": "OpenAlgo",
+    "version": "2.0.3.3",
+    "description": "OpenAlgo is an open-source algorithmic trading platform with a unified API layer across 38+ broker plugins, a strategy and flow builder, and live trading from the web UI.",
+    "logo": "openalgo.png",
+    "links": {
+      "github": "https://github.com/marketcalls/openalgo",
+      "website": "https://openalgo.in",
+      "docs": "https://docs.openalgo.in"
+    },
+    "tags": [
+      "trading",
+      "algo-trading",
+      "finance",
+      "brokers",
+      "automation"
+    ]
+  },
+  {
+    "id": "openanalytics",
+    "name": "Open Analytics",
+    "version": "v0.5.0",
+    "description": "Open Analytics is an open-source, AI-native web analytics platform: realtime dashboards, funnels, visitor journeys, custom events, revenue analytics, and an MCP server for AI agents. Deploys the complete official self-hosted stack.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/OpenLabs-so/openanalytics",
+      "website": "https://getopen.so",
+      "docs": "https://github.com/OpenLabs-so/openanalytics/blob/main/infra/selfhost/DOKPLOY.md"
+    },
+    "tags": [
+      "analytics"
+    ]
+  },
+  {
+    "id": "openarchiver",
+    "name": "Open Archiver",
+    "version": "0.6.2",
+    "description": "Open Archiver is an open-source email archiving platform with full-text search, compliance and eDiscovery. Archive inboxes from Google Workspace, Microsoft 365 and generic IMAP servers, and search across every message and attachment.",
+    "logo": "openarchiver.png",
+    "links": {
+      "github": "https://github.com/LogicLabs-OU/OpenArchiver",
+      "website": "https://openarchiver.com",
+      "docs": "https://docs.openarchiver.com"
+    },
+    "tags": [
+      "email",
+      "archiving",
+      "compliance",
+      "search"
+    ]
+  },
+  {
+    "id": "openbao",
+    "name": "OpenBao",
+    "version": "2.7.2",
+    "description": "OpenBao is an open-source, community-driven fork of HashiCorp Vault under the Linux Foundation for managing secrets, encryption keys and certificates. This template runs a single node with persistent Raft storage and the web UI. After deploy, open the UI to initialize OpenBao, store the unseal keys and root token safely, then unseal it (unseal again after every restart).",
+    "logo": "openbao.svg",
+    "links": {
+      "github": "https://github.com/openbao/openbao",
+      "website": "https://openbao.org/",
+      "docs": "https://openbao.org/docs/"
+    },
+    "tags": [
+      "security",
+      "secrets",
+      "devops",
+      "infrastructure"
+    ]
+  },
+  {
+    "id": "openbot",
+    "name": "OpenBot",
+    "version": "0.87.0",
+    "description": "OpenBot is a self-hosted server for your AI agents: run Codex, Claude, Gemini, Grok and other provider agents as a persistent team on your own hardware, each with its own workspace, conversation and memory, and use them from the OpenBot desktop app, phone app or web app. This template runs the official OpenBot container image and serves its sign-in setup page on the domain.",
+    "logo": "openbot.png",
+    "links": {
+      "github": "https://github.com/nightly-labs/openbot",
+      "website": "https://openbot.run",
+      "docs": "https://github.com/nightly-labs/openbot/blob/main/docs/docker.md"
+    },
+    "tags": [
+      "ai",
+      "agents",
+      "self-hosted",
+      "automation"
+    ]
+  },
+  {
     "id": "openclaw",
     "name": "Openclaw",
     "version": "latest",
@@ -9528,6 +9632,84 @@
       "telegram",
       "qwen",
       "automation"
+    ]
+  },
+  {
+    "id": "opencloud",
+    "name": "OpenCloud",
+    "version": "7.2",
+    "description": "Open source cloud platform for secure file sync, sharing, and content collaboration",
+    "logo": "opencloud.svg",
+    "links": {
+      "github": "https://github.com/opencloud-eu/opencloud",
+      "website": "https://opencloud.eu",
+      "docs": "https://docs.opencloud.eu"
+    },
+    "tags": [
+      "Storage",
+      "Cloud",
+      "Files",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "opencode",
+    "name": "OpenCode",
+    "version": "1.18.32",
+    "description": "OpenCode is an open source AI coding agent. This template runs its password-protected web UI; optionally set a repository URL to clone on start-up, then chat with, edit and run your code from the browser.",
+    "logo": "opencode.svg",
+    "links": {
+      "github": "https://github.com/anomalyco/opencode",
+      "website": "https://opencode.ai",
+      "docs": "https://opencode.ai/v2/docs"
+    },
+    "tags": [
+      "ai",
+      "coding",
+      "agent",
+      "development",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "opendots",
+    "name": "OpenDots",
+    "version": "0.1.0-625452e",
+    "description": "OpenDots is an open-source template from CopilotKit for always-on AI coworkers: specialist Dots with their own computer, a document workspace with Spaces and pages, chat, calls and Slack, built with CopilotKit and AG-UI.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/CopilotKit/OpenDots",
+      "website": "https://www.copilotkit.ai/opendots",
+      "docs": "https://github.com/CopilotKit/OpenDots/blob/main/docs/SETUP.md"
+    },
+    "tags": [
+      "ai",
+      "agents",
+      "assistant",
+      "copilotkit",
+      "chat",
+      "productivity",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "openfamily",
+    "name": "OpenFamily",
+    "version": "2.2.0",
+    "description": "Self-hosted family organizer with shared calendars, chores, shopping lists, recipes, meal planning, pantry and household budget. Web/PWA and Android clients; AGPL-3.0.",
+    "logo": "openfamily.png",
+    "links": {
+      "github": "https://github.com/NexaFlowFrance/OpenFamily",
+      "website": "https://openfamily.fr/",
+      "docs": "https://github.com/NexaFlowFrance/OpenFamily/blob/main/INSTALLATION.md"
+    },
+    "tags": [
+      "family",
+      "calendar",
+      "productivity",
+      "shopping",
+      "budget",
+      "self-hosted"
     ]
   },
   {
