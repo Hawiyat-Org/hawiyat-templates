@@ -12,7 +12,7 @@ name: supabase
 services:
 
   studio:
-    image: supabase/studio:2026.08.03-sha-022b374
+    image: supabase/studio:2026.08.03-sha-022b374@sha256:606aca9fdaa753b60968d5c304e2ada83869b76c9043684e63d5885aca9550e8
     restart: unless-stopped
     healthcheck:
       test:
@@ -63,7 +63,7 @@ services:
       - ../files/volumes/functions:/app/edge-functions:ro,z
 
   api-gw:
-    image: envoyproxy/envoy:v1.39.0
+    image: envoyproxy/envoy:v1.39.0@sha256:d59f7f5fa10cff6d5892b6c5e7df5c9297ddfb2c3683e33fbfb82da24de4fa66
     restart: unless-stopped
     healthcheck:
       # Using a TCP port check because this image does not include curl or wget.
@@ -94,7 +94,7 @@ services:
     entrypoint: ["/bin/sh", "/docker-entrypoint.sh"]
 
   auth:
-    image: supabase/gotrue:v2.189.0
+    image: supabase/gotrue:v2.200.0@sha256:d802683e59043f37d2e08be01cdbdc496f0003d971b0baff6963060180cc601e
     restart: unless-stopped
     healthcheck:
       test:
@@ -152,7 +152,7 @@ services:
       GOTRUE_SMS_AUTOCONFIRM: ${ENABLE_PHONE_AUTOCONFIRM}
 
   rest:
-    image: postgrest/postgrest:v14.12
+    image: postgrest/postgrest:v16.8@sha256:ffef8afee67c1496cf617f21720073295ea5cf8809e8b9b9c1adbb58853f68fe
     restart: unless-stopped
     depends_on:
       db:
@@ -181,7 +181,7 @@ services:
       ]
 
   realtime:
-    image: supabase/realtime:v2.102.3
+    image: supabase/realtime:v2.196.0@sha256:7e5b1383b82991ee40949925a0a764646bcf8a27678da977f2f2b5a47bc5a9a0
     restart: unless-stopped
     depends_on:
       db:
@@ -220,7 +220,7 @@ services:
       DISABLE_HEALTHCHECK_LOGGING: "true"
 
   storage:
-    image: supabase/storage-api:v1.60.4
+    image: supabase/storage-api:v1.112.44@sha256:35a13a04afa2eb73973c070b9cdb7aeeb349c4d28b8b6ecb3e2321b0fbeb0e48
     restart: unless-stopped
     depends_on:
       db:
@@ -289,7 +289,7 @@ services:
       S3_PROTOCOL_ACCESS_KEY_SECRET: ${S3_PROTOCOL_ACCESS_KEY_SECRET}
 
   imgproxy:
-    image: darthsim/imgproxy:v3.30.1
+    image: darthsim/imgproxy:v4.0.28@sha256:ad2742dd009b8b19d4056b0caa2299ca1f89151edb3a6a8060e2e59555470cae
     restart: unless-stopped
     volumes:
       - ../files/volumes/storage:/var/lib/storage:z
@@ -311,7 +311,7 @@ services:
       IMGPROXY_MAX_SRC_RESOLUTION: 16.8
 
   meta:
-    image: supabase/postgres-meta:v0.96.6
+    image: supabase/postgres-meta:v1.1.2@sha256:4255e718f90ef83fd5b30b46be4639b14f71dc5f1b740e54feae25377a402508
     restart: unless-stopped
     depends_on:
       db:
@@ -327,7 +327,7 @@ services:
       CRYPTO_KEY: ${PG_META_CRYPTO_KEY}
 
   functions:
-    image: supabase/edge-runtime:v1.74.0
+    image: supabase/edge-runtime:v1.84.1@sha256:a2aaa904f7e51b98b5167dc7a5e7e07b60f19097fc35dfa817bced48d7a8da35
     restart: unless-stopped
     volumes:
       - ../files/volumes/functions:/home/deno/functions:z
@@ -369,7 +369,7 @@ services:
   db:
     # Major upgrade from Postgres 15 requires a dump/restore for existing installs.
     # See: https://github.com/orgs/supabase/discussions/46080
-    image: supabase/postgres:17.6.1.136
+    image: supabase/postgres:17.12.0.013@sha256:1609fec2bcbc10119c7d67684ac7f8e673c32eab4abdf04e3603bb6cfe844138
     restart: unless-stopped
     volumes:
       - ../files/volumes/db/realtime.sql:/docker-entrypoint-initdb.d/migrations/99-realtime.sql:Z
@@ -415,7 +415,7 @@ services:
       ]
 
   supavisor:
-    image: supabase/supavisor:2.9.5
+    image: supabase/supavisor:2.10.6@sha256:add87f574aa2d4b6de482c39b78c335496b6d6966ee1d678724dfa5856b1ad96
     restart: unless-stopped
     expose:
       - "5432"

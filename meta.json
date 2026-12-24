@@ -13050,7 +13050,7 @@
   {
     "id": "statping-ng",
     "name": "Statping-NG",
-    "version": "latest",
+    "version": "0.90.78",
     "description": "Statping-NG is an easy-to-use status page for monitoring websites and applications with beautiful metrics, analytics, and health checks.",
     "logo": "statping-ng.png",
     "links": {
@@ -13083,7 +13083,7 @@
   {
     "id": "steedos",
     "name": "Steedos",
-    "version": "3.0.14",
+    "version": "2022.6.16",
     "description": "Steedos is an open-source low-code platform and alternative to Salesforce, designed to help you build enterprise applications like CRM with clicks, not code.",
     "logo": "steedos.png",
     "links": {
@@ -13099,7 +13099,7 @@
   {
     "id": "stirling",
     "name": "Stirling PDF",
-    "version": "0.30.1",
+    "version": "3.6.2",
     "description": "A locally hosted one-stop shop for all your PDF needs",
     "logo": "stirling.svg",
     "links": {
@@ -13115,7 +13115,7 @@
   {
     "id": "storyden",
     "name": "Storyden",
-    "version": "latest",
+    "version": "1.26.17",
     "description": "With a fresh new take on traditional bulletin board forum software, Storyden is a modern, secure and extensible platform for building communities.",
     "logo": "storyden.png",
     "links": {
@@ -13133,7 +13133,7 @@
   {
     "id": "strapi",
     "name": "Strapi",
-    "version": "v5.33.0",
+    "version": "5.68.0",
     "description": "Strapi is an open-source headless CMS for building APIs and managing content. Self-host it on your own server with Dokploy, which deploys Strapi as a Docker Compose service in a few clicks.",
     "logo": "strapi.svg",
     "links": {
@@ -13169,7 +13169,7 @@
   {
     "id": "struxa",
     "name": "Struxa",
-    "version": "latest",
+    "version": "1.2.3",
     "description": "Struxa is a self-hosted, open-source server management panel — a modern, fully typed replacement for Pterodactyl.",
     "logo": "struxa.svg",
     "links": {
@@ -13187,7 +13187,7 @@
   {
     "id": "supabase",
     "name": "SupaBase",
-    "version": "2026.08.03-3 / dokploy >= 0.22.5",
+    "version": "2026.08.03",
     "description": "Supabase is a Postgres-based backend platform and an open-source alternative to Firebase. Self-host it on your own server with Dokploy, which deploys Supabase as a Docker Compose service in a few clicks.",
     "logo": "supabase.svg",
     "links": {
@@ -13204,7 +13204,7 @@
   {
     "id": "super-productivity",
     "name": "Super Productivity",
-    "version": "20.3.2",
+    "version": "20.4.0",
     "description": "Super Productivity is a free, open-source to-do list, time tracker and daily planner for focused personal work. This template serves the web app from a single lightweight container; data stays in your browser (local-first), with optional sync via WebDAV/Dropbox configured in the app.",
     "logo": "super-productivity.png",
     "links": {

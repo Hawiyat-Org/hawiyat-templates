@@ -3,7 +3,7 @@ volumes:
 
 services:
   storyden:
-    image: ghcr.io/southclaws/storyden:latest
+    image: ghcr.io/southclaws/storyden:1.26.17@sha256:78bdc4d7b2134fc65ec04262364382edd3040ad6534a0deb1b116c7a6a99036d
     expose:
       - 8000
     volumes:
