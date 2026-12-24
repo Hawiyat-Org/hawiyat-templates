@@ -1,6 +1,6 @@
 services:
   bookstack:
-    image: lscr.io/linuxserver/bookstack:24.12.1
+    image: lscr.io/linuxserver/bookstack:arm64v8-26.12.20261215@sha256:dbc6e079df608016f51450da3928fbd497d678ac9afcb224c83383802b486a7a
     restart: unless-stopped
     expose:
       - 80
@@ -19,7 +19,7 @@ services:
       - bookstack-db
 
   bookstack-db:
-    image: mariadb:10.11
+    image: mariadb:10.11.20@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
     restart: unless-stopped
     environment:
       - MYSQL_ROOT_PASSWORD=${DB_PASSWORD}

@@ -1229,7 +1229,7 @@
   {
     "id": "bookorbit",
     "name": "BookOrbit",
-    "version": "3.8.0",
+    "version": "3.13.0",
     "description": "BookOrbit is a self-hosted reading space to organize, track, and read your personal book library, with OPDS feeds and KOReader and Kobo sync.",
     "logo": "bookorbit.png",
     "links": {
@@ -1248,7 +1248,7 @@
   {
     "id": "bookstack",
     "name": "BookStack",
-    "version": "24.12.1",
+    "version": "26.12.20261215",
     "description": "BookStack is a wiki platform for organizing documentation. Self-host it on your own server with Dokploy, which deploys BookStack as a Docker Compose service in a few clicks.",
     "logo": "logo.svg",
     "links": {
@@ -1264,7 +1264,7 @@
   {
     "id": "borgitory",
     "name": "Borgitory",
-    "version": "latest",
+    "version": "3.4.2",
     "description": "A web interface for managing BorgBackup archives. Allows browsing, mounting (via FUSE), and handling backup repositories.",
     "logo": "image.png",
     "links": {
@@ -1282,7 +1282,7 @@
   {
     "id": "botpress",
     "name": "Botpress",
-    "version": "latest",
+    "version": "12.31.10",
     "description": "Botpress is a platform for building conversational AI agents. It provides a simple and effective solution for building conversational AI agents from anywhere.",
     "logo": "logo.png",
     "links": {
@@ -1298,7 +1298,7 @@
   {
     "id": "brightbean-studio",
     "name": "Brightbean Studio",
-    "version": "latest",
+    "version": "digest-e7642ac3e515",
     "description": "Open-source, self-hostable social media management platform: schedule, publish and manage content across 10+ platforms (Facebook, Instagram, LinkedIn, TikTok, YouTube, Pinterest, Threads, Bluesky, Mastodon, Google Business, DEV.to) from a single dashboard. Free alternative to Buffer, Sendible and SocialPilot.",
     "logo": "brightbean-studio.svg",
     "links": {
@@ -1332,7 +1332,7 @@
   {
     "id": "budgero",
     "name": "Budgero",
-    "version": "v1.21.5",
+    "version": "1.29.0",
     "description": "Zero-based budgeting app with end-to-end encryption and offline use. The admin password is printed once in the logs on first start.",
     "logo": "budgero.png",
     "links": {
@@ -1349,7 +1349,7 @@
   {
     "id": "budget-board",
     "name": "Budget Board",
-    "version": "release",
+    "version": "3.9.5",
     "description": "Self-hosted budgeting app with a web UI and a server backed by PostgreSQL.",
     "logo": "image.png",
     "links": {
@@ -1368,7 +1368,7 @@
   {
     "id": "budibase",
     "name": "Budibase",
-    "version": "3.23.47",
+    "version": "4.6.0",
     "description": "Budibase is an open-source low-code platform that saves engineers 100s of hours building forms, portals, and approval apps, securely.",
     "logo": "budibase.svg",
     "links": {
@@ -1386,7 +1386,7 @@
   {
     "id": "bugsink",
     "name": "Bugsink",
-    "version": "latest",
+    "version": "2.7.3",
     "description": "Bugsink is a self-hosted Error Tracker. Built to self-host; Sentry-SDK compatible; Scalable and reliable",
     "logo": "bugsink.png",
     "links": {

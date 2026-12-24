@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -16,7 +16,7 @@ services:
       timeout: 5s
 
   web:
-    image: bugsink/bugsink:latest
+    image: bugsink/bugsink:2.7.3@sha256:661e8796ae4f6e505d22ca8205bc7ad77214a5e9a18c820299e0f1aa4dc6b1ad
     depends_on:
       db:
         condition: service_healthy

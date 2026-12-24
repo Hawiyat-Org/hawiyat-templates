@@ -1,6 +1,6 @@
 services:
   borgitory:
-    image: mlapaglia/borgitory:latest
+    image: mlapaglia/borgitory:3.4.2@sha256:c4e51fbfe0a2d22e00b87cc7ba20ab2f330cd12cf0466f837ac765f9c35e526b
     restart: unless-stopped
     expose:
       - 8000

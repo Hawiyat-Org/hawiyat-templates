@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/bookorbit/bookorbit:3.8.0
+    image: ghcr.io/bookorbit/bookorbit:3.13.0@sha256:35efa51e56a50dc37df2d864da497395f3900cf8dd747ce8d8dc12e721b3d898
     restart: unless-stopped
     init: true
     depends_on:
@@ -39,7 +39,7 @@ services:
     stop_grace_period: 30s
 
   postgres:
-    image: pgvector/pgvector:pg18
+    image: pgvector/pgvector:1.0.0-pg19@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837
     restart: unless-stopped
     environment:
       - POSTGRES_USER=${POSTGRES_USER}

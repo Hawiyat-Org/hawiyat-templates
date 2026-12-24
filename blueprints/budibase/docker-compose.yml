@@ -1,7 +1,7 @@
 services:
 
   apps:
-    image: budibase/apps:3.23.47
+    image: budibase/apps:v4.6.0@sha256:577e0073f6cc81e6ba71f8f857bc129634989c736360e89e554ff92903b40463
     restart: unless-stopped
     environment:
       SELF_HOSTED: 1
@@ -41,7 +41,7 @@ services:
       start_period: 10s
 
   worker:
-    image: budibase/worker:3.23.47
+    image: budibase/worker:v4.6.0@sha256:1fcf4bb03a574b105d8062c648076bf9ca9fc4583d1a0aea9a53f5bb77754fbe
     restart: unless-stopped
     environment:
       SELF_HOSTED: 1
@@ -80,7 +80,7 @@ services:
       start_period: 10s
 
   minio:
-    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372
     restart: unless-stopped
     volumes:
       - 'minio_data:/data'
@@ -100,7 +100,7 @@ services:
       retries: 3
 
   proxy:
-    image: budibase/proxy:3.23.47
+    image: budibase/proxy:v4.6.0@sha256:d017a0249b83f6a77ed0c1737c87671bbb98ef2f40e476650bb3c9f907621717
     restart: unless-stopped
     environment:
       PROXY_RATE_LIMIT_WEBHOOKS_PER_SECOND: 10
@@ -132,7 +132,7 @@ services:
       start_period: 10s
 
   couchdb:
-    image: budibase/couchdb:v3.3.3
+    image: budibase/couchdb:v3.3.3@sha256:c97271b5857fc6d062fde89178d7e8652415e23fb023858194c5ca267cfd2c15
     restart: unless-stopped
     environment:
       COUCHDB_USER: budibase
@@ -152,7 +152,7 @@ services:
       - 'couchdb3_data:/opt/couchdb/data'
 
   redis:
-    image: redis:8.4-alpine
+    image: redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
     restart: unless-stopped
     command: 'redis-server --requirepass "${BB_REDIS_PASSWORD}"'
     volumes:

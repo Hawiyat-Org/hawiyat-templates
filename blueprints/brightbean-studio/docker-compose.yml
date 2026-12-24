@@ -9,11 +9,11 @@
 # Swap the anchor below to your own fork to deploy your fork:
 #   x-brightbean-repo: &brightbean-repo https://github.com/H54collective/brightbean-studio.git#main
 
-x-brightbean-repo: &brightbean-repo https://github.com/brightbeanxyz/brightbean-studio.git#main
+x-brightbean-repo: &brightbean-repo https://github.com/brightbeanxyz/brightbean-studio.git#24eebade404db498e2e12175062e0822801bfb5c
 
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     environment:
       POSTGRES_DB: brightbean

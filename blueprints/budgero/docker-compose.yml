@@ -1,6 +1,6 @@
 services:
   budgero:
-    image: budgero/budgero:v1.21.5
+    image: budgero/budgero:v1.29.0@sha256:56a36050cca7f368974a06bc14da9e02bab0ac5a1347a7aba9eb8a3f4a76652a
     restart: unless-stopped
     environment:
       # The browser origin(s) Budgero is opened from. Sync is rejected for any other origin.
