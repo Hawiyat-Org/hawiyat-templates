@@ -8328,6 +8328,74 @@
     ]
   },
   {
+    "id": "monica",
+    "name": "Monica",
+    "version": "4.1.2",
+    "description": "Monica is an open-source personal CRM to organize your interactions with the people you care about: contacts, reminders, notes, activities, gifts and journals, all in one private place.",
+    "logo": "monica.svg",
+    "links": {
+      "github": "https://github.com/monicahq/monica",
+      "website": "https://www.monicahq.com",
+      "docs": "https://www.monicahq.com/documentation"
+    },
+    "tags": [
+      "crm",
+      "personal",
+      "productivity"
+    ]
+  },
+  {
+    "id": "montara-mail",
+    "name": "Montara Mail",
+    "version": "v1.8.0",
+    "description": "AI mail client for teams: connect Gmail, Outlook, Yahoo, iCloud, Lark, Zoho or any IMAP mailbox and get inbox triage, summaries and suggested replies, with send/reply/forward built in.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/montara-project/montara-mail-agent",
+      "website": "https://montaramail.web.id",
+      "docs": "https://docs.montaramail.web.id"
+    },
+    "tags": [
+      "email",
+      "ai",
+      "webmail"
+    ]
+  },
+  {
+    "id": "montara-pass",
+    "name": "Montara Pass",
+    "version": "v2.17.0",
+    "description": "Self-hosted password manager with an end-to-end encrypted vault — the server stores ciphertext and wrapped keys only — featuring passkeys, item sharing, folders, a web app and a browser extension.",
+    "logo": "logo-128.png",
+    "links": {
+      "github": "https://github.com/montara-project/montara-pass",
+      "website": "https://montarapass.com",
+      "docs": "https://docs.montarapass.com"
+    },
+    "tags": [
+      "password-manager",
+      "security",
+      "encryption"
+    ]
+  },
+  {
+    "id": "moodle",
+    "name": "Moodle",
+    "version": "5.3",
+    "description": "Moodle is the world's most popular open-source learning management system: build courses with activities and resources, quizzes, assignments, grades and certificates for schools, universities and workplace training.",
+    "logo": "moodle.svg",
+    "links": {
+      "github": "https://github.com/moodle/moodle",
+      "website": "https://moodle.org",
+      "docs": "https://docs.moodle.org"
+    },
+    "tags": [
+      "lms",
+      "education",
+      "e-learning"
+    ]
+  },
+  {
     "id": "morphos",
     "name": "Morphos",
     "version": "latest",
@@ -8342,6 +8410,40 @@
       "server",
       "orchestration",
       "lightweight"
+    ]
+  },
+  {
+    "id": "mosquitto",
+    "name": "Eclipse Mosquitto",
+    "version": "2.1.2",
+    "description": "A lightweight, open-source MQTT broker for IoT and home automation with persistent messaging and WebSocket support.",
+    "logo": "mosquitto.svg",
+    "links": {
+      "github": "https://github.com/eclipse-mosquitto/mosquitto",
+      "website": "https://mosquitto.org/",
+      "docs": "https://mosquitto.org/documentation/"
+    },
+    "tags": [
+      "broker",
+      "iot",
+      "mqtt"
+    ]
+  },
+  {
+    "id": "motioneye",
+    "name": "MotionEye",
+    "version": "0.44.0",
+    "description": "Web frontend for the motion daemon to view and manage cameras, with motion detection and recording.",
+    "logo": "motioneye.svg",
+    "links": {
+      "github": "https://github.com/motioneye-project/motioneye",
+      "website": "https://github.com/motioneye-project/motioneye",
+      "docs": "https://github.com/motioneye-project/motioneye/wiki"
+    },
+    "tags": [
+      "cameras",
+      "surveillance",
+      "video"
     ]
   },
   {
@@ -8370,6 +8472,80 @@
       "tmdb",
       "statistics",
       "rating"
+    ]
+  },
+  {
+    "id": "mulesoft-esb",
+    "name": "MuleSoft ESB Runtime Community Edition",
+    "version": "latest",
+    "description": "MuleSoft ESB Runtime  is a lightweight, Java-based integration platform that allows you to easily integrate applications, data sources, and APIs. It provides powerful connectors and data transformation capabilities for building robust integration solutions.",
+    "logo": "mulesoft_logo.png",
+    "links": {
+      "github": "https://github.com/mulesoft",
+      "website": "https://www.mulesoft.com/",
+      "docs": "https://docs.mulesoft.com/"
+    },
+    "tags": [
+      "integration",
+      "api",
+      "esb",
+      "enterprise",
+      "java"
+    ]
+  },
+  {
+    "id": "multica",
+    "name": "Multica",
+    "version": "latest",
+    "description": "Multica is an open-source managed agents platform for teams. Assign tasks to AI coding agents (Claude Code, Codex, OpenClaw and more) that execute autonomously, report progress, and build reusable skills over time.",
+    "logo": "multica.svg",
+    "links": {
+      "github": "https://github.com/multica-ai/multica",
+      "website": "https://multica.ai",
+      "docs": "https://github.com/multica-ai/multica/blob/main/SELF_HOSTING.md"
+    },
+    "tags": [
+      "ai",
+      "agents",
+      "automation",
+      "self-hosted",
+      "claude-code",
+      "codex",
+      "developer-tools"
+    ]
+  },
+  {
+    "id": "mumble",
+    "name": "Mumble",
+    "version": "latest",
+    "description": "Mumble is an open-source, low-latency, high-quality voice chat software primarily intended for use while gaming.",
+    "logo": "mumble.png",
+    "links": {
+      "github": "https://github.com/mumble-voip/mumble",
+      "website": "https://www.mumble.info/",
+      "docs": "https://www.mumble.info/documentation/"
+    },
+    "tags": [
+      "voice-chat",
+      "communication",
+      "gaming",
+      "voip"
+    ]
+  },
+  {
+    "id": "my-links",
+    "name": "MyLinks",
+    "version": "5.3.0",
+    "description": "Self-hostable bookmark manager to organize, search and share your favorite links.",
+    "logo": "my-links.svg",
+    "links": {
+      "github": "https://github.com/my-links/my-links",
+      "website": "https://www.mylinks.app",
+      "docs": "https://docs.mylinks.app"
+    },
+    "tags": [
+      "bookmarks",
+      "link-sharing"
     ]
   },
   {
