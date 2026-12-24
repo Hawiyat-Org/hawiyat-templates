@@ -10760,6 +10760,23 @@
     ]
   },
   {
+    "id": "plantuml",
+    "name": "PlantUML Server",
+    "version": "1.2026.10",
+    "description": "Renders UML and other diagrams from text through a web UI and HTTP API.",
+    "logo": "plantuml.svg",
+    "links": {
+      "github": "https://github.com/plantuml/plantuml-server",
+      "website": "https://plantuml.com",
+      "docs": "https://plantuml.com"
+    },
+    "tags": [
+      "plantuml",
+      "diagrams",
+      "uml"
+    ]
+  },
+  {
     "id": "plark",
     "name": "Plark",
     "version": "latest",
@@ -10789,6 +10806,58 @@
     },
     "tags": [
       "analytics"
+    ]
+  },
+  {
+    "id": "playmat",
+    "name": "Playmat",
+    "version": "v0.4.0",
+    "description": "Self-hosted web client and server for XMage, the open-source Magic: The Gathering rules engine. Play against AI, Career mode, or friends in any browser with no desktop install required.",
+    "logo": "playmat.png",
+    "links": {
+      "github": "https://github.com/arcanite24/playmat",
+      "website": "https://arcanite24.github.io/playmat/",
+      "docs": "https://arcanite24.github.io/playmat/docs/server.html"
+    },
+    "tags": [
+      "gaming",
+      "card-game",
+      "mtg"
+    ]
+  },
+  {
+    "id": "plex",
+    "name": "Plex",
+    "version": "1.43.6.11212",
+    "description": "Plex Media Server organizes your movies, TV shows, music and photos and streams them to all your devices. Self-host it on your own server with Dokploy using the official Plex Docker image.",
+    "logo": "plex.svg",
+    "links": {
+      "github": "https://github.com/plexinc/pms-docker",
+      "website": "https://www.plex.tv/",
+      "docs": "https://support.plex.tv/articles/categories/plex-media-server/"
+    },
+    "tags": [
+      "media",
+      "media-system",
+      "streaming"
+    ]
+  },
+  {
+    "id": "plunk",
+    "name": "Plunk",
+    "version": "latest",
+    "description": "Plunk is the open-source, affordable email platform that brings together marketing, transactional and broadcast emails into one single, complete solution",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/useplunk/plunk",
+      "website": "https://www.useplunk.com/",
+      "docs": "https://docs.useplunk.com"
+    },
+    "tags": [
+      "email",
+      "newsletter",
+      "mailing-list",
+      "marketing"
     ]
   },
   {
@@ -10825,6 +10894,56 @@
     ]
   },
   {
+    "id": "pocketpress",
+    "name": "PocketPress",
+    "version": "0.1.0-beta.8",
+    "description": "Self-hosted blog infrastructure with an editor for posts and pages, scheduled publishing, and a content API for your frontend. Open /setup with the setup code from PP_SETUP_TOKEN in the service environment.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/312-Technologies/pocketpress",
+      "website": "https://pocketpress.312.sh/",
+      "docs": "https://github.com/312-Technologies/pocketpress/blob/main/docs/dokploy.md"
+    },
+    "tags": [
+      "blog",
+      "publishing",
+      "api"
+    ]
+  },
+  {
+    "id": "pocketrun",
+    "name": "PocketRun",
+    "version": "1.8.0",
+    "description": "PocketRun is a self-hosted backend for personal projects. One instance gives every project a JSON key-value store with access tokens and roles, HTML micro-pages on short slugs and short links with QR codes and visit analytics, all managed from a web panel.",
+    "logo": "pocketrun.svg",
+    "links": {
+      "github": "https://github.com/odutradev/pocketrun",
+      "website": "",
+      "docs": "https://github.com/odutradev/pocketrun#readme"
+    },
+    "tags": [
+      "backend",
+      "database",
+      "url-shortener",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "podfetch",
+    "name": "PodFetch",
+    "version": "v5.2.2",
+    "description": "PodFetch is a sleek, self-hosted podcast manager that automatically downloads new episodes, offers a web UI for listening and managing podcasts, and provides a GPodder-compatible sync API for mobile apps like AntennaPod.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/SamTV12345/PodFetch",
+      "website": "https://samtv12345.github.io/PodFetch/",
+      "docs": "https://samtv12345.github.io/PodFetch/"
+    },
+    "tags": [
+      "media"
+    ]
+  },
+  {
     "id": "poke",
     "name": "Poke",
     "version": "latest",
@@ -10841,6 +10960,68 @@
       "self-hosted",
       "privacy",
       "streaming"
+    ]
+  },
+  {
+    "id": "ponos",
+    "name": "Ponos",
+    "version": "0.2.0",
+    "description": "A harness around Claude Code that runs your tasks — code or not — from Notion or its own board: a ticket comes back as a pull request on GitHub, a text, an action carried out or a post, and nothing ships until you say yes. Web console, Telegram and Slack.",
+    "logo": "ponos.svg",
+    "links": {
+      "github": "https://github.com/hermez-agency/ponos",
+      "website": "https://the-ponos.app/",
+      "docs": "https://github.com/hermez-agency/ponos/blob/main/guide/server.md#install-with-dokploy"
+    },
+    "tags": [
+      "ai",
+      "ai-agent",
+      "automation",
+      "claude",
+      "developer-tools",
+      "notion",
+      "github"
+    ]
+  },
+  {
+    "id": "portabase",
+    "name": "Portabase",
+    "version": "latest",
+    "description": "A free, open-source and self-hosted tool from a non-profit organization that helps you automate backups and restore your databases on demand.",
+    "logo": "portabase.svg",
+    "links": {
+      "github": "https://github.com/portabase/portabase",
+      "website": "https://portabase.io",
+      "docs": "https://portabase.io/docs"
+    },
+    "tags": [
+      "postgres",
+      "mysql",
+      "mariadb",
+      "mongodb",
+      "sqlite",
+      "firebird",
+      "valkey",
+      "redis",
+      "mssql",
+      "docker-volumes",
+      "backup",
+      "s3",
+      "gcs",
+      "azure",
+      "google-drive",
+      "discord",
+      "telegram",
+      "slack",
+      "email",
+      "apprise",
+      "ntfy",
+      "gotify",
+      "pushover",
+      "teams",
+      "webhook",
+      "self-hosted",
+      "open-source"
     ]
   },
   {
@@ -10880,6 +11061,28 @@
       "antispam",
       "antivirus",
       "webmail"
+    ]
+  },
+  {
+    "id": "postgres-extensor",
+    "name": "PostgreSQL with 80+ Extensions",
+    "version": "18-v1.1.0",
+    "description": "The official PostgreSQL 18 image with 80+ tested extensions preinstalled: pgvector, PostGIS, TimescaleDB, pgmq, pg_cron, pg_duckdb, Apache AGE, pg_graphql and more. Multi-arch (amd64, arm64).",
+    "logo": "postgres-extensor.svg",
+    "links": {
+      "github": "https://github.com/ruxwez/postgres",
+      "website": "https://hub.docker.com/r/ruxwez/postgres",
+      "docs": "https://github.com/ruxwez/postgres/blob/main/.docs/included-extensions.md"
+    },
+    "tags": [
+      "database",
+      "postgres",
+      "postgresql",
+      "vector",
+      "pgvector",
+      "postgis",
+      "timescaledb",
+      "ai"
     ]
   },
   {
