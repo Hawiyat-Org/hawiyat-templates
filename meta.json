@@ -10563,7 +10563,7 @@
   {
     "id": "pg-pinecone",
     "name": "pg_pinecone",
-    "version": "pg18",
+    "version": "0.15.0",
     "description": "PostgreSQL 18 with pg_pinecone. Same SQL as pgvector, and the rows stay in Postgres.",
     "logo": "pg-pinecone.svg",
     "links": {
@@ -10582,7 +10582,7 @@
   {
     "id": "pgadmin",
     "name": "pgAdmin",
-    "version": "8.3",
+    "version": "9.20.0",
     "description": "pgAdmin is an administration and management tool for PostgreSQL databases. Self-host it on your own server with Dokploy, which deploys pgAdmin as a Docker Compose service in a few clicks.",
     "logo": "pgadmin.webp",
     "links": {
@@ -10599,7 +10599,7 @@
   {
     "id": "pgbackweb",
     "name": "PG Back Web",
-    "version": "0.5.2",
+    "version": "0.6.2",
     "description": "PG Back Web is an open-source PostgreSQL backup manager with a user-friendly web interface: scheduled backups powered by pg_dump, local and S3 destinations, execution logs, instant download and restore, database health checks and webhooks.",
     "logo": "logo.png",
     "links": {
@@ -10617,7 +10617,7 @@
   {
     "id": "photoprism",
     "name": "Photoprism",
-    "version": "latest",
+    "version": "261223",
     "description": "PhotoPrism is an AI-powered app for browsing, organizing, and sharing your photo library. Self-host it on your own server with Dokploy, which deploys PhotoPrism as a Docker Compose service in a few clicks.",
     "logo": "photoprism.svg",
     "links": {
@@ -10649,7 +10649,7 @@
   {
     "id": "picsur",
     "name": "Picsur",
-    "version": "latest",
+    "version": "0.5.6",
     "description": "Picsur is a simple, self-hosted image hosting service with an admin interface and Postgres backend.",
     "logo": "image.png",
     "links": {
@@ -10667,7 +10667,7 @@
   {
     "id": "pigallery2",
     "name": "PiGallery2",
-    "version": "3.8.0",
+    "version": "4.0.0",
     "description": "A fast self-hosted photo gallery that serves images and videos from a folder.",
     "logo": "pigallery2.svg",
     "links": {
@@ -10684,7 +10684,7 @@
   {
     "id": "pinchflat",
     "name": "Pinchflat",
-    "version": "latest",
+    "version": "2025.6.6",
     "description": "Pinchflat is a self-hosted YouTube downloader that allows you to download videos and playlists with a simple web interface.",
     "logo": "logo.png",
     "links": {
@@ -10701,7 +10701,7 @@
   {
     "id": "pingvin-share",
     "name": "Pingvin Share",
-    "version": "v1.13.0",
+    "version": "1.13.0",
     "description": "Pingvin Share is a self-hosted file sharing platform — a private WeTransfer alternative: upload files and share them with a link, optional password, expiry date and download limits.",
     "logo": "pingvin-share.png",
     "links": {
@@ -10718,7 +10718,7 @@
   {
     "id": "piwigo",
     "name": "Piwigo",
-    "version": "16.5.0b",
+    "version": "16.5.0",
     "description": "Open-source photo gallery software to publish and manage picture collections on your own server.",
     "logo": "piwigo.svg",
     "links": {

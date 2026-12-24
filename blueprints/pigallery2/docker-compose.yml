@@ -1,6 +1,6 @@
 services:
   pigallery2:
-    image: bpatrik/pigallery2:3.8.0
+    image: bpatrik/pigallery2:4.0.0@sha256:1fd57f8475f051f9a9c21d5af0ded4b38ac438cdefbbb810b91e2b96015982e5
     restart: unless-stopped
     expose:
       - "80"

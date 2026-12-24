@@ -1,6 +1,6 @@
 services:
   picsur:
-    image: ghcr.io/caramelfur/picsur:latest
+    image: ghcr.io/caramelfur/picsur:0.5.6@sha256:209ce21d338cd7d9a1adc838a67695e903149359bf192359819607df1b3c4417
     restart: unless-stopped
     environment:
       PICSUR_DB_HOST: picsur_postgres
@@ -14,7 +14,7 @@ services:
       - 8080
 
   picsur_postgres:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: unless-stopped
     environment:
       POSTGRES_DB: picsur

@@ -1,6 +1,6 @@
 services:
   piwigo:
-    image: piwigo/piwigo:16.5.0b
+    image: piwigo/piwigo:16.5.0@sha256:ab7d95dbdf8a3555332f938e6a3cf8895a37fa25391d81ed1c0edd9069cc81ae
     restart: unless-stopped
     depends_on:
       piwigo-mariadb:
@@ -15,7 +15,7 @@ services:
       - piwigo-data:/var/www/html/piwigo/
       - piwigo-scripts:/usr/local/bin/scripts/
   piwigo-mariadb:
-    image: mariadb:11.8
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     restart: unless-stopped
     environment:
       MARIADB_RANDOM_ROOT_PASSWORD: "1"

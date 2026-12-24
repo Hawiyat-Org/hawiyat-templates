@@ -1,6 +1,6 @@
 services:
   photoprism:
-    image: photoprism/photoprism:latest
+    image: photoprism/photoprism:261223@sha256:36c7e41be3a4acb6270e69c47613520cb3a6fd3938c118291d3c3203404bfb46
     stop_grace_period: 10s
     depends_on:
       - mariadb
@@ -53,7 +53,7 @@ services:
       - storage-data:/photoprism/storage
 
   mariadb:
-    image: mariadb:11
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     restart: unless-stopped
     stop_grace_period: 5s
 

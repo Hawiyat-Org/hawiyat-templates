@@ -1,6 +1,6 @@
 services:
   pg-pinecone:
-    image: pineconeteam/pg_pinecone:pg18
+    image: pineconeteam/pg_pinecone:0.15.0-pg18@sha256:826dafa8b7b7d1218f4570901c3babbceab7be222e266a78dfd727dbab03aa4f
     restart: unless-stopped
     command:
       - /bin/sh

@@ -1,6 +1,6 @@
 services:
   pgbackweb:
-    image: eduardolat/pgbackweb:0.5.2
+    image: eduardolat/pgbackweb:0.6.2@sha256:d2bdda7754d2e6446b1bac8955e43e148aa331f5379f8274fbda3c9105b9fab3
     restart: unless-stopped
     depends_on:
       postgres:
@@ -20,7 +20,7 @@ services:
       - "8085"
 
   postgres:
-    image: postgres:18
+    image: postgres:18.7@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
     restart: unless-stopped
     environment:
       - POSTGRES_USER=postgres
