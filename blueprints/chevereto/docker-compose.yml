@@ -1,6 +1,6 @@
 services:
   chevereto:
-    image: chevereto/chevereto:5.0.2@sha256:6a9a3057031d98c2a7e7321b9ad88330e470f03bc1983b1513b368e5251d8eb9
+    image: chevereto/chevereto:5.0.3@sha256:9c22c83043cf2c7ed730c36debfad9312fcbfbd8bf45478cd182191f3c8c9e41
     restart: unless-stopped
     environment:
       - CHEVERETO_DB_HOST=mysql

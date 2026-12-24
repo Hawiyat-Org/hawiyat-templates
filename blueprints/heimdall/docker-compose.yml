@@ -1,6 +1,6 @@
 services:
   heimdall:
-    image: linuxserver/heimdall:arm64v8-2021.11.28@sha256:6bcb055b4b1f8befa95abdf93be986dff71b20de12c20f86c2279163132d8262
+    image: linuxserver/heimdall:2021.11.28@sha256:759b6be5b2649442f0f2817f5d210c14c2a55d5bab5e1eeae58e285663743ea5
     restart: unless-stopped
     environment:
       - PUID=1000

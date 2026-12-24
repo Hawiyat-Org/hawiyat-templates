@@ -1,6 +1,6 @@
 services:
   ryot-app:
-    image: ignisda/ryot:v10.7.0@sha256:699b104dc2dce7d84e17920c086935e4052c21c0592751eee08d16a0e6d3231e
+    image: ignisda/ryot:v10.7.1@sha256:9c3fd6f34fe395671d9f2a8156213ff52ba91e8ab0642ccf56775c2bf654b143
 
     environment:
       - DATABASE_URL=postgres://postgres:${POSTGRES_PASSWORD}@ryot-db:5432/postgres

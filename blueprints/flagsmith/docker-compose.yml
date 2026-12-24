@@ -21,7 +21,7 @@ services:
       start_period: 20s
 
   flagsmith:
-    image: docker.flagsmith.com/flagsmith/flagsmith:2.301.1@sha256:d02754517f5f4babdee3b0b61ab40d76663f7e7cedb74b375e9cef6b8200f912
+    image: docker.flagsmith.com/flagsmith/flagsmith:2.301.2@sha256:9dbfbf42f03dffa03d1a6248dccfb7d67d2c71fb6a3ef30af00714525f2ac660
     environment:
       # All environments variables are available here:
       # API: https://docs.flagsmith.com/deployment/locally-api#environment-variables

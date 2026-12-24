@@ -1,6 +1,6 @@
 services:
   syncthing:
-    image: lscr.io/linuxserver/syncthing:version-v2.2.0@sha256:f48292008d25ac2322d009866166d26ef0fcd3ae9a469ddb6c3b19f9bedd51dc
+    image: lscr.io/linuxserver/syncthing:2.2.0@sha256:f48292008d25ac2322d009866166d26ef0fcd3ae9a469ddb6c3b19f9bedd51dc
     restart: unless-stopped
     expose:
       - 8384

@@ -23,7 +23,7 @@ services:
   # Service 2: Mautic Web (The Leader)
   # -------------------------------------------------------------------------
   mautic:
-    image: mautic/mautic:7.2.4-apache@sha256:b163d05f9e87abff2696a948d23197699acaac0593a1a5cd9ca02ca872a2cb99
+    image: mautic/mautic:7.2.4-20261217-apache@sha256:b163d05f9e87abff2696a948d23197699acaac0593a1a5cd9ca02ca872a2cb99
     restart: unless-stopped
     depends_on:
       mysql:

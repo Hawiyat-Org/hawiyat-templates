@@ -1,6 +1,6 @@
 services:
   openclaw-qwen:
-    image: coollabsio/openclaw:2026.12.19@sha256:27c5c254f6e9819828b32603581ac4282315634678ff1d8e161fab76f54987c8
+    image: coollabsio/openclaw:2026.12.20@sha256:466fac5b002f3cd82b86b1648b80d2b284919d5a088b825995c6c4e1a277e384
     environment:
       # Provider
       - GEMINI_API_KEY=${GEMINI_API_KEY}

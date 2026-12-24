@@ -16,7 +16,6 @@ x-logging: &logging
       max-file: "5"
 
 x-api: &api
-  image: docker.io/dappros/ethora-api:2610.79@sha256:fae71a100ec45227f904af9a00593bbe305235c91c968875ab238a0c184c1bf1
   entrypoint: ["tini", "--", "bash", "/ethora/scripts/api-entrypoint.sh"]
   volumes:
     - config:/ethora/config:ro
@@ -180,6 +179,7 @@ services:
   # ------------------------------------------------------------------- api --
   api:
     <<: *api
+    image: docker.io/dappros/ethora-api:2610.79@sha256:fae71a100ec45227f904af9a00593bbe305235c91c968875ab238a0c184c1bf1
     command: ["api"]
     depends_on:
       config:
@@ -197,6 +197,7 @@ services:
 
   jobs:
     <<: *api
+    image: docker.io/dappros/ethora-api:2610.79@sha256:fae71a100ec45227f904af9a00593bbe305235c91c968875ab238a0c184c1bf1
     command: ["jobs"]
     depends_on:
       api:
@@ -207,6 +208,7 @@ services:
 
   init:
     <<: *api
+    image: docker.io/dappros/ethora-api:2610.79@sha256:fae71a100ec45227f904af9a00593bbe305235c91c968875ab238a0c184c1bf1
     command: ["init"]
     depends_on:
       api:
@@ -221,6 +223,7 @@ services:
   #   docker compose --profile verify run --rm verify
   verify:
     <<: *api
+    image: docker.io/dappros/ethora-api:2610.79@sha256:fae71a100ec45227f904af9a00593bbe305235c91c968875ab238a0c184c1bf1
     profiles: ["verify"]
     command: ["verify"]
     restart: "no"

@@ -1,6 +1,6 @@
 services:
   leantime:
-    image: leantime/leantime:3.18.0@sha256:7cb1bffb6e1e7fc28114a75fd05b647d5c9e136bc315dd9a54b446354fff32be
+    image: leantime/leantime:3.19.0@sha256:e5bf25958b1386851f1ec6eb18d4d58aac5b3a7e7ba6035a81d17016d9a64292
     restart: unless-stopped
     expose:
       - 8080

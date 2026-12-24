@@ -1,5 +1,4 @@
 x-custom-image: &custom_image
-  image: frappe/erpnext:v16.64.0@sha256:0a2c23f35b509d1c98acaeb55471f2c8735e24f2d5583e3020725f77a7255f76
   pull_policy: ${PULL_POLICY:-always}
   deploy:
     restart_policy:
@@ -8,6 +7,7 @@ x-custom-image: &custom_image
 services:
   backend:
     <<: *custom_image
+    image: frappe/erpnext:v16.64.0@sha256:0a2c23f35b509d1c98acaeb55471f2c8735e24f2d5583e3020725f77a7255f76
     entrypoint: ["bash", "-c"]
     command:
       - >
@@ -80,6 +80,7 @@ services:
 
   frontend:
     <<: *custom_image
+    image: frappe/erpnext:v16.64.0@sha256:0a2c23f35b509d1c98acaeb55471f2c8735e24f2d5583e3020725f77a7255f76
     entrypoint: ["bash", "-c"]
     command:
       - >
@@ -139,6 +140,7 @@ services:
 
   queue-default:
     <<: *custom_image
+    image: frappe/erpnext:v16.64.0@sha256:0a2c23f35b509d1c98acaeb55471f2c8735e24f2d5583e3020725f77a7255f76
     entrypoint: ["bash", "-c"]
     command:
       - >
@@ -175,6 +177,7 @@ services:
 
   queue-long:
     <<: *custom_image
+    image: frappe/erpnext:v16.64.0@sha256:0a2c23f35b509d1c98acaeb55471f2c8735e24f2d5583e3020725f77a7255f76
     entrypoint: ["bash", "-c"]
     command:
       - >
@@ -211,6 +214,7 @@ services:
 
   queue-short:
     <<: *custom_image
+    image: frappe/erpnext:v16.64.0@sha256:0a2c23f35b509d1c98acaeb55471f2c8735e24f2d5583e3020725f77a7255f76
     entrypoint: ["bash", "-c"]
     command:
       - >
@@ -247,6 +251,7 @@ services:
 
   scheduler:
     <<: *custom_image
+    image: frappe/erpnext:v16.64.0@sha256:0a2c23f35b509d1c98acaeb55471f2c8735e24f2d5583e3020725f77a7255f76
     entrypoint: ["bash", "-c"]
     command:
       - >
@@ -283,6 +288,7 @@ services:
 
   websocket:
     <<: *custom_image
+    image: frappe/erpnext:v16.64.0@sha256:0a2c23f35b509d1c98acaeb55471f2c8735e24f2d5583e3020725f77a7255f76
     healthcheck:
       test:
         - CMD
@@ -304,6 +310,7 @@ services:
 
   configurator:
     <<: *custom_image
+    image: frappe/erpnext:v16.64.0@sha256:0a2c23f35b509d1c98acaeb55471f2c8735e24f2d5583e3020725f77a7255f76
     deploy:
       mode: replicated
       replicas: ${CONFIGURE:-0}
@@ -333,6 +340,7 @@ services:
 
   create-site:
     <<: *custom_image
+    image: frappe/erpnext:v16.64.0@sha256:0a2c23f35b509d1c98acaeb55471f2c8735e24f2d5583e3020725f77a7255f76
     deploy:
       mode: replicated
       replicas: ${CREATE_SITE:-0}
@@ -448,6 +456,7 @@ services:
 
   migration:
     <<: *custom_image
+    image: frappe/erpnext:v16.64.0@sha256:0a2c23f35b509d1c98acaeb55471f2c8735e24f2d5583e3020725f77a7255f76
     deploy:
       mode: replicated
       replicas: ${MIGRATE:-0}

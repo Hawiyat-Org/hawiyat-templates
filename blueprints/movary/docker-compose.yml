@@ -1,6 +1,6 @@
 services:
   movary:
-    image: leepeuker/movary:sha-ca0df4d60b93ae0350d3d3a7d8efa725c4c25a74-0.84.2@sha256:bb7b9a2f1d9d90bd7781b42ac34a253012e4a3ca358a6d0fc3c0ed021201f445
+    image: leepeuker/movary:0.84.2@sha256:bb7b9a2f1d9d90bd7781b42ac34a253012e4a3ca358a6d0fc3c0ed021201f445
     restart: unless-stopped
     expose:
       - "8080"

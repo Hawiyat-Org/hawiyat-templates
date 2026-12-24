@@ -1,6 +1,6 @@
 services:
   kavel-image-starter:
-    image: san8888/kavel-image-starter:arm64-1.1.0@sha256:122d4943371430ea5443a62369005a5c4c3ac2d59f4c75b947bc64cb5aeb3c62
+    image: san8888/kavel-image-starter:1.1.0@sha256:a8ed98f73fadc89fff89c5bc8c942f0a944e8ead9a569490a7316eb8a2aafcf8
     restart: unless-stopped
     expose:
       - 3000

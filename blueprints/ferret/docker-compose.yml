@@ -1,6 +1,6 @@
 services:
   ferret:
-    image: ghcr.io/ferret-project/ferret:2026.12.8@sha256:b209fa4df19c8b502eb2b9486edfb7157797f2d557fc045b24573dbe148518e3
+    image: ghcr.io/ferret-project/ferret:2026.12.9@sha256:62a336b732f155363984d56a289ffbeb0667afad0ced8c9b1157da4bae20d16e
     restart: unless-stopped
     environment:
       # The address people (and AI assistants over MCP) use: Dokploy's domain for this app.

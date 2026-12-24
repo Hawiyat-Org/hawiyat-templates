@@ -1,6 +1,6 @@
 services:
   librespeed:
-    image: lscr.io/linuxserver/librespeed:version-v6.3.3@sha256:1091b6a15fe7972bbd83ceee2dcc989e5111243226cb3c8cc606a796ca058080
+    image: lscr.io/linuxserver/librespeed:6.3.3@sha256:1091b6a15fe7972bbd83ceee2dcc989e5111243226cb3c8cc606a796ca058080
     restart: unless-stopped
     expose:
       - 80

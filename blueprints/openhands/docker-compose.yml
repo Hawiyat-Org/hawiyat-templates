@@ -3,7 +3,7 @@ services:
   openhands:
     # Corrected the Docker image to what appears to be the official registry path.
     # This was the cause of the "pull access denied" error.
-    image: ghcr.io/all-hands-ai/openhands:0.9.1@sha256:ba0fc398c0f4597caad7a469faad6bf51bae913e83f6a395d7b8e0013df9e6f2
+    image: ghcr.io/all-hands-ai/openhands:0.28.1@sha256:65762a10261f6672aae33e99b6f2c64d9a3051061e4a350e1d60368a1f0ab36c
     restart: unless-stopped
 
     # The port is exposed without mapping. Dokploy handles the routing via the domain.

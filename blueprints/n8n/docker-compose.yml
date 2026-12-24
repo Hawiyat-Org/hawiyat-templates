@@ -1,6 +1,6 @@
 services:
   n8n:
-    image: n8nio/n8n:3.4.2@sha256:bcd52643198539845200949626d721142a4a37732b2db36c57d1fb55c5c9587d
+    image: n8nio/n8n:3.8.2@sha256:8a9a8078a143bbd0ef31110b55d3cd4c3733fab5b475e18c36bca11b29974278
     restart: always
     environment:
       - N8N_HOST=${N8N_HOST}

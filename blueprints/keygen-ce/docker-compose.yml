@@ -1,5 +1,4 @@
 x-keygen: &keygen
-  image: keygen/api:v1.7.5@sha256:278c5db64340d23a0b5b594aa101afa76668e93c550b4dad395e2119b1914031
   environment: &keygen-env
     DATABASE_URL: postgres://keygen:${POSTGRES_PASSWORD:?required}@postgres:5432/keygen
     REDIS_URL: redis://:${REDIS_PASSWORD:?required}@redis:6379/0
@@ -53,6 +52,7 @@ services:
       retries: 30
   setup:
     <<: *keygen
+    image: keygen/api:v1.7.5@sha256:278c5db64340d23a0b5b594aa101afa76668e93c550b4dad395e2119b1914031
     environment:
       <<: *keygen-env
       KEYGEN_ADMIN_EMAIL: ${KEYGEN_ADMIN_EMAIL:-}
@@ -63,6 +63,7 @@ services:
     restart: "no"
   migrate:
     <<: *keygen
+    image: keygen/api:v1.7.5@sha256:278c5db64340d23a0b5b594aa101afa76668e93c550b4dad395e2119b1914031
     profiles: ["maintenance"]
     entrypoint: ["bundle", "exec", "ruby", "/opt/keygen/database.rb"]
     command: ["migrate"]
@@ -71,6 +72,7 @@ services:
     restart: "no"
   web:
     <<: *keygen
+    image: keygen/api:v1.7.5@sha256:278c5db64340d23a0b5b594aa101afa76668e93c550b4dad395e2119b1914031
     command: ["web"]
     restart: unless-stopped
     depends_on:
@@ -84,6 +86,7 @@ services:
       start_period: 30s
   worker:
     <<: *keygen
+    image: keygen/api:v1.7.5@sha256:278c5db64340d23a0b5b594aa101afa76668e93c550b4dad395e2119b1914031
     command: ["worker"]
     restart: unless-stopped
     depends_on:

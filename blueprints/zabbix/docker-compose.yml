@@ -26,7 +26,7 @@ services:
       - zabbix-mibs:/var/lib/zabbix/mibs
 
   zabbix-server-pgsql:
-    image: zabbix/zabbix-server-pgsql:ubuntu-8.0.1@sha256:5c116c2366b67b7abab5b81882abbf8aff7ecf6dc64ac7d7859069b4f1491a6e
+    image: zabbix/zabbix-server-pgsql:8.0.1-ubuntu@sha256:5c116c2366b67b7abab5b81882abbf8aff7ecf6dc64ac7d7859069b4f1491a6e
     restart: unless-stopped
     environment:
       DB_SERVER_HOST: postgres

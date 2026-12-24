@@ -1,5 +1,4 @@
 x-custom-image: &custom_image
-  image: ghcr.io/frappe/lms:v16.8.0@sha256:1e1e10d342024c0c09ba676eea7da0f8aeae8aca7d9bc695c82d34deea471a39
   pull_policy: ${PULL_POLICY:-always}
   deploy:
     restart_policy:
@@ -8,6 +7,7 @@ x-custom-image: &custom_image
 services:
   backend:
     <<: *custom_image
+    image: ghcr.io/frappe/lms:v16.8.0@sha256:1e1e10d342024c0c09ba676eea7da0f8aeae8aca7d9bc695c82d34deea471a39
     entrypoint: ["bash", "-c"]
     command:
       - >
@@ -27,6 +27,7 @@ services:
 
   frontend:
     <<: *custom_image
+    image: ghcr.io/frappe/lms:v16.8.0@sha256:1e1e10d342024c0c09ba676eea7da0f8aeae8aca7d9bc695c82d34deea471a39
     command:
       - nginx-entrypoint.sh
     depends_on:
@@ -51,6 +52,7 @@ services:
 
   queue-default:
     <<: *custom_image
+    image: ghcr.io/frappe/lms:v16.8.0@sha256:1e1e10d342024c0c09ba676eea7da0f8aeae8aca7d9bc695c82d34deea471a39
     command:
       - bench
       - worker
@@ -69,6 +71,7 @@ services:
 
   queue-long:
     <<: *custom_image
+    image: ghcr.io/frappe/lms:v16.8.0@sha256:1e1e10d342024c0c09ba676eea7da0f8aeae8aca7d9bc695c82d34deea471a39
     command:
       - bench
       - worker
@@ -87,6 +90,7 @@ services:
 
   queue-short:
     <<: *custom_image
+    image: ghcr.io/frappe/lms:v16.8.0@sha256:1e1e10d342024c0c09ba676eea7da0f8aeae8aca7d9bc695c82d34deea471a39
     command:
       - bench
       - worker
@@ -105,6 +109,7 @@ services:
 
   scheduler:
     <<: *custom_image
+    image: ghcr.io/frappe/lms:v16.8.0@sha256:1e1e10d342024c0c09ba676eea7da0f8aeae8aca7d9bc695c82d34deea471a39
     healthcheck:
       test: ["CMD", "wait-for-it", "redis-queue:6379"]
       interval: 2s
@@ -121,6 +126,7 @@ services:
 
   websocket:
     <<: *custom_image
+    image: ghcr.io/frappe/lms:v16.8.0@sha256:1e1e10d342024c0c09ba676eea7da0f8aeae8aca7d9bc695c82d34deea471a39
     healthcheck:
       test: ["CMD", "wait-for-it", "websocket:9000"]
       interval: 2s
@@ -137,6 +143,7 @@ services:
 
   configurator:
     <<: *custom_image
+    image: ghcr.io/frappe/lms:v16.8.0@sha256:1e1e10d342024c0c09ba676eea7da0f8aeae8aca7d9bc695c82d34deea471a39
     deploy:
       mode: replicated
       replicas: ${CONFIGURE:-0}
@@ -176,6 +183,7 @@ services:
 
   create-site:
     <<: *custom_image
+    image: ghcr.io/frappe/lms:v16.8.0@sha256:1e1e10d342024c0c09ba676eea7da0f8aeae8aca7d9bc695c82d34deea471a39
     deploy:
       mode: replicated
       replicas: ${CREATE_SITE:-0}
@@ -223,6 +231,7 @@ services:
 
   migration:
     <<: *custom_image
+    image: ghcr.io/frappe/lms:v16.8.0@sha256:1e1e10d342024c0c09ba676eea7da0f8aeae8aca7d9bc695c82d34deea471a39
     deploy:
       mode: replicated
       replicas: ${MIGRATE:-0}

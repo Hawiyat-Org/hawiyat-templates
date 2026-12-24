@@ -1,6 +1,6 @@
 services:
   prefect:
-    image: prefecthq/prefect:3.6.21-python3.12@sha256:7d8f991655701d1b494296270086c6862d4aaf8259726cfc5a5ed15f5c7cdbf5
+    image: prefecthq/prefect:3.9.9-python3.12@sha256:cb6874b745d3c61b0bcfd6a1d65c6bf7bd1427aaceea203625ce5923ce8a61f8
     restart: unless-stopped
     depends_on:
       prefect-postgres:

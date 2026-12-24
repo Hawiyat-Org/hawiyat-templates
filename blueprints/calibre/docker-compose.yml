@@ -1,6 +1,6 @@
 services:
   calibre:
-    image: linuxserver/calibre:version-v9.21.0@sha256:b5fe87a9d43d88f309972ab1a45a963883405ab35913d1d80854aeeb210e41a6
+    image: linuxserver/calibre:9.21.0@sha256:b5fe87a9d43d88f309972ab1a45a963883405ab35913d1d80854aeeb210e41a6
     restart: unless-stopped
     environment:
       - PASSWORD=${PASSWORD}

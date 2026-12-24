@@ -6,7 +6,7 @@ x-logging: &default-logging
 
 services:
   falco:
-    image: falcosecurity/falco:x86_64-0.45.2@sha256:dff9b3f777fd39ac1554bfe37e4071108131bf72a2e54d310b0cd159526cf343
+    image: falcosecurity/falco:0.45.2@sha256:1562a643953f938e02f47319b5214d93a235f11f646d60e9b8a516fd5a64698e
     hostname: "${MONITORED_HOST:-dokploy}"
     restart: unless-stopped
     cap_drop:

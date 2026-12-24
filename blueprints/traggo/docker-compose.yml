@@ -1,6 +1,6 @@
 services:
   traggo:
-    image: traggo/server:armv7-0.8.3@sha256:ece8b865ba980f22fbc44a8c5a542be40de7ffcc8596e4b511b8a2392705ccd2
+    image: traggo/server:0.8.3@sha256:8bf510774ce1729b5bd9a8930e174de03ebec8c25ca4aaa087c0e56e2bcbb67a
     restart: unless-stopped
     environment:
       - TRAGGO_DATABASE_DIALECT=${TRAGGO_DATABASE_DIALECT}

@@ -1,6 +1,6 @@
 services:
   app:
-    image: machines/filestash@sha256:5112cb8fe8d6ddcd0e54c681982c060bb6613673e8a0cf65433cacee2cc7295b
+    image: machines/filestash:9194687@sha256:7f3e43ffd21e1a1bdaff91c7dffe1b9cba0a3f7afd90d5cb596a5be51e7dce3c
     restart: always
     environment:
       - APPLICATION_URL=${APPLICATION_URL}

@@ -1,6 +1,6 @@
 services:
   agentdvr:
-    image: mekayelanik/ispyagentdvr:8.4.4.0@sha256:8617baf407c3cd543e7953a5e80ad4ad913c13e5b821ed3ec9bd5d8ecfdc0092
+    image: mekayelanik/ispyagentdvr:8.4.4.0-22122026@sha256:8617baf407c3cd543e7953a5e80ad4ad913c13e5b821ed3ec9bd5d8ecfdc0092
     restart: unless-stopped
     environment:
       - PUID=1000

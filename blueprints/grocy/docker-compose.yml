@@ -1,6 +1,6 @@
 services:
   grocy:
-    image: linuxserver/grocy:version-v4.8.0@sha256:59ccbca5983fa1dd2d1a2c4cd5fdd9c9bebbbd0fd4a6caa06aa1588547fb7bc4
+    image: linuxserver/grocy:4.8.0@sha256:59ccbca5983fa1dd2d1a2c4cd5fdd9c9bebbbd0fd4a6caa06aa1588547fb7bc4
     restart: unless-stopped
     expose:
       - 80

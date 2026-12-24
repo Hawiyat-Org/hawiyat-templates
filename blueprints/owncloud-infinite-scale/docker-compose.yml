@@ -10,7 +10,7 @@ services:
       - ../files/etc/nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf:ro
 
   owncloud-infinite-scale:
-    image: owncloud/ocis:9.0.0@sha256:a99b71d8a23ccb6270280fdd2d28386e8f4f56691f1e5310637c3889085c0255
+    image: owncloud/ocis:9.0.0-20261223@sha256:a99b71d8a23ccb6270280fdd2d28386e8f4f56691f1e5310637c3889085c0255
     restart: unless-stopped
     entrypoint:
       - /bin/sh

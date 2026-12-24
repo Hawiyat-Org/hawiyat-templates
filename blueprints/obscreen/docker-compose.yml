@@ -1,6 +1,6 @@
 services:
   obscreen:
-    image: obscreen/obscreen:v2026.12.51@sha256:ee6422d13f0968671f076248fa41e30115dbe5ab8214a885fe13a8b64d23dcba
+    image: obscreen/obscreen:v2026.12.52@sha256:44b0ffb39f8995d6e13c4a56edfd9640cc9d579803bc814d6d1c26516769b747
     restart: unless-stopped
     expose:
       - 5000

@@ -1,6 +1,6 @@
 services:
   mockserver:
-    image: mockserver/mockserver:mockserver-9.4.1@sha256:26fbb78c1b86815981867bcf202f5c9d35ab4b6aa8102e7a786f8ba21b6799f2
+    image: mockserver/mockserver:9.4.1@sha256:26fbb78c1b86815981867bcf202f5c9d35ab4b6aa8102e7a786f8ba21b6799f2
     restart: unless-stopped
     expose:
       - "1080"

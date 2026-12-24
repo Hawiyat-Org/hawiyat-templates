@@ -1,6 +1,6 @@
 services:
   transmission:
-    image: linuxserver/transmission:arm64v8-2021.11.18@sha256:665ab2a32e7c4b50df0a6725b5cc90a47799e78e74438fef78fdea7f7f1ffb6f
+    image: linuxserver/transmission:2021.11.18@sha256:9944fcda726c9749914b06268e5435c5ba057191fde0052013c8f84c303763a4
     restart: unless-stopped
     expose:
       - "9091"

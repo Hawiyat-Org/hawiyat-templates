@@ -1,6 +1,6 @@
 services:
   bookstack:
-    image: lscr.io/linuxserver/bookstack:arm64v8-26.12.20261215@sha256:dbc6e079df608016f51450da3928fbd497d678ac9afcb224c83383802b486a7a
+    image: lscr.io/linuxserver/bookstack:26.12.20261215@sha256:4bd21edb058599a3fe825d301c8304e4ff7fcb2c49985408da4df3a8ef90b5af
     restart: unless-stopped
     expose:
       - 80

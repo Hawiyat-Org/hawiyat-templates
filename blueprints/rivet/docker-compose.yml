@@ -1,6 +1,6 @@
 services:
   rivet:
-    image: rivetdev/engine:slim-3.1.5@sha256:5df751f1ed1c8e992df8e4336279cab2c75418c3955c9aa3b21ebfc62dd58c9b
+    image: rivetdev/engine:3.1.5@sha256:5df751f1ed1c8e992df8e4336279cab2c75418c3955c9aa3b21ebfc62dd58c9b
     restart: unless-stopped
     environment:
       - RIVET__FILE_SYSTEM__PATH=/data

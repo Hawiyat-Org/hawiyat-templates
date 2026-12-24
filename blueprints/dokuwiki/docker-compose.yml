@@ -1,6 +1,6 @@
 services:
   dokuwiki:
-    image: linuxserver/dokuwiki:arm64v8-2021.11.28@sha256:0348e3bed0d4722bf5d1f68b6253e5fd7f68cba6236acb417133692ce2f16c83
+    image: linuxserver/dokuwiki:2021.11.28@sha256:441a75ea0a697391a0b087fe8e0bb317b4cbe54c989625ec5baf9d5d676926bb
     restart: unless-stopped
     environment:
       - PUID=1000

@@ -13,7 +13,7 @@ services:
       - 6379
 
   kener:
-    image: rajnandan1/kener:v4.3.2@sha256:b18965012d1b604dc261928dcf433a1ddf9fc87f4949b3ad0a96f1c2ff2d1b51
+    image: rajnandan1/kener:v4.3.3@sha256:041e2e46567f1136261a6e6f83a4fa0f721f724ee82ea785f902d304ea6a27bf
     environment:
       - TZ=${TZ}
       - KENER_SECRET_KEY=${KENER_SECRET_KEY} # 🔐 API key / secret

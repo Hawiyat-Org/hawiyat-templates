@@ -1,6 +1,6 @@
 services:
   weaviate:
-    image: semitechnologies/weaviate:1.30.18@sha256:425ef0a89b8b6ed7d81164a63fbb60c0c79cac8de1b1bd39afb325210362772a
+    image: semitechnologies/weaviate:1.33.16-4884797@sha256:b3749a348c94acbf003d24a76c3b1d2d7ae8bdd8673fc712a5f0a38732c0fb91
     restart: unless-stopped
     expose:
       - "8080"

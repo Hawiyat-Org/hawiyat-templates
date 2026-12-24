@@ -1,5 +1,4 @@
 x-chatwoot-base: &chatwoot-base
-  image: chatwoot/chatwoot:v4.21.0@sha256:07a3aa251e5dcf605d63abcc4bded935247a8a811102867f41d93b8e765c72c5
   restart: unless-stopped
   volumes:
     - chatwoot-storage:/app/storage
@@ -26,6 +25,7 @@ x-chatwoot-base: &chatwoot-base
 services:
   chatwoot:
     <<: *chatwoot-base
+    image: chatwoot/chatwoot:v4.21.0@sha256:07a3aa251e5dcf605d63abcc4bded935247a8a811102867f41d93b8e765c72c5
     depends_on:
       - postgres
       - redis
@@ -39,6 +39,7 @@ services:
 
   chatwoot-worker:
     <<: *chatwoot-base
+    image: chatwoot/chatwoot:v4.21.0@sha256:07a3aa251e5dcf605d63abcc4bded935247a8a811102867f41d93b8e765c72c5
     depends_on:
       - postgres
       - redis

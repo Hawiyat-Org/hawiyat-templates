@@ -4,7 +4,7 @@ services:
   # startup logs ("Boot Code: ..."). Open the container logs in Dokploy
   # to read it.
   pwpush:
-    image: pglombardo/pwpush:2.20.3@sha256:cb4b56d22f8c09c3bcf4ad2550646b4a01191f7c71e37851d2dd88c4a7f3fe8a
+    image: pglombardo/pwpush:2.20.4@sha256:1ff553ac3e305463e330a7e6ccccf66ed3e08d18fad90d549938f764558d24d0
     restart: unless-stopped
     environment:
       - DATABASE_URL=${DATABASE_URL}

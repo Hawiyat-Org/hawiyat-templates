@@ -1,6 +1,6 @@
 services:
   duplicati:
-    image: 'lscr.io/linuxserver/duplicati:arm64v8-2.4.1@sha256:320bcbec3afdca9e37621325a96a22add404e22adff6187ddbc02ccd94ab3b4c'
+    image: 'lscr.io/linuxserver/duplicati:2.4.1@sha256:ad0dc81adb25dffd4d48151d0c23dea78ceaa35356c272b681bdd94ac4ec4900'
     restart: unless-stopped
     environment:
       - PUID=0

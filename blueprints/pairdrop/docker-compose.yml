@@ -1,6 +1,6 @@
 services:
   pairdrop:
-    image: lscr.io/linuxserver/pairdrop:version-v1.11.3@sha256:e8b4f12dd28a89277916014e8a579b5ad94c87baec28b859ee45bbea2608021f
+    image: lscr.io/linuxserver/pairdrop:1.11.3@sha256:e8b4f12dd28a89277916014e8a579b5ad94c87baec28b859ee45bbea2608021f
     restart: unless-stopped
     expose:
       - "3000"

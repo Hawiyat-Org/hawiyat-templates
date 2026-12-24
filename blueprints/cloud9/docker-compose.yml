@@ -1,6 +1,6 @@
 services:
   cloud9:
-    image: lscr.io/linuxserver/cloud9:arm64v8-2021.12.16@sha256:2fcf09c27370ce2693ac0e15b124a0908755e761b1494b74c9b844826d9bd507
+    image: lscr.io/linuxserver/cloud9:2021.12.16@sha256:36f5805ddb032922c7542b2c3271f7e214f89d4634745bc0a84af4029626b2cb
     expose:
       - "8000"
     environment:
