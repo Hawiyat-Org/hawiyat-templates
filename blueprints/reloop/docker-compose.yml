@@ -56,13 +56,13 @@ x-backend-depends: &backend-depends
 
 services:
   proxy:
-    image: caddy:2-alpine
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     restart: unless-stopped
     volumes:
       - ../files/Caddyfile:/etc/caddy/Caddyfile:ro
 
   links:
-    image: reloopsh/fe-links@sha256:8a22fde21a656c25163e2b856a856053c5de91cbc4953cc23ed034c081eedfa5
+    image: reloopsh/fe-links:0.10.0@sha256:1b0911e61fcd8847ed3f986f4065c95c2c73b7ef5a75ed433b7b68683bb4f065
     restart: unless-stopped
     environment:
       - HOSTNAME=0.0.0.0
@@ -71,7 +71,7 @@ services:
       - INTERNAL_MAIL_API_URL=http://mail:8015/api/mail
 
   dashboard:
-    image: reloopsh/fe-dashboard@sha256:dd2369d2f0d7fe836664ae49b2b4492f90ee654dd8af7c819e7ca07e469b58dc
+    image: reloopsh/fe-dashboard:0.10.0@sha256:f22947c106f5ec1c08fc16b9852513806c3990991f9d579c15ea7ee86b805a23
     restart: unless-stopped
     environment:
       HOSTNAME: 0.0.0.0
@@ -79,7 +79,7 @@ services:
       SMTP_HOSTNAME: ${SMTP_HOSTNAME}
 
   postgres:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-reloop}
@@ -95,7 +95,7 @@ services:
       start_period: 30s
 
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     command:
       - redis-server
@@ -117,7 +117,7 @@ services:
       start_period: 10s
 
   nats:
-    image: nats:2.10-alpine
+    image: nats:2.15.4-alpine@sha256:fa092d225d8f01cf6a2e8dd0cb51f2dc9457a4cabc47996c18eb1c0bd79aa523
     restart: unless-stopped
     command: ["-js", "-sd", "/data", "-m", "8222"]
     volumes:
@@ -130,7 +130,7 @@ services:
       start_period: 10s
 
   migrate:
-    image: reloopsh/be-auth@sha256:741ef934ec59aa173f8dcfa980c163c107e6e5693786777326eaf90e49cb47c5
+    image: reloopsh/be-auth:0.10.0@sha256:aa0125a2263bd6792514d679e5edd77e6d9b6572864d2967ef7ade75aaa7e451
     restart: "no"
     working_dir: /app/packages/db
     entrypoint: ["/app/node_modules/.bin/drizzle-kit"]
@@ -142,7 +142,7 @@ services:
         condition: service_healthy
 
   auth:
-    image: reloopsh/be-auth@sha256:741ef934ec59aa173f8dcfa980c163c107e6e5693786777326eaf90e49cb47c5
+    image: reloopsh/be-auth:0.10.0@sha256:aa0125a2263bd6792514d679e5edd77e6d9b6572864d2967ef7ade75aaa7e451
     restart: unless-stopped
     environment:
       <<: *backend-env
@@ -154,7 +154,7 @@ services:
     depends_on: *backend-depends
 
   domain:
-    image: reloopsh/be-domain@sha256:cb12e37221a697278822819fdf4fd0ada2bb2f13e2979be789c9c44ee09a3f56
+    image: reloopsh/be-domain:2.1.0@sha256:286b91732b33321d530d8ce635e06a1d9b8f82ddc5600fcd2ea327ab3377882a
     restart: unless-stopped
     environment:
       <<: *backend-env
@@ -162,7 +162,7 @@ services:
     depends_on: *backend-depends
 
   api-key:
-    image: reloopsh/be-api-key@sha256:535f9837d39acdd7e155a14752b1ab6e3cbef06331cf26634577ff82a0156572
+    image: reloopsh/be-api-key:2.0.2@sha256:4d16d49e7883cf869d9dcc27eee7ccb712c82914f35c1e702e87489d343804fb
     restart: unless-stopped
     environment:
       <<: *backend-env
@@ -170,7 +170,7 @@ services:
     depends_on: *backend-depends
 
   webhook:
-    image: reloopsh/be-webhook@sha256:644a6b79756f57c045c8572c42bee6dfb6b31663ee08d21f2565cead4dfc1ca9
+    image: reloopsh/be-webhook:2.0.0@sha256:b987a445ad7a04aef9b02562be1fecd820608d7522e832954e91c4efeb5dc566
     restart: unless-stopped
     environment:
       <<: *backend-env
@@ -178,7 +178,7 @@ services:
     depends_on: *backend-depends
 
   contacts:
-    image: reloopsh/be-contacts@sha256:43da0b373e2777fdc7af97d92fdb916320a27e2ffdea61df69bca477722b2dfa
+    image: reloopsh/be-contacts:2.0.0@sha256:52e1f4755827be6adddfc9c439909ff07fcdc0cb89e2d34a1791578b854622eb
     restart: unless-stopped
     environment:
       <<: *backend-env
@@ -186,7 +186,7 @@ services:
     depends_on: *backend-depends
 
   mail:
-    image: reloopsh/be-mail@sha256:c4b2fe0de847a606f12fe0d50adadda9719135205cb227c6e12c6a6f0889aae8
+    image: reloopsh/be-mail:2.1.1@sha256:9190cb69474c6417c3bd9ca391c32486acfae1489058f8c7e1af49499e7cf9d1
     restart: unless-stopped
     environment:
       <<: *backend-env
@@ -194,7 +194,7 @@ services:
     depends_on: *backend-depends
 
   logs:
-    image: reloopsh/be-logs@sha256:3c0be118c7df0ebd76e24ed65de014980f96a8c14c2783231a39b0c54c4065e0
+    image: reloopsh/be-logs:2.0.1@sha256:3daa5f0aaab03d99d57ec8b208ff8d133046f382bc18fbf10ad0980ae906e3c0
     restart: unless-stopped
     environment:
       <<: *backend-env
@@ -202,7 +202,7 @@ services:
     depends_on: *backend-depends
 
   workflow:
-    image: reloopsh/be-workflow@sha256:d7d75e9145891b7167b42b4fb1ec441c53361e825e5fdf0d72962ef95d3d5b56
+    image: reloopsh/be-workflow:2.0.0@sha256:b01408d80938323b3ce646b7d645b85a129ec742ccddefe148d9d7bbfc5ecc10
     restart: unless-stopped
     environment:
       <<: *backend-env
@@ -210,7 +210,7 @@ services:
     depends_on: *backend-depends
 
   upload:
-    image: reloopsh/be-upload@sha256:22632cbbc686fa0c766a0ecd316b4bdeb3097fe5652d3b8e183133ff8055a299
+    image: reloopsh/be-upload:2.0.4@sha256:36375af628d162809a1f984644fb1b7e33a9a5e9bcc34e6ea5aae9e6f3d035d1
     restart: unless-stopped
     environment:
       <<: *backend-env
@@ -218,7 +218,7 @@ services:
     depends_on: *backend-depends
 
   template:
-    image: reloopsh/be-template@sha256:9734939a04b211aa99c96d89446cb5b28ba5e065a2b8388a88ae634c50f5f77d
+    image: reloopsh/be-template:2.0.0@sha256:ac03bf5c856df15a0127c1feb63c8eb6f7c8e3f55a74c4fed24b1a95961a0782
     restart: unless-stopped
     environment:
       <<: *backend-env
@@ -226,7 +226,7 @@ services:
     depends_on: *backend-depends
 
   campaigns:
-    image: reloopsh/be-campaigns@sha256:446287b0dc88f77ca5ac12199bda637e1e2216a38a47e281be161dba4fea3624
+    image: reloopsh/be-campaigns:2.0.0@sha256:7150c069000e5f1957b7d97fa1daa8198dfdfb0f4706534aff7def8156407c6b
     restart: unless-stopped
     environment:
       <<: *backend-env
@@ -234,7 +234,7 @@ services:
     depends_on: *backend-depends
 
   inbox:
-    image: reloopsh/be-inbox@sha256:4d6fe16298fbec859c86cc6ac55f2804223e9d1c9ff52afc92c01845b99a5f74
+    image: reloopsh/be-inbox:2.0.1@sha256:ec71e8d534e14f15f872f2c30682f8cceef9d2cca9d33b1a0b45aa42a14e7672
     restart: unless-stopped
     environment:
       <<: *backend-env
@@ -242,7 +242,7 @@ services:
     depends_on: *backend-depends
 
   email:
-    image: reloopsh/be-email@sha256:4caf97f84d7faf7bf45f69e12b8226d724b0e58c0205cd82d1ef7031f4ea8b2d
+    image: reloopsh/be-email:2.1.1@sha256:25254bce0587ed35149b38967bb3ca755b51df330708af2cb5d8f39344a7a72d
     restart: unless-stopped
     environment:
       <<: *backend-env
@@ -250,7 +250,7 @@ services:
     depends_on: *backend-depends
 
   spam:
-    image: reloopsh/be-spam@sha256:4fcd262354ddb11ed67d8ce8f4b5f08b274f22a8da6987233fb1486d9150a540
+    image: reloopsh/be-spam:0.10.0@sha256:4300b1af043780d201d1013b08e18c224b4b9013a0b534c85bc3e83cba42f0fd
     restart: unless-stopped
     environment:
       RSPAMD_REDIS_SERVERS: redis:6379
@@ -262,7 +262,7 @@ services:
         condition: service_healthy
 
   smtp:
-    image: reloopsh/be-smtp@sha256:689b49f762ee0d5f4c33bbfd073f7ebeb5cbae27194c36269883be7da415a86e
+    image: reloopsh/be-smtp:0.10.0@sha256:c186b4d267841819af1b0019b527bb6c10b453cf000915a004c8d7863a4980d8
     restart: unless-stopped
     environment:
       <<: *backend-env
@@ -284,7 +284,7 @@ services:
         condition: service_started
 
   inbound:
-    image: reloopsh/be-inbound@sha256:28c6ca80d51d3c83319ddc3c00b370668a1779af134a2c60e7daedd23e7691fc
+    image: reloopsh/be-inbound:0.10.0@sha256:a466f6d28996a60befebe72afee6e47de372ab554cfcea68512d252a7ac3985b
     restart: unless-stopped
     environment:
       <<: *backend-env

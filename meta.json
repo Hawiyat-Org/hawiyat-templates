@@ -11816,7 +11816,7 @@
   {
     "id": "registry",
     "name": "Docker Registry",
-    "version": "2",
+    "version": "3.1.5",
     "description": "Distribution implementation for storing and distributing of Docker container images and artifacts.",
     "links": {
       "github": "https://github.com/distribution/distribution",
@@ -11833,7 +11833,7 @@
   {
     "id": "relaticle",
     "name": "Relaticle",
-    "version": "3.12.0",
+    "version": "3.21.4",
     "description": "Open-source CRM your AI agents can read and update: companies, people, opportunities, tasks and notes. REST API, self-hosted or cloud.",
     "logo": "relaticle.svg",
     "links": {
@@ -11849,7 +11849,7 @@
   {
     "id": "reloop",
     "name": "Reloop",
-    "version": "2026.10.06",
+    "version": "0.10.0",
     "description": "Open-source email platform for transactional mail, campaigns and inbound, with its own KumoMTA delivery and spam filtering.",
     "logo": "reloop.svg",
     "links": {
@@ -11903,7 +11903,7 @@
   {
     "id": "rivet",
     "name": "Rivet",
-    "version": "2.3.31",
+    "version": "3.1.5",
     "description": "Rivet is an open-source orchestrator for stateful, long-lived Actors - the self-hosted Rivet Engine that schedules, routes and persists actor workloads and serves its API and dashboard on port 6420.",
     "logo": "rivet.svg",
     "links": {
@@ -11921,7 +11921,7 @@
   {
     "id": "rocketchat",
     "name": "Rocketchat",
-    "version": "6.9.2",
+    "version": "9.1.2",
     "description": "Rocket.Chat is a team communication platform and an open-source alternative to Slack. Self-host it on your own server with Dokploy, which deploys Rocket.Chat as a Docker Compose service in a few clicks.",
     "logo": "rocketchat.png",
     "links": {
@@ -11936,7 +11936,7 @@
   {
     "id": "rote",
     "name": "Rote",
-    "version": "latest",
+    "version": "2.7.0",
     "description": "Rote is an open-source multi-platform personal note system featuring an open API, full data ownership, and effortless Docker deployment.",
     "logo": "rote.png",
     "links": {
@@ -11954,7 +11954,7 @@
   {
     "id": "roundcube",
     "name": "Roundcube",
-    "version": "1.6.9",
+    "version": "1.7.7",
     "description": "Free and open source webmail software for the masses, written in PHP.",
     "logo": "roundcube.svg",
     "links": {
@@ -11971,7 +11971,7 @@
   {
     "id": "rss-bridge",
     "name": "RSS-Bridge",
-    "version": "latest",
+    "version": "2026",
     "description": "RSS-Bridge is a PHP project capable of generating Atom feeds for websites that don't have one.",
     "logo": "image.png",
     "links": {

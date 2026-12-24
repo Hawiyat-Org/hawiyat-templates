@@ -1,6 +1,6 @@
 services:
   roundcubemail:
-    image: roundcube/roundcubemail:1.6.9-apache
+    image: roundcube/roundcubemail:1.7.7-apache@sha256:3419ba24025fb25005f9721d43d055e4d8eaa4b5fd56fa8afb9c0c4869e9f1b4
     volumes:
       - ./www:/var/www/html
       - ./db/sqlite:/var/roundcube/db

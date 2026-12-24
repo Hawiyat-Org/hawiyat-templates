@@ -1,6 +1,6 @@
 services:
   rote-backend:
-    image: rabithua/rote-backend:${IMAGE_TAG:-latest}
+    image: rabithua/rote-backend:v2.7.0@sha256:00e33b149c5ed1d1bc97a158b2ed64c9c41930e9a3655de0e85e059014cd8bbd
     pull_policy: always
     environment:
       POSTGRESQL_URL: postgresql://rote:${POSTGRES_PASSWORD}@rote-postgres:5432/rote
@@ -16,7 +16,7 @@ services:
       ]
 
   rote-frontend:
-    image: rabithua/rote-frontend:${IMAGE_TAG:-latest}
+    image: rabithua/rote-frontend:v2.7.0@sha256:f6e1dd6d600775f0b07f0ea054d03ef72c7f75e30cc66539c51e7fb141b960eb
     pull_policy: always
     depends_on:
       - rote-backend
@@ -26,7 +26,7 @@ services:
     restart: unless-stopped
 
   rote-postgres:
-    image: postgres:17
+    image: postgres:17.12@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
     restart: unless-stopped
     environment:
       POSTGRES_USER: rote
