@@ -1,6 +1,6 @@
 services:
   shlink:
-    image: shlinkio/shlink:stable
+    image: shlinkio/shlink:5.2.1@sha256:541d6ac3d3465e82588b716a48b3aa0d43ae5fec7c8b01ec78e8b185bef651f1
     environment:
       - INITIAL_API_KEY=${INITIAL_API_KEY}
       - DEFAULT_DOMAIN=${DEFAULT_DOMAIN}
@@ -14,7 +14,7 @@ services:
       timeout: 10s
       retries: 3
   shlink-web:
-    image: shlinkio/shlink-web-client
+    image: shlinkio/shlink-web-client:4.9.1@sha256:732c291bcc099d6ff51038bcfba374be87494fa2916683a44d3135ea57cbe935
     environment:
       - SHLINK_SERVER_API_KEY=${INITIAL_API_KEY}
       # Note: if you've set IS_HTTPS_ENABLED=true, change http to https.

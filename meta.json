@@ -12364,7 +12364,7 @@
   {
     "id": "seq",
     "name": "Seq",
-    "version": "2025.2",
+    "version": "2026.2.17959",
     "description": "Seq is a self-hosted search, analysis, and alerting server for structured application logs and events.",
     "logo": "logo.svg",
     "links": {
@@ -12435,7 +12435,7 @@
   {
     "id": "sftpgo",
     "name": "SFTPGo",
-    "version": "2.7.3",
+    "version": "2.8.0",
     "description": "SFTPGo is a full-featured and highly configurable SFTP, HTTP/S, FTP/S, and WebDAV server.",
     "logo": "sftpgo.svg",
     "links": {
@@ -12452,7 +12452,7 @@
   {
     "id": "shaarli",
     "name": "Shaarli",
-    "version": "0.16.11",
+    "version": "0.17.0",
     "description": "Shaarli is a minimalist, database-free bookmarking service and link sharing application - save, organize and share your bookmarks with tags, notes, an RSS feed and a picture wall.",
     "logo": "shaarli.png",
     "links": {
@@ -12469,7 +12469,7 @@
   {
     "id": "shiori",
     "name": "Shiori",
-    "version": "v1.8.0-2-g585ea34",
+    "version": "1.8.0",
     "description": "Shiori is a simple self-hosted bookmark manager with offline archive support and a web interface.",
     "logo": "shiori.svg",
     "links": {
@@ -12487,7 +12487,7 @@
   {
     "id": "shlink",
     "name": "Shlink",
-    "version": "stable",
+    "version": "5.2.1",
     "description": "URL shortener that can be used to serve shortened URLs under your own domain.",
     "logo": "shlink.svg",
     "links": {
@@ -12504,7 +12504,7 @@
   {
     "id": "shopnex",
     "name": "ShopNex",
-    "version": "v0.13.1",
+    "version": "0.20.0",
     "description": "Open-source ecommerce platform with an admin, hosted checkout, storefront and Stripe payments, all configured from the browser.",
     "logo": "shopnex.svg",
     "links": {

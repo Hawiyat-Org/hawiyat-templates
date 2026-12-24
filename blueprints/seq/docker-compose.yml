@@ -1,6 +1,6 @@
 services:
   seq:
-    image: datalust/seq:2025.2
+    image: datalust/seq:2026.2.17959@sha256:5203348922f57af4b7e69a32b72dc6b3e154a3d6865eff81439abaab3bbe1a62
     restart: unless-stopped
     environment:
       ACCEPT_EULA: "Y"
