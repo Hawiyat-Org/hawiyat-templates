@@ -1,6 +1,6 @@
 services:
   database:
-    image: mariadb:11.4
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     restart: always
     command: --default-authentication-plugin=mysql_native_password
     volumes:
@@ -11,10 +11,10 @@ services:
       MYSQL_PASSWORD:
       MYSQL_ROOT_PASSWORD:
   cache:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: always
   panel:
-    image: ghcr.io/pterodactyl/panel:v2.0.0
+    image: ghcr.io/pterodactyl/panel:v2.0.0@sha256:d51e724898d7dc67dabf4c0d9e805ae0146bb4cd539232bf993f8912e89bbae7
     restart: always
     links:
       - database

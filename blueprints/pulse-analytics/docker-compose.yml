@@ -2,7 +2,7 @@
 # fills the variables and routes the domain to pulse-analytics:8000 with a certificate.
 services:
   pulse-analytics:
-    image: ghcr.io/ciphera-net/pulse-ce:1.0.2
+    image: ghcr.io/ciphera-net/pulse-ce:1.0.2@sha256:84caca80dfb83b7773e6c291a063aaa6a66b1d5ca106846f8d61cd1ba29c643c
     restart: unless-stopped
     environment:
       - PUBLIC_URL=${PUBLIC_URL}
@@ -38,7 +38,7 @@ services:
         max-file: "5"
 
   postgres:
-    image: postgres:16-alpine@sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     environment:
       - POSTGRES_USER=pulse
@@ -58,7 +58,7 @@ services:
         max-file: "5"
 
   clickhouse:
-    image: ghcr.io/ciphera-net/pulse-ce-clickhouse:1.0.2
+    image: ghcr.io/ciphera-net/pulse-ce-clickhouse:1.0.2@sha256:1af5b0151d7d61f2b16e84aa0cb7aebdaed511acb6e71e5b7b1aa801a97b462d
     restart: unless-stopped
     environment:
       - CLICKHOUSE_USER=pulse
@@ -83,7 +83,7 @@ services:
   # Valkey 8 keeps the visitor day keys in memory only: no snapshot, no append-only file, no volume. The browser
   # runners can reach this network, so Valkey takes a password.
   redis:
-    image: valkey/valkey:8-alpine@sha256:bed06242130285d540e3ab29a3a4128b72a05aeef0753d89320d5c1bd9a3998f
+    image: valkey/valkey:8.1.13-alpine@sha256:082126f460d612af52b7266ca1b20e870a2f03487c680fabd1d6c053f6d2d6b1
     restart: unless-stopped
     command: ["valkey-server", "--save", "", "--appendonly", "no", "--hide-user-data-from-log", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru", "--requirepass", "${VALKEY_PASSWORD}"]
     healthcheck:
@@ -100,7 +100,7 @@ services:
   # Headless Chrome for the page pictures and the install check. Every request goes through the runner's own proxy,
   # which refuses any address that is not public.
   pulse-runner:
-    image: ghcr.io/ciphera-net/pulse-ce-runner:1.0.2
+    image: ghcr.io/ciphera-net/pulse-ce-runner:1.0.2@sha256:f5cedbf3906407072f16874a3e006420ac474a8ba515c39903a5ddecbed4ad89
     restart: unless-stopped
     environment:
       - RUNNER_MODE=lighthouse
@@ -119,7 +119,7 @@ services:
         max-file: "5"
 
   pulse-runner-picture:
-    image: ghcr.io/ciphera-net/pulse-ce-runner:1.0.2
+    image: ghcr.io/ciphera-net/pulse-ce-runner:1.0.2@sha256:f5cedbf3906407072f16874a3e006420ac474a8ba515c39903a5ddecbed4ad89
     restart: unless-stopped
     environment:
       - RUNNER_MODE=picture

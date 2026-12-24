@@ -1,6 +1,6 @@
 services:
   promptfoo:
-    image: ghcr.io/promptfoo/promptfoo:0.127.0
+    image: ghcr.io/promptfoo/promptfoo:0.128.0@sha256:19b002614059f5bac94e987af2ee4b9ae6881b20aa3dd3de71808225a267abe8
     restart: unless-stopped
     environment:
       - PROMPTFOO_DISABLE_TELEMETRY=1

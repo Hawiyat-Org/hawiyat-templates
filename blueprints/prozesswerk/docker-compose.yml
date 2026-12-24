@@ -1,6 +1,6 @@
 services:
   prozesswerk:
-    image: ghcr.io/guidoesser/prozesswerk:1.0.0
+    image: ghcr.io/guidoesser/prozesswerk:1.0.0@sha256:a4c897ce46a8fc63e746c589ba91900e114e2f747b82ebe33cf6e5c482546fa4
     restart: unless-stopped
     expose:
       - "8000"

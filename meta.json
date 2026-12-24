@@ -11294,7 +11294,7 @@
   {
     "id": "prometheus",
     "name": "Prometheus",
-    "version": "latest",
+    "version": "3.17.0",
     "description": "Prometheus is an open-source monitoring and alerting toolkit that collects metrics from your systems. Self-host it on your own server with Dokploy, which deploys Prometheus as a Docker Compose service in a few clicks.",
     "logo": "Prometheus.svg",
     "links": {
@@ -11311,7 +11311,7 @@
   {
     "id": "promptfoo",
     "name": "Promptfoo",
-    "version": "0.127.0",
+    "version": "0.128.0",
     "description": "Tool for testing prompts, agents and RAGs with eval comparisons and red-teaming; self-hosted server stores and shares eval results.",
     "logo": "promptfoo.svg",
     "links": {
@@ -11346,7 +11346,7 @@
   {
     "id": "psitransfer",
     "name": "PsiTransfer",
-    "version": "2.4.6",
+    "version": "2.4.8",
     "description": "PsiTransfer is a simple open-source self-hosted file sharing solution - upload files and share them through links with expiry, download limits and optional password protection.",
     "logo": "psitransfer.png",
     "links": {
@@ -11363,7 +11363,7 @@
   {
     "id": "pterodactyl",
     "name": "Pterodactyl",
-    "version": "v2.0.0",
+    "version": "2.0.0",
     "description": "A free, open-source game server management panel.",
     "logo": "pterodactyl.png",
     "links": {
@@ -11380,7 +11380,7 @@
   {
     "id": "pulse",
     "name": "Pulse",
-    "version": "latest",
+    "version": "6.11.0",
     "description": "A responsive monitoring platform for Proxmox VE, PBS, and Docker with real-time metrics across nodes and containers.",
     "logo": "pulse.svg",
     "links": {
@@ -11414,7 +11414,7 @@
   {
     "id": "puppetflow",
     "name": "Puppetflow",
-    "version": "v2026.11.7",
+    "version": "2026.12.1",
     "description": "A self-hosted browser automation platform for building, running, and monitoring JavaScript workflows powered by Puppeteer.",
     "logo": "puppetflow.png",
     "links": {
@@ -11431,7 +11431,7 @@
   {
     "id": "puppetflow-postgres",
     "name": "Puppetflow with Postgres",
-    "version": "v2026.11.7",
+    "version": "2026.12.1",
     "description": "A self-hosted browser automation platform for building, running, and monitoring JavaScript workflows powered by Puppeteer and PostgreSQL.",
     "logo": "puppetflow.png",
     "links": {
@@ -11449,7 +11449,7 @@
   {
     "id": "pwpush",
     "name": "Password Pusher",
-    "version": "2.20.0",
+    "version": "2.20.3",
     "description": "Password Pusher is an application for securely sharing passwords and other sensitive data - push a secret, share its one-time URL, and it expires after a set number of views or days.",
     "logo": "pwpush.png",
     "links": {
