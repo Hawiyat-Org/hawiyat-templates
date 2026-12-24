@@ -3960,6 +3960,92 @@
     ]
   },
   {
+    "id": "fava",
+    "name": "Fava",
+    "version": "v1.30",
+    "description": "Web interface for Beancount double-entry accounting with charts and reports.",
+    "logo": "fava.svg",
+    "links": {
+      "github": "https://github.com/beancount/fava",
+      "website": "https://beancount.github.io/fava/",
+      "docs": "https://beancount.github.io/fava/"
+    },
+    "tags": [
+      "accounting",
+      "finance",
+      "beancount"
+    ]
+  },
+  {
+    "id": "feasible",
+    "name": "Feasible",
+    "version": "0.0.79",
+    "description": "Feasible is self-hosted web analytics with no cookies: one Go binary with a SQLite database per account.",
+    "logo": "feasible.svg",
+    "links": {
+      "github": "https://github.com/Feasible-Analytics/app.feasible.lol",
+      "website": "https://feasible.lol/",
+      "docs": "https://feasible.lol/docs/self-hosting/"
+    },
+    "tags": [
+      "analytics",
+      "self-hosted",
+      "privacy"
+    ]
+  },
+  {
+    "id": "feedbacks",
+    "name": "Feedbacks",
+    "version": "0.2.1",
+    "description": "Self-hosted website feedback, browser evidence and MCP handoff for coding assistants. Ships with private SeaweedFS S3 storage; external S3 is optional.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/Softinator-TechLabs/feedbacks-oss",
+      "website": "https://feedbacks.softinator.ai",
+      "docs": "https://feedbacks.softinator.ai/docs/guide/self-host"
+    },
+    "tags": [
+      "collaboration",
+      "developer-tools"
+    ]
+  },
+  {
+    "id": "ferret",
+    "name": "Ferret",
+    "version": "2026.11.4",
+    "description": "Self-hosted home inventory: find anything you own. Photos, barcodes, QR labels, warranties, maintenance and an insurance report, with a REST API, an MCP server and optional AI on your own models.",
+    "logo": "ferret.svg",
+    "links": {
+      "github": "https://github.com/ferret-project/ferret",
+      "website": "https://github.com/ferret-project/ferret",
+      "docs": "https://github.com/ferret-project/ferret/tree/main/apps/docs/hosting"
+    },
+    "tags": [
+      "inventory",
+      "home",
+      "self-hosted",
+      "mcp"
+    ]
+  },
+  {
+    "id": "fider",
+    "name": "Fider",
+    "version": "0.21.1",
+    "description": "Fider is an open-source feedback portal for collecting, discussing, and prioritizing feature requests.",
+    "logo": "fider.svg",
+    "links": {
+      "github": "https://github.com/getfider/fider",
+      "website": "https://fider.io/",
+      "docs": "https://docs.fider.io/hosting-instance/"
+    },
+    "tags": [
+      "feedback",
+      "product",
+      "roadmap",
+      "self-hosted"
+    ]
+  },
+  {
     "id": "filebrowser",
     "name": "File Browser",
     "version": "2.31.2",
@@ -3972,6 +4058,40 @@
     },
     "tags": [
       "file-manager",
+      "storage"
+    ]
+  },
+  {
+    "id": "filegator",
+    "name": "FileGator",
+    "version": "7.14.3",
+    "description": "FileGator is a simple self-hosted web file manager with multi-user support.",
+    "logo": "filegator.svg",
+    "links": {
+      "github": "https://github.com/filegator/filegator",
+      "website": "https://filegator.io/",
+      "docs": "https://docs.filegator.io/"
+    },
+    "tags": [
+      "files",
+      "file-manager",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "filerun",
+    "name": "FileRun",
+    "version": "latest",
+    "description": "FileRun is a self-hosted file manager and file sharing platform.",
+    "logo": "filerun.svg",
+    "links": {
+      "github": "https://github.com/filerun/docker",
+      "website": "https://filerun.com/",
+      "docs": "https://docs.filerun.com/docker"
+    },
+    "tags": [
+      "file-manager",
+      "file-sharing",
       "storage"
     ]
   },
@@ -4009,6 +4129,58 @@
       "scraping",
       "data-extraction",
       "llm"
+    ]
+  },
+  {
+    "id": "firefly-iii",
+    "name": "Firefly III",
+    "version": "6.6.3",
+    "description": "Firefly III is a personal finance manager for tracking budgets and expenses. Self-host it on your own server with Dokploy, which deploys Firefly III as a Docker Compose service in a few clicks.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/firefly-iii/firefly-iii",
+      "website": "https://www.firefly-iii.org/",
+      "docs": "https://docs.firefly-iii.org/"
+    },
+    "tags": [
+      "finance",
+      "budgeting",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "firefox",
+    "name": "Firefox",
+    "version": "v26.11.3",
+    "description": "Firefox running in a Docker container, accessible from any web browser through a noVNC web interface. Self-host a full desktop Firefox session on your own server with Dokploy.",
+    "logo": "firefox.svg",
+    "links": {
+      "github": "https://github.com/jlesage/docker-firefox",
+      "website": "https://www.mozilla.org/firefox/",
+      "docs": "https://github.com/jlesage/docker-firefox/blob/master/README.md"
+    },
+    "tags": [
+      "browser",
+      "web",
+      "tools"
+    ]
+  },
+  {
+    "id": "fitv-video-starter",
+    "name": "Free Image to Video Generator",
+    "version": "1.0.0",
+    "description": "Free image to video AI with no daily cap: start with no sign-up, keep going on a free account. Every video comes with sound and no watermark. One-page web app on the Free Image to Video API; set FREEIMAGETOVIDEO_API_KEY and ACCESS_PASSWORD.",
+    "logo": "fitv-video-starter.png",
+    "links": {
+      "github": "https://github.com/hanshs474/fitv-video-starter",
+      "website": "https://freeimagetovideo.ai/?utm_source=dokploy&utm_medium=template",
+      "docs": "https://freeimagetovideo.readthedocs.io/en/latest/"
+    },
+    "tags": [
+      "ai",
+      "video-generation",
+      "text-to-video",
+      "image-to-video"
     ]
   },
   {
