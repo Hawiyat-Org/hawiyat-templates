@@ -1,6 +1,6 @@
 services:
   ampache:
-    image: ampache/ampache:latest
+    image: ampache/ampache:nosql8.5.0@sha256:475e818ab2028c3a960dba16b98ded38fa8f462317aaea69d67ec144b3d73733
     restart: unless-stopped
     expose:
       - 80

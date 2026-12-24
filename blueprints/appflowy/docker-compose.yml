@@ -1,13 +1,13 @@
 services:
   nginx:
     restart: on-failure
-    image: nginx
+    image: nginx:stable-alpine3.24@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
     volumes:
       - ../files/nginx/nginx.conf:/etc/nginx/nginx.conf
 
   minio:
     restart: on-failure
-    image: minio/minio
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372
     environment:
       - MINIO_BROWSER_REDIRECT_URL=${APPFLOWY_BASE_URL}/minio
       - MINIO_ROOT_USER=${APPFLOWY_S3_ACCESS_KEY:-minioadmin}
@@ -18,7 +18,7 @@ services:
 
   postgres:
     restart: on-failure
-    image: pgvector/pgvector:pg16
+    image: pgvector/pgvector:1.0.0-pg19@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837
     environment:
       - POSTGRES_USER=${POSTGRES_USER:-postgres}
       - POSTGRES_DB=${POSTGRES_DB:-postgres}
@@ -35,11 +35,11 @@ services:
 
   redis:
     restart: on-failure
-    image: redis
+    image: redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
 
   gotrue:
     restart: on-failure
-    image: appflowyinc/gotrue:${GOTRUE_VERSION:-latest}
+    image: appflowyinc/gotrue:0.23.2@sha256:ab57196806b202bfbdd7390f33fb4c399e3a1d96d601d1c978be025418290725
     depends_on:
       postgres:
         condition: service_healthy
@@ -108,7 +108,7 @@ services:
 
   appflowy_cloud:
     restart: on-failure
-    image: appflowyinc/appflowy_cloud:${APPFLOWY_CLOUD_VERSION:-latest}
+    image: appflowyinc/appflowy_cloud:0.23.3@sha256:3925f19c14d5a5fdba2896da57d3319bb79de7a1c7d6d4d0b4e5655bb0a80a6e
     depends_on:
       gotrue:
         condition: service_healthy
@@ -155,7 +155,7 @@ services:
 
   admin_frontend:
     restart: on-failure
-    image: appflowyinc/admin_frontend:${APPFLOWY_ADMIN_FRONTEND_VERSION:-latest}
+    image: appflowyinc/admin_frontend:0.23.4@sha256:cc318aa018759b66d3c45163ff9488a38286a4a23e465a128b9ec394678be9ea
     depends_on:
       gotrue:
         condition: service_healthy
@@ -170,7 +170,7 @@ services:
 
   ai:
     restart: on-failure
-    image: appflowyinc/appflowy_ai:${APPFLOWY_AI_VERSION:-latest}
+    image: appflowyinc/appflowy_ai:0.23.3@sha256:4cf23bcc1f4be8c3a9ee8ca70d28b8c6dedb2ddb0cfd170079fe963738a40e99
     depends_on:
       postgres:
         condition: service_healthy
@@ -212,7 +212,7 @@ services:
 
   appflowy_worker:
     restart: on-failure
-    image: appflowyinc/appflowy_worker:${APPFLOWY_WORKER_VERSION:-latest}
+    image: appflowyinc/appflowy_worker:0.23.3@sha256:26ef76c617e56e97058f9870dd9b99bf8dd8cf5d0bae4707e97363a994ead633
     depends_on:
       postgres:
         condition: service_healthy
@@ -244,7 +244,7 @@ services:
 
   appflowy_web:
     restart: on-failure
-    image: appflowyinc/appflowy_web:${APPFLOWY_WEB_VERSION:-latest}
+    image: appflowyinc/appflowy_web:0.23.2@sha256:85ae8e308598ec63b6e050ccb0a3fd7b26298f50b6e4f462195f67e8439e258e
     depends_on:
       - appflowy_cloud
     environment:

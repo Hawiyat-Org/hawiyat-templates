@@ -354,7 +354,7 @@
   {
     "id": "almyty",
     "name": "almyty",
-    "version": "0.2.59",
+    "version": "0.2.74",
     "description": "Open platform for building, deploying, and running AI agents. Build your team's AI assistant with the models and tools you choose, then use it in Slack, web chat or your application.",
     "logo": "almyty.svg",
     "links": {
@@ -372,7 +372,7 @@
   {
     "id": "ampache",
     "name": "Ampache",
-    "version": "latest",
+    "version": "8.5.0",
     "description": "Ampache is a web-based audio/video streaming application and file manager allowing you to access your music & videos from anywhere, using almost any internet enabled device.",
     "logo": "logo.png",
     "links": {
@@ -389,7 +389,7 @@
   {
     "id": "anonupload",
     "name": "AnonUpload",
-    "version": "1",
+    "version": "1.0.0",
     "description": "AnonUpload is a secure, anonymous file sharing application that does not require a database. It is built with privacy as a priority, ensuring that the direct filename used is not displayed.",
     "logo": "logo.png",
     "links": {
@@ -405,7 +405,7 @@
   {
     "id": "anse",
     "name": "Anse",
-    "version": "latest",
+    "version": "1.1.11",
     "description": "Anse is an open-source alternative to ChatGPT web UI, supporting OpenAI-compatible APIs.",
     "logo": "image.png",
     "links": {
@@ -423,7 +423,7 @@
   {
     "id": "answer",
     "name": "Answer",
-    "version": "v1.4.1",
+    "version": "2.0.4",
     "description": "Answer is an open-source Q&A platform for building a self-hosted question-and-answer service.",
     "logo": "answer.png",
     "links": {
@@ -439,7 +439,7 @@
   {
     "id": "anubis",
     "name": "Anubis",
-    "version": "latest",
+    "version": "1.29.1",
     "description": "Anubis is a bot protector, It will block bots from accessing your website.",
     "logo": "anubis.webp",
     "links": {
@@ -455,7 +455,7 @@
   {
     "id": "anythingllm",
     "name": "AnythingLLM",
-    "version": "latest",
+    "version": "1.21.0",
     "description": "AnythingLLM is a private AI chat app for working with your own documents. Self-host it on your own server with Dokploy, which deploys AnythingLLM as a Docker Compose service in a few clicks.",
     "logo": "logo.png",
     "links": {
@@ -472,7 +472,7 @@
   {
     "id": "anytype",
     "name": "Anytype",
-    "version": "latest",
+    "version": "1.7.1",
     "description": "Anytype is a private, offline-first app for notes and personal knowledge. Self-host it on your own server with Dokploy, which deploys Anytype as a Docker Compose service in a few clicks.",
     "logo": "logo.png",
     "links": {
@@ -489,7 +489,7 @@
   {
     "id": "appflowy",
     "name": "App Flowy",
-    "version": "0.9.3",
+    "version": "0.23.3",
     "description": "AppFlowy is a workspace app for notes, docs, and projects, and an open-source alternative to Notion. Self-host it on your own server with Dokploy, which deploys AppFlowy as a Docker Compose service in a few clicks.",
     "logo": "appflowy.png",
     "links": {
@@ -508,7 +508,7 @@
   {
     "id": "apprise-api",
     "name": "Apprise API",
-    "version": "latest",
+    "version": "2.4.0",
     "description": "Apprise API provides a simple interface for sending notifications to almost all of the most popular notification services available to us today.",
     "logo": "logo.png",
     "links": {
