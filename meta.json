@@ -14770,6 +14770,45 @@
     ]
   },
   {
+    "id": "wupnext",
+    "name": "WupNext",
+    "version": "latest",
+    "description": "WupNext is a self-hosted to-do and task queue app: groups, subtasks, deadlines, a built-in pomodoro timer, email reminders, and an MCP server so an AI client can work the board. Server-rendered Django with HTMX, backed by SQLite.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/javierlnmn/wupnext",
+      "website": "",
+      "docs": ""
+    },
+    "tags": [
+      "todo",
+      "tasks",
+      "productivity",
+      "pomodoro",
+      "mcp",
+      "django",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "wuzapi",
+    "name": "WuzAPI",
+    "version": "v1.0.0",
+    "description": "A RESTful API service for WhatsApp with multiple device support and concurrent sessions.",
+    "logo": "wuzapi.png",
+    "links": {
+      "github": "https://github.com/asternic/wuzapi",
+      "website": "https://www.wuzapi.app/",
+      "docs": "https://github.com/asternic/wuzapi/blob/main/README.md"
+    },
+    "tags": [
+      "api",
+      "whatsapp",
+      "messaging",
+      "automation"
+    ]
+  },
+  {
     "id": "xsshunter",
     "name": "XSSHunter",
     "version": "latest",
@@ -14840,6 +14879,25 @@
     ]
   },
   {
+    "id": "yuvomi",
+    "name": "Yuvomi",
+    "version": "2.100.0",
+    "description": "Privacy-first, self-hosted family planner: tasks, calendar sync, shopping, meals, budget, health and more in one PWA. No cloud, no subscriptions, no tracking.",
+    "logo": "yuvomi.svg",
+    "links": {
+      "github": "https://github.com/ulsklyc/yuvomi",
+      "website": "https://yuvomi.cloud/",
+      "docs": "https://github.com/ulsklyc/yuvomi#readme"
+    },
+    "tags": [
+      "open-source",
+      "family",
+      "productivity",
+      "calendar",
+      "tasks"
+    ]
+  },
+  {
     "id": "zabbix",
     "name": "Zabbix",
     "version": "7.4",
@@ -14855,6 +14913,61 @@
       "infrastructure",
       "observability",
       "alerting"
+    ]
+  },
+  {
+    "id": "zabbix-mcp-server",
+    "name": "Zabbix MCP Server",
+    "version": "1.48",
+    "description": "MCP server that gives AI assistants (Claude, ChatGPT, VS Code, Cursor and others) the complete Zabbix API: hosts, triggers, problems, graphs, capacity forecasts and PDF reports. Self-hosted, read-only by default, with an admin portal.",
+    "logo": "zabbix-mcp-server.svg",
+    "links": {
+      "github": "https://github.com/initMAX/zabbix-mcp-server",
+      "website": "https://github.com/initMAX/zabbix-mcp-server",
+      "docs": "https://github.com/initMAX/zabbix-mcp-server/blob/main/INSTALL.md"
+    },
+    "tags": [
+      "monitoring",
+      "zabbix",
+      "mcp",
+      "ai",
+      "observability"
+    ]
+  },
+  {
+    "id": "zeqqat",
+    "name": "Zeqqat",
+    "version": "latest",
+    "description": "Give AI agents access to your Dokploy without handing them your API key. Per-tool permissions, team roles and a full log of every call.",
+    "logo": "zeqqat.svg",
+    "links": {
+      "github": "https://github.com/zeqqat/zeqqat",
+      "website": "https://zeqqat.com",
+      "docs": "https://zeqqat.com/docs/self-host"
+    },
+    "tags": [
+      "ai",
+      "mcp",
+      "devops",
+      "security"
+    ]
+  },
+  {
+    "id": "zero",
+    "name": "Zero",
+    "version": "1.12.0",
+    "description": "Zero is a general-purpose sync engine for the web by Rocicorp. This template runs zero-cache with its own Postgres upstream database (logical replication enabled) — zero-cache keeps a replica of your data and serves instant, reactive queries to Zero clients.",
+    "logo": "zero.png",
+    "links": {
+      "github": "https://github.com/rocicorp/mono",
+      "website": "https://zero.rocicorp.dev/",
+      "docs": "https://zero.rocicorp.dev/docs/introduction"
+    },
+    "tags": [
+      "sync",
+      "database",
+      "postgres",
+      "realtime"
     ]
   },
   {
@@ -14894,6 +15007,58 @@
       "openid-connect",
       "saml",
       "multi-tenant"
+    ]
+  },
+  {
+    "id": "zoraxy",
+    "name": "Zoraxy",
+    "version": "3.3.5",
+    "description": "Zoraxy is a general purpose HTTP reverse proxy and forwarding tool - manage proxy hosts, TLS certificates, load balancing, redirection and access control from a simple web interface.",
+    "logo": "zoraxy.png",
+    "links": {
+      "github": "https://github.com/tobychui/zoraxy",
+      "website": "",
+      "docs": ""
+    },
+    "tags": [
+      "reverse-proxy",
+      "networking",
+      "proxy"
+    ]
+  },
+  {
+    "id": "zulip",
+    "name": "Zulip",
+    "version": "12.1-0",
+    "description": "Open-source threaded team chat designed to keep team communication organized and productive.",
+    "logo": "zulip.svg",
+    "links": {
+      "github": "https://github.com/zulip/docker-zulip",
+      "website": "https://zulip.com/",
+      "docs": "https://zulip.readthedocs.io/projects/docker/"
+    },
+    "tags": [
+      "chat",
+      "collaboration",
+      "team",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "zurg",
+    "name": "zurg",
+    "version": "1.0.2",
+    "description": "zurg serves your Real-Debrid library as a WebDAV folder that Plex, Jellyfin, Emby and Infuse read like a normal drive, with a dashboard to manage it. Set TOKEN to your Real-Debrid API token from real-debrid.com/apitoken; the WebDAV and dashboard login is generated. Free, closed-source software.",
+    "logo": "zurg.png",
+    "links": {
+      "github": "https://github.com/debridmediamanager/zurg-public",
+      "website": "https://zurg.debridmediamanager.com/",
+      "docs": "https://notes.debridmediamanager.com/zurg/"
+    },
+    "tags": [
+      "media",
+      "webdav",
+      "streaming"
     ]
   }
 ]
