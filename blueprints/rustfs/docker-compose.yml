@@ -1,6 +1,6 @@
 services:
   rustfs:
-    image: rustfs/rustfs:latest-ubuntu22.04@sha256:37af67947eb26ca5566c926ff9b9d70e2c4720ebeca6ab5abc88240ab8d5da3d
+    image: rustfs/rustfs:1.1.0@sha256:2b7ab5b97481d4670de29826b09999ec809ad94e1825cec39642023477742620
     volumes:
       - rustfs-data:/data
     environment:

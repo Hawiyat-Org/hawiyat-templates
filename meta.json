@@ -7378,7 +7378,7 @@
   {
     "id": "livebook",
     "name": "Livebook",
-    "version": "12.1",
+    "version": "0.19.13",
     "description": "Interactive Elixir notebooks for code and data workflows, with collaboration and scheduled execution.",
     "logo": "livebook.svg",
     "links": {
@@ -12023,7 +12023,7 @@
   {
     "id": "rustfs",
     "name": "RustFS",
-    "version": "digest-37af67947eb2",
+    "version": "1.1.0",
     "description": "RustFS is a high-performance, S3-compatible distributed object storage system built in Rust. 2.3x faster than MinIO for small objects, with full S3 API compatibility.",
     "logo": "logo.svg",
     "links": {

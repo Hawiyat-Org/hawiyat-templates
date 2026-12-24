@@ -7,7 +7,7 @@ services:
     volumes:
       - livebook-data:/data
   livebook:
-    image: ghcr.io/livebook-dev/livebook:latest-cuda12.1@sha256:eb95b31c8c67bdee95c6d44fa918a0fc8e20b0e4b9994ff57e7d35cec285ed5f
+    image: ghcr.io/livebook-dev/livebook:0.19.13@sha256:26386588f9c77a75a5405e4e895ee1bbce95b0f63fc5a09f71426753d5d51cf7
     restart: unless-stopped
     expose:
       - "8080"
