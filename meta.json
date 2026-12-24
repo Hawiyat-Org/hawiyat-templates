@@ -14763,7 +14763,7 @@
   {
     "id": "wud",
     "name": "WUD (What's Up Docker?)",
-    "version": "9.5.0",
+    "version": "9.11.0",
     "description": "WUD monitors Docker containers for image updates and shows available versions in a web dashboard. This template includes administrator authentication, persistent storage, and a Docker socket proxy that blocks write requests.",
     "logo": "wud.svg",
     "links": {
@@ -14780,7 +14780,7 @@
   {
     "id": "wupnext",
     "name": "WupNext",
-    "version": "latest",
+    "version": "0.3.0",
     "description": "WupNext is a self-hosted to-do and task queue app: groups, subtasks, deadlines, a built-in pomodoro timer, email reminders, and an MCP server so an AI client can work the board. Server-rendered Django with HTMX, backed by SQLite.",
     "logo": "logo.svg",
     "links": {
@@ -14801,7 +14801,7 @@
   {
     "id": "wuzapi",
     "name": "WuzAPI",
-    "version": "v1.0.0",
+    "version": "1.1.2",
     "description": "A RESTful API service for WhatsApp with multiple device support and concurrent sessions.",
     "logo": "wuzapi.png",
     "links": {
@@ -14819,7 +14819,7 @@
   {
     "id": "xsshunter",
     "name": "XSSHunter",
-    "version": "latest",
+    "version": "digest-9b8a3e9df409",
     "description": "XSSHunter is an open-source platform designed to identify and exploit blind Cross-Site Scripting (XSS) vulnerabilities. It provides security researchers, bug bounty hunters, and penetration testers with a comprehensive toolkit for detecting XSS flaws that are otherwise difficult to discover through traditional testing methods.",
     "logo": "xsshunter.png",
     "links": {
@@ -14836,7 +14836,7 @@
   {
     "id": "yamtrack",
     "name": "Yamtrack",
-    "version": "latest",
+    "version": "0.26.3",
     "description": "Yamtrack is a self-hosted anime and manga tracker with Redis backend support.",
     "logo": "image.png",
     "links": {
@@ -14855,7 +14855,7 @@
   {
     "id": "yourls",
     "name": "YOURLS",
-    "version": "1.9.2",
+    "version": "1.10.6",
     "description": "YOURLS (Your Own URL Shortener) is a set of PHP scripts that will allow you to run your own URL shortening service (a la TinyURL or Bitly).",
     "logo": "yourls.svg",
     "links": {
@@ -14871,7 +14871,7 @@
   {
     "id": "yt-dlp-webui",
     "name": "yt-dlp-webui",
-    "version": "latest",
+    "version": "digest-a8ae96007ee3",
     "description": "yt-dlp-webui is a web interface for yt-dlp, allowing you to download videos and audio from various platforms with a simple web UI.",
     "logo": "logo.ico",
     "links": {
@@ -14889,7 +14889,7 @@
   {
     "id": "yuvomi",
     "name": "Yuvomi",
-    "version": "2.100.0",
+    "version": "2.101.1",
     "description": "Privacy-first, self-hosted family planner: tasks, calendar sync, shopping, meals, budget, health and more in one PWA. No cloud, no subscriptions, no tracking.",
     "logo": "yuvomi.svg",
     "links": {
@@ -14908,7 +14908,7 @@
   {
     "id": "zabbix",
     "name": "Zabbix",
-    "version": "7.4",
+    "version": "8.0.1",
     "description": "Zabbix is an open-source enterprise-grade monitoring platform for networks, servers, virtual machines, and cloud services. This template includes PostgreSQL, Nginx frontend, SNMP traps, and Java gateway.",
     "logo": "image.png",
     "links": {
@@ -14926,7 +14926,7 @@
   {
     "id": "zabbix-mcp-server",
     "name": "Zabbix MCP Server",
-    "version": "1.48",
+    "version": "1.51",
     "description": "MCP server that gives AI assistants (Claude, ChatGPT, VS Code, Cursor and others) the complete Zabbix API: hosts, triggers, problems, graphs, capacity forecasts and PDF reports. Self-hosted, read-only by default, with an admin portal.",
     "logo": "zabbix-mcp-server.svg",
     "links": {

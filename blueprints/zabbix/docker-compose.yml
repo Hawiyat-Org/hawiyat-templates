@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
@@ -15,18 +15,18 @@ services:
       retries: 5
 
   zabbix-java-gateway:
-    image: zabbix/zabbix-java-gateway:alpine-7.4-latest
+    image: zabbix/zabbix-java-gateway:ubuntu-8.0.1@sha256:ee2bd0af734e840b3f68562a60394422163d75b105629f00f4485b3fb2278195
     restart: unless-stopped
 
   zabbix-snmptraps:
-    image: zabbix/zabbix-snmptraps:alpine-7.4-latest
+    image: zabbix/zabbix-snmptraps:ubuntu-8.0.1@sha256:6a41d262f33afd81c8bfd507ae4af9b0aa12a81a4a0e7cd0f1b8bde8ed40dac3
     restart: unless-stopped
     volumes:
       - zabbix-snmptraps:/var/lib/zabbix/snmptraps
       - zabbix-mibs:/var/lib/zabbix/mibs
 
   zabbix-server-pgsql:
-    image: zabbix/zabbix-server-pgsql:alpine-7.4-latest
+    image: zabbix/zabbix-server-pgsql:ubuntu-8.0.1@sha256:5c116c2366b67b7abab5b81882abbf8aff7ecf6dc64ac7d7859069b4f1491a6e
     restart: unless-stopped
     environment:
       DB_SERVER_HOST: postgres
@@ -55,7 +55,7 @@ services:
       retries: 5
 
   zabbix-web-nginx-pgsql:
-    image: zabbix/zabbix-web-nginx-pgsql:alpine-7.4-latest
+    image: zabbix/zabbix-web-nginx-pgsql:ubuntu-8.0.1@sha256:a80685df5d30c8c3f588e1e5bedd617c6c5b8e01222c220598260e026992bab4
     restart: unless-stopped
     environment:
       DB_SERVER_HOST: postgres

@@ -1,6 +1,6 @@
 services:
   wuzapi-server:
-    image: asternic/wuzapi:sha-30c1805
+    image: asternic/wuzapi:1.1.2@sha256:d63441968c1588ba2e40d3ef16d544b267ed454a5de1e20754a2d12fd0202b7d
     restart: unless-stopped
     expose:
       - 8080
@@ -17,7 +17,7 @@ services:
       - db
 
   db:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: always
     environment:
       POSTGRES_USER: ${DB_USER:-wuzapi}

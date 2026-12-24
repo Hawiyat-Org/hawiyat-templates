@@ -1,6 +1,6 @@
 services:
   wud:
-    image: ghcr.io/getwud/wud:9.5.0
+    image: ghcr.io/getwud/wud:9.11.0@sha256:8712a77abef7b5df8098b9f13d97da2fe2c162b9140369e7d5f1f53bafeb8539
     restart: unless-stopped
     env_file:
       - path: .env
@@ -46,7 +46,7 @@ services:
         max-file: "3"
 
   wud-socket-proxy:
-    image: ghcr.io/tecnativa/docker-socket-proxy:v0.5.0
+    image: ghcr.io/tecnativa/docker-socket-proxy:3.4@sha256:c515059ceacd2c91caae8c89476d2bdd16d5380cd87fd408dabc11a1ba106c78
     restart: unless-stopped
     environment:
       CONTAINERS: "1"

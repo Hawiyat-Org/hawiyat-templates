@@ -1,6 +1,6 @@
 services:
   wupnext:
-    image: docker.io/javierlnmn/wupnext:0.3.0
+    image: docker.io/javierlnmn/wupnext:0.3.0@sha256:4feca22554af309f9f0348680556baff43d616b90c0d73c13f143b9a6694318f
     restart: unless-stopped
     environment:
       SECRET_KEY: ${SECRET_KEY}
@@ -25,7 +25,7 @@ services:
       - wupnext-db:/app/db
 
   wupnext-worker:
-    image: docker.io/javierlnmn/wupnext:latest
+    image: docker.io/javierlnmn/wupnext:0.3.0@sha256:4feca22554af309f9f0348680556baff43d616b90c0d73c13f143b9a6694318f
     restart: unless-stopped
     command: python manage.py qcluster
     environment:
