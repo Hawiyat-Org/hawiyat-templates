@@ -975,6 +975,23 @@
     ]
   },
   {
+    "id": "bdr",
+    "name": "BDR Self-Hosted",
+    "version": "v0.33.0",
+    "description": "BDR Self-Hosted is an open source backup and disaster recovery platform: a single control plane with a web panel, agents for Linux, Windows and macOS, and client-side encrypted backups powered by Kopia — files, Proxmox VMs, VMware ESXi/vCenter, SQL Server and PostgreSQL. It ships an OpenAPI 3.1 API with its bdrctl CLI and verifies that restore points are recoverable.",
+    "logo": "bdr.svg",
+    "links": {
+      "github": "https://github.com/juansoler/bdr",
+      "website": "https://juansoler.github.io/bdr/",
+      "docs": "https://juansoler.github.io/bdr/docs/"
+    },
+    "tags": [
+      "backup",
+      "self-hosted",
+      "storage"
+    ]
+  },
+  {
     "id": "bentopdf",
     "name": "BentoPDF",
     "version": "latest",
@@ -1007,6 +1024,61 @@
       "monitoring",
       "docker",
       "alerts"
+    ]
+  },
+  {
+    "id": "bigcapital",
+    "name": "BigCapital",
+    "version": "latest",
+    "description": "BigCapital is a great open source alternative to QuickBooks. A comprehensive accounting and financial management system for businesses.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/bigcapitalhq/bigcapital",
+      "website": "https://bigcapital.app/",
+      "docs": "https://github.com/bigcapitalhq/bigcapital"
+    },
+    "tags": [
+      "accounting",
+      "finance",
+      "bookkeeping",
+      "quickbooks",
+      "erp",
+      "business"
+    ]
+  },
+  {
+    "id": "billmora",
+    "name": "Billmora",
+    "version": "latest",
+    "description": "Billmora (Billing Management, Operation, and Recurring Automation) is a free, open-source platform for hosting providers to manage clients, invoicing, and server provisioning.",
+    "logo": "billmora.svg",
+    "links": {
+      "github": "https://github.com/Billmora/billmora",
+      "website": "https://billmora.com",
+      "docs": "https://billmora.com/docs/introduction"
+    },
+    "tags": [
+      "laravel",
+      "billing",
+      "hosting",
+      "automation"
+    ]
+  },
+  {
+    "id": "blackcandy",
+    "name": "Black Candy",
+    "version": "3.2.2",
+    "description": "Self-hosted music streaming server and personal music center with web and mobile apps.",
+    "logo": "blackcandy.svg",
+    "links": {
+      "github": "https://github.com/blackcandy-org/blackcandy",
+      "website": "https://blackcandy.org",
+      "docs": "https://github.com/blackcandy-org/blackcandy#readme"
+    },
+    "tags": [
+      "music",
+      "streaming",
+      "media"
     ]
   },
   {
@@ -1045,6 +1117,58 @@
     ]
   },
   {
+    "id": "blogfactory",
+    "name": "BlogFactory",
+    "version": "v0.1.0",
+    "description": "Self-hosted control plane for AI-assisted content operations and human-approved CMS draft delivery.",
+    "logo": "blogfactory.svg",
+    "links": {
+      "github": "https://github.com/BlogFactoryHQ/blogfactory",
+      "website": "https://blogfactory.io/",
+      "docs": "https://github.com/BlogFactoryHQ/blogfactory/blob/main/docs/self-hosting.md"
+    },
+    "tags": [
+      "ai",
+      "automation",
+      "content-management"
+    ]
+  },
+  {
+    "id": "bludit",
+    "name": "Bludit",
+    "version": "3.20.0",
+    "description": "Bludit is a flat-file CMS - a fast, simple and extensible content management system and blog engine that stores everything in JSON files, with no database to manage.",
+    "logo": "bludit.png",
+    "links": {
+      "github": "https://github.com/bludit/bludit",
+      "website": "https://www.bludit.com/",
+      "docs": "https://docs.bludit.com/"
+    },
+    "tags": [
+      "cms",
+      "blog",
+      "website"
+    ]
+  },
+  {
+    "id": "bluesky-pds",
+    "name": "Bluesky PDS",
+    "version": "0.4.182",
+    "description": "Bluesky PDS is a personal data server for Bluesky.",
+    "logo": "bluesky-pds.svg",
+    "links": {
+      "github": "https://github.com/bluesky-social/pds",
+      "website": "https://bsky.social/about",
+      "docs": "https://github.com/bluesky-social/pds"
+    },
+    "tags": [
+      "bluesky",
+      "pds",
+      "data",
+      "server"
+    ]
+  },
+  {
     "id": "bolt.diy",
     "name": "bolt.diy",
     "version": "latest",
@@ -1065,6 +1189,23 @@
     ]
   },
   {
+    "id": "bonfire",
+    "name": "Bonfire",
+    "version": "1.0.5",
+    "description": "Federated social networking toolkit for communities: customizable digital spaces with ActivityPub federation, flexible boundaries and moderation tools.",
+    "logo": "bonfire.svg",
+    "links": {
+      "github": "https://github.com/bonfire-networks/bonfire-app",
+      "website": "https://bonfirenetworks.org",
+      "docs": "https://docs.bonfirenetworks.org"
+    },
+    "tags": [
+      "social",
+      "fediverse",
+      "activitypub"
+    ]
+  },
+  {
     "id": "booklore",
     "name": "Booklore",
     "version": "latest",
@@ -1080,6 +1221,25 @@
       "library",
       "database",
       "mariadb"
+    ]
+  },
+  {
+    "id": "bookorbit",
+    "name": "BookOrbit",
+    "version": "3.8.0",
+    "description": "BookOrbit is a self-hosted reading space to organize, track, and read your personal book library, with OPDS feeds and KOReader and Kobo sync.",
+    "logo": "bookorbit.png",
+    "links": {
+      "github": "https://github.com/bookorbit/bookorbit",
+      "website": "https://bookorbit.app",
+      "docs": "https://bookorbit.app/installation"
+    },
+    "tags": [
+      "books",
+      "reading",
+      "library",
+      "ebooks",
+      "opds"
     ]
   },
   {
@@ -1130,6 +1290,24 @@
     "tags": [
       "ai",
       "self-hosted"
+    ]
+  },
+  {
+    "id": "brightbean-studio",
+    "name": "Brightbean Studio",
+    "version": "latest",
+    "description": "Open-source, self-hostable social media management platform: schedule, publish and manage content across 10+ platforms (Facebook, Instagram, LinkedIn, TikTok, YouTube, Pinterest, Threads, Bluesky, Mastodon, Google Business, DEV.to) from a single dashboard. Free alternative to Buffer, Sendible and SocialPilot.",
+    "logo": "brightbean-studio.svg",
+    "links": {
+      "github": "https://github.com/brightbeanxyz/brightbean-studio",
+      "website": "https://brightbean.xyz/studio/",
+      "docs": "https://github.com/brightbeanxyz/brightbean-studio#readme"
+    },
+    "tags": [
+      "social-media",
+      "django",
+      "self-hosted",
+      "marketing"
     ]
   },
   {
