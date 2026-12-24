@@ -14263,6 +14263,59 @@
     ]
   },
   {
+    "id": "verdaccio",
+    "name": "Verdaccio",
+    "version": "6",
+    "description": "A lightweight Node.js private proxy registry",
+    "logo": "verdaccio.svg",
+    "links": {
+      "github": "https://github.com/verdaccio/verdaccio",
+      "website": "https://www.verdaccio.org/",
+      "docs": "https://www.verdaccio.org/docs/what-is-verdaccio"
+    },
+    "tags": [
+      "node-js",
+      "package-repository",
+      "npm"
+    ]
+  },
+  {
+    "id": "versitygw",
+    "name": "VersityGW",
+    "version": "1.8.0",
+    "description": "VersityGW is a high-performance S3-compatible gateway that exposes POSIX filesystems, ScoutFS, Azure Blob, or other S3 servers over the S3 API, with a built-in WebUI for bucket and user management.",
+    "logo": "versitygw.svg",
+    "links": {
+      "github": "https://github.com/versity/versitygw",
+      "website": "https://www.versity.com/",
+      "docs": "https://github.com/versity/versitygw/wiki"
+    },
+    "tags": [
+      "s3",
+      "storage",
+      "gateway",
+      "object-storage"
+    ]
+  },
+  {
+    "id": "victoriametrics",
+    "name": "VictoriaMetrics",
+    "version": "v1.108.1",
+    "description": "VictoriaMetrics is a fast, cost-effective, and scalable monitoring solution and time series database. It is a drop-in replacement for Prometheus.",
+    "logo": "victoriametrics.png",
+    "links": {
+      "github": "https://github.com/VictoriaMetrics/VictoriaMetrics",
+      "website": "https://victoriametrics.com/",
+      "docs": "https://docs.victoriametrics.com/"
+    },
+    "tags": [
+      "monitoring",
+      "metrics",
+      "time-series",
+      "prometheus"
+    ]
+  },
+  {
     "id": "vikunja",
     "name": "Vikunja",
     "version": "0.23.0",
@@ -14278,6 +14331,42 @@
       "tasks",
       "self-hosted",
       "project-management"
+    ]
+  },
+  {
+    "id": "wakapi",
+    "name": "Wakapi",
+    "version": "latest",
+    "description": "Wakapi is a self-hosted WakaTime-compatible backend for tracking coding activity and developer statistics.",
+    "logo": "wakapi.svg",
+    "links": {
+      "github": "https://github.com/muety/wakapi",
+      "website": "https://wakapi.dev/",
+      "docs": "https://github.com/muety/wakapi#-installation"
+    },
+    "tags": [
+      "developer-tools",
+      "analytics",
+      "wakatime",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "wallabag",
+    "name": "wallabag",
+    "version": "2.6.14",
+    "description": "wallabag is a self-hosted read-it-later application for saving, classifying, and reading web articles.",
+    "logo": "wallabag.svg",
+    "links": {
+      "github": "https://github.com/wallabag/wallabag",
+      "website": "https://wallabag.org/",
+      "docs": "https://doc.wallabag.org/"
+    },
+    "tags": [
+      "read-it-later",
+      "bookmarks",
+      "articles",
+      "self-hosted"
     ]
   },
   {
@@ -14315,6 +14404,92 @@
       "geolocation",
       "search",
       "self-hosted"
+    ]
+  },
+  {
+    "id": "waxum",
+    "name": "Waxum",
+    "version": "0.13.5",
+    "description": "Waxum is a WhatsApp REST API gateway written in Rust, shipped as a single native binary. Multi-session, multi-database (SQLite/Postgres/MySQL), 130+ REST endpoints: text/image/video/audio/document/sticker/location/contact/poll messages, reactions, scheduled and bulk (blast) sending, voice/video calls, HMAC-signed webhooks, JWT/Bearer auth, full-text message search, Swagger docs, and Prometheus metrics.",
+    "logo": "waxum.png",
+    "links": {
+      "github": "https://github.com/imtaqin/waxum",
+      "website": "https://waxum.imtaqin.id",
+      "docs": "https://waxum.imtaqin.id"
+    },
+    "tags": [
+      "api",
+      "whatsapp",
+      "messaging",
+      "automation"
+    ]
+  },
+  {
+    "id": "wazuh",
+    "name": "Wazuh",
+    "version": "4.14.8",
+    "description": "Open source security platform (SIEM/XDR): threat detection, integrity monitoring, vulnerability detection and compliance. Single-node manager, indexer and dashboard.",
+    "logo": "wazuh.png",
+    "links": {
+      "github": "https://github.com/wazuh/wazuh",
+      "website": "https://wazuh.com",
+      "docs": "https://documentation.wazuh.com/current/deployment-options/docker/index.html"
+    },
+    "tags": [
+      "security",
+      "siem",
+      "monitoring"
+    ]
+  },
+  {
+    "id": "wbo",
+    "name": "WBO",
+    "version": "2.18.61",
+    "description": "WBO (Whitebophir) is a collaborative online whiteboard where many users draw together in real time. Boards are persisted in a volume.",
+    "logo": "wbo.svg",
+    "links": {
+      "github": "https://github.com/lovasoa/whitebophir",
+      "website": "https://wbo.ophir.dev",
+      "docs": ""
+    },
+    "tags": [
+      "whiteboard",
+      "collaboration",
+      "drawing"
+    ]
+  },
+  {
+    "id": "wealthfolio",
+    "name": "Wealthfolio",
+    "version": "3.13.1",
+    "description": "Private investment, net-worth and spending tracker with a self-hosted web app.",
+    "logo": "wealthfolio.png",
+    "links": {
+      "github": "https://github.com/wealthfolio/wealthfolio",
+      "website": "https://wealthfolio.ai",
+      "docs": "https://wealthfolio.ai/docs/guide/self-hosting/docker-compose/"
+    },
+    "tags": [
+      "finance",
+      "investments",
+      "portfolio"
+    ]
+  },
+  {
+    "id": "weaviate",
+    "name": "Weaviate",
+    "version": "1.41.0",
+    "description": "Weaviate is an open-source vector database that stores both objects and vectors, letting you build semantic search, RAG and recommendation features with GraphQL and REST APIs.",
+    "logo": "weaviate.svg",
+    "links": {
+      "github": "https://github.com/weaviate/weaviate",
+      "website": "https://weaviate.io",
+      "docs": "https://docs.weaviate.io"
+    },
+    "tags": [
+      "vector-database",
+      "ai",
+      "search"
     ]
   },
   {
