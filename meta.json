@@ -9713,6 +9713,21 @@
     ]
   },
   {
+    "id": "openfault",
+    "name": "OpenFault",
+    "version": "0.1.0",
+    "description": "Self-hosted, Sentry-compatible error tracker. One container, SQLite inside, built for coding agents.",
+    "logo": "openfault.svg",
+    "links": {
+      "github": "https://github.com/OpenFault/openfault",
+      "website": "https://openfault.dev",
+      "docs": "https://openfault.dev/docs/install"
+    },
+    "tags": [
+      "monitoring"
+    ]
+  },
+  {
     "id": "opengist",
     "name": "OpenGist",
     "version": "1",
@@ -9727,6 +9742,25 @@
       "pastebin",
       "code",
       "snippets",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "openhabittracker",
+    "name": "OpenHabitTracker",
+    "version": "latest",
+    "description": "Take notes, plan tasks and track habits - free, ad-free, open source, with all data on your own server. Native apps for Windows, Linux, Android, iOS and macOS sync to it.",
+    "logo": "openhabittracker.png",
+    "links": {
+      "github": "https://github.com/Jinjinov/OpenHabitTracker",
+      "website": "https://openhabittracker.net",
+      "docs": ""
+    },
+    "tags": [
+      "productivity",
+      "notes",
+      "tasks",
+      "habits",
       "self-hosted"
     ]
   },
@@ -9749,6 +9783,81 @@
     ]
   },
   {
+    "id": "openinary",
+    "name": "Openinary",
+    "version": "latest",
+    "description": "Openinary is a self-hosted Cloudinary alternative.",
+    "logo": "openinary.svg",
+    "links": {
+      "github": "https://github.com/openinary/openinary",
+      "website": "https://openinary.dev",
+      "docs": "https://docs.openinary.dev"
+    },
+    "tags": [
+      "media",
+      "images",
+      "videos",
+      "cloudinary-alternative",
+      "developer-tools"
+    ]
+  },
+  {
+    "id": "openlivery",
+    "name": "OpenLivery",
+    "version": "v0.4.0",
+    "description": "MIT-licensed WhatsApp AI agents for agencies, with separate client workspaces and branded portals in one self-hosted installation",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/sarrazola/openlivery",
+      "website": "https://www.openlivery.com",
+      "docs": "https://github.com/sarrazola/openlivery/blob/main/docs/en/self-hosting.md"
+    },
+    "tags": [
+      "ai",
+      "chat",
+      "customer-support"
+    ]
+  },
+  {
+    "id": "openlmnp",
+    "name": "OpenLMNP",
+    "version": "1.6.6",
+    "description": "Self-hosted accounting for French furnished rentals (LMNP): depreciation schedules, ready-to-file 2031/2033 tax forms, FEC export and Airbnb CSV import.",
+    "logo": "openlmnp.png",
+    "links": {
+      "github": "https://github.com/manganate006/openlmnp",
+      "website": "https://openlmnp.fr",
+      "docs": "https://github.com/manganate006/openlmnp/blob/main/docs/INSTALLATION.md"
+    },
+    "tags": [
+      "finance",
+      "accounting",
+      "tax",
+      "rental"
+    ]
+  },
+  {
+    "id": "openobserve",
+    "name": "Openobserve",
+    "version": "latest",
+    "description": "OpenObserve (O2) is a cloud-native observability platform that unifies logs, metrics, and traces into one solution. ",
+    "logo": "openobserve.svg",
+    "links": {
+      "github": "https://github.com/openobserve/openobserve",
+      "website": "https://openobserve.ai/",
+      "docs": "https://openobserve.ai/docs/"
+    },
+    "tags": [
+      "apm",
+      "logs",
+      "metrics",
+      "monitoring",
+      "observability",
+      "opentelemetry",
+      "traces"
+    ]
+  },
+  {
     "id": "openpanel",
     "name": "OpenPanel",
     "version": "latest",
@@ -9761,6 +9870,40 @@
     },
     "tags": [
       "analytics"
+    ]
+  },
+  {
+    "id": "openproject",
+    "name": "OpenProject",
+    "version": "17",
+    "description": "OpenProject 17 slim: web, worker, cron, Postgres 17, memcached. Optional IMAP/SMTP and S3.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/opf/openproject",
+      "website": "https://www.openproject.org/",
+      "docs": "https://www.openproject.org/docs/installation-and-operations/installation/docker-compose/"
+    },
+    "tags": [
+      "project-management",
+      "productivity"
+    ]
+  },
+  {
+    "id": "openpromoter",
+    "name": "OpenPromoter",
+    "version": "0.1.3",
+    "description": "OpenPromoter is open-source affiliate and referral program software for SaaS. It tracks referrals from Stripe, Paddle and Lemon Squeezy, checks for fraud and prepares partner payouts with 0% payout fees.",
+    "logo": "openpromoter.svg",
+    "links": {
+      "github": "https://github.com/openpromoter/openpromoter",
+      "website": "https://openpromoter.com/",
+      "docs": "https://openpromoter.com/docs/self-hosting/"
+    },
+    "tags": [
+      "business",
+      "finance",
+      "open-source",
+      "self-hosted"
     ]
   },
   {
@@ -9781,6 +9924,40 @@
       "self-hosted",
       "openresty",
       "nginx"
+    ]
+  },
+  {
+    "id": "openseo",
+    "name": "OpenSEO",
+    "version": "0.1.6",
+    "description": "OpenSEO is an open source, self-hosted alternative to Semrush and Ahrefs for keyword research, rank tracking, backlinks, and site audits.",
+    "logo": "openseo.png",
+    "links": {
+      "github": "https://github.com/every-app/open-seo",
+      "website": "https://openseo.so",
+      "docs": "https://openseo.so/docs/self-hosting"
+    },
+    "tags": [
+      "seo",
+      "analytics",
+      "marketing"
+    ]
+  },
+  {
+    "id": "opensign",
+    "name": "OpenSign",
+    "version": "v3.3.3",
+    "description": "Open-source e-signature platform: templates, multi-signer workflows and audit trails.",
+    "logo": "opensign.png",
+    "links": {
+      "github": "https://github.com/OpenSignLabs/OpenSign",
+      "website": "https://www.opensignlabs.com",
+      "docs": "https://github.com/OpenSignLabs/OpenSign"
+    },
+    "tags": [
+      "e-signature",
+      "documents",
+      "pdf"
     ]
   },
   {
