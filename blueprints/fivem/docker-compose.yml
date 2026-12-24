@@ -19,7 +19,7 @@
 #
 services:
   fivem:
-    image: spritsail/fivem:latest
+    image: spritsail/fivem:38781@sha256:3942aa2bf91aebd2a9cd7a8978df1927b23e41f0438201c283f6bfe150a8351e
     restart: unless-stopped
     tty: true
     stdin_open: true

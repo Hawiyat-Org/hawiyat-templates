@@ -1,6 +1,6 @@
 services:
   flower:
-    image: mher/flower:2.2.0
+    image: mher/flower:2.2.0@sha256:d681f6b84303d3f359216016ce9d331f91c42db434cb311784d548b6c11f8c77
     restart: unless-stopped
     command: celery --broker=redis://redis:6379/0 flower --port=5555 --basic_auth=${FLOWER_BASIC_AUTH}
     expose:
@@ -8,7 +8,7 @@ services:
     depends_on:
       - redis
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     command: redis-server --appendonly yes
     volumes:

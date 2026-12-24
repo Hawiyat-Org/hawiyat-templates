@@ -1,6 +1,6 @@
 services:
   flarum:
-    image: crazymax/flarum:latest
+    image: crazymax/flarum:2.0.2@sha256:edb33c2a046cbdfeff3af7f0f9a08f9a27e72c41387d75321d50758908a06ed2
     restart: unless-stopped
     expose:
       - 8000
@@ -16,7 +16,7 @@ services:
       - db
 
   db:
-    image: mariadb:11
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     restart: unless-stopped
     environment:
       - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}

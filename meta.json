@@ -4190,7 +4190,7 @@
   {
     "id": "fivem",
     "name": "FiveM Server",
-    "version": "latest",
+    "version": "38781",
     "description": "A modded GTA V multiplayer server with optional txAdmin web interface for easy server management.",
     "logo": "logo.svg",
     "links": {
@@ -4226,7 +4226,7 @@
   {
     "id": "flagsmith",
     "name": "Flagsmith",
-    "version": "2.177.1",
+    "version": "2.301.1",
     "description": "Flagsmith is an open-source feature flagging and remote config service.",
     "logo": "flagsmith.png",
     "links": {
@@ -4263,7 +4263,7 @@
   {
     "id": "flaresolverr",
     "name": "FlareSolverr",
-    "version": "latest",
+    "version": "3.5.2",
     "description": "FlareSolverr is a proxy server to bypass Cloudflare and DDoS-GUARD protection.",
     "logo": "logo.png",
     "links": {
@@ -4281,7 +4281,7 @@
   {
     "id": "flarum",
     "name": "Flarum",
-    "version": "latest",
+    "version": "2.0.2",
     "description": "Flarum is a delightfully simple, modern forum software. It is fast, free, and easy to use with a clean and extensible architecture.",
     "logo": "flarum.png",
     "links": {
@@ -4299,7 +4299,7 @@
   {
     "id": "flatnotes",
     "name": "Flatnotes",
-    "version": "latest",
+    "version": "5.5.5",
     "description": "A self-hosted, modern note-taking web app that saves your notes as plain text Markdown files.",
     "logo": "image.png",
     "links": {
@@ -4317,7 +4317,7 @@
   {
     "id": "flatnotes-totp",
     "name": "Flatnotes (TOTP)",
-    "version": "latest",
+    "version": "5.5.5",
     "description": "Flatnotes with TOTP authentication enabled (username + password + one-time passcode).",
     "logo": "image.png",
     "links": {
@@ -4337,7 +4337,7 @@
   {
     "id": "flipt",
     "name": "Flipt",
-    "version": "v2.14.2",
+    "version": "2.14.3",
     "description": "Flipt is an open-source feature flag platform: manage flags, segments and rollouts from a web UI or API, with flag state stored as YAML in a Git-backed store — no external database required.",
     "logo": "flipt.svg",
     "links": {
