@@ -5,6 +5,7 @@ import { StreamLanguage } from "@codemirror/language";
 
 import { properties } from "@codemirror/legacy-modes/mode/properties";
 import { shell } from "@codemirror/legacy-modes/mode/shell";
+import { toml } from "@codemirror/legacy-modes/mode/toml";
 import { EditorView } from "@codemirror/view";
 import { githubDark, githubLight } from "@uiw/codemirror-theme-github";
 import CodeMirror, { type ReactCodeMirrorProps } from "@uiw/react-codemirror";
@@ -152,6 +153,8 @@ export const CodeEditor = ({
             ? json()
             : language === "shell"
             ? StreamLanguage.define(shell)
+            : language === "toml"
+            ? StreamLanguage.define(toml)
             : StreamLanguage.define(properties),
           props.lineWrapping ? EditorView.lineWrapping : [],
           language === "yaml"

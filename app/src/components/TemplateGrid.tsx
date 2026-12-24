@@ -35,17 +35,10 @@ interface TemplateGridProps {
 }
 
 const TemplateGrid: React.FC<TemplateGridProps> = ({ view }) => {
-  const {
-    templates,
-    setTemplates,
-    setTemplatesCount,
-    filteredTemplates,
-    setFilteredTemplates,
-  } = useStore();
+  const { setTemplates, filteredTemplates } = useStore();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const searchQuery = useStore((state) => state.searchQuery);
-  const selectedTags = useStore((state) => state.selectedTags);
   const { addSelectedTag } = useStore();
 
   const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(
@@ -65,8 +58,6 @@ const TemplateGrid: React.FC<TemplateGridProps> = ({ view }) => {
         }
         const data = await response.json();
         setTemplates(data);
-        setFilteredTemplates(data);
-        setTemplatesCount(data.length);
         setLoading(false);
       } catch (err) {
         setError(err instanceof Error ? err.message : "An error occurred");
@@ -75,14 +66,14 @@ const TemplateGrid: React.FC<TemplateGridProps> = ({ view }) => {
     };
 
     fetchTemplates();
-  }, [setTemplates, setFilteredTemplates]);
+  }, [setTemplates]);
 
   const fetchTemplateFiles = async (templateId: string) => {
     setModalLoading(true);
     try {
       const [dockerComposeRes, configRes] = await Promise.all([
-        fetch(`/blueprints/${templateId}/docker-compose.yml`),
-        fetch(`/blueprints/${templateId}/template.toml`),
+        fetch(`/blueprints/${encodeURIComponent(templateId)}/docker-compose.yml`),
+        fetch(`/blueprints/${encodeURIComponent(templateId)}/template.toml`),
       ]);
 
       const dockerCompose = dockerComposeRes.ok
@@ -104,25 +95,6 @@ const TemplateGrid: React.FC<TemplateGridProps> = ({ view }) => {
     setTemplateFiles(null); // Reset previous files
     fetchTemplateFiles(template.id);
   };
-
-  useEffect(() => {
-    const filtered = templates.filter((template) => {
-      // Filter by search query
-      const matchesSearch = template.name
-        .toLowerCase()
-        .includes(searchQuery.toLowerCase());
-
-      // Filter by selected tags
-      const matchesTags =
-        selectedTags.length === 0 ||
-        selectedTags.every((tag) => template.tags.includes(tag));
-
-      return matchesSearch && matchesTags;
-    });
-
-    setTemplatesCount(filtered.length);
-    setFilteredTemplates(filtered);
-  }, [searchQuery, selectedTags]);
 
   if (loading) {
     return (
@@ -190,7 +162,7 @@ const TemplateGrid: React.FC<TemplateGridProps> = ({ view }) => {
                   })}
                 >
                   <img
-                    src={`/blueprints/${template.id}/${template.logo}`}
+                    src={`/blueprints/${encodeURIComponent(template.id)}/${encodeURIComponent(template.logo ?? "")}`}
                     alt={template.name}
                     className={cn("w-auto h-12 s object-contain mb-2", {
                       "w-auto h-12": view === "grid",

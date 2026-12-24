@@ -17,6 +17,7 @@ import React from "react";
 import { Tabs, TabsList, TabsTrigger } from "./ui/tabs";
 import SelectedTags from "./SelectedTags";
 import { useSearchParams } from "react-router-dom";
+import { useLayoutEffect } from "react";
 
 const Search = () => {
   const { templates, searchQuery, setSearchQuery, setView, templatesCount, setFilteredTemplates, setTemplatesCount } =
@@ -45,34 +46,28 @@ const Search = () => {
     );
   }, [uniqueTags, tagSearch]);
 
-  // Initialize search query from URL params and apply filters
+  // Keep the URL query and local search query in sync (initial load/back-forward).
+  const queryFromUrl = searchParams.get("q") || "";
   React.useEffect(() => {
-    const queryFromUrl = searchParams.get("q") || "";
-    if (queryFromUrl !== searchQuery) {
-      setSearchQuery(queryFromUrl);
-    }
+    setSearchQuery(queryFromUrl);
+  }, [queryFromUrl, setSearchQuery]);
 
-    // Apply filters whenever templates, search query or selected tags change
-    if (templates) {
-      const filtered = templates.filter((template) => {
-        // Filter by search query - search across name and description
-        const searchTerm = queryFromUrl.toLowerCase();
-        const matchesSearch =
-          template.name.toLowerCase().includes(searchTerm) ||
-          template.description.toLowerCase().includes(searchTerm);
-
-        // Filter by selected tags
-        const matchesTags =
-          selectedTags.length === 0 ||
-          selectedTags.every((tag) => template.tags.includes(tag));
-
-        return matchesSearch && matchesTags;
-      });
-
-      setFilteredTemplates(filtered);
-      setTemplatesCount(filtered.length);
-    }
-  }, [searchParams, templates, selectedTags, setSearchQuery, setFilteredTemplates, setTemplatesCount]);
+  // Single owner of template filtering (name + description + tags).
+  useLayoutEffect(() => {
+    if (!templates) return;
+    const searchTerm = searchQuery.toLowerCase();
+    const filtered = templates.filter((template) => {
+      const matchesSearch =
+        template.name.toLowerCase().includes(searchTerm) ||
+        template.description.toLowerCase().includes(searchTerm);
+      const matchesTags =
+        selectedTags.length === 0 ||
+        selectedTags.every((tag) => template.tags.includes(tag));
+      return matchesSearch && matchesTags;
+    });
+    setFilteredTemplates(filtered);
+    setTemplatesCount(filtered.length);
+  }, [templates, searchQuery, selectedTags, setFilteredTemplates, setTemplatesCount]);
 
   // Update URL params when search query changes
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -81,16 +76,14 @@ const Search = () => {
     if (newQuery) {
       setSearchParams({ q: newQuery });
     } else {
-      searchParams.delete("q");
-      setSearchParams(searchParams);
+      setSearchParams({});
     }
   };
 
   // Clear search and URL params
   const handleClearSearch = () => {
     setSearchQuery("");
-    searchParams.delete("q");
-    setSearchParams(searchParams);
+    setSearchParams({});
   };
 
   return (

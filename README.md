@@ -8,19 +8,18 @@ This is the official repository for the Hawiyat Open Source Templates.
 4. Add the template metadata (name, description, version, logo, links, tags) to the `meta.json` file
 5. Add the logo to the template folder
 6. Commit and push your changes
-7. Create a pull request (PR)
-8. Every PR will automatically deploy a preview of the template to Hawiyat.
-9. if anyone want to test the template before merging it, you can enter to the preview URL in the PR description, and search the template, click on the Template Card, scroll down and then copy the BASE64 value, and paste in the advanced section of your compose service, in the Import section or optional you can use the preview URL and paste in the
-BASE URL when creating a template. 
+7. Create a pull request (PR); CI validates the catalog and builds the static site.
+8. Merging to `main` builds the container image to GHCR and deploys `templates.hawiyat.cloud`.
 
-#### Optiona
-If you want to run the project locally, you can run the project with the following command:
+#### Local development
 
 ```bash
 cd app
 pnpm install
-pnpm run dev
-go to http://localhost:5173/
+pnpm run validate
+pnpm run dev   # http://localhost:5173/
+pnpm run build
+pnpm test
 ```
 
 ### Example

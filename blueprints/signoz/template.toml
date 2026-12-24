@@ -20,7 +20,7 @@ SIGNOZ_JWT_SECRET = "${jwt_secret}"
 
 [[config.mounts]]
 filePath = "/clickhouse/config.xml"
-content = """
+content = '''
 <?xml version="1.0"?>
 <!--
   NOTE: User and query level settings are set up in "users.xml" file.
@@ -1163,11 +1163,11 @@ content = """
         <continue_if_corrupted>true</continue_if_corrupted>
     </merge_tree_metadata_cache>
 </clickhouse>
-"""
+'''
 
 [[config.mounts]]
 filePath = "/clickhouse/cluster.xml"
-content = """
+content = '''
 <?xml version="1.0"?>
 <clickhouse>
     <!-- ZooKeeper is used to store metadata about replicas, when using Replicated tables.
@@ -1243,11 +1243,11 @@ content = """
         </cluster>
     </remote_servers>
 </clickhouse>
-"""
+'''
 
 [[config.mounts]]
 filePath = "/signoz/prometheus.xml"
-content = """
+content = '''
 # my global config
 global:
   scrape_interval:     5s # Set the scrape interval to every 15 seconds. Default is every 1 minute.
@@ -1273,11 +1273,11 @@ scrape_configs: []
 
 remote_read:
   - url: tcp://clickhouse:9000/signoz_metrics
-"""
+'''
 
 [[config.mounts]]
 filePath = "/collector/otel-collector-config.yaml"
-content = """
+content = '''
 receivers:
   otlp:
     protocols:
@@ -1315,7 +1315,7 @@ service:
       receivers: [otlp]
       processors: [batch]
       exporters: [clickhouselogsexporter, metadataexporter]
-"""
+'''
 
 [[config.mounts]]
 filePath = "/clickhouse/user_scripts/empty.txt"

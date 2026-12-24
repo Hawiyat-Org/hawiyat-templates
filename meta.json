@@ -568,7 +568,7 @@
     "logo": "logo.png",
     "links": {
       "website": "https://sabre.io/baikal/",
-      "github": "https://sabre.io/baikal/",
+      "github": "https://github.com/sabre-io/Baikal",
       "docs": "https://sabre.io/baikal/install/"
     },
     "tags": [
@@ -2615,9 +2615,9 @@
     "description": "A self-hosted monitoring and analytics platform.",
     "logo": "logo.png",
     "links": {
-      "github": "",
-      "website": "",
-      "docs": ""
+      "github": "https://github.com/Hawiyat-Org/hawiyat-templates/tree/main/blueprints/hawiyat-monitoring",
+      "website": "https://hawiyat.org",
+      "docs": "https://github.com/Hawiyat-Org/hawiyat-templates/tree/main/blueprints/hawiyat-monitoring"
     },
     "tags": [
       "monitoring",
@@ -3383,7 +3383,7 @@
     "logo": "macos.png",
     "links": {
       "github": "https://github.com/dockur/macos",
-      "website": "",
+      "website": "https://github.com/dockur/macos",
       "docs": "https://github.com/dockur/macos?tab=readme-ov-file#how-do-i-use-it"
     },
     "tags": [
@@ -5405,7 +5405,7 @@
     "logo": "vaultwarden.svg",
     "links": {
       "github": "https://github.com/dani-garcia/vaultwarden",
-      "website": "",
+      "website": "https://github.com/dani-garcia/vaultwarden",
       "docs": "https://github.com/dani-garcia/vaultwarden/wiki"
     },
     "tags": [
@@ -5544,7 +5544,7 @@
     "logo": "windows.png",
     "links": {
       "github": "https://github.com/dockur/windows",
-      "website": "",
+      "website": "https://github.com/dockur/windows",
       "docs": "https://github.com/dockur/windows?tab=readme-ov-file#how-do-i-use-it"
     },
     "tags": [
