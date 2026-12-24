@@ -11750,6 +11750,60 @@
     ]
   },
   {
+    "id": "reef-dev-cluster",
+    "name": "Reef Chain - Dev Cluster",
+    "version": "1",
+    "description": "Self-contained Reef dev cluster with bootnode, validators, spec server, substrate RPC, EVM RPC, and faucet",
+    "logo": "reef.svg",
+    "links": {
+      "github": "https://github.com/reef-chain/chain-upgrade",
+      "website": "https://hub.docker.com/repository/docker/anukulpandey/reef-chain-node",
+      "docs": "https://docs.reef.io/"
+    },
+    "tags": [
+      "reef-chain",
+      "dev-cluster",
+      "self-hosted",
+      "evm",
+      "faucet"
+    ]
+  },
+  {
+    "id": "reef-keygen",
+    "name": "Reef Chain - Keys Generator",
+    "version": "1",
+    "description": "Generates 3 Validators keys for a custom Reef Chain cluster",
+    "logo": "reef.svg",
+    "links": {
+      "github": "https://github.com/reef-chain/chain-upgrade",
+      "website": "https://hub.docker.com/repository/docker/anukulpandey/reef-chain-node",
+      "docs": "https://docs.reef.io/"
+    },
+    "tags": [
+      "reef-chain",
+      "keys generator",
+      "self-hosted",
+      "keys"
+    ]
+  },
+  {
+    "id": "reelsaw",
+    "name": "Reelsaw",
+    "version": "v0.18.2",
+    "description": "Reelsaw is a self-hosted, AI-powered video clipper: paste a YouTube link or upload a video and it transcribes it, asks a language model for the most clippable moments, reframes the speaker into vertical 9:16 with face tracking, cuts fillers and burns in word-highlight captions. Open source (AGPL-3.0), any model provider (OpenAI, Anthropic, Google, Groq, Deepgram, or a local Ollama and Whisper), and an MCP server so agents can drive it. Deploy it on Dokploy with Docker Compose and a Postgres database in a few clicks.",
+    "logo": "reelsaw.png",
+    "links": {
+      "github": "https://github.com/osbytes/reelsaw",
+      "website": "https://reelsaw.com",
+      "docs": "https://github.com/osbytes/reelsaw#readme"
+    },
+    "tags": [
+      "video",
+      "ai",
+      "self-hosted"
+    ]
+  },
+  {
     "id": "registry",
     "name": "Docker Registry",
     "version": "2",
@@ -11767,6 +11821,94 @@
     ]
   },
   {
+    "id": "relaticle",
+    "name": "Relaticle",
+    "version": "3.12.0",
+    "description": "Open-source CRM your AI agents can read and update: companies, people, opportunities, tasks and notes. REST API, self-hosted or cloud.",
+    "logo": "relaticle.svg",
+    "links": {
+      "github": "https://github.com/Relaticle/relaticle",
+      "website": "https://relaticle.com",
+      "docs": "https://relaticle.com/docs"
+    },
+    "tags": [
+      "crm",
+      "business"
+    ]
+  },
+  {
+    "id": "reloop",
+    "name": "Reloop",
+    "version": "2026.10.06",
+    "description": "Open-source email platform for transactional mail, campaigns and inbound, with its own KumoMTA delivery and spam filtering.",
+    "logo": "reloop.svg",
+    "links": {
+      "github": "https://github.com/reloop-labs/reloop",
+      "website": "https://reloop.sh",
+      "docs": "https://reloop.sh/docs/self-host/dokploy"
+    },
+    "tags": [
+      "email",
+      "smtp",
+      "transactional",
+      "campaigns",
+      "newsletter",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "rex",
+    "name": "rex",
+    "version": "0.7.0",
+    "description": "rex is a server for the Plex apps that streams its library from addons and other sources over the web instead of from a disk. Open TCP port 32400. After the first deploy, set REX_CLAIM to a fresh code from plex.tv/claim (from a Plex account made for rex) and redeploy within five minutes.",
+    "logo": "rex.svg",
+    "links": {
+      "github": "https://github.com/debridmediamanager/rex",
+      "website": "https://rex.debridmediamanager.com/",
+      "docs": "https://notes.debridmediamanager.com/rex/"
+    },
+    "tags": [
+      "media",
+      "media-system",
+      "streaming"
+    ]
+  },
+  {
+    "id": "rill",
+    "name": "Rill",
+    "version": "0.93.7",
+    "description": "Fast operational BI on DuckDB: SQL models and YAML metrics become interactive dashboards.",
+    "logo": "rill.svg",
+    "links": {
+      "github": "https://github.com/rilldata/rill",
+      "website": "https://www.rilldata.com",
+      "docs": "https://docs.rilldata.com"
+    },
+    "tags": [
+      "bi",
+      "analytics",
+      "duckdb"
+    ]
+  },
+  {
+    "id": "rivet",
+    "name": "Rivet",
+    "version": "2.3.31",
+    "description": "Rivet is an open-source orchestrator for stateful, long-lived Actors - the self-hosted Rivet Engine that schedules, routes and persists actor workloads and serves its API and dashboard on port 6420.",
+    "logo": "rivet.svg",
+    "links": {
+      "github": "https://github.com/rivet-dev/rivet",
+      "website": "https://rivet.dev",
+      "docs": "https://rivet.dev/docs"
+    },
+    "tags": [
+      "devops",
+      "backend",
+      "orchestration",
+      "realtime"
+    ]
+  },
+  {
     "id": "rocketchat",
     "name": "Rocketchat",
     "version": "6.9.2",
@@ -11779,6 +11921,24 @@
     },
     "tags": [
       "chat"
+    ]
+  },
+  {
+    "id": "rote",
+    "name": "Rote",
+    "version": "latest",
+    "description": "Rote is an open-source multi-platform personal note system featuring an open API, full data ownership, and effortless Docker deployment.",
+    "logo": "rote.png",
+    "links": {
+      "github": "https://github.com/Rabithua/Rote",
+      "website": "https://rote.ink",
+      "docs": "https://github.com/Rabithua/Rote/tree/main/doc/userguide"
+    },
+    "tags": [
+      "notes",
+      "productivity",
+      "postgres",
+      "bun"
     ]
   },
   {
@@ -11848,6 +12008,24 @@
       "remote-desktop",
       "self-hosted",
       "productivity"
+    ]
+  },
+  {
+    "id": "rustfs",
+    "name": "RustFS",
+    "version": "latest",
+    "description": "RustFS is a high-performance, S3-compatible distributed object storage system built in Rust. 2.3x faster than MinIO for small objects, with full S3 API compatibility.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/rustfs/rustfs",
+      "website": "https://rustfs.com/",
+      "docs": "https://docs.rustfs.com/"
+    },
+    "tags": [
+      "storage",
+      "s3",
+      "object-storage",
+      "rust"
     ]
   },
   {
