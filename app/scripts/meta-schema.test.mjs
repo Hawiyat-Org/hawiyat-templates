@@ -236,6 +236,14 @@ test("status fields validate enums, timestamps and consistency", () => {
 			githubArchived: false,
 			expected: "status is required when githubArchived is set",
 		},
+		{
+			status: "deprecated",
+			expected: "status requires statusOverride when githubArchived is not set",
+		},
+		{
+			status: "active",
+			expected: "status requires statusOverride when githubArchived is not set",
+		},
 	];
 	for (const { expected, ...overrides } of invalid) {
 		const entry = { ...baseTemplate(), ...overrides };
@@ -248,6 +256,13 @@ test("status fields validate enums, timestamps and consistency", () => {
 			`expected ${expected}, got: ${errors.join("; ")}`,
 		);
 	}
+	const manualWithOverride = {
+		...baseTemplate(),
+		status: "deprecated",
+		statusOverride: "deprecated",
+	};
+	assert.deepEqual(validateOptionalMetaFields(manualWithOverride, "demo"), []);
+
 	assert.equal(deriveEffectiveStatus("auto", true), "archived");
 	assert.equal(deriveEffectiveStatus("auto", false), "active");
 	assert.equal(deriveEffectiveStatus("deprecated", false), "deprecated");
@@ -276,5 +291,19 @@ test("appImage must match the blueprint compose service image", () => {
 		validateAppImageInCompose(template.appImage, {}, "demo").some((error) =>
 			error.includes("services.demo is missing"),
 		),
+	);
+});
+
+test("manual status validates with explicit statusOverride", () => {
+	assert.deepEqual(
+		validateOptionalMetaFields(
+			{
+				...baseTemplate(),
+				status: "active",
+				statusOverride: "active",
+			},
+			"demo",
+		),
+		[],
 	);
 });

@@ -15,6 +15,7 @@ import {
 	isSafeRepository,
 	isSafeServiceName,
 	isSafeTag,
+	isSafeTemplateId,
 	parseImageReference,
 	STATUS_OVERRIDES,
 	validateAppImageInCompose,
@@ -96,13 +97,45 @@ export const parseVersionTag = (tag) => {
 	if (!match) return null;
 	const suffix = match[2] ?? "";
 	if (suffix && isPrereleaseSuffix(suffix)) return null;
-	const parts = match[1].split(".").map((part) => Number(part));
-	while (parts.length < 4) parts.push(0);
+	const coreParts = match[1].split(".").map((part) => Number(part));
+	let buildParts = [];
+	let variant = "";
+	if (suffix) {
+		const buildMatch = /^(\d+(?:\.\d+)*)(?:[-._](.+))?$/.exec(suffix);
+		if (buildMatch) {
+			buildParts = buildMatch[1].split(".").map((part) => Number(part));
+			const rest = buildMatch[2];
+			if (rest) {
+				if (isPrereleaseSuffix(rest)) return null;
+				variant = rest.toLowerCase();
+			}
+		} else {
+			variant = suffix.toLowerCase();
+		}
+	}
+	const version = [...coreParts];
+	while (version.length < 4) version.push(0);
+	if (buildParts.length > 0) version.push(...buildParts);
 	return {
 		tag,
-		version: parts,
-		variant: suffix.toLowerCase(),
+		version,
+		core: coreParts,
+		declaredComponents: coreParts.length,
+		variant,
 	};
+};
+
+const matchesVersionFamily = (currentParsed, candidate) => {
+	const declared = currentParsed.declaredComponents;
+	const depth = declared === 2 ? 2 : 1;
+	for (let index = 0; index < depth; index += 1) {
+		if (
+			(currentParsed.version[index] ?? 0) !== (candidate.version[index] ?? 0)
+		) {
+			return false;
+		}
+	}
+	return true;
 };
 
 export const selectLatestStableTag = (tags, currentTag) => {
@@ -132,11 +165,16 @@ export const selectLatestStableTag = (tags, currentTag) => {
 
 	const candidates = uniqueTags
 		.map(parseVersionTag)
-		.filter((candidate) => candidate && candidate.variant === desiredVariant);
+		.filter(
+			(candidate) =>
+				candidate &&
+				candidate.variant === desiredVariant &&
+				(!currentParsed || matchesVersionFamily(currentParsed, candidate)),
+		);
 	if (candidates.length === 0) {
 		throw new TemplateUpdateError(
 			"no-stable-tags",
-			`No stable version tags found${desiredVariant ? ` for variant -${desiredVariant}` : ""}`,
+			`No stable version tags found${desiredVariant ? ` for variant -${desiredVariant}` : ""}${currentParsed ? ` in the current major/version family (${currentTag})` : ""}`,
 		);
 	}
 
@@ -275,6 +313,20 @@ export const rewriteComposeServiceImage = (
 			"New image reference must be a non-empty string without whitespace",
 		);
 	}
+	const parsedNewImage = parseImageReference(newImage);
+	if (
+		!parsedNewImage ||
+		!parsedNewImage.tag ||
+		!parsedNewImage.digest ||
+		!isSafeRepository(parsedNewImage.repository) ||
+		!isSafeTag(parsedNewImage.tag) ||
+		!isSafeDigest(parsedNewImage.digest)
+	) {
+		throw new TemplateUpdateError(
+			"invalid-image-reference",
+			"New image reference must be a pinned repository:tag@sha256:... reference",
+		);
+	}
 	const doc = YAML.parseDocument(composeText);
 	if (doc.errors?.length > 0) {
 		throw new TemplateUpdateError(
@@ -295,31 +347,64 @@ export const rewriteComposeServiceImage = (
 		);
 	}
 	const imageNode = doc.getIn(["services", service, "image"], true);
-	if (!imageNode || typeof imageNode !== "object" || typeof imageNode.value !== "string") {
+	if (!imageNode || typeof imageNode !== "object") {
+		throw new TemplateUpdateError(
+			"compose-image-invalid",
+			`services.${service}.image must be a scalar value`,
+		);
+	}
+	const range = imageNode.range;
+	if (
+		!Array.isArray(range) ||
+		typeof range[0] !== "number" ||
+		typeof range[1] !== "number"
+	) {
+		throw new TemplateUpdateError(
+			"compose-image-unsupported-scalar",
+			`services.${service}.image cannot be rewritten in place`,
+		);
+	}
+	const isAlias =
+		imageNode.constructor?.name === "Alias" ||
+		(imageNode.type === undefined && typeof imageNode.value === "undefined");
+	if (isAlias) {
+		return `${composeText.slice(0, range[0])}${newImage}${composeText.slice(range[1])}`;
+	}
+	if (typeof imageNode.value !== "string") {
 		throw new TemplateUpdateError(
 			"compose-image-invalid",
 			`services.${service}.image must be a string`,
 		);
 	}
-	const range = imageNode.range;
-	if (
-		Array.isArray(range) &&
-		typeof range[0] === "number" &&
-		typeof range[1] === "number" &&
-		(imageNode.type === "PLAIN" ||
-			imageNode.type === "QUOTE_DOUBLE" ||
-			imageNode.type === "QUOTE_SINGLE")
-	) {
-		const quoted =
-			imageNode.type === "QUOTE_DOUBLE"
-				? `"${newImage.replaceAll("\\", "\\\\").replaceAll('"', '\\"')}"`
-				: imageNode.type === "QUOTE_SINGLE"
-					? `'${newImage.replaceAll("'", "''")}'`
-					: newImage;
-		return `${composeText.slice(0, range[0])}${quoted}${composeText.slice(range[1])}`;
+	if (imageNode.anchor) {
+		const escapedAnchor = imageNode.anchor.replace(
+			/[.*+?^${}()|[\]\\]/g,
+			"\\$&",
+		);
+		if (new RegExp(`\\*${escapedAnchor}\\b`).test(composeText)) {
+			throw new TemplateUpdateError(
+				"compose-image-anchor-shared",
+				`services.${service}.image anchor &${imageNode.anchor} is referenced elsewhere; refusing to change other services`,
+			);
+		}
 	}
-	doc.setIn(["services", service, "image"], newImage);
-	return doc.toString();
+	if (
+		imageNode.type !== "PLAIN" &&
+		imageNode.type !== "QUOTE_DOUBLE" &&
+		imageNode.type !== "QUOTE_SINGLE"
+	) {
+		throw new TemplateUpdateError(
+			"compose-image-unsupported-scalar",
+			`services.${service}.image scalar type ${imageNode.type ?? "unknown"} cannot be rewritten safely`,
+		);
+	}
+	const quoted =
+		imageNode.type === "QUOTE_DOUBLE"
+			? `"${newImage.replaceAll("\\", "\\\\").replaceAll('"', '\\"')}"`
+			: imageNode.type === "QUOTE_SINGLE"
+				? `'${newImage.replaceAll("'", "''")}'`
+				: newImage;
+	return `${composeText.slice(0, range[0])}${quoted}${composeText.slice(range[1])}`;
 };
 
 const normalizeMatchKey = (value) =>
@@ -457,6 +542,7 @@ export const fetchWithRetries = async (
 		retries = DEFAULT_RETRIES,
 		sleep = defaultSleep,
 		retryStatuses = [429, 500, 502, 503, 504],
+		isRetryableResponse = null,
 		errorCode = "network-request-failed",
 	} = {},
 ) => {
@@ -493,15 +579,31 @@ export const fetchWithRetries = async (
 					: `Request failed: ${error instanceof Error ? error.message : String(error)}`,
 			);
 		}
-		if (retryStatuses.includes(response.status) && attempt < attempts) {
+		const retryable =
+			retryStatuses.includes(response.status) ||
+			(typeof isRetryableResponse === "function" &&
+				isRetryableResponse(response));
+		if (retryable && attempt < attempts) {
 			try {
 				await response.arrayBuffer?.();
 			} catch {
 				// ignore body drain errors
 			}
-			const retryAfter = parseRetryAfter(
+			let retryAfter = parseRetryAfter(
 				response.headers?.get?.("retry-after"),
 			);
+			if (retryAfter === null) {
+				const resetHeader = response.headers?.get?.("x-ratelimit-reset");
+				if (resetHeader) {
+					const resetSeconds = Number(resetHeader);
+					if (Number.isFinite(resetSeconds)) {
+						retryAfter = Math.min(
+							5000,
+							Math.max(0, resetSeconds * 1000 - Date.now()),
+						);
+					}
+				}
+			}
 			await sleep(retryAfter ?? Math.min(2000, 250 * 2 ** attempt));
 			continue;
 		}
@@ -543,16 +645,30 @@ export const createGitHubClient = ({
 		};
 		if (token) headers.Authorization = `Bearer ${token}`;
 		const url = `${apiBase}/repos/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.repo)}`;
+		const isRateLimit = (response) =>
+			response.status === 429 ||
+			(response.status === 403 &&
+				(response.headers?.get?.("x-ratelimit-remaining") === "0" ||
+					response.headers?.get?.("retry-after") !== null));
 		const response = await fetchWithRetries(
 			fetchImpl,
 			url,
 			{ headers },
-			{ timeoutMs, retries, sleep, errorCode: "github-network-failed" },
+			{
+				timeoutMs,
+				retries,
+				sleep,
+				errorCode: "github-network-failed",
+				isRetryableResponse: isRateLimit,
+			},
 		);
 		if (!response.ok) {
+			const rateLimited = isRateLimit(response);
 			throw new TemplateUpdateError(
-				"github-request-failed",
-				`GitHub API returned HTTP ${response.status} for ${repo.owner}/${repo.repo}`,
+				rateLimited ? "github-rate-limited" : "github-request-failed",
+				rateLimited
+					? `GitHub API rate limit exhausted for ${repo.owner}/${repo.repo} (HTTP ${response.status})`
+					: `GitHub API returned HTTP ${response.status} for ${repo.owner}/${repo.repo}`,
 			);
 		}
 		let data;
@@ -656,8 +772,54 @@ export const createRegistryClient = ({
 	timeoutMs = DEFAULT_TIMEOUT_MS,
 	retries = DEFAULT_RETRIES,
 	maxTagPages = 20,
+	dockerHubUsername = null,
+	dockerHubToken = null,
+	registryUsername = null,
+	registryToken = null,
 } = {}) => {
-	const tokenCache = new Map();
+	const authCache = new Map();
+	const tagsCache = new Map();
+	const digestCache = new Map();
+	const hasDockerHubCredentials =
+		typeof dockerHubUsername === "string" &&
+		dockerHubUsername.length > 0 &&
+		typeof dockerHubToken === "string" &&
+		dockerHubToken.length > 0;
+	const hasRegistryCredentials =
+		typeof registryUsername === "string" &&
+		registryUsername.length > 0 &&
+		typeof registryToken === "string" &&
+		registryToken.length > 0;
+	const isDockerHub = (registry) =>
+		registry === "registry-1.docker.io" ||
+		registry === "docker.io" ||
+		registry === "index.docker.io";
+	const basicHeader = (username, token) =>
+		`Basic ${Buffer.from(`${username}:${token}`).toString("base64")}`;
+	const basicForRegistry = (ref) => {
+		if (isDockerHub(ref.registry) && hasDockerHubCredentials) {
+			return basicHeader(dockerHubUsername, dockerHubToken);
+		}
+		if (hasRegistryCredentials) {
+			return basicHeader(registryUsername, registryToken);
+		}
+		return null;
+	};
+	const basicForTokenEndpoint = (ref, tokenUrl) => {
+		if (isDockerHub(ref.registry) && hasDockerHubCredentials) {
+			const allowed =
+				tokenUrl.hostname === "auth.docker.io" ||
+				tokenUrl.hostname.endsWith(".docker.io");
+			return allowed ? basicHeader(dockerHubUsername, dockerHubToken) : null;
+		}
+		if (hasRegistryCredentials) {
+			const apiOrigin = new URL(ref.apiBase).origin;
+			return tokenUrl.origin === apiOrigin
+				? basicHeader(registryUsername, registryToken)
+				: null;
+		}
+		return null;
+	};
 
 	const request = (url, options, errorCode) =>
 		fetchWithRetries(fetchImpl, url, options, {
@@ -695,17 +857,24 @@ export const createRegistryClient = ({
 		if (scope && !tokenUrl.searchParams.has("scope")) {
 			tokenUrl.searchParams.set("scope", scope);
 		}
+		const tokenHeaders = {
+			Accept: "application/json",
+			"User-Agent": "hawiyat-template-updater",
+		};
+		const tokenAuth = basicForTokenEndpoint(ref, tokenUrl);
+		if (tokenAuth) tokenHeaders.Authorization = tokenAuth;
 		const response = await request(
 			tokenUrl.toString(),
-			{
-				headers: {
-					Accept: "application/json",
-					"User-Agent": "hawiyat-template-updater",
-				},
-			},
+			{ headers: tokenHeaders },
 			"registry-auth-network-failed",
 		);
 		if (!response.ok) {
+			if (response.status === 429) {
+				throw new TemplateUpdateError(
+					"registry-rate-limited",
+					`Registry rate limit exhausted during token request for ${ref.registry}/${ref.repository} (HTTP 429)`,
+				);
+			}
 			throw new TemplateUpdateError(
 				"registry-auth-failed",
 				`Registry token request failed with HTTP ${response.status}`,
@@ -732,23 +901,44 @@ export const createRegistryClient = ({
 
 	const authedFetch = async (ref, url, options, errorCode) => {
 		const cacheKey = `${ref.registry}|${ref.repository}`;
-		const token = tokenCache.get(cacheKey) ?? null;
+		const cachedAuth = authCache.get(cacheKey) ?? null;
 		const withAuth = (value) => ({
 			...options,
 			headers: {
 				"User-Agent": "hawiyat-template-updater",
 				...(options?.headers ?? {}),
-				...(value ? { Authorization: `Bearer ${value}` } : {}),
+				...(value ? { Authorization: value } : {}),
 			},
 		});
-		let response = await request(url, withAuth(token), errorCode);
+		let response = await request(url, withAuth(cachedAuth), errorCode);
 		if (response.status === 401) {
-			const challenge = response.headers?.get?.("www-authenticate");
-			const freshToken = await fetchToken(ref, challenge);
-			tokenCache.set(cacheKey, freshToken);
-			response = await request(url, withAuth(freshToken), errorCode);
+			const challenge =
+				response.headers?.get?.("www-authenticate") ?? "";
+			let freshAuth = null;
+			if (/^Bearer\s+/i.test(challenge)) {
+				const token = await fetchToken(ref, challenge);
+				freshAuth = `Bearer ${token}`;
+			} else if (/^Basic\s+/i.test(challenge)) {
+				freshAuth = basicForRegistry(ref);
+			} else {
+				freshAuth = basicForRegistry(ref);
+			}
+			if (!freshAuth) {
+				throw new TemplateUpdateError(
+					"registry-unauthorized",
+					`Registry ${ref.registry}/${ref.repository} requires credentials (HTTP 401)`,
+				);
+			}
+			authCache.set(cacheKey, freshAuth);
+			response = await request(url, withAuth(freshAuth), errorCode);
 		}
 		if (!response.ok) {
+			if (response.status === 429) {
+				throw new TemplateUpdateError(
+					"registry-rate-limited",
+					`Registry rate limit exhausted for ${ref.registry}/${ref.repository} (HTTP 429)`,
+				);
+			}
 			throw new TemplateUpdateError(
 				errorCode,
 				`Registry request returned HTTP ${response.status}`,
@@ -757,7 +947,7 @@ export const createRegistryClient = ({
 		return response;
 	};
 
-	const listTags = async (ref) => {
+	const fetchTags = async (ref) => {
 		const tags = [];
 		const seenUrls = new Set();
 		let url = `${ref.apiBase}/v2/${ref.repository}/tags/list?n=1000`;
@@ -802,7 +992,19 @@ export const createRegistryClient = ({
 		return tags;
 	};
 
-	const resolveDigest = async (ref, tag) => {
+	const listTags = (ref) => {
+		const cacheKey = `${ref.apiBase}|${ref.repository}`;
+		const cached = tagsCache.get(cacheKey);
+		if (cached) return cached;
+		const promise = fetchTags(ref).catch((error) => {
+			tagsCache.delete(cacheKey);
+			throw error;
+		});
+		tagsCache.set(cacheKey, promise);
+		return promise;
+	};
+
+	const fetchDigest = async (ref, tag) => {
 		if (!isSafeTag(tag)) {
 			throw new TemplateUpdateError("invalid-tag", `Invalid image tag: ${tag}`);
 		}
@@ -828,6 +1030,18 @@ export const createRegistryClient = ({
 			);
 		}
 		return digest;
+	};
+
+	const resolveDigest = (ref, tag) => {
+		const cacheKey = `${ref.apiBase}|${ref.repository}@${tag}`;
+		const cached = digestCache.get(cacheKey);
+		if (cached) return cached;
+		const promise = fetchDigest(ref, tag).catch((error) => {
+			digestCache.delete(cacheKey);
+			throw error;
+		});
+		digestCache.set(cacheKey, promise);
+		return promise;
 	};
 
 	const resolveLatestStable = async (repository, currentTag) => {
@@ -878,6 +1092,8 @@ const createEmptyResult = (template) => ({
 	oldRef: null,
 	newRef: null,
 	status: null,
+	githubStatus: null,
+	githubErrorCode: null,
 	updatedTemplate: null,
 	composeUpdate: null,
 });
@@ -910,8 +1126,60 @@ const composeConfigForValidation = (images) =>
 		Object.entries(images).map(([service, image]) => [service, { image }]),
 	);
 
+export const resolveBlueprintFile = (blueprintsRoot, id, filename) => {
+	if (!isSafeTemplateId(id)) {
+		throw new TemplateUpdateError(
+			"invalid-template-id",
+			`Invalid template id: ${String(id)}`,
+		);
+	}
+	if (
+		typeof filename !== "string" ||
+		filename.length === 0 ||
+		filename.includes("/") ||
+		filename.includes("\\") ||
+		filename.includes("..")
+	) {
+		throw new TemplateUpdateError(
+			"invalid-blueprint-filename",
+			`Invalid blueprint filename: ${String(filename)}`,
+		);
+	}
+	const root = path.resolve(blueprintsRoot);
+	const dir = path.resolve(root, id);
+	const relativeDir = path.relative(root, dir);
+	if (
+		!relativeDir ||
+		relativeDir !== id ||
+		path.isAbsolute(relativeDir) ||
+		relativeDir.startsWith("..")
+	) {
+		throw new TemplateUpdateError(
+			"blueprint-path-escape",
+			`Template id ${id} resolves outside the blueprints directory`,
+		);
+	}
+	const target = path.resolve(dir, filename);
+	const relativeTarget = path.relative(root, target);
+	if (
+		path.isAbsolute(relativeTarget) ||
+		relativeTarget.startsWith("..") ||
+		!relativeTarget.startsWith(`${id}${path.sep}`)
+	) {
+		throw new TemplateUpdateError(
+			"blueprint-path-escape",
+			`Blueprint path for ${id}/${filename} resolves outside the blueprints directory`,
+		);
+	}
+	return target;
+};
+
 const readCompose = (blueprintsRoot, id) => {
-	const composePath = path.join(blueprintsRoot, id, "docker-compose.yml");
+	const composePath = resolveBlueprintFile(
+		blueprintsRoot,
+		id,
+		"docker-compose.yml",
+	);
 	try {
 		return readFileSync(composePath, "utf8");
 	} catch (error) {
@@ -1120,20 +1388,31 @@ const computeStatusUpdate = async (template, ctx) => {
 		}
 		next.statusOverride = ctx.statusOverride;
 	}
+	// Preserve a manually-set status that has no GitHub-derived state yet by
+	// making the manual choice explicit as statusOverride.
+	if (
+		ctx.mode !== "set-status" &&
+		template.status !== undefined &&
+		typeof template.githubArchived !== "boolean" &&
+		(template.statusOverride === undefined ||
+			template.statusOverride === "auto")
+	) {
+		next.statusOverride = template.status;
+	}
 	const warnings = [];
 	const override = next.statusOverride ?? "auto";
 	const repo = parseGitHubRepoUrl(template.links?.github);
 	let githubChecked = false;
+	let githubErrorCode = null;
+	let archivedResult = null;
 	if (repo) {
 		try {
-			const archivedResult = await ctx.githubClient.checkArchived(
-				template.links.github,
-			);
-			next.githubArchived = archivedResult.archived === true;
-			next.statusCheckedAt = ctx.nowIso;
+			const result = await ctx.githubClient.checkArchived(template.links.github);
+			archivedResult = result.archived === true;
 			githubChecked = true;
 		} catch (error) {
 			const normalized = normalizeError(error);
+			githubErrorCode = normalized.code;
 			warnings.push({
 				code: normalized.code,
 				message: `GitHub status check failed for ${repo.fullName}: ${normalized.message}`,
@@ -1147,10 +1426,27 @@ const computeStatusUpdate = async (template, ctx) => {
 		});
 	}
 
+	const nextArchived =
+		typeof archivedResult === "boolean"
+			? archivedResult
+			: typeof template.githubArchived === "boolean"
+				? template.githubArchived
+				: undefined;
+	let nextStatus = template.status;
 	if (override !== "auto") {
-		next.status = override;
-	} else if (githubChecked || typeof next.githubArchived === "boolean") {
-		next.status = deriveEffectiveStatus("auto", next.githubArchived);
+		nextStatus = override;
+	} else if (typeof nextArchived === "boolean") {
+		nextStatus = deriveEffectiveStatus("auto", nextArchived);
+	}
+
+	const archivedChanged =
+		nextArchived !== undefined && template.githubArchived !== nextArchived;
+	const statusChanged =
+		nextStatus !== undefined && template.status !== nextStatus;
+	if (archivedChanged) next.githubArchived = nextArchived;
+	if (nextStatus !== undefined && statusChanged) next.status = nextStatus;
+	if (githubChecked && (archivedChanged || statusChanged)) {
+		next.statusCheckedAt = ctx.nowIso;
 	}
 
 	const generatedErrors = validateOptionalMetaFields(next, template.id);
@@ -1182,6 +1478,12 @@ const computeStatusUpdate = async (template, ctx) => {
 		warnings,
 		changes,
 		githubChecked,
+		githubStatus: githubChecked
+			? "ok"
+			: repo
+				? "failed"
+				: "skipped",
+		githubErrorCode,
 		status: next.status ?? null,
 	};
 };
@@ -1190,6 +1492,8 @@ const applyStatusToResult = async (result, baseTemplate, ctx) => {
 	try {
 		const statusResult = await computeStatusUpdate(baseTemplate, ctx);
 		result.warnings.push(...statusResult.warnings);
+		result.githubStatus = statusResult.githubStatus;
+		result.githubErrorCode = statusResult.githubErrorCode ?? null;
 		if (statusResult.changes.length > 0) {
 			result.changes.push(...statusResult.changes);
 			result.status = statusResult.status;
@@ -1219,6 +1523,8 @@ const processTemplate = async (template, ctx) => {
 		try {
 			const statusResult = await computeStatusUpdate(template, ctx);
 			result.warnings.push(...statusResult.warnings);
+			result.githubStatus = statusResult.githubStatus;
+			result.githubErrorCode = statusResult.githubErrorCode ?? null;
 			if (statusResult.changes.length > 0) {
 				next = statusResult.template;
 				result.changes.push(...statusResult.changes);
@@ -1384,11 +1690,12 @@ const applyResults = (
 				meta[index] = result.updatedTemplate;
 			}
 			if (result.composeUpdate) {
-				writeFileSync(
-					path.join(blueprintsRoot, result.id, "docker-compose.yml"),
-					result.composeUpdate.content,
-					"utf8",
+				const composePath = resolveBlueprintFile(
+					blueprintsRoot,
+					result.id,
+					"docker-compose.yml",
 				);
+				writeFileSync(composePath, result.composeUpdate.content, "utf8");
 			}
 		}
 		writeFileSync(metaPath, `${JSON.stringify(meta, null, 2)}\n`, "utf8");
@@ -1435,6 +1742,10 @@ export const runTemplateUpdate = async (options = {}) => {
 		execGit = defaultExecGit,
 		registryClient = null,
 		githubClient = null,
+		dockerHubUsername = null,
+		dockerHubToken = null,
+		registryUsername = null,
+		registryToken = null,
 	} = options;
 
 	if (!MODES.includes(mode)) {
@@ -1459,6 +1770,12 @@ export const runTemplateUpdate = async (options = {}) => {
 		throw new TemplateUpdateError(
 			"invalid-retries",
 			"retries must be a non-negative integer",
+		);
+	}
+	if (!Number.isInteger(timeoutMs) || timeoutMs <= 0) {
+		throw new TemplateUpdateError(
+			"invalid-timeout",
+			"timeoutMs must be a positive integer",
 		);
 	}
 	const nowDate = now instanceof Date ? now : new Date(now);
@@ -1493,6 +1810,28 @@ export const runTemplateUpdate = async (options = {}) => {
 	}
 	if (!Array.isArray(meta)) {
 		throw new TemplateUpdateError("meta-invalid", "meta.json must be an array");
+	}
+	const seenTemplateIds = new Set();
+	for (const [index, template] of meta.entries()) {
+		if (!isPlainObject(template)) {
+			throw new TemplateUpdateError(
+				"invalid-template-id",
+				`meta[${index}] must be an object with a safe id`,
+			);
+		}
+		if (!isSafeTemplateId(template.id)) {
+			throw new TemplateUpdateError(
+				"invalid-template-id",
+				`meta[${index}] has an invalid template id: ${String(template.id)}`,
+			);
+		}
+		if (seenTemplateIds.has(template.id)) {
+			throw new TemplateUpdateError(
+				"duplicate-template-id",
+				`Duplicate template id in meta.json: ${template.id}`,
+			);
+		}
+		seenTemplateIds.add(template.id);
 	}
 
 	if (mode === "set-status") {
@@ -1529,7 +1868,15 @@ export const runTemplateUpdate = async (options = {}) => {
 
 	const resolvedRegistryClient =
 		registryClient ||
-		createRegistryClient({ fetchImpl, timeoutMs, retries });
+		createRegistryClient({
+			fetchImpl,
+			timeoutMs,
+			retries,
+			dockerHubUsername,
+			dockerHubToken,
+			registryUsername,
+			registryToken,
+		});
 	const resolvedGithubClient =
 		githubClient || createGitHubClient({ fetchImpl, token: githubToken, timeoutMs, retries });
 	const ctx = {
@@ -1568,12 +1915,44 @@ export const runTemplateUpdate = async (options = {}) => {
 		dryRun,
 	});
 
+	const githubCheckedResults = results.filter(
+		(result) =>
+			result.githubStatus === "ok" || result.githubStatus === "failed",
+	);
+	const githubFailed = githubCheckedResults.filter(
+		(result) => result.githubStatus === "failed",
+	).length;
+	const statusChecks = {
+		attempted: githubCheckedResults.length,
+		succeeded: githubCheckedResults.length - githubFailed,
+		failed: githubFailed,
+	};
+	const globalErrors = [];
+	const githubRateLimited = results.some(
+		(result) => result.githubErrorCode === "github-rate-limited",
+	);
+	const broadGitHubFailure =
+		githubRateLimited ||
+		(statusChecks.attempted >= 2 &&
+			statusChecks.failed / statusChecks.attempted >= 0.5);
+	if (broadGitHubFailure) {
+		globalErrors.push({
+			code: githubRateLimited
+				? "github-status-check-rate-limited"
+				: "github-status-checks-failed",
+			message: `GitHub status checks failed broadly (${statusChecks.failed}/${statusChecks.attempted} failed)${githubRateLimited ? "; rate limit exhausted" : ""}`,
+		});
+	}
+	const templateErrors = results.reduce(
+		(total, result) => total + result.errors.length,
+		0,
+	);
 	const totals = {
 		scanned: results.length,
 		updated: results.filter((result) => result.action === "updated").length,
 		unchanged: results.filter((result) => result.action === "unchanged").length,
 		skipped: results.filter((result) => result.action === "skipped").length,
-		errors: results.reduce((total, result) => total + result.errors.length, 0),
+		errors: templateErrors + globalErrors.length,
 		warnings: results.reduce(
 			(total, result) => total + result.warnings.length,
 			0,
@@ -1586,6 +1965,8 @@ export const runTemplateUpdate = async (options = {}) => {
 		generatedAt: nowIso,
 		dryRun,
 		applied,
+		statusChecks,
+		globalErrors,
 		totals,
 		results,
 	};
@@ -1608,6 +1989,11 @@ export const renderReport = (report) => {
 	lines.push(`- Skipped: ${report.totals.skipped}`);
 	lines.push(`- Errors: ${report.totals.errors}`);
 	lines.push(`- Warnings: ${report.totals.warnings}`);
+	if (report.statusChecks) {
+		lines.push(
+			`- GitHub status checks: ${report.statusChecks.succeeded}/${report.statusChecks.attempted} ok`,
+		);
+	}
 	if (report.applied) {
 		lines.push(
 			`- Applied batches: ${report.applied.appliedBatches}, commits: ${report.applied.commits}`,
@@ -1648,9 +2034,15 @@ export const renderReport = (report) => {
 	}
 	lines.push("");
 
-	const errorEntries = report.results.flatMap((result) =>
-		result.errors.map((error) => ({ id: result.id, ...error })),
-	);
+	const errorEntries = [
+		...report.results.flatMap((result) =>
+			result.errors.map((error) => ({ id: result.id, ...error })),
+		),
+		...(report.globalErrors ?? []).map((error) => ({
+			id: "global",
+			...error,
+		})),
+	];
 	lines.push(`### Errors (${errorEntries.length})`);
 	if (errorEntries.length === 0) {
 		lines.push("None.");
@@ -1692,14 +2084,23 @@ Options:
   --timeout-ms <ms>             Per-request timeout in milliseconds (default ${DEFAULT_TIMEOUT_MS})
   --retries <n>                 Retries for 429/5xx/network errors (default ${DEFAULT_RETRIES})
   --batch-size <n>              Templates per applied/commit batch (default ${DEFAULT_BATCH_SIZE})
-  --commit-batches              Commit each applied batch with git (refuses main/master)
+  --commit-batches[=true|false] Commit each applied batch with git (refuses main/master)
   --commit-message <message>    Commit message prefix
-  --dry-run                     Scan and report without writing files
+  --dry-run[=true|false]        Scan and report without writing files
+  --allow-errors                Exit 0 even when the report contains errors (default: fail)
   --report-file <path>          Write the markdown report to a file
   --help                        Show this help
+
+Optional registry credential environment variables:
+  DOCKERHUB_USERNAME + DOCKERHUB_TOKEN   Docker Hub authenticated pulls/token requests
+  REGISTRY_USERNAME + REGISTRY_TOKEN     Generic registry credentials (same-origin token realm)
+
+Optional environment aliases: MODE, TEMPLATE_ID, STATUS_OVERRIDE, GITHUB_TOKEN/GH_TOKEN,
+META_PATH, BLUEPRINTS_ROOT, REPO_ROOT, CONCURRENCY, TIMEOUT_MS, RETRIES, BATCH_SIZE,
+COMMIT_BATCHES, COMMIT_MESSAGE, DRY_RUN, ALLOW_ERRORS.
 `;
 
-const parseArgs = (argv) => {
+export const parseArgs = (argv) => {
 	const parsed = {};
 	const valueFlags = {
 		"--mode": "mode",
@@ -1718,20 +2119,40 @@ const parseArgs = (argv) => {
 	const booleanFlags = {
 		"--commit-batches": "commitBatches",
 		"--dry-run": "dryRun",
+		"--allow-errors": "allowErrors",
 		"--help": "help",
 	};
 	for (let index = 0; index < argv.length; index += 1) {
 		const arg = argv[index];
-		const [flag, inlineValue] = arg.includes("=")
-			? [arg.slice(0, arg.indexOf("=")), arg.slice(arg.indexOf("=") + 1)]
-			: [arg, undefined];
+		const equalsIndex = arg.indexOf("=");
+		const flag = equalsIndex === -1 ? arg : arg.slice(0, equalsIndex);
+		const inlineValue =
+			equalsIndex === -1 ? undefined : arg.slice(equalsIndex + 1);
 		if (Object.hasOwn(booleanFlags, flag)) {
-			parsed[booleanFlags[flag]] = true;
+			const key = booleanFlags[flag];
+			if (inlineValue === undefined) {
+				parsed[key] = true;
+			} else {
+				const normalized = inlineValue.trim().toLowerCase();
+				if (["true", "1", "yes"].includes(normalized)) {
+					parsed[key] = true;
+				} else if (["false", "0", "no"].includes(normalized)) {
+					parsed[key] = false;
+				} else {
+					throw new TemplateUpdateError(
+						"invalid-argument",
+						`${flag} expects true or false`,
+					);
+				}
+			}
 			continue;
 		}
 		if (Object.hasOwn(valueFlags, flag)) {
 			const value = inlineValue ?? argv[index + 1];
-			if (value === undefined || (inlineValue === undefined && value.startsWith("--"))) {
+			if (
+				value === undefined ||
+				(inlineValue === undefined && value.startsWith("--"))
+			) {
 				throw new TemplateUpdateError(
 					"invalid-argument",
 					`${flag} requires a value`,
@@ -1746,26 +2167,38 @@ const parseArgs = (argv) => {
 	return parsed;
 };
 
-const parseIntegerArg = (name, value, fallback) => {
+const parseIntegerArg = (name, value, fallback, { min }) => {
 	if (value === undefined) return fallback;
 	const number = Number(value);
-	if (!Number.isInteger(number)) {
+	if (
+		typeof value === "string" &&
+		value.trim() === ""
+	) {
+		throw new TemplateUpdateError("invalid-argument", `${name} must be an integer`);
+	}
+	if (!Number.isInteger(number) || number < min) {
 		throw new TemplateUpdateError(
 			"invalid-argument",
-			`${name} must be an integer`,
+			`${name} must be an integer >= ${min}`,
 		);
 	}
 	return number;
 };
 
-export const cliMain = async (argv = process.argv.slice(2), env = process.env) => {
+export const cliMain = async (
+	argv = process.argv.slice(2),
+	env = process.env,
+	deps = {},
+) => {
+	const runUpdate = deps.runTemplateUpdate ?? runTemplateUpdate;
+	const stdout = deps.stdout ?? process.stdout;
 	const args = parseArgs(argv);
 	if (args.help) {
-		process.stdout.write(USAGE);
+		stdout.write(USAGE);
 		return 0;
 	}
 	const mode = args.mode ?? env.MODE ?? "update-all";
-	const report = await runTemplateUpdate({
+	const report = await runUpdate({
 		mode,
 		templateId: args.templateId ?? env.TEMPLATE_ID ?? null,
 		statusOverride: args.statusOverride ?? env.STATUS_OVERRIDE ?? null,
@@ -1773,39 +2206,54 @@ export const cliMain = async (argv = process.argv.slice(2), env = process.env) =
 		blueprintsRoot: args.blueprints ?? env.BLUEPRINTS_ROOT ?? null,
 		repoRoot: args.repoRoot ?? env.REPO_ROOT ?? null,
 		githubToken: env.GITHUB_TOKEN || env.GH_TOKEN || null,
+		dockerHubUsername: env.DOCKERHUB_USERNAME || null,
+		dockerHubToken: env.DOCKERHUB_TOKEN || null,
+		registryUsername: env.REGISTRY_USERNAME || null,
+		registryToken: env.REGISTRY_TOKEN || null,
 		concurrency: parseIntegerArg(
 			"--concurrency",
 			args.concurrency ?? env.CONCURRENCY,
 			DEFAULT_CONCURRENCY,
+			{ min: 1 },
 		),
 		timeoutMs: parseIntegerArg(
 			"--timeout-ms",
 			args.timeoutMs ?? env.TIMEOUT_MS,
 			DEFAULT_TIMEOUT_MS,
+			{ min: 1 },
 		),
 		retries: parseIntegerArg(
 			"--retries",
 			args.retries ?? env.RETRIES,
 			DEFAULT_RETRIES,
+			{ min: 0 },
 		),
 		batchSize: parseIntegerArg(
 			"--batch-size",
 			args.batchSize ?? env.BATCH_SIZE,
 			DEFAULT_BATCH_SIZE,
+			{ min: 1 },
 		),
 		commitBatches:
-			Boolean(args.commitBatches) || env.COMMIT_BATCHES === "true",
+			args.commitBatches !== undefined
+				? args.commitBatches
+				: env.COMMIT_BATCHES === "true",
 		commitMessage:
 			args.commitMessage ?? env.COMMIT_MESSAGE ?? DEFAULT_COMMIT_MESSAGE,
-		dryRun: Boolean(args.dryRun) || env.DRY_RUN === "true",
+		dryRun:
+			args.dryRun !== undefined ? args.dryRun : env.DRY_RUN === "true",
 	});
 	const markdown = renderReport(report);
 	if (args.reportFile) {
 		mkdirSync(path.dirname(path.resolve(args.reportFile)), { recursive: true });
 		writeFileSync(args.reportFile, markdown, "utf8");
 	}
-	process.stdout.write(markdown);
-	if (mode === "set-status" && report.totals.errors > 0) return 1;
+	stdout.write(markdown);
+	const allowErrors =
+		args.allowErrors !== undefined
+			? args.allowErrors
+			: env.ALLOW_ERRORS === "true";
+	if (report.totals.errors > 0 && !allowErrors) return 1;
 	return 0;
 };
 

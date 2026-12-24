@@ -7,14 +7,17 @@ import { test } from "node:test";
 
 import {
 	buildVersionHistory,
+	cliMain,
 	createGitHubClient,
 	createRegistryClient,
 	extractComposeServiceImages,
 	formatPinnedImage,
 	inferPrimaryAppImageCandidate,
+	parseArgs,
 	parseGitHubRepoUrl,
 	parseVersionTag,
 	renderReport,
+	resolveBlueprintFile,
 	rewriteComposeServiceImage,
 	runTemplateUpdate,
 	selectLatestStableTag,
@@ -98,17 +101,67 @@ test("resolveLatestStable selection excludes prerelease, dynamic and wrong varia
 	assert.equal(parseVersionTag("1.0.0-alpine").variant, "alpine");
 	assert.equal(parseVersionTag("RELEASE.2025-01-01T00-00-00Z"), null);
 
+	// Date/build suffixes like 2026.1.24-1 are build revisions, not variants.
+	assert.equal(parseVersionTag("2026.1.24-1").variant, "");
+	assert.equal(parseVersionTag("2026.1.24-2").variant, "");
+	assert.deepEqual(parseVersionTag("2026.1.24-1").version, [
+		2026, 1, 24, 0, 1,
+	]);
+	assert.equal(parseVersionTag("2026.1.24-1-alpine").variant, "alpine");
+	assert.equal(parseVersionTag("2026.1.24-1-rc1"), null);
+
+	const buildRevision = selectLatestStableTag(
+		["2026.1.24-1", "2026.1.24-2", "2026.1.25-1", "2027.1.1"],
+		"2026.1.24-1",
+	);
+	assert.equal(buildRevision.tag, "2026.1.25-1");
+	const sameDayBuild = selectLatestStableTag(
+		["2026.1.24-1", "2026.1.24-2", "2027.1.1"],
+		"2026.1.24-1",
+	);
+	assert.equal(sameDayBuild.tag, "2026.1.24-2");
+
+	// Never jump major/version family: major-only current tag stays on 16.x.
+	const majorOnly = selectLatestStableTag(
+		["16", "16.4.1", "16.5.0-rc.1", "17.0.0", "18.2.0"],
+		"16",
+	);
+	assert.equal(majorOnly.tag, "16.4.1");
+	const majorOnlyCurrent = selectLatestStableTag(
+		["16", "17.0.0", "18.2.0"],
+		"16",
+	);
+	assert.equal(majorOnlyCurrent.tag, "16");
+	assert.equal(majorOnlyCurrent.isCurrent, true);
+
+	// Short major.minor tags keep the minor line; full versions may stay in major.
+	const shortMinor = selectLatestStableTag(
+		["1.2", "1.2.3", "1.2.4", "1.3.0", "2.0.0"],
+		"1.2",
+	);
+	assert.equal(shortMinor.tag, "1.2.4");
+	const fullVersion = selectLatestStableTag(
+		["1.2.3", "1.2.4", "1.9.0", "2.0.0"],
+		"1.2.3",
+	);
+	assert.equal(fullVersion.tag, "1.9.0");
+
 	assert.throws(
-		() => selectLatestStableTag(["v2.0.0", "2.0.0"], "1.0.0"),
+		() => selectLatestStableTag(["1.9.9", "2.1.0"], "2.2.0"),
+		(error) => error.code === "registry-behind-current",
+	);
+	assert.throws(
+		() => selectLatestStableTag(["1.9.9"], "2.0.0"),
+		(error) => error.code === "no-stable-tags",
+	);
+
+	assert.throws(
+		() => selectLatestStableTag(["v1.1.0", "1.1.0"], "1.0.0"),
 		(error) => error.code === "ambiguous-tags",
 	);
 	assert.throws(
 		() => selectLatestStableTag(["1.0.0"], "php8.2-apache"),
 		(error) => error.code === "unparseable-current-tag",
-	);
-	assert.throws(
-		() => selectLatestStableTag(["1.9.9"], "2.0.0"),
-		(error) => error.code === "registry-behind-current",
 	);
 	assert.throws(
 		() => selectLatestStableTag(["1.2.3"], "v1.2.3"),
@@ -447,6 +500,32 @@ test("update-all updates pinned image, history, version and GitHub status", asyn
 			demoapp: formatPinnedImage("ghcr.io/acme/demoapp", "1.2.4", DIGEST_C),
 			postgres: "postgres:16-alpine",
 		});
+		const metaAfterFirst = await readFile(path.join(root, "meta.json"), "utf8");
+
+		const second = await runTemplateUpdate({
+			mode: "update-all",
+			repoRoot: root,
+			fetchImpl,
+			githubToken: "secret-token",
+			now: "2026-12-25T12:00:00.000Z",
+			concurrency: 2,
+		});
+		assert.equal(second.totals.updated, 0);
+		assert.equal(second.totals.unchanged, 1);
+		assert.equal(second.totals.errors, 0);
+		assert.equal(second.totals.warnings, 0);
+		assert.equal(second.applied.changedCount, 0);
+		assert.equal(
+			await readFile(path.join(root, "meta.json"), "utf8"),
+			metaAfterFirst,
+		);
+		assert.equal(
+			await readFile(
+				path.join(root, "blueprints/demoapp/docker-compose.yml"),
+				"utf8",
+			),
+			newCompose,
+		);
 	} finally {
 		await rm(root, { recursive: true, force: true });
 	}
@@ -643,6 +722,23 @@ test("set-status sets manual override and supports returning to auto", async () 
 		assert.equal(meta[0].statusOverride, "auto");
 		assert.equal(meta[0].status, "archived");
 		assert.equal(meta[0].statusCheckedAt, "2026-12-24T13:00:00.000Z");
+		const metaAfterSecond = await readFile(path.join(root, "meta.json"), "utf8");
+
+		const third = await runTemplateUpdate({
+			mode: "set-status",
+			templateId: "statusapp",
+			statusOverride: "auto",
+			repoRoot: root,
+			fetchImpl,
+			now: "2026-12-24T14:00:00.000Z",
+		});
+		assert.equal(third.totals.updated, 0);
+		assert.equal(third.totals.unchanged, 1);
+		assert.equal(third.totals.errors, 0);
+		assert.equal(
+			await readFile(path.join(root, "meta.json"), "utf8"),
+			metaAfterSecond,
+		);
 
 		await assert.rejects(
 			() =>
@@ -767,5 +863,456 @@ test("dry-run and batch commits do not write to main", async () => {
 		}
 	} finally {
 		await rm(root, { recursive: true, force: true });
+	}
+});
+
+test("Docker Hub registry client paginates, sends Basic auth only to token endpoint and caches tags/digests", async () => {
+	const digestValue = DIGEST_C;
+	let tokenRequests = 0;
+	let tagsRequests = 0;
+	let manifestRequests = 0;
+	const expectedBasic = `Basic ${Buffer.from("hubuser:hubpass").toString("base64")}`;
+	const fetchImpl = async (url, init = {}) => {
+		const target = String(url);
+		if (target.startsWith("https://auth.docker.io/token")) {
+			tokenRequests += 1;
+			assert.equal(init.headers?.Authorization, expectedBasic);
+			assert.match(target, /service=registry\.docker\.io/);
+			assert.match(target, /scope=repository%3Alibrary%2Fredis%3Apull/);
+			return jsonResponse({ token: "hub-token" });
+		}
+		if (target.startsWith("https://registry-1.docker.io/v2/library/redis/tags/list")) {
+			tagsRequests += 1;
+			if (init.headers?.Authorization !== "Bearer hub-token") {
+				return new Response("unauthorized", {
+					status: 401,
+					headers: {
+						"www-authenticate":
+							'Bearer realm="https://auth.docker.io/token",service="registry.docker.io",scope="repository:library/redis:pull"',
+					},
+				});
+			}
+			if (target === "https://registry-1.docker.io/v2/library/redis/tags/list?n=1000") {
+				return jsonResponse(
+					{ tags: ["7.2.0", "7.2.1"] },
+					200,
+					{
+						link: '<https://registry-1.docker.io/v2/library/redis/tags/list?n=1000&last=7.2.1>; rel="next"',
+					},
+				);
+			}
+			assert.match(target, /last=7\.2\.1/);
+			return jsonResponse({ tags: ["7.4.0", "8.0.0", "latest"] });
+		}
+		if (target.includes("/manifests/")) {
+			manifestRequests += 1;
+			assert.equal(init.headers?.Authorization, "Bearer hub-token");
+			return new Response("{}", {
+				status: 200,
+				headers: { "docker-content-digest": digestValue },
+			});
+		}
+		throw new Error(`unexpected fetch ${target}`);
+	};
+	const client = createRegistryClient({
+		fetchImpl,
+		dockerHubUsername: "hubuser",
+		dockerHubToken: "hubpass",
+		retries: 0,
+		sleep: async () => {},
+	});
+	const first = await client.resolveLatestStable("redis", "7.2.0");
+	assert.equal(first.tag, "7.4.0");
+	assert.equal(first.digest, digestValue);
+	const second = await client.resolveLatestStable("redis", "7.2.1");
+	assert.equal(second.tag, "7.4.0");
+	assert.equal(tokenRequests, 1);
+	assert.equal(tagsRequests, 3); // 401 challenge + two pages, then cached
+	assert.equal(manifestRequests, 1); // cached digest by repo@tag
+});
+
+test("registry rate-limit exhaustion fails loudly with registry-rate-limited", async () => {
+	let requests = 0;
+	const sleeps = [];
+	const client = createRegistryClient({
+		fetchImpl: async () => {
+			requests += 1;
+			return new Response("rate limited", {
+				status: 429,
+				headers: { "retry-after": "0" },
+			});
+		},
+		retries: 1,
+		sleep: async (ms) => {
+			sleeps.push(ms);
+		},
+	});
+	await assert.rejects(
+		() => client.resolveLatestStable("ghcr.io/acme/limited", "1.2.3"),
+		(error) =>
+			error.code === "registry-rate-limited" &&
+			/rate limit exhausted/i.test(error.message),
+	);
+	assert.equal(requests, 2);
+	assert.ok(sleeps.length >= 1);
+});
+
+test("GitHub client retries 403 secondary rate limits and reports exhaustion", async () => {
+	let calls = 0;
+	const sleeps = [];
+	const client = createGitHubClient({
+		fetchImpl: async () => {
+			calls += 1;
+			if (calls === 1) {
+				return new Response("secondary rate limit", {
+					status: 403,
+					headers: { "retry-after": "0" },
+				});
+			}
+			return jsonResponse({ archived: false });
+		},
+		retries: 1,
+		sleep: async (ms) => {
+			sleeps.push(ms);
+		},
+	});
+	const result = await client.checkArchived("https://github.com/acme/demo");
+	assert.equal(result.archived, false);
+	assert.equal(calls, 2);
+	assert.ok(sleeps.length >= 1);
+
+	const exhausted = createGitHubClient({
+		fetchImpl: async () =>
+			new Response("secondary rate limit", {
+				status: 403,
+				headers: { "retry-after": "0" },
+			}),
+		retries: 1,
+		sleep: async () => {},
+	});
+	await assert.rejects(
+		() => exhausted.checkArchived("https://github.com/acme/demo"),
+		(error) =>
+			error.code === "github-rate-limited" &&
+			/rate limit exhausted/i.test(error.message),
+	);
+});
+
+test("broad GitHub status check failures become a global error", async () => {
+	const meta = [baseMeta("failone"), baseMeta("failtwo")];
+	const root = await writeFixture(meta, {});
+	try {
+		const report = await runTemplateUpdate({
+			mode: "update-all",
+			repoRoot: root,
+			retries: 0,
+			now: "2026-12-24T12:00:00.000Z",
+			fetchImpl: async () => new Response("not found", { status: 404 }),
+		});
+		assert.deepEqual(report.statusChecks, {
+			attempted: 2,
+			succeeded: 0,
+			failed: 2,
+		});
+		assert.equal(report.globalErrors.length, 1);
+		assert.equal(report.globalErrors[0].code, "github-status-checks-failed");
+		assert.equal(report.totals.errors, 1);
+		assert.equal(report.totals.updated, 0);
+		assert.match(renderReport(report), /### Errors \(1\)/);
+		assert.match(renderReport(report), /github-status-checks-failed/);
+	} finally {
+		await rm(root, { recursive: true, force: true });
+	}
+});
+
+test("GitHub rate-limit failure becomes a global error", async () => {
+	const root = await writeFixture([baseMeta("limited")], {});
+	try {
+		const report = await runTemplateUpdate({
+			mode: "update-all",
+			repoRoot: root,
+			retries: 0,
+			now: "2026-12-24T12:00:00.000Z",
+			fetchImpl: async () =>
+				new Response("rate limited", {
+					status: 403,
+					headers: { "retry-after": "0" },
+				}),
+		});
+		assert.equal(report.statusChecks.failed, 1);
+		assert.equal(report.globalErrors.length, 1);
+		assert.equal(report.globalErrors[0].code, "github-status-check-rate-limited");
+		assert.equal(report.totals.errors, 1);
+	} finally {
+		await rm(root, { recursive: true, force: true });
+	}
+});
+
+test("manual status without statusOverride is preserved as explicit override", async () => {
+	const template = baseMeta("manualstatus", {
+		status: "deprecated",
+	});
+	const root = await writeFixture([template], {});
+	try {
+		const report = await runTemplateUpdate({
+			mode: "update-all",
+			repoRoot: root,
+			now: "2026-12-24T12:00:00.000Z",
+			fetchImpl: async (url) => {
+				if (String(url) === "https://api.github.com/repos/acme/manualstatus") {
+					return jsonResponse({ archived: false });
+				}
+				throw new Error(`unexpected fetch ${url}`);
+			},
+		});
+		assert.equal(report.totals.errors, 0);
+		const meta = JSON.parse(
+			await readFile(path.join(root, "meta.json"), "utf8"),
+		);
+		assert.equal(meta[0].status, "deprecated");
+		assert.equal(meta[0].statusOverride, "deprecated");
+		assert.equal(meta[0].githubArchived, false);
+		assert.equal(meta[0].statusCheckedAt, "2026-12-24T12:00:00.000Z");
+	} finally {
+		await rm(root, { recursive: true, force: true });
+	}
+});
+
+test("scanner rejects duplicate IDs and unsafe template paths", async () => {
+	const duplicateRoot = await mkdtemp(
+		path.join(os.tmpdir(), "hawiyat-template-dupe-"),
+	);
+	try {
+		await writeFile(
+			path.join(duplicateRoot, "meta.json"),
+			JSON.stringify([baseMeta("same"), baseMeta("same")]),
+		);
+		await assert.rejects(
+			() =>
+				runTemplateUpdate({
+					mode: "update-all",
+					repoRoot: duplicateRoot,
+					dryRun: true,
+				}),
+			(error) => error.code === "duplicate-template-id",
+		);
+	} finally {
+		await rm(duplicateRoot, { recursive: true, force: true });
+	}
+
+	const unsafeRoot = await mkdtemp(
+		path.join(os.tmpdir(), "hawiyat-template-unsafe-"),
+	);
+	try {
+		await writeFile(
+			path.join(unsafeRoot, "meta.json"),
+			JSON.stringify([{ ...baseMeta("escape"), id: "../escape" }]),
+		);
+		await assert.rejects(
+			() =>
+				runTemplateUpdate({
+					mode: "update-all",
+					repoRoot: unsafeRoot,
+					dryRun: true,
+				}),
+			(error) => error.code === "invalid-template-id",
+		);
+	} finally {
+		await rm(unsafeRoot, { recursive: true, force: true });
+	}
+
+	assert.equal(
+		resolveBlueprintFile("/tmp/root/blueprints", "demo", "docker-compose.yml"),
+		"/tmp/root/blueprints/demo/docker-compose.yml",
+	);
+	assert.throws(
+		() => resolveBlueprintFile("/tmp/root/blueprints", "../escape", "docker-compose.yml"),
+		(error) => error.code === "invalid-template-id",
+	);
+	assert.throws(
+		() => resolveBlueprintFile("/tmp/root/blueprints", "demo", "../escape"),
+		(error) => error.code === "invalid-blueprint-filename",
+	);
+});
+
+test("compose rewrite handles quotes, anchors/aliases and rejects unsafe forms", () => {
+	const oldRef = formatPinnedImage("ghcr.io/acme/demo", "1.2.3", DIGEST_A);
+	const newRef = formatPinnedImage("ghcr.io/acme/demo", "1.2.4", DIGEST_C);
+
+	const singleQuoted = `services:\n  demo:\n    image: '${oldRef}' # keep single\n`;
+	const singleRewritten = rewriteComposeServiceImage(
+		singleQuoted,
+		"demo",
+		newRef,
+	);
+	assert.equal(
+		singleRewritten,
+		`services:\n  demo:\n    image: '${newRef}' # keep single\n`,
+	);
+
+	const aliasCompose = `x-app-image: &app_image ${oldRef}\nservices:\n  demo:\n    image: *app_image\n  other:\n    image: *app_image\n`;
+	const aliasRewritten = rewriteComposeServiceImage(
+		aliasCompose,
+		"demo",
+		newRef,
+	);
+	assert.deepEqual(extractComposeServiceImages(aliasRewritten), {
+		demo: newRef,
+		other: oldRef,
+	});
+	assert.equal(aliasRewritten.includes(`x-app-image: &app_image ${oldRef}`), true);
+
+	const sharedAnchor = `services:\n  demo:\n    image: &img ${oldRef}\n  other:\n    image: *img\n`;
+	assert.throws(
+		() => rewriteComposeServiceImage(sharedAnchor, "demo", newRef),
+		(error) => error.code === "compose-image-anchor-shared",
+	);
+
+	const anchoredOnly = `services:\n  demo:\n    image: &img ${oldRef}\n`;
+	const anchoredRewritten = rewriteComposeServiceImage(
+		anchoredOnly,
+		"demo",
+		newRef,
+	);
+	assert.deepEqual(extractComposeServiceImages(anchoredRewritten), {
+		demo: newRef,
+	});
+
+	const blockScalar = `services:\n  demo:\n    image: >-\n      ${oldRef}\n`;
+	assert.throws(
+		() => rewriteComposeServiceImage(blockScalar, "demo", newRef),
+		(error) => error.code === "compose-image-unsupported-scalar",
+	);
+});
+
+const cliFixtureReport = (errors = 0) => ({
+	mode: "update-all",
+	templateId: null,
+	statusOverride: null,
+	generatedAt: "2026-12-24T12:00:00.000Z",
+	dryRun: false,
+	applied: { appliedBatches: 0, commits: 0, changedCount: 0 },
+	statusChecks: { attempted: 0, succeeded: 0, failed: 0 },
+	globalErrors:
+		errors > 0
+			? [{ code: "test-error", message: "boom" }]
+			: [],
+	totals: {
+		scanned: 0,
+		updated: 0,
+		unchanged: 0,
+		skipped: 0,
+		errors,
+		warnings: 0,
+	},
+	results: [],
+});
+
+test("CLI parsing supports boolean false values and rejects invalid numbers", async () => {
+	assert.equal(parseArgs(["--dry-run=false"]).dryRun, false);
+	assert.equal(parseArgs(["--dry-run=true"]).dryRun, true);
+	assert.equal(parseArgs(["--dry-run"]).dryRun, true);
+	assert.equal(parseArgs(["--commit-batches=false"]).commitBatches, false);
+	assert.equal(parseArgs(["--allow-errors=no"]).allowErrors, false);
+	assert.throws(
+		() => parseArgs(["--dry-run=maybe"]),
+		(error) => error.code === "invalid-argument",
+	);
+
+	let seenOptions = null;
+	const stdout = {
+		text: "",
+		write(chunk) {
+			this.text += chunk;
+		},
+	};
+	const reportDir = await mkdtemp(
+		path.join(os.tmpdir(), "hawiyat-template-cli-"),
+	);
+	try {
+		const reportFile = path.join(reportDir, "report.md");
+		const okCode = await cliMain(
+			[
+				"--mode",
+				"update-all",
+				"--dry-run=false",
+				"--commit-batches=false",
+				"--timeout-ms",
+				"2500",
+				"--retries",
+				"0",
+				"--concurrency",
+				"2",
+				"--report-file",
+				reportFile,
+			],
+			{},
+			{
+				runTemplateUpdate: async (options) => {
+					seenOptions = options;
+					return cliFixtureReport(0);
+				},
+				stdout,
+			},
+		);
+		assert.equal(okCode, 0);
+		assert.equal(seenOptions.dryRun, false);
+		assert.equal(seenOptions.commitBatches, false);
+		assert.equal(seenOptions.timeoutMs, 2500);
+		assert.equal(seenOptions.retries, 0);
+		assert.equal(seenOptions.concurrency, 2);
+		assert.match(stdout.text, /## Template update report/);
+		assert.equal(
+			await readFile(reportFile, "utf8"),
+			stdout.text,
+		);
+
+		const failStdout = { text: "", write(chunk) { this.text += chunk; } };
+		const failCode = await cliMain(
+			[],
+			{},
+			{
+				runTemplateUpdate: async () => cliFixtureReport(1),
+				stdout: failStdout,
+			},
+		);
+		assert.equal(failCode, 1);
+		const allowCode = await cliMain(
+			["--allow-errors"],
+			{},
+			{
+				runTemplateUpdate: async () => cliFixtureReport(1),
+				stdout: failStdout,
+			},
+		);
+		assert.equal(allowCode, 0);
+		const allowEnvCode = await cliMain(
+			[],
+			{ ALLOW_ERRORS: "true" },
+			{
+				runTemplateUpdate: async () => cliFixtureReport(1),
+				stdout: failStdout,
+			},
+		);
+		assert.equal(allowEnvCode, 0);
+
+		for (const args of [
+			["--timeout-ms", "-1"],
+			["--timeout-ms", "0"],
+			["--concurrency", "0"],
+			["--retries", "-1"],
+			["--batch-size", "0"],
+		]) {
+			await assert.rejects(
+				() =>
+					cliMain(args, {}, {
+						runTemplateUpdate: async () => cliFixtureReport(0),
+						stdout: failStdout,
+					}),
+				(error) => error.code === "invalid-argument",
+			);
+		}
+	} finally {
+		await rm(reportDir, { recursive: true, force: true });
 	}
 });

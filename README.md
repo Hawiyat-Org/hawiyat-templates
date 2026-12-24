@@ -32,6 +32,41 @@ pushes the branch, and opens a **draft PR** to `main`. It never pushes to
 `main`, force-pushes, merges, or auto-merges; failed runs clean up pushed
 branches/draft PRs. PR CI runs again before merge.
 
+Checkout uses `persist-credentials: false`; the token is only supplied to the
+scanner step (GitHub API) and to push authentication inside the final push step
+via a temporary mode-700 askpass helper removed on exit. The token is not
+available to install/build/test steps.
+
+Optional registry credential secrets can be added to raise rate limits:
+`DOCKERHUB_USERNAME` + `DOCKERHUB_TOKEN` (Docker Hub token endpoint Basic
+auth; sent only to `auth.docker.io`) and/or `REGISTRY_USERNAME` +
+`REGISTRY_TOKEN` (same-origin registry token endpoint). Locally, set the same
+environment variables for the scanner. Registry tag/digest responses are cached
+per repository for the run; rate-limit exhaustion (HTTP 429) or any other
+scanner error makes the CLI/workflow fail instead of opening a partial PR
+(`--allow-errors` is the explicit local opt-out; the workflow never uses it).
+Workflow also asserts the generated report shows `Errors (0)` before creating a
+PR.
+
+Status checks: a scan only writes `githubArchived`, `status`,
+`statusCheckedAt`, or bumps the timestamp when the status/archive state
+actually changes, so a no-op second scan produces no commit and
+`has_changes=false`. Manual non-GitHub status requires an explicit
+`statusOverride` (validated); if a scanner run encounters a manual `status`
+without one, it preserves it by recording `statusOverride` equal to that
+status. Broad GitHub status-check failures (e.g. an exhausting rate limit or
+half or more of attempts failing) become a global error and fail the run.
+
+#### Integration sequencing (PR #9)
+
+This branch is based on `main` (currently **328** templates). PR #9
+(`feat/dokploy-template-sync`, draft) reconciles and pins the catalog to **857**
+templates but is not merged into `main` yet. The manual workflow always checks
+out `main`. Do not expect `backfill-app-image`/`update-all` on current `main`
+to cover the 857-template catalog; after PR #9 lands (or this branch is rebased
+and the workflow branch workflow merged), run `backfill-app-image` first, review
+its ambiguity report, then run `update-all`.
+
 #### Optional metadata fields
 
 Legacy `meta.json` entries remain valid. Maintained entries can add:
@@ -42,11 +77,22 @@ Legacy `meta.json` entries remain valid. Maintained entries can add:
   lowercase hex digest.
 - `versions`: `[{ "tag", "digest" }]` — newest-first history, max 20 entries,
   unique tags, with the current `appImage` entry first.
-- `status`: effective status `active`, `deprecated`, or `archived`.
+- `status`: effective status `active`, `deprecated`, or `archived`. A manual
+  `status` without GitHub state requires an explicit `statusOverride`.
 - `statusOverride`: `auto`, `active`, `deprecated`, or `archived`; a manual
   non-`auto` value takes precedence over GitHub archival state.
 - `githubArchived`: boolean result of the GitHub repository check.
-- `statusCheckedAt`: ISO-8601 UTC timestamp of the last GitHub status check.
+- `statusCheckedAt`: ISO-8601 UTC timestamp of the last status/archive change
+  check (not bumped on no-op scans).
+
+Version policy: the scanner never jumps major/version family. A tag with one
+component (e.g. `16`) stays on the same major (`16.x`); a short
+major.minor tag (e.g. `1.2`) stays on `1.2.x`; a full version (e.g. `1.2.3`)
+may update minor/patch within the same major. Variants such as `-alpine` are
+preserved; date/build suffixes like `2026.1.24-1` are parsed as build revisions
+(not variants) and compared with the same major year. Prerelease, `latest`,
+dynamic, ambiguous tied tags, and shared YAML anchors are rejected/reported
+instead of guessed.
 
 Local scanner usage (Node 24+):
 
@@ -54,6 +100,7 @@ Local scanner usage (Node 24+):
 node app/scripts/update-templates.mjs --mode update-all --dry-run
 node app/scripts/update-templates.mjs --mode backfill-app-image --dry-run
 node app/scripts/update-templates.mjs --mode set-status --template-id <id> --status-override deprecated
+node app/scripts/update-templates.mjs --allow-errors --mode update-all --dry-run
 node app/scripts/update-templates.mjs --help
 ```
 

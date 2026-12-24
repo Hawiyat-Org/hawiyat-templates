@@ -7,6 +7,10 @@ name: Update template catalog
 #   - Pull requests: Read and write
 # The workflow only pushes a unique chore/template-update-* branch and opens a DRAFT PR.
 # It never pushes main, never force-pushes, and never merges or auto-merges.
+# Checkout does not persist the token; push authentication is configured only in the
+# final push step (temporary askpass helper removed on exit).
+# Optional registry credential secrets: DOCKERHUB_USERNAME/DOCKERHUB_TOKEN and/or
+# REGISTRY_USERNAME/REGISTRY_TOKEN (used only by the scanner step).
 
 on:
   workflow_dispatch:
@@ -62,7 +66,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-          persist-credentials: true
+          persist-credentials: false
           token: ${{ secrets.TEMPLATES_BOT_TOKEN }}
 
       - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
@@ -110,6 +114,10 @@ jobs:
         id: scan
         env:
           GITHUB_TOKEN: ${{ secrets.TEMPLATES_BOT_TOKEN }}
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
           MODE: ${{ inputs.mode }}
           TEMPLATE_ID: ${{ inputs.templateId }}
           STATUS_OVERRIDE: ${{ inputs.statusOverride }}
@@ -123,12 +131,38 @@ jobs:
           if [ "$MODE" = "set-status" ]; then
             args+=(--status-override "${STATUS_OVERRIDE:-auto}")
           fi
+          set +e
           node app/scripts/update-templates.mjs "${args[@]}"
-          cat "$REPORT_FILE" >> "$GITHUB_STEP_SUMMARY"
+          scanner_exit=$?
+          set -e
+          if [ -f "$REPORT_FILE" ]; then
+            cat "$REPORT_FILE" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "scanner_exit=$scanner_exit" >> "$GITHUB_OUTPUT"
+          if [ "$scanner_exit" -ne 0 ]; then
+            echo "::error::Template scanner exited with status $scanner_exit"
+            exit "$scanner_exit"
+          fi
           if git diff --quiet origin/main HEAD; then
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
           else
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Assert scanner report has no errors
+        if: steps.scan.outputs.has_changes == 'true'
+        env:
+          REPORT_FILE: ${{ runner.temp }}/template-update-report.md
+        run: |
+          set -euo pipefail
+          if [ ! -f "$REPORT_FILE" ]; then
+            echo "::error::Scanner report file is missing"
+            exit 1
+          fi
+          errors="$(sed -n 's/^### Errors (\([0-9][0-9]*\)).*/\1/p' "$REPORT_FILE" | head -n 1)"
+          if [ "${errors:-1}" != "0" ]; then
+            echo "::error::Scanner report contains ${errors:-unknown} error(s); refusing to open a PR"
+            exit 1
           fi
 
       - name: Verify scanner committed all changes
@@ -189,6 +223,7 @@ jobs:
 
           PUSHED=0
           PR_URL=""
+          ASKPASS="$RUNNER_TEMP/git-askpass.sh"
           cleanup() {
             status=$?
             trap - EXIT
@@ -196,14 +231,24 @@ jobs:
               if [ -n "$PR_URL" ]; then
                 gh pr close "$PR_URL" --repo "$GITHUB_REPOSITORY" --delete-branch --comment "Automatic cleanup: template update workflow failed." || true
               elif [ "$PUSHED" = "1" ]; then
-                git push origin --delete "$BRANCH" || true
+                GIT_ASKPASS="$ASKPASS" GIT_TERMINAL_PROMPT=0 git push origin --delete "$BRANCH" || true
               fi
             fi
+            rm -f "$ASKPASS"
             exit "$status"
           }
           trap cleanup EXIT
 
-          git push --set-upstream origin "refs/heads/$BRANCH:refs/heads/$BRANCH"
+          cat > "$ASKPASS" <<'ASKPASS_EOF'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' "x-access-token" ;;
+            *Password*) printf '%s\n' "$GH_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          ASKPASS_EOF
+          chmod 700 "$ASKPASS"
+          GIT_ASKPASS="$ASKPASS" GIT_TERMINAL_PROMPT=0 git push --set-upstream origin "refs/heads/$BRANCH:refs/heads/$BRANCH"
           PUSHED=1
 
           body="$RUNNER_TEMP/template-update-pr-body.md"

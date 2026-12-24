@@ -13,6 +13,7 @@ export const MAX_DIGEST_LENGTH = 71;
 export const MAX_STATUS_DATE_LENGTH = 40;
 
 const TAG_PATTERN = /^[A-Za-z0-9_][A-Za-z0-9._-]*$/;
+const TEMPLATE_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 const DIGEST_PATTERN = /^sha256:[a-f0-9]{64}$/;
 const SERVICE_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 const REPOSITORY_SEGMENT_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
@@ -39,6 +40,13 @@ export const isSafeServiceName = (value) =>
 	value.length <= MAX_SERVICE_LENGTH &&
 	!value.includes("..") &&
 	SERVICE_PATTERN.test(value);
+
+export const isSafeTemplateId = (value) =>
+	typeof value === "string" &&
+	value.length > 0 &&
+	value.length <= 128 &&
+	!value.includes("..") &&
+	TEMPLATE_ID_PATTERN.test(value);
 
 export const isSafeRepository = (value) => {
 	if (
@@ -281,6 +289,13 @@ export const validateOptionalMetaFields = (template, label) => {
 					`status ${template.status} conflicts with githubArchived=${template.githubArchived} (expected ${derived})`,
 				);
 			}
+		} else if (
+			template.statusOverride === undefined ||
+			template.statusOverride === "auto"
+		) {
+			fail(
+				"status requires statusOverride when githubArchived is not set",
+			);
 		}
 	}
 
