@@ -1,6 +1,6 @@
 services:
   arangodb:
-    image: arangodb:3.12.4
+    image: arangodb:3.12.15@sha256:057850a585157fb7d70817a39ee42242155780379573e5d8638d1f2ce593b38e
     restart: unless-stopped
     expose:
       - 8529

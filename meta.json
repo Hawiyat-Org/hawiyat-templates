@@ -524,7 +524,7 @@
   {
     "id": "appsmith",
     "name": "Appsmith",
-    "version": "v1.94",
+    "version": "2.8.4",
     "description": "Appsmith is a free and open source platform for building internal tools and applications.",
     "logo": "appsmith.png",
     "links": {
@@ -539,7 +539,7 @@
   {
     "id": "appwrite",
     "name": "Appwrite",
-    "version": "2.8.1",
+    "version": "2.8.2",
     "description": "Appwrite is an end-to-end platform for building Web, Mobile, Native, or Backend apps, packaged as a set of Docker microservices. It includes both a backend server and a fully integrated hosting solution for deploying static and server-side rendered frontends. Appwrite abstracts the complexity and repetitiveness required to build modern apps from scratch and allows you to build secure, full-stack applications faster.\nUsing Appwrite, you can easily integrate your app with user authentication and multiple sign-in methods, a database for storing and querying users and team data, storage and file management, image manipulation, Cloud Functions, messaging, and more services.",
     "logo": "appwrite.svg",
     "links": {
@@ -575,7 +575,7 @@
   {
     "id": "arangodb",
     "name": "ArangoDB",
-    "version": "latest",
+    "version": "3.12.15",
     "description": "ArangoDB is a native multi-model database with flexible data models for documents, graphs, and key-values. Build high performance applications using a convenient SQL-like query language or JavaScript extensions.",
     "logo": "logo.png",
     "links": {
@@ -592,7 +592,7 @@
   {
     "id": "arcane",
     "name": "Arcane",
-    "version": "v3.4.0",
+    "version": "3.4.2",
     "description": "Arcane is a modern web interface for managing Docker containers, images, volumes, networks, and Compose projects.",
     "logo": "arcane.svg",
     "links": {
@@ -609,7 +609,7 @@
   {
     "id": "arche",
     "name": "Arche",
-    "version": "latest",
+    "version": "6.0.0",
     "description": "Arche is a self-hosted AI workspace platform that spawns per-user OpenCode coding containers backed by a shared Knowledge Base. Requires the `arche-internal` external Docker network and `/opt/arche/{kb-content,kb-config,users}` directories on the host before deploy. Images are linux/amd64 by default; override `ARCHE_WEB_IMAGE` and `ARCHE_WORKSPACE_IMAGE` to the `-arm64` tag variants for ARM64 hosts.",
     "logo": "arche.svg",
     "links": {
@@ -628,7 +628,7 @@
   {
     "id": "archivebox",
     "name": "ArchiveBox",
-    "version": "latest",
+    "version": "5.2.3",
     "description": "ArchiveBox is a self-hosted internet archiving solution for saving websites, media, and documents.",
     "logo": "archivebox.svg",
     "links": {
@@ -645,7 +645,7 @@
   {
     "id": "argilla",
     "name": "Argilla",
-    "version": "latest",
+    "version": "2.8.0",
     "description": "Argilla is a robust platform designed to help engineers and data scientists streamline the management of machine learning data workflows. It simplifies tasks like data labeling, annotation, and quality control.",
     "logo": "logo.svg",
     "links": {
@@ -662,7 +662,7 @@
   {
     "id": "artex",
     "name": "ARTEX",
-    "version": "0.7.1",
+    "version": "0.7.2",
     "description": "ARTEX is a self-hosted, AI-driven autonomous penetration testing platform - a planner and workers run real security tools against scoped targets and record every finding with captured HTTP evidence, with a Go server, embedded web UI and PostgreSQL.",
     "logo": "artex.svg",
     "links": {

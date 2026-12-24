@@ -1,6 +1,6 @@
 services:
   appsmith:
-    image: appsmith/appsmith-ee:v1.94
+    image: appsmith/appsmith-ee:v2.8.4@sha256:94a286f09e5941cc7d94f63b0ad52ba5b61adcb0c55af3724e2fe61ea1e3281d
     volumes:
       - appsmith-data:/appsmith-stacks
     restart: unless-stopped

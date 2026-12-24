@@ -1,6 +1,6 @@
 services:
   arcane:
-    image: getarcaneapp/manager:v3.4.0
+    image: getarcaneapp/manager:v3.4.2@sha256:1456af39f66f051633a6d8fd1cbab8f8650464ebb2aff14137270604fc1c5e0c
     restart: unless-stopped
     stop_grace_period: 15s
     # Lets Arcane detect its own container, which it needs to map project paths to the host

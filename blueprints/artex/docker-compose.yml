@@ -1,6 +1,6 @@
 services:
   artex:
-    image: ghcr.io/baarai/artex:0.7.1
+    image: ghcr.io/baarai/artex:v0.7.2@sha256:0ce5e399e215a98cc071cca93f26eeb44fbcf2636aad65e6566e7b35770e3dae
     restart: unless-stopped
     security_opt:
       - "no-new-privileges:true"
@@ -26,7 +26,7 @@ services:
       - artex_data:/app/data
       - artex_keys:/app/keys
   artex-runner:
-    image: ghcr.io/baarai/artex-runner:0.7.1
+    image: ghcr.io/baarai/artex-runner:v0.7.2@sha256:8817f93d55d30b6e2d87da41e1e45be9d0063896c19af8e9676e1f4afaa60cee
     restart: unless-stopped
     environment:
       - DOCKER_SOCK=/var/run/docker.sock
@@ -46,7 +46,7 @@ services:
       timeout: 3s
       retries: 10
   postgres:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     environment:
       - POSTGRES_USER=artex
@@ -60,10 +60,10 @@ services:
       timeout: 3s
       retries: 10
   artex-worker:
-    image: ghcr.io/baarai/artex-worker:0.7.1
+    image: ghcr.io/baarai/artex-worker:v0.7.2@sha256:a245e0c91c412c9bfdd0f19052f7f6a212775a9ab752344a97e852eaf0dd78b8
     profiles: ["build-only"]
   artex-egress-proxy:
-    image: ghcr.io/baarai/artex-egress-proxy:0.7.1
+    image: ghcr.io/baarai/artex-egress-proxy:v0.7.2@sha256:dfbdeed180e0cbf67d42f95c02927eb2efbb1a1ceccc83e1826301bdb1393540
     profiles: ["build-only"]
 
 volumes:

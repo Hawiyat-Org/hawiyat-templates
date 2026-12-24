@@ -1,12 +1,12 @@
 services:
   atlantis-init:
-    image: ghcr.io/runatlantis/atlantis:v0.50.0
+    image: ghcr.io/runatlantis/atlantis:v0.50.0@sha256:83570c831dd301871704b02375a20914a2d14cdb3192ea66170877e4aad05832
     user: "0:0"
     entrypoint: ["sh", "-c", "chown -R atlantis:atlantis /atlantis-data"]
     volumes:
       - atlantis-data:/atlantis-data
   atlantis:
-    image: ghcr.io/runatlantis/atlantis:v0.50.0
+    image: ghcr.io/runatlantis/atlantis:v0.50.0@sha256:83570c831dd301871704b02375a20914a2d14cdb3192ea66170877e4aad05832
     restart: unless-stopped
     depends_on:
       atlantis-init:

@@ -6,7 +6,7 @@ x-logging: &x-logging
       max-size: "10m"
 services:
   appwrite:
-    image: appwrite/appwrite:2.8.1
+    image: appwrite/appwrite:2.8.2@sha256:0c32b15e555539fbd67b14ff46fc562610eda7d617bbe5e41658fc7a5f322c01
     <<: *x-logging
     restart: unless-stopped
     labels:
@@ -274,7 +274,7 @@ services:
       - _APP_PWNED_PASSWORDS_DSN
 
   appwrite-console:
-    image: appwrite/new:1.2.401-self-hosted
+    image: appwrite/new:1.2.522-self-hosted@sha256:bb244a479ba2b5f91afa2a3f584c9b54866fc8773ef84256e800f57d69d9beb3
     <<: *x-logging
     restart: unless-stopped
     environment:
@@ -284,7 +284,7 @@ services:
       - VITE_GROWTH_ENDPOINT=https://growth.appwrite.io/v1
 
   appwrite-realtime:
-    image: appwrite/appwrite:2.8.1
+    image: appwrite/appwrite:2.8.2@sha256:0c32b15e555539fbd67b14ff46fc562610eda7d617bbe5e41658fc7a5f322c01
     entrypoint: realtime
     <<: *x-logging
     restart: unless-stopped
@@ -343,7 +343,7 @@ services:
       - _APP_LOGGING_FORMAT
 
   appwrite-mqtt:
-    image: appwrite/appwrite:2.8.1
+    image: appwrite/appwrite:2.8.2@sha256:0c32b15e555539fbd67b14ff46fc562610eda7d617bbe5e41658fc7a5f322c01
     entrypoint: mqtt
     <<: *x-logging
     restart: unless-stopped
@@ -397,7 +397,7 @@ services:
       - _APP_MQTT_MAX_PACKET_SIZE
 
   appwrite-worker:
-    image: appwrite/appwrite:2.8.1
+    image: appwrite/appwrite:2.8.2@sha256:0c32b15e555539fbd67b14ff46fc562610eda7d617bbe5e41658fc7a5f322c01
     entrypoint: worker
     <<: *x-logging
     restart: unless-stopped
@@ -580,7 +580,7 @@ services:
   # Mails and executions run in dedicated Rust workers; the combined worker
   # above no longer consumes their queues, so these must always run.
   appwrite-worker-mails:
-    image: appwrite/appwrite:2.8.1-worker-mails
+    image: appwrite/appwrite:2.8.2-worker-mails@sha256:504bb7d86245ed2244f4a5d932a4bdb3b0fb5f17e7e8946ee84b52c1f4b33194
     <<: *x-logging
     restart: unless-stopped
     depends_on:
@@ -612,7 +612,7 @@ services:
       - _APP_LOGGING_CONFIG
 
   appwrite-worker-executions:
-    image: appwrite/appwrite:2.8.1-worker-executions
+    image: appwrite/appwrite:2.8.2-worker-executions@sha256:e6f7d7c0429e92e1386a9615da2fdcfd5f4ad54ff293dceffbd52c4d967491e4
     <<: *x-logging
     restart: unless-stopped
     depends_on:
@@ -636,7 +636,7 @@ services:
       - _APP_REDIS_PASS
 
   appwrite-task-scheduler:
-    image: appwrite/appwrite:2.8.1
+    image: appwrite/appwrite:2.8.2@sha256:0c32b15e555539fbd67b14ff46fc562610eda7d617bbe5e41658fc7a5f322c01
     entrypoint: schedule
     <<: *x-logging
     restart: unless-stopped
@@ -692,7 +692,7 @@ services:
       - _APP_LOGGING_FORMAT
 
   appwrite-task-maintenance:
-    image: appwrite/appwrite:2.8.1
+    image: appwrite/appwrite:2.8.2@sha256:0c32b15e555539fbd67b14ff46fc562610eda7d617bbe5e41658fc7a5f322c01
     entrypoint: maintenance
     <<: *x-logging
     restart: unless-stopped
@@ -742,7 +742,7 @@ services:
       - _APP_LOGGING_FORMAT
 
   appwrite-task-interval:
-    image: appwrite/appwrite:2.8.1
+    image: appwrite/appwrite:2.8.2@sha256:0c32b15e555539fbd67b14ff46fc562610eda7d617bbe5e41658fc7a5f322c01
     entrypoint: interval
     <<: *x-logging
     restart: unless-stopped
@@ -783,7 +783,7 @@ services:
       - _APP_LOGGING_FORMAT
 
   appwrite-browser:
-    image: appwrite/browser:0.3.10
+    image: appwrite/browser:0.4.4@sha256:dfa51d9a76852eee7f9fc5d9eecd215895736f2f61337805fda0d2b9e3c1a249
     <<: *x-logging
     restart: unless-stopped
     environment:
@@ -829,19 +829,19 @@ services:
   #     - HANSI_AI_BASE_URL=${_APP_REVIEWS_AI_BASE_URL}
 
   appwrite-autogravity:
-    image: ghcr.io/appwrite/autogravity:0.0.11
+    image: ghcr.io/appwrite/autogravity:0.0.15@sha256:cc15ad0aa4d963a55f79748479e7937bc8329f7dfdd702d50227f0fe94322413
     <<: *x-logging
     restart: unless-stopped
     environment:
       - MODEL_BACKEND=focalnet
 
   appwrite-exiftool:
-    image: ghcr.io/appwrite/exiftool:0.1.1
+    image: ghcr.io/appwrite/exiftool:0.1.8@sha256:b1533fdf4ce74d9545f873e0424a4af8a7f6a1e2ebe4c385d79af8b0077d9715
     <<: *x-logging
     restart: unless-stopped
 
   appwrite-geo:
-    image: appwrite/geo:0.3.2
+    image: appwrite/geo:0.3.17@sha256:36f1b7559622ddc1e99c93f72f383184927be43724dc33ea333f6c434373a524
     <<: *x-logging
     restart: unless-stopped
     environment:
@@ -854,7 +854,7 @@ services:
       start_period: 5s
 
   clickhouse:
-    image: clickhouse/clickhouse-server:26.4.3-alpine
+    image: clickhouse/clickhouse-server:26.12.5.12-alpine@sha256:60f70857aff98cae9ea2ad17b4e9292ebbabcac8eae2f8c664fed24c8736ee15
     <<: *x-logging
     restart: unless-stopped
     environment:
@@ -881,7 +881,7 @@ services:
       start_period: 30s
 
   openruntimes-executor:
-    image: openruntimes/executor:1.3.12
+    image: openruntimes/executor:1.3.12@sha256:0da6ffd677d080ce500e20823c6b21608b4d768c69970777d49e315e9f12bd56
     # The executor looks up its own container by hostname to join the runtimes network.
     hostname: openruntimes-executor
     <<: *x-logging
@@ -922,7 +922,7 @@ services:
       start_period: 5s
 
   orchestrator:
-    image: ghcr.io/open-runtimes/orchestrator/orchestrator:5.0.0
+    image: ghcr.io/open-runtimes/orchestrator/orchestrator:v6.3.0@sha256:d8f8e49166135f64322da0dd627d22e079d0d64b634388a9133d78518366973e
     hostname: orchestrator
     <<: *x-logging
     restart: unless-stopped
@@ -945,7 +945,7 @@ services:
       - S3_SECRET_ACCESS_KEY=${_APP_STORAGE_S3_SECRET:-}
 
   postgresql:
-    image: appwrite/postgres:0.1.0
+    image: appwrite/postgres:0.3.6@sha256:7fe7ba767abe9db4c637e80ab1aaec8b35fe472b096456404363bad05829eabb
     <<: *x-logging
     restart: unless-stopped
     init: true
@@ -971,7 +971,7 @@ services:
       start_period: 10s
 
   redis:
-    image: redis:7.4.7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     <<: *x-logging
     restart: unless-stopped
     command: >
@@ -991,7 +991,7 @@ services:
       retries: 12
 
   mariadb:
-    image: mariadb:10.11
+    image: mariadb:10.11.20@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
     <<: *x-logging
     restart: unless-stopped
     volumes:
@@ -1014,7 +1014,7 @@ services:
       retries: 12
       start_period: 10s
   mongodb:
-    image: mongo:8.3.17
+    image: mongo:8.3.18@sha256:34be06c7f5c32c92e765027e9a06b6dd7765906e724a809e3e988155695bf236
     <<: *x-logging
     restart: unless-stopped
     # WiredTiger keeps a file open per collection and index.

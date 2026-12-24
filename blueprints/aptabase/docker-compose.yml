@@ -1,6 +1,6 @@
 services:
   aptabase_db:
-    image: postgres:15-alpine
+    image: postgres:15.20-alpine@sha256:9b8a3e9df409af98166c2faa940273f65a7a09fe4d5639c12027106aaaf3f8c1
     restart: always
     volumes:
       - db-data:/var/lib/postgresql/data
@@ -15,7 +15,7 @@ services:
       retries: 5
 
   aptabase_events_db:
-    image: clickhouse/clickhouse-server:23.8.16.16-alpine
+    image: clickhouse/clickhouse-server:23.12.6.19-alpine@sha256:6c5aa05a19a186fc2d4aa39943270b41b714ecc09551f225696401bb94b0e924
     restart: always
     volumes:
       - events-db-data:/var/lib/clickhouse
@@ -34,7 +34,7 @@ services:
       retries: 5
 
   aptabase:
-    image: ghcr.io/aptabase/aptabase:main
+    image: ghcr.io/aptabase/aptabase@sha256:d679d826f426e20ca468146a1b381f8fdd1cc6c140a9aeeb49951181bd8b6111
     restart: always
     environment:
       BASE_URL: http://${APTABASE_HOST}
