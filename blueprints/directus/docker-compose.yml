@@ -58,7 +58,7 @@ services:
       # STORAGE_S3_ACL: "private"
 
   database:
-    image: postgis/postgis:19-3.7@sha256:be7283bbe397ca1462e9706e9d667be18792332f9e14bac07f7562f7731a5201
+    image: postgis/postgis:13-3.5@sha256:279f1c8718ec2c0fa1b69edf217bc15cfcc353156131a34c4f2d23bf5ab212a4
     volumes:
       - directus_database:/var/lib/postgresql/data
 

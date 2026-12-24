@@ -25,7 +25,7 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD}
 
   mongo:
-    image: percona/percona-server-mongodb:9.0.9@sha256:65de32ff0c267ecfa498392730327b626dbca53d5b563e5dbf4788f24a18b502
+    image: percona/percona-server-mongodb:4.4.29@sha256:dedeba0237c639dc5319b1bfa38f2558b9c268653bd555a727ea8df0babc05bb
     restart: always
     volumes:
       # Persist MongoDB data
