@@ -13752,7 +13752,7 @@
   {
     "id": "trailbase",
     "name": "TrailBase",
-    "version": "latest",
+    "version": "0.38.0",
     "description": "TrailBase is a blazingly fast, open-source application server with type-safe APIs, built-in WebAssembly runtime, realtime, auth, and admin UI built on Rust, SQLite & Wasmtime.",
     "logo": "logo.svg",
     "links": {
@@ -13785,7 +13785,7 @@
   {
     "id": "transmission",
     "name": "Transmission",
-    "version": "4.0.6",
+    "version": "2021.11.18",
     "description": "Transmission is a fast, easy and free BitTorrent client with a clean web interface - download and seed torrents from any browser, with a daemon that runs quietly in the background.",
     "logo": "transmission.png",
     "links": {
@@ -13802,7 +13802,7 @@
   {
     "id": "trek",
     "name": "TREK",
-    "version": "3.3.0",
+    "version": "5.3.0",
     "description": "A minimalist, self-hosted trip planner with Kanban-style task boards, budgets, packing lists, interactive maps, real-time collaboration, and OIDC single sign-on.",
     "logo": "trek.png",
     "links": {
@@ -13819,7 +13819,7 @@
   {
     "id": "triggerdotdev",
     "name": "Trigger.dev",
-    "version": "v3",
+    "version": "4.5.1",
     "description": "Trigger is a platform for building event-driven applications.",
     "logo": "triggerdotdev.svg",
     "links": {
@@ -13837,7 +13837,7 @@
     "name": "Trilium",
     "description": "Trilium Notes is a hierarchical note taking application with focus on building large personal knowledge bases.",
     "logo": "trilium.png",
-    "version": "latest",
+    "version": "0.63.7",
     "links": {
       "github": "https://github.com/zadam/trilium",
       "website": "https://github.com/zadam/trilium",
@@ -13852,7 +13852,7 @@
   {
     "id": "trilium-next",
     "name": "TriliumNext",
-    "version": "latest",
+    "version": "0.108.1",
     "description": "Is a free and open-source, cross-platform hierarchical note taking application with focus on building large personal knowledge bases.",
     "logo": "trilium-next-logo.svg",
     "links": {
@@ -13869,7 +13869,7 @@
   {
     "id": "trmnl-byos-laravel",
     "name": "TRMNL BYOS Laravel",
-    "version": "0.14.0",
+    "version": "0.52.2",
     "description": "TRMNL BYOS Laravel is a self-hosted application to manage TRMNL e-ink devices.",
     "logo": "byos-laravel.svg",
     "links": {
@@ -13884,7 +13884,7 @@
   {
     "id": "trmnl-larapaper",
     "name": "TRMNL LaraPaper",
-    "version": "0.46.0",
+    "version": "0.52.2",
     "description": "LaraPaper is a self-hosted application (BYOS) to manage TRMNL e-ink devices.",
     "logo": "larapaper.svg",
     "links": {
