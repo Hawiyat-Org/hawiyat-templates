@@ -12759,6 +12759,42 @@
     ]
   },
   {
+    "id": "snipe-it",
+    "name": "Snipe-IT",
+    "version": "v8.5.0",
+    "description": "Snipe-IT is an open-source IT asset management system for tracking hardware, software licenses, and more. Self-host it on your own server with Dokploy, which deploys Snipe-IT as a Docker Compose service in a few clicks.",
+    "logo": "snipe-it.png",
+    "links": {
+      "github": "https://github.com/grokability/snipe-it",
+      "website": "https://snipeitapp.com/",
+      "docs": "https://snipe-it.readme.io/docs"
+    },
+    "tags": [
+      "asset-management",
+      "inventory",
+      "business",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "soft-serve",
+    "name": "Soft Serve",
+    "version": "v0.11.6",
+    "description": "Soft Serve is a self-hosted Git server with an SSH TUI, HTTP Git access, Git LFS support, and simple repository management.",
+    "logo": "soft-serve.svg",
+    "links": {
+      "github": "https://github.com/charmbracelet/soft-serve",
+      "website": "https://charm.sh/",
+      "docs": "https://github.com/charmbracelet/soft-serve/blob/main/README.md"
+    },
+    "tags": [
+      "git",
+      "ssh",
+      "developer-tools",
+      "self-hosted"
+    ]
+  },
+  {
     "id": "soketi",
     "name": "Soketi",
     "version": "v1.6.1-16",
@@ -12771,6 +12807,94 @@
     },
     "tags": [
       "chat"
+    ]
+  },
+  {
+    "id": "solidping",
+    "name": "SolidPing",
+    "version": "0.41.0",
+    "description": "Distributed, self-hostable uptime monitoring: 40+ check types, multi-region workers, private agents, status pages, incidents and on-call escalation, in a single Go binary.",
+    "logo": "solidping.svg",
+    "links": {
+      "github": "https://github.com/fclairamb/solidping",
+      "website": "https://www.solidping.io",
+      "docs": "https://docs.solidping.io"
+    },
+    "tags": [
+      "monitoring",
+      "uptime",
+      "status-page",
+      "observability",
+      "alerts"
+    ]
+  },
+  {
+    "id": "solidtime",
+    "name": "solidtime",
+    "version": "0.24.0",
+    "description": "Modern open-source time tracking for freelancers and agencies, with projects, clients and billable rates.",
+    "logo": "solidtime.svg",
+    "links": {
+      "github": "https://github.com/solidtime-io/solidtime",
+      "website": "https://solidtime.io",
+      "docs": "https://docs.solidtime.io"
+    },
+    "tags": [
+      "time-tracking",
+      "productivity",
+      "invoicing"
+    ]
+  },
+  {
+    "id": "sonarqube",
+    "name": "SonarQube",
+    "version": "26.12.0",
+    "description": "SonarQube is a self-hosted platform for continuous inspection of code quality and security - static analysis that finds bugs, vulnerabilities and code smells across many languages, with quality gates for pull requests.",
+    "logo": "sonarqube.svg",
+    "links": {
+      "github": "https://github.com/SonarSource/sonarqube",
+      "website": "https://www.sonarsource.com/products/sonarqube/",
+      "docs": "https://docs.sonarsource.com/sonarqube-server/"
+    },
+    "tags": [
+      "code-quality",
+      "security",
+      "static-analysis",
+      "devops"
+    ]
+  },
+  {
+    "id": "sonarr",
+    "name": "Sonarr",
+    "version": "4.0.20",
+    "description": "Sonarr is a PVR for Usenet and BitTorrent users — it monitors RSS feeds for new episodes of your favourite shows and grabs, sorts and renames them for your media server.",
+    "logo": "sonarr.png",
+    "links": {
+      "github": "https://github.com/Sonarr/Sonarr",
+      "website": "https://sonarr.tv",
+      "docs": "https://wiki.servarr.com/sonarr"
+    },
+    "tags": [
+      "media",
+      "tv",
+      "automation"
+    ]
+  },
+  {
+    "id": "sourcebot",
+    "name": "Sourcebot",
+    "version": "4.0.1",
+    "description": "Self-hosted code search and codebase Q&A across GitHub, GitLab, Bitbucket and Gitea.",
+    "logo": "sourcebot.svg",
+    "links": {
+      "github": "https://github.com/sourcebot-dev/sourcebot",
+      "website": "https://sourcebot.dev",
+      "docs": "https://docs.sourcebot.dev"
+    },
+    "tags": [
+      "code-search",
+      "developer-tools",
+      "ai"
     ]
   },
   {
@@ -12788,6 +12912,58 @@
       "file-manager",
       "vdfs",
       "storage"
+    ]
+  },
+  {
+    "id": "spacetimedb",
+    "name": "SpacetimeDB",
+    "version": "v2.6.1",
+    "description": "SpacetimeDB is a relational database with a built-in server runtime. Clients connect directly to the database and run server-side logic (modules) inside it, making it ideal for real-time multiplayer games, chat and collaborative applications without a separate backend.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/clockworklabs/SpacetimeDB",
+      "website": "https://spacetimedb.com/",
+      "docs": "https://spacetimedb.com/docs"
+    },
+    "tags": [
+      "database",
+      "realtime",
+      "backend"
+    ]
+  },
+  {
+    "id": "sparkyfitness",
+    "name": "SparkyFitness",
+    "version": "v1.12.1",
+    "description": "SparkyFitness is a self-hosted fitness and nutrition tracker: log food, exercise, body measurements and water, set goals, and view reports and trends — a privacy-respecting alternative to MyFitnessPal.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/CodeWithCJ/SparkyFitness",
+      "website": "https://github.com/CodeWithCJ/SparkyFitness",
+      "docs": "https://codewithcj.github.io/SparkyFitness"
+    },
+    "tags": [
+      "fitness",
+      "nutrition",
+      "health",
+      "tracking"
+    ]
+  },
+  {
+    "id": "speedtest-tracker",
+    "name": "Speedtest Tracker",
+    "version": "latest",
+    "description": "Speedtest Tracker runs scheduled internet speed tests and stores the results in a self-hosted dashboard.",
+    "logo": "speedtest-tracker.svg",
+    "links": {
+      "github": "https://github.com/alexjustesen/speedtest-tracker",
+      "website": "https://docs.speedtest-tracker.dev/",
+      "docs": "https://docs.speedtest-tracker.dev/"
+    },
+    "tags": [
+      "monitoring",
+      "network",
+      "speedtest"
     ]
   },
   {
