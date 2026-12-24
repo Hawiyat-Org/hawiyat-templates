@@ -13709,6 +13709,106 @@
     ]
   },
   {
+    "id": "trackhop",
+    "name": "Trackhop",
+    "version": "2.4.4",
+    "description": "Trackhop keeps your playlists in sync between music services (Spotify, YouTube Music, TIDAL, Navidrome, Jellyfin, Plex, Last.fm and more), one way or both ways, on a schedule, from a web page on your server. Open source, in beta.",
+    "logo": "trackhop.png",
+    "links": {
+      "github": "https://github.com/xlollx/Trackhop",
+      "website": "https://trackhop.org",
+      "docs": "https://trackhop.org/guide/docker"
+    },
+    "tags": [
+      "music",
+      "playlists",
+      "sync"
+    ]
+  },
+  {
+    "id": "traggo",
+    "name": "Traggo",
+    "version": "0.8.3",
+    "description": "Traggo is a self-hosted, tag-based time tracking application - log your time with flexible tags instead of rigid projects, and analyze it with dashboards, lists and calendar views.",
+    "logo": "traggo.png",
+    "links": {
+      "github": "https://github.com/traggo/server",
+      "website": "https://traggo.net/",
+      "docs": ""
+    },
+    "tags": [
+      "time-tracking",
+      "productivity"
+    ]
+  },
+  {
+    "id": "trailbase",
+    "name": "TrailBase",
+    "version": "latest",
+    "description": "TrailBase is a blazingly fast, open-source application server with type-safe APIs, built-in WebAssembly runtime, realtime, auth, and admin UI built on Rust, SQLite & Wasmtime.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/trailbaseio/trailbase",
+      "website": "https://trailbase.io/",
+      "docs": "https://trailbase.io/getting-started/install"
+    },
+    "tags": [
+      "backend",
+      "database",
+      "api"
+    ]
+  },
+  {
+    "id": "transfer-sh",
+    "name": "Transfer.sh",
+    "version": "1.7.0",
+    "description": "Transfer.sh is easy file sharing from the command line and the web: upload a file and get a shareable download link. Uploaded files are stored in a persistent volume.",
+    "logo": "transfer-sh.svg",
+    "links": {
+      "github": "https://github.com/dutchcoders/transfer.sh",
+      "website": "https://transfer.sh",
+      "docs": ""
+    },
+    "tags": [
+      "file-sharing",
+      "upload"
+    ]
+  },
+  {
+    "id": "transmission",
+    "name": "Transmission",
+    "version": "4.0.6",
+    "description": "Transmission is a fast, easy and free BitTorrent client with a clean web interface - download and seed torrents from any browser, with a daemon that runs quietly in the background.",
+    "logo": "transmission.png",
+    "links": {
+      "github": "https://github.com/transmission/transmission",
+      "website": "https://transmissionbt.com/",
+      "docs": "https://github.com/linuxserver/docker-transmission"
+    },
+    "tags": [
+      "torrent",
+      "download",
+      "bittorrent"
+    ]
+  },
+  {
+    "id": "trek",
+    "name": "TREK",
+    "version": "3.3.0",
+    "description": "A minimalist, self-hosted trip planner with Kanban-style task boards, budgets, packing lists, interactive maps, real-time collaboration, and OIDC single sign-on.",
+    "logo": "trek.png",
+    "links": {
+      "github": "https://github.com/mauriceboe/TREK",
+      "website": "https://github.com/mauriceboe/TREK",
+      "docs": "https://github.com/mauriceboe/TREK/wiki"
+    },
+    "tags": [
+      "travel",
+      "planning",
+      "productivity"
+    ]
+  },
+  {
     "id": "triggerdotdev",
     "name": "Trigger.dev",
     "version": "v3",
@@ -13742,6 +13842,23 @@
     ]
   },
   {
+    "id": "trilium-next",
+    "name": "TriliumNext",
+    "version": "latest",
+    "description": "Is a free and open-source, cross-platform hierarchical note taking application with focus on building large personal knowledge bases.",
+    "logo": "trilium-next-logo.svg",
+    "links": {
+      "github": "https://github.com/TriliumNext/Trilium",
+      "website": "https://triliumnotes.org/",
+      "docs": "https://docs.triliumnotes.org/"
+    },
+    "tags": [
+      "self-hosted",
+      "productivity",
+      "personal-use"
+    ]
+  },
+  {
     "id": "trmnl-byos-laravel",
     "name": "TRMNL BYOS Laravel",
     "version": "0.14.0",
@@ -13754,6 +13871,55 @@
     },
     "tags": [
       "e-ink"
+    ]
+  },
+  {
+    "id": "trmnl-larapaper",
+    "name": "TRMNL LaraPaper",
+    "version": "0.46.0",
+    "description": "LaraPaper is a self-hosted application (BYOS) to manage TRMNL e-ink devices.",
+    "logo": "larapaper.svg",
+    "links": {
+      "github": "https://github.com/usetrmnl/larapaper",
+      "website": "https://docs.usetrmnl.com/go/diy/byos",
+      "docs": "https://github.com/usetrmnl/larapaper/blob/main/README.md"
+    },
+    "tags": [
+      "e-ink"
+    ]
+  },
+  {
+    "id": "trypost",
+    "name": "TryPost",
+    "version": "2.0.0",
+    "description": "TryPost is an open source social media scheduler with team workspaces, a post composer, publishing queues, analytics, a REST API, and MCP tools.",
+    "logo": "trypost.svg",
+    "links": {
+      "github": "https://github.com/trypostit/trypost",
+      "website": "https://trypost.it",
+      "docs": "https://docs.trypost.it"
+    },
+    "tags": [
+      "social-media",
+      "marketing",
+      "scheduling"
+    ]
+  },
+  {
+    "id": "tubesync",
+    "name": "TubeSync",
+    "version": "0.19.4",
+    "description": "YouTube PVR that automatically downloads new videos from subscribed channels and playlists.",
+    "logo": "tubesync.svg",
+    "links": {
+      "github": "https://github.com/meeb/tubesync",
+      "website": "https://github.com/meeb/tubesync",
+      "docs": "https://github.com/meeb/tubesync#readme"
+    },
+    "tags": [
+      "media",
+      "youtube",
+      "downloader"
     ]
   },
   {
