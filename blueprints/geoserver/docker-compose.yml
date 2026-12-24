@@ -1,6 +1,6 @@
 services:
   geoserver:
-    image: kartoza/geoserver:2.24.1
+    image: kartoza/geoserver:3.0.3@sha256:62ec9a68ea208a791ced7035270d165fb2044d230b62fa50955c8a72bce27d70
     depends_on:
       - db
     environment:
@@ -13,7 +13,7 @@ services:
     restart: unless-stopped
 
   db:
-    image: postgis/postgis:17-3.4
+    image: postgis/postgis:17-3.4@sha256:d0b5a6ecab18997637f55a83cb4a9467391de5645916cfa1b6f2a8d19eee7be5
     environment:
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
