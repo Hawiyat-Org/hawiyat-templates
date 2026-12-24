@@ -8564,6 +8564,24 @@
     ]
   },
   {
+    "id": "n8n-queue",
+    "name": "n8n Queue Mode",
+    "version": "2.30.4",
+    "description": "n8n running in queue mode for high-throughput production workloads: the main instance handles the editor and webhooks while a scalable pool of workers executes workflows from a Redis (Bull) queue, backed by PostgreSQL.",
+    "logo": "n8n.png",
+    "links": {
+      "github": "https://github.com/n8n-io/n8n",
+      "website": "https://n8n.io/",
+      "docs": "https://docs.n8n.io/hosting/scaling/queue-mode/"
+    },
+    "tags": [
+      "automation",
+      "workflow",
+      "low-code",
+      "queue"
+    ]
+  },
+  {
     "id": "n8n-runner-postgres-ollama",
     "name": "n8n + Worker + Runner with Redis/Postgres and Ollama",
     "version": "latest",
@@ -8602,6 +8620,40 @@
     ]
   },
   {
+    "id": "nakama",
+    "name": "Nakama",
+    "version": "0.4.71",
+    "description": "AI agent platform for teams: a shared workspace where agents get their own tools, skills, memory and channels (Telegram, WhatsApp, Discord, Slack) with orgs, invites and roles built in.",
+    "logo": "nakama.svg",
+    "links": {
+      "github": "https://github.com/ahmadrosid/nakama",
+      "website": "https://getnakama.cloud",
+      "docs": "https://ahmadrosid.github.io/nakama/"
+    },
+    "tags": [
+      "ai",
+      "agents",
+      "automation"
+    ]
+  },
+  {
+    "id": "navi-music",
+    "name": "NaviMusic",
+    "version": "4.3.0",
+    "description": "A Discord music bot that plays YouTube and Spotify tracks and playlists in voice channels.",
+    "logo": "navi-music.png",
+    "links": {
+      "github": "https://github.com/andre-carbajal/NaviMusic",
+      "website": "https://github.com/andre-carbajal/NaviMusic",
+      "docs": "https://github.com/andre-carbajal/NaviMusic#configuration"
+    },
+    "tags": [
+      "discord",
+      "music",
+      "bot"
+    ]
+  },
+  {
     "id": "navidrome",
     "name": "Navidrome",
     "version": "latest",
@@ -8619,6 +8671,52 @@
       "subsonic",
       "self-hosted",
       "audio"
+    ]
+  },
+  {
+    "id": "naviserver",
+    "name": "NaviServer",
+    "version": "2.4.5",
+    "description": "A lightweight Minecraft server manager with a web interface, CLI, automatic JVM management, monitoring, and support for Vanilla, Paper, Fabric, Forge, and NeoForge.",
+    "logo": "naviserver.png",
+    "links": {
+      "github": "https://github.com/andre-carbajal/NaviServer",
+      "website": "https://github.com/andre-carbajal/NaviServer",
+      "docs": "https://github.com/andre-carbajal/NaviServer/wiki"
+    },
+    "tags": [
+      "minecraft",
+      "game-server",
+      "self-hosted",
+      "management"
+    ]
+  },
+  {
+    "id": "nebulynk",
+    "name": "Nebulynk",
+    "version": "v0.7.1",
+    "description": "Nebulynk is a self-hosted collaboration platform for teams with real-time messaging, file sharing, video meetings, and AI-powered transcription and summaries.",
+    "logo": "nebulynk.png",
+    "links": {
+      "github": "https://github.com/sapientorius/Nebulynk",
+      "website": "https://nebulynk.net",
+      "docs": "https://github.com/sapientorius/Nebulynk"
+    },
+    "tags": [
+      "communication",
+      "collaboration",
+      "chat",
+      "video-conferencing",
+      "self-hosted",
+      "messaging",
+      "file-sharing",
+      "ai-integration",
+      "team-collaboration",
+      "voice-chat",
+      "productivity",
+      "remote-work",
+      "transcription",
+      "meeting"
     ]
   },
   {
@@ -8640,6 +8738,61 @@
     ]
   },
   {
+    "id": "netbird",
+    "name": "NetBird",
+    "version": "0.83.2",
+    "description": "NetBird is an open-source, WireGuard-based overlay network that connects devices, servers and containers into one private mesh — this template runs the self-hosted management server (with its embedded Dex identity provider) and the web dashboard on a single domain.",
+    "logo": "netbird.png",
+    "links": {
+      "github": "https://github.com/netbirdio/netbird",
+      "website": "https://netbird.io",
+      "docs": "https://docs.netbird.io"
+    },
+    "tags": [
+      "networking",
+      "vpn",
+      "wireguard",
+      "security"
+    ]
+  },
+  {
+    "id": "netbird-client",
+    "name": "NetBird Client",
+    "version": "0.83.2",
+    "description": "Companion template to NetBird: runs the NetBird agent as a hardened routing peer (for example an exit node) on a Docker host, joining an existing self-hosted NetBird network with a setup key.",
+    "logo": "netbird-client.png",
+    "links": {
+      "github": "https://github.com/netbirdio/netbird",
+      "website": "https://netbird.io",
+      "docs": "https://docs.netbird.io"
+    },
+    "tags": [
+      "networking",
+      "vpn",
+      "wireguard",
+      "security"
+    ]
+  },
+  {
+    "id": "netdata",
+    "name": "Netdata",
+    "version": "latest",
+    "description": "Netdata is a real-time monitoring tool for system and application performance. Self-host it on your own server with Dokploy, which deploys Netdata as a Docker Compose service in a few clicks.",
+    "logo": "netdata.svg",
+    "links": {
+      "github": "https://github.com/netdata/netdata",
+      "website": "https://www.netdata.cloud/",
+      "docs": "https://learn.netdata.cloud/"
+    },
+    "tags": [
+      "monitoring",
+      "metrics",
+      "analytics",
+      "performance",
+      "infrastructure"
+    ]
+  },
+  {
     "id": "networking-toolbox",
     "name": "Networking Toolbox",
     "version": "latest",
@@ -8655,6 +8808,41 @@
       "tools",
       "utilities",
       "web"
+    ]
+  },
+  {
+    "id": "newapi",
+    "name": "New API",
+    "version": "0.9.3.0",
+    "description": "New API is an open-source AI gateway that unifies 40+ AI providers (OpenAI, Claude, Gemini, Azure, Bedrock and more) behind one OpenAI-compatible API, with billing, token management and rate limiting.",
+    "logo": "newapi.svg",
+    "links": {
+      "github": "https://github.com/QuantumNous/new-api",
+      "website": "https://www.newapi.ai",
+      "docs": "https://docs.newapi.ai"
+    },
+    "tags": [
+      "ai",
+      "llm",
+      "api"
+    ]
+  },
+  {
+    "id": "next-image-transformation",
+    "name": "Next Image Transformation",
+    "version": "0.0.3",
+    "description": "Next Image Transformation is an open-source, self-hostable image optimization service — a drop-in replacement for Vercel's Next.js Image Optimization. A Bun API translates requests for the bundled imgproxy service, resizing, cropping and converting images on the fly.",
+    "logo": "next-image-transformation.png",
+    "links": {
+      "github": "https://github.com/coollabsio/next-image-transformation",
+      "website": "https://images.coollabs.io/",
+      "docs": "https://github.com/coollabsio/next-image-transformation#readme"
+    },
+    "tags": [
+      "images",
+      "optimization",
+      "nextjs",
+      "imgproxy"
     ]
   },
   {
