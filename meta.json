@@ -7021,6 +7021,43 @@
     ]
   },
   {
+    "id": "leantime",
+    "name": "Leantime",
+    "version": "latest",
+    "description": "Leantime is an open-source project management system for small teams and startups, built with PHP and MySQL.",
+    "logo": "leantime.png",
+    "links": {
+      "github": "https://github.com/Leantime/leantime",
+      "website": "https://leantime.io/",
+      "docs": "https://docs.leantime.io/"
+    },
+    "tags": [
+      "project-management",
+      "productivity",
+      "self-hosted",
+      "php"
+    ]
+  },
+  {
+    "id": "legejo",
+    "name": "Legejo",
+    "version": "1.33.0",
+    "description": "Legejo is a self-hosted library for your EPUB books, with a web reader, Kobo sync, OPDS for reading apps, KOReader progress sync, shared shelves and audiobooks. Runs on SQLite with no other services needed.",
+    "logo": "legejo.svg",
+    "links": {
+      "github": "https://github.com/jularboolean/legejo",
+      "website": "https://github.com/jularboolean/legejo",
+      "docs": "https://github.com/jularboolean/legejo#readme"
+    },
+    "tags": [
+      "ebooks",
+      "library",
+      "reading",
+      "kobo",
+      "opds"
+    ]
+  },
+  {
     "id": "letterfeed",
     "name": "Letterfeed",
     "version": "latest",
@@ -7035,6 +7072,60 @@
       "email",
       "self-hosted",
       "productivity"
+    ]
+  },
+  {
+    "id": "lfsx",
+    "name": "LFSX",
+    "version": "1.14.1",
+    "description": "Self-hosted Git LFS server that keeps large binaries off your forge's metered storage.",
+    "logo": "lfsx.svg",
+    "links": {
+      "github": "https://github.com/FerrLabs/LFSX",
+      "website": "https://lfsx.dev",
+      "docs": "https://lfsx.dev/docs/quickstart"
+    },
+    "tags": [
+      "git",
+      "developer-tools",
+      "storage",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "librechat",
+    "name": "LibreChat",
+    "version": "latest",
+    "description": "LibreChat is the ultimate open-source app for all your AI conversations, fully customizable and compatible with any AI provider (Openai, Ollama, Google etc.) â€” all in one sleek interface.",
+    "logo": "librechat.png",
+    "links": {
+      "github": "https://github.com/danny-avila/librechat",
+      "website": "https://librechat.ai",
+      "docs": "https://docs.librechat.ai"
+    },
+    "tags": [
+      "ai",
+      "chatbot",
+      "llm",
+      "mit-license",
+      "byok",
+      "generative-ai"
+    ]
+  },
+  {
+    "id": "libredb-studio",
+    "name": "LibreDB Studio",
+    "version": "1.3.0",
+    "description": "The open-source SQL IDE you host yourself. Query PostgreSQL, MySQL, Oracle, SQL Server, MongoDB, Redis, ClickHouse, Cassandra and more from your browser, forty-two drivers reaching sixty-nine named engines.",
+    "logo": "libredb-studio.svg",
+    "links": {
+      "github": "https://github.com/libredb/libredb-studio",
+      "website": "https://libredb.org/",
+      "docs": "https://libredb.org/"
+    },
+    "tags": [
+      "database",
+      "sql"
     ]
   },
   {
@@ -7054,6 +7145,42 @@
     ]
   },
   {
+    "id": "libreoffice",
+    "name": "LibreOffice",
+    "version": "25.8.7",
+    "description": "LibreOffice is the free and open-source office suite — Writer, Calc, Impress, Draw, Base and Math — running in your browser as a full web desktop from the LinuxServer.io image. Deploy it with Dokploy in a few clicks.",
+    "logo": "libreoffice.png",
+    "links": {
+      "github": "https://github.com/LibreOffice/core",
+      "website": "https://www.libreoffice.org/",
+      "docs": "https://documentation.libreoffice.org/"
+    },
+    "tags": [
+      "office",
+      "documents",
+      "productivity",
+      "desktop"
+    ]
+  },
+  {
+    "id": "librespeed",
+    "name": "LibreSpeed",
+    "version": "latest",
+    "description": "LibreSpeed is a lightweight, self-hosted HTML5 speed test for measuring download, upload, ping, and jitter in modern browsers.",
+    "logo": "librespeed.svg",
+    "links": {
+      "github": "https://github.com/librespeed/speedtest",
+      "website": "https://librespeed.org",
+      "docs": "https://docs.linuxserver.io/images/docker-librespeed/"
+    },
+    "tags": [
+      "speedtest",
+      "networking",
+      "monitoring",
+      "self-hosted"
+    ]
+  },
+  {
     "id": "libretranslate",
     "name": "LibreTranslate",
     "version": "1.7.3",
@@ -7069,6 +7196,58 @@
       "api",
       "nlp",
       "language"
+    ]
+  },
+  {
+    "id": "lidarr",
+    "name": "Lidarr",
+    "version": "3.1.6",
+    "description": "Lidarr is a music collection manager for Usenet and BitTorrent users — it monitors RSS feeds for new releases from your favourite artists and grabs, sorts and renames them for your media server.",
+    "logo": "lidarr.png",
+    "links": {
+      "github": "https://github.com/Lidarr/Lidarr",
+      "website": "https://lidarr.audio",
+      "docs": "https://wiki.servarr.com/lidarr"
+    },
+    "tags": [
+      "media",
+      "music",
+      "automation"
+    ]
+  },
+  {
+    "id": "life-console",
+    "name": "Life Console",
+    "version": "0.2.0",
+    "description": "Life Console is a keyboard-first planner that shows what to do right now: time-block your week from a backlog, count down deadlines and link each task to the goal it serves. Multi-user, works offline and installs on phones.",
+    "logo": "life-console.png",
+    "links": {
+      "github": "https://github.com/TJ-coding/life-console",
+      "website": "https://life-console.dev",
+      "docs": "https://life-console.dev/docs/self-hosting"
+    },
+    "tags": [
+      "productivity",
+      "planner",
+      "time-blocking",
+      "tasks"
+    ]
+  },
+  {
+    "id": "limesurvey",
+    "name": "LimeSurvey",
+    "version": "6.17.2+260507",
+    "description": "LimeSurvey is an open-source research platform for building and running online surveys. Self-host it on your own server with Dokploy, which deploys LimeSurvey as a Docker Compose service in a few clicks.",
+    "logo": "limesurvey.svg",
+    "links": {
+      "github": "https://github.com/LimeSurvey/LimeSurvey",
+      "website": "https://www.limesurvey.org",
+      "docs": "https://www.limesurvey.org/manual/"
+    },
+    "tags": [
+      "forms",
+      "questionnaire",
+      "survey"
     ]
   },
   {
