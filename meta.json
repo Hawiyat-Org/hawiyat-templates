@@ -7251,6 +7251,42 @@
     ]
   },
   {
+    "id": "linedesk",
+    "name": "Linedesk",
+    "version": "v0.2.15",
+    "description": "Linedesk is the open-source AI phone receptionist for small businesses. Answers incoming calls, books appointments, hands urgent callers to a person, and stores call summaries, transcripts, and recordings in one inbox.",
+    "logo": "linedesk.svg",
+    "links": {
+      "github": "https://github.com/linedesk/linedesk",
+      "website": "https://linedesk.ai/",
+      "docs": "https://github.com/linedesk/linedesk/blob/main/docs/self-hosting.md"
+    },
+    "tags": [
+      "ai",
+      "voice-ai",
+      "telephony",
+      "receptionist",
+      "mcp"
+    ]
+  },
+  {
+    "id": "linkace",
+    "name": "LinkAce",
+    "version": "2.6.5",
+    "description": "A self-hosted bookmark archive with link monitoring and archiving.",
+    "logo": "linkace.svg",
+    "links": {
+      "github": "https://github.com/Kovah/LinkAce",
+      "website": "https://www.linkace.org",
+      "docs": "https://www.linkace.org/docs/"
+    },
+    "tags": [
+      "bookmarks",
+      "links",
+      "archive"
+    ]
+  },
+  {
     "id": "linkding",
     "name": "Linkding",
     "version": "latest",
@@ -7337,6 +7373,23 @@
     ]
   },
   {
+    "id": "livebook",
+    "name": "Livebook",
+    "version": "0.19.10",
+    "description": "Interactive Elixir notebooks for code and data workflows, with collaboration and scheduled execution.",
+    "logo": "livebook.svg",
+    "links": {
+      "github": "https://github.com/livebook-dev/livebook",
+      "website": "https://livebook.dev",
+      "docs": "https://livebook.dev/#install"
+    },
+    "tags": [
+      "notebooks",
+      "elixir",
+      "data"
+    ]
+  },
+  {
     "id": "livekit",
     "name": "Livekit",
     "version": "v1.9.0",
@@ -7353,6 +7406,23 @@
       "Real-time",
       "Streaming",
       "Webrtc"
+    ]
+  },
+  {
+    "id": "lldap",
+    "name": "LLDAP",
+    "version": "0.6.4",
+    "description": "LLDAP is a lightweight LDAP server for authentication - a simpler alternative to OpenLDAP and Active Directory with a clean web UI for managing users and groups.",
+    "logo": "lldap.svg",
+    "links": {
+      "github": "https://github.com/lldap/lldap",
+      "website": "",
+      "docs": ""
+    },
+    "tags": [
+      "authentication",
+      "ldap",
+      "identity"
     ]
   },
   {
@@ -7389,6 +7459,24 @@
     ]
   },
   {
+    "id": "logseq",
+    "name": "Logseq",
+    "version": "latest",
+    "description": "Logseq is a privacy-first, open-source knowledge base and outliner that works on top of local Markdown and Org-mode files: daily journals, blocks with references and backlinks, tasks, queries and a graph view — an open alternative to Roam Research and Obsidian.",
+    "logo": "logseq.svg",
+    "links": {
+      "github": "https://github.com/logseq/logseq",
+      "website": "https://logseq.com/",
+      "docs": "https://docs.logseq.com/"
+    },
+    "tags": [
+      "notes",
+      "knowledge-base",
+      "outliner",
+      "productivity"
+    ]
+  },
+  {
     "id": "logto",
     "name": "Logto",
     "version": "1.27.0",
@@ -7402,6 +7490,44 @@
     "tags": [
       "identity",
       "auth"
+    ]
+  },
+  {
+    "id": "loopforge",
+    "name": "LoopForge",
+    "version": "0.4.3",
+    "description": "Self-hosted workspace where teams ship software with coding agents (Claude Code, Codex, CodeBuddy and more) in Docker sandboxes, with reusable delivery LOOPs and human approval gates.",
+    "logo": "loopforge.svg",
+    "links": {
+      "github": "https://github.com/Tencent/LoopForge",
+      "website": "https://github.com/Tencent/LoopForge",
+      "docs": "https://github.com/Tencent/LoopForge/blob/main/docs/deployment.md"
+    },
+    "tags": [
+      "ai",
+      "agents",
+      "developer-tools",
+      "automation"
+    ]
+  },
+  {
+    "id": "louez",
+    "name": "Louez",
+    "version": "2.1.0",
+    "description": "Open-source equipment rental platform: a branded booking storefront with live availability, plus a back office for reservations, customers, PDF contracts and revenue statistics. Ships with its database and a private image store, and installs its own schema on first boot.",
+    "logo": "louez.svg",
+    "links": {
+      "github": "https://github.com/Synapsr/Louez",
+      "website": "https://louez.io",
+      "docs": "https://github.com/Synapsr/Louez#readme"
+    },
+    "tags": [
+      "rental",
+      "booking",
+      "reservations",
+      "inventory",
+      "ecommerce",
+      "business"
     ]
   },
   {
@@ -7422,6 +7548,41 @@
     ]
   },
   {
+    "id": "lubelogger",
+    "name": "LubeLogger",
+    "version": "v1.6.5",
+    "description": "LubeLogger is a self-hosted vehicle maintenance and fuel mileage tracker for managing service records, reminders, fuel logs, and vehicle expenses.",
+    "logo": "lubelogger.png",
+    "links": {
+      "github": "https://github.com/hargata/lubelog",
+      "website": "https://lubelogger.com/",
+      "docs": "https://docs.lubelogger.com/"
+    },
+    "tags": [
+      "vehicle",
+      "maintenance",
+      "fleet",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "lychee",
+    "name": "Lychee",
+    "version": "7.13.1",
+    "description": "Free, open-source photo-management tool to upload, manage and share photos from your own server.",
+    "logo": "lychee.svg",
+    "links": {
+      "github": "https://github.com/LycheeOrg/Lychee",
+      "website": "https://lycheeorg.dev",
+      "docs": "https://lycheeorg.dev/docs"
+    },
+    "tags": [
+      "photos",
+      "gallery",
+      "media"
+    ]
+  },
+  {
     "id": "macos",
     "name": "MacOS (dockerized)",
     "version": "1.14",
@@ -7436,6 +7597,24 @@
       "self-hosted",
       "open-source",
       "os"
+    ]
+  },
+  {
+    "id": "mage-ai",
+    "name": "Mage AI",
+    "version": "0.9.78",
+    "description": "Build, run, and manage data pipelines for integrating and transforming data.",
+    "logo": "mage-ai.svg",
+    "links": {
+      "github": "https://github.com/mage-ai/mage-ai",
+      "website": "https://mage.ai",
+      "docs": "https://docs.mage.ai"
+    },
+    "tags": [
+      "data",
+      "dbt",
+      "etl",
+      "pipelines"
     ]
   },
   {
