@@ -1,6 +1,6 @@
 services:
   maily:
-    image: ghcr.io/stormsia/maily:0.9.1
+    image: ghcr.io/stormsia/maily:v0.9.1@sha256:c9a9a11c28df4b27c387f0154b0c396362a0080205bee9149accbb85368e10f9
     restart: unless-stopped
     expose:
       - 8477

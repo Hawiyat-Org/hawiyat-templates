@@ -7536,7 +7536,7 @@
   {
     "id": "lowcoder",
     "name": "Lowcoder",
-    "version": "2.6.4",
+    "version": "3.0.2",
     "description": "Rapid business App Builder for Everyone",
     "logo": "lowcoder.png",
     "links": {
@@ -7553,7 +7553,7 @@
   {
     "id": "lubelogger",
     "name": "LubeLogger",
-    "version": "v1.6.5",
+    "version": "1.7.5",
     "description": "LubeLogger is a self-hosted vehicle maintenance and fuel mileage tracker for managing service records, reminders, fuel logs, and vehicle expenses.",
     "logo": "lubelogger.png",
     "links": {
@@ -7571,7 +7571,7 @@
   {
     "id": "lychee",
     "name": "Lychee",
-    "version": "7.13.1",
+    "version": "7.13.2",
     "description": "Free, open-source photo-management tool to upload, manage and share photos from your own server.",
     "logo": "lychee.svg",
     "links": {
@@ -7588,7 +7588,7 @@
   {
     "id": "macos",
     "name": "MacOS (dockerized)",
-    "version": "1.14",
+    "version": "3.12",
     "description": "MacOS inside a Docker container.",
     "logo": "macos.png",
     "links": {
@@ -7605,7 +7605,7 @@
   {
     "id": "mage-ai",
     "name": "Mage AI",
-    "version": "0.9.78",
+    "version": "0.9.81",
     "description": "Build, run, and manage data pipelines for integrating and transforming data.",
     "logo": "mage-ai.svg",
     "links": {
@@ -7640,7 +7640,7 @@
   {
     "id": "mailpit",
     "name": "Mailpit",
-    "version": "v1.22.3",
+    "version": "1.35.1",
     "description": "Mailpit is a tiny, self-contained, and secure email & SMTP testing tool with API for developers.",
     "logo": "mailpit.svg",
     "links": {
@@ -7656,7 +7656,7 @@
   {
     "id": "mailu",
     "name": "Mailu",
-    "version": "2024.06",
+    "version": "2024.06.82",
     "description": "Full-featured open-source mail server as a set of Docker containers: SMTP (Postfix), IMAP (Dovecot), Rspamd antispam, admin UI with DKIM management and Roundcube webmail.",
     "logo": "mailu.svg",
     "links": {

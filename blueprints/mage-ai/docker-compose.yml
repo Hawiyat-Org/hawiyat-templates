@@ -6,7 +6,7 @@
 
 services:
   mage-ai:
-    image: mageai/mageai:0.9.78
+    image: mageai/mageai:0.9.81@sha256:74c8a8f626e28fa7d15fa85019fd692b5deceda1efcc478d4ace93c7f0a9c665
     command: mage start ${PROJECT_NAME}
     environment:
       USER_CODE_PATH: /home/src/${PROJECT_NAME}

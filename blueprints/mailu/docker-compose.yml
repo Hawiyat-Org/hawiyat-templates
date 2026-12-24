@@ -47,7 +47,7 @@ x-mailu-dns: &mailu-dns
 
 services:
   front:
-    image: ghcr.io/mailu/nginx:2024.06
+    image: ghcr.io/mailu/nginx:2024.06.82@sha256:f01fbe1739f5d5f6f30cf9ce1ac93f85ce6806cbcbdb56d0ce3accf219a7785b
     restart: unless-stopped
     environment: *mailu-env
     dns: *mailu-dns
@@ -75,7 +75,7 @@ services:
       - admin
 
   admin:
-    image: ghcr.io/mailu/admin:2024.06
+    image: ghcr.io/mailu/admin:2024.06.82@sha256:84f5c758f3f0541042c86ef0e58a9047034935a33dcd24cf57afa1093d40f64e
     restart: unless-stopped
     environment: *mailu-env
     dns: *mailu-dns
@@ -86,7 +86,7 @@ services:
       - redis
 
   imap:
-    image: ghcr.io/mailu/dovecot:2024.06
+    image: ghcr.io/mailu/dovecot:2024.06.82@sha256:a9e2ea9be01f3d7546af074dc29d58a06cde9044408eb682abba2d2055dea49d
     restart: unless-stopped
     environment: *mailu-env
     dns: *mailu-dns
@@ -96,7 +96,7 @@ services:
       - front
 
   smtp:
-    image: ghcr.io/mailu/postfix:2024.06
+    image: ghcr.io/mailu/postfix:2024.06.82@sha256:d6941d71118dabca04b672e997789815fe3cf390df770abf23531742483495c9
     restart: unless-stopped
     environment: *mailu-env
     dns: *mailu-dns
@@ -106,7 +106,7 @@ services:
       - front
 
   antispam:
-    image: ghcr.io/mailu/rspamd:2024.06
+    image: ghcr.io/mailu/rspamd:2024.06.82@sha256:422fe9a3c5b19b2e070348618e94ad18c9d14875c3fca2f5a136de90dcc9daa4
     restart: unless-stopped
     hostname: antispam
     environment: *mailu-env
@@ -118,7 +118,7 @@ services:
       - redis
 
   webmail:
-    image: ghcr.io/mailu/webmail:2024.06
+    image: ghcr.io/mailu/webmail:2024.06.82@sha256:431b82edc92669741e8aece47cf08019535398bff25adb5529c6c85a40f27aa9
     restart: unless-stopped
     environment: *mailu-env
     dns: *mailu-dns
@@ -129,7 +129,7 @@ services:
       - imap
 
   redis:
-    image: redis:alpine
+    image: redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
     restart: unless-stopped
     volumes:
       - mailu-redis:/data

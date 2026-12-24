@@ -1,7 +1,7 @@
 services:
   ## Start Lowcoder (all-in-one)
   lowcoder-api-service:
-    image: lowcoderorg/lowcoder-ce:2.6.4
+    image: lowcoderorg/lowcoder-ce:3.0.2@sha256:600247ae75eef3e458f295a680e9ee904d5c852515e4338f4f8f28370953814d
     environment:
       REDIS_ENABLED: "true"
       MONGODB_ENABLED: "true"

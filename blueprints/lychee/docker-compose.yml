@@ -1,6 +1,6 @@
 services:
   lychee:
-    image: ghcr.io/lycheeorg/lychee:v7.13.1
+    image: ghcr.io/lycheeorg/lychee:v7.13.2@sha256:c9d10c05c4b287aac0e7f10dcb5326ab7c1a7c10e525db9228be2285e1c6318b
     restart: unless-stopped
     depends_on:
       lychee-mariadb:
@@ -29,7 +29,7 @@ services:
       - lychee-logs:/app/storage/logs
       - lychee-tmp:/app/storage/tmp
   lychee-worker:
-    image: ghcr.io/lycheeorg/lychee:v7.13.1
+    image: ghcr.io/lycheeorg/lychee:v7.13.2@sha256:c9d10c05c4b287aac0e7f10dcb5326ab7c1a7c10e525db9228be2285e1c6318b
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "true"]
@@ -62,7 +62,7 @@ services:
       - lychee-logs:/app/storage/logs
       - lychee-tmp:/app/storage/tmp
   lychee-mariadb:
-    image: mariadb:11.8
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: lychee
