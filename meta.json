@@ -4833,6 +4833,21 @@
     ]
   },
   {
+    "id": "gitbucket",
+    "name": "GitBucket",
+    "version": "4.48.0",
+    "description": "Self-hosted Git platform powered by Scala with GitHub API compatibility, issues, pull requests and wiki.",
+    "logo": "gitbucket.svg",
+    "links": {
+      "github": "https://github.com/gitbucket/gitbucket",
+      "website": "https://gitbucket.github.io",
+      "docs": "https://github.com/gitbucket/gitbucket/wiki"
+    },
+    "tags": [
+      "git"
+    ]
+  },
+  {
     "id": "gitea-mirror",
     "name": "Gitea Mirror",
     "version": "v2.11.2",
@@ -4964,6 +4979,21 @@
     ]
   },
   {
+    "id": "glances",
+    "name": "Glances",
+    "version": "4.3.0.8",
+    "description": "Glances is a cross-platform system monitoring tool. Self-host it on your own server with Dokploy, which deploys Glances as a Docker Compose service in a few clicks.",
+    "logo": "glances.svg",
+    "links": {
+      "github": "https://github.com/nicolargo/glances",
+      "website": "https://nicolargo.github.io/glances/",
+      "docs": "https://glances.readthedocs.io/"
+    },
+    "tags": [
+      "monitoring"
+    ]
+  },
+  {
     "id": "glitchtip",
     "name": "Glitchtip",
     "version": "v4.0",
@@ -5014,6 +5044,73 @@
     ]
   },
   {
+    "id": "go2rtc",
+    "name": "go2rtc",
+    "version": "latest",
+    "description": "Ultimate camera streaming application with support for dozens formats and protocols.",
+    "logo": "go2rtc.png",
+    "links": {
+      "github": "https://github.com/AlexxIT/go2rtc",
+      "website": "https://go2rtc.org/",
+      "docs": "https://go2rtc.org/"
+    },
+    "tags": [
+      "streaming",
+      "webrtc",
+      "video",
+      "home-assistant"
+    ]
+  },
+  {
+    "id": "goatcounter",
+    "name": "GoatCounter",
+    "version": "2.7.0",
+    "description": "GoatCounter is an open source web analytics platform available as a free donation-supported hosted service or self-hosted app. It aims to offer easy to use and meaningful privacy-friendly web analytics as an alternative to Google Analytics or Matomo.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/arp242/goatcounter",
+      "website": "https://www.goatcounter.com/",
+      "docs": "https://www.goatcounter.com/help/"
+    },
+    "tags": [
+      "analytics",
+      "privacy"
+    ]
+  },
+  {
+    "id": "gonic",
+    "name": "Gonic",
+    "version": "0.23.0",
+    "description": "Lightweight Subsonic-compatible music streaming server with a web player.",
+    "logo": "gonic.svg",
+    "links": {
+      "github": "https://github.com/sentriz/gonic",
+      "website": "",
+      "docs": ""
+    },
+    "tags": [
+      "music",
+      "subsonic",
+      "streaming"
+    ]
+  },
+  {
+    "id": "gopeed",
+    "name": "Gopeed",
+    "version": "2.0.0",
+    "description": "Gopeed is a high-speed download manager for HTTP, BitTorrent and magnet links with a web UI. Downloads and app storage are kept in persistent volumes.",
+    "logo": "gopeed.svg",
+    "links": {
+      "github": "https://github.com/GopeedLab/gopeed",
+      "website": "https://gopeed.com",
+      "docs": "https://gopeed.com/docs"
+    },
+    "tags": [
+      "download-manager",
+      "torrent"
+    ]
+  },
+  {
     "id": "gotenberg",
     "name": "Gotenberg",
     "version": "latest",
@@ -5032,6 +5129,23 @@
     ]
   },
   {
+    "id": "gotify",
+    "name": "Gotify",
+    "version": "2.9.1",
+    "description": "Gotify is a simple server for sending and receiving self-hosted push notifications.",
+    "logo": "gotify.svg",
+    "links": {
+      "github": "https://github.com/gotify/server",
+      "website": "https://gotify.net/",
+      "docs": "https://gotify.net/docs/"
+    },
+    "tags": [
+      "notifications",
+      "self-hosted",
+      "push"
+    ]
+  },
+  {
     "id": "grafana",
     "name": "Grafana",
     "version": "9.5.20",
@@ -5044,6 +5158,56 @@
     },
     "tags": [
       "monitoring"
+    ]
+  },
+  {
+    "id": "gramps-web",
+    "name": "Gramps Web",
+    "version": "26.11.3",
+    "description": "Gramps Web is a self-hosted web interface for the Gramps genealogy system - build, browse and share your family tree online, with bidirectional sync to Gramps Desktop.",
+    "logo": "gramps-web.svg",
+    "links": {
+      "github": "https://github.com/gramps-project/gramps-web",
+      "website": "https://www.grampsweb.org/",
+      "docs": "https://www.grampsweb.org/install_setup/deployment/"
+    },
+    "tags": [
+      "genealogy",
+      "family-tree",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "grav",
+    "name": "Grav",
+    "version": "2.2.32",
+    "description": "Grav is a modern, fast, flat-file CMS: content lives in Markdown files, no database needed. This template runs the official Grav image with the Admin panel; Grav auto-installs into a persistent volume on first start.",
+    "logo": "grav.png",
+    "links": {
+      "github": "https://github.com/getgrav/grav",
+      "website": "https://getgrav.org",
+      "docs": "https://learn.getgrav.org"
+    },
+    "tags": [
+      "cms",
+      "website",
+      "flat-file"
+    ]
+  },
+  {
+    "id": "graylog",
+    "name": "Graylog",
+    "version": "7.1.9",
+    "description": "Graylog Open collects, indexes, and searches logs, with dashboards and alerts. Includes MongoDB and OpenSearch.",
+    "logo": "graylog.png",
+    "links": {
+      "github": "https://github.com/Graylog2/graylog2-server",
+      "website": "https://graylog.org/",
+      "docs": "https://go2docs.graylog.org/"
+    },
+    "tags": [
+      "monitoring",
+      "logging"
     ]
   },
   {
