@@ -13262,6 +13262,141 @@
     ]
   },
   {
+    "id": "sure",
+    "name": "Sure",
+    "version": "0.7.6-hotfix.2",
+    "description": "Sure is an open-source personal finance application for tracking accounts, transactions, budgets, investments and net worth. It is a community-maintained fork of Maybe Finance.",
+    "logo": "sure.svg",
+    "links": {
+      "github": "https://github.com/we-promise/sure",
+      "website": "https://sure.am",
+      "docs": "https://docs.sure.am"
+    },
+    "tags": [
+      "finance",
+      "budgeting",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "surrealdb",
+    "name": "SurrealDB",
+    "version": "2.3.10",
+    "description": "SurrealDB is a native, open-source, multi-model database that lets you store and manage data across relational, document, graph, time-series, vector & search, and geospatial modelsâ€”all in one place.",
+    "logo": "surrealdb.svg",
+    "links": {
+      "github": "https://github.com/surrealdb/surrealdb",
+      "website": "https://surrealdb.com",
+      "docs": "https://surrealdb.com/docs/surrealdb"
+    },
+    "tags": [
+      "database",
+      "sql",
+      "surrealdb"
+    ]
+  },
+  {
+    "id": "swagger-ui",
+    "name": "Swagger UI",
+    "version": "5.36.0",
+    "description": "Swagger UI renders interactive API documentation from an OpenAPI specification. This template serves it from a single tiny nginx container; point SWAGGER_JSON_URL at your spec (defaults to the public Petstore demo).",
+    "logo": "swagger-ui.png",
+    "links": {
+      "github": "https://github.com/swagger-api/swagger-ui",
+      "website": "https://swagger.io/tools/swagger-ui/",
+      "docs": "https://swagger.io/docs/open-source-tools/swagger-ui/"
+    },
+    "tags": [
+      "api",
+      "documentation",
+      "openapi"
+    ]
+  },
+  {
+    "id": "swetrix",
+    "name": "Swetrix",
+    "version": "5.5.4",
+    "description": "Swetrix is an open-source, privacy-friendly and cookieless web analytics platform — a self-hosted alternative to Google Analytics with funnels, custom events, error tracking and performance monitoring.",
+    "logo": "swetrix.png",
+    "links": {
+      "github": "https://github.com/Swetrix/swetrix",
+      "website": "https://swetrix.com",
+      "docs": "https://swetrix.com/docs/selfhosting/configuring"
+    },
+    "tags": [
+      "analytics",
+      "privacy",
+      "monitoring"
+    ]
+  },
+  {
+    "id": "synapse",
+    "name": "Synapse",
+    "version": "v1.156.0",
+    "description": "Synapse is the reference homeserver implementation for Matrix, an open standard for secure, decentralised, real-time communication.",
+    "logo": "synapse.svg",
+    "links": {
+      "github": "https://github.com/element-hq/synapse",
+      "website": "https://element-hq.github.io/synapse/latest/",
+      "docs": "https://element-hq.github.io/synapse/latest/setup/installation.html"
+    },
+    "tags": [
+      "matrix",
+      "communication"
+    ]
+  },
+  {
+    "id": "syncthing",
+    "name": "Syncthing",
+    "version": "latest",
+    "description": "Syncthing keeps your devices and files continuously in sync. Self-host it on your own server with Dokploy, which deploys Syncthing as a Docker Compose service in a few clicks.",
+    "logo": "syncthing.svg",
+    "links": {
+      "github": "https://github.com/syncthing/syncthing",
+      "website": "https://syncthing.net/",
+      "docs": "https://docs.syncthing.net/"
+    },
+    "tags": [
+      "file-sync",
+      "synchronization",
+      "backup"
+    ]
+  },
+  {
+    "id": "systemprompt",
+    "name": "systemprompt",
+    "version": "0.21.0",
+    "description": "Self-owned AI control plane: governance gateway for Claude, OpenAI, and Gemini with policy checks, audit trails, rate limits, and MCP orchestration. Requires at least one AI provider API key.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/systempromptio/systemprompt-template",
+      "website": "https://systemprompt.io",
+      "docs": "https://systemprompt.io/documentation/"
+    },
+    "tags": [
+      "ai",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "taiga",
+    "name": "Taiga",
+    "version": "latest",
+    "description": "Taiga is a free and open-source project management platform for agile developers, designers and project managers.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/taigaio/taiga-docker",
+      "website": "https://taiga.io/",
+      "docs": "https://docs.taiga.io/"
+    },
+    "tags": [
+      "project-management",
+      "agile",
+      "scrum",
+      "kanban"
+    ]
+  },
+  {
     "id": "tailscale-exitnode",
     "name": "Tailscale Exit nodes",
     "version": "1.0.0",
@@ -13274,6 +13409,40 @@
     },
     "tags": [
       "network"
+    ]
+  },
+  {
+    "id": "tandoor-recipes",
+    "name": "Tandoor Recipes",
+    "version": "2.6.11",
+    "description": "Tandoor Recipes is a self-hosted recipe manager, meal planner, and shopping list application.",
+    "logo": "tandoor-recipes.svg",
+    "links": {
+      "github": "https://github.com/TandoorRecipes/recipes",
+      "website": "https://tandoor.dev/",
+      "docs": "https://docs.tandoor.dev/"
+    },
+    "tags": [
+      "recipes",
+      "meal-planning",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "tautulli",
+    "name": "Tautulli",
+    "version": "v2.19.1",
+    "description": "Tautulli is a monitoring and tracking tool for Plex Media Server — watch statistics, history, graphs and custom notifications for everything your Plex server streams.",
+    "logo": "tautulli.png",
+    "links": {
+      "github": "https://github.com/Tautulli/Tautulli",
+      "website": "https://tautulli.com",
+      "docs": "https://docs.tautulli.com"
+    },
+    "tags": [
+      "media",
+      "plex",
+      "monitoring"
     ]
   },
   {
