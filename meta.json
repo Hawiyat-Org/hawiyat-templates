@@ -8587,7 +8587,7 @@
   {
     "id": "n8n-runner-postgres-ollama",
     "name": "n8n + Worker + Runner with Redis/Postgres and Ollama",
-    "version": "latest",
+    "version": "3.8.2",
     "description": "n8n is an open source low-code platform for automating workflows and integrations with PostgreSQL database and Ollama AI model.",
     "logo": "n8n.png",
     "links": {
@@ -8607,7 +8607,7 @@
   {
     "id": "n8n-with-postgres",
     "name": "n8n with Postgres",
-    "version": "latest",
+    "version": "3.8.2",
     "description": "n8n is an open source low-code platform for automating workflows and integrations with PostgreSQL database for better performance and scalability.",
     "logo": "n8n.png",
     "links": {
@@ -8625,7 +8625,7 @@
   {
     "id": "nakama",
     "name": "Nakama",
-    "version": "0.4.71",
+    "version": "0.4.84",
     "description": "AI agent platform for teams: a shared workspace where agents get their own tools, skills, memory and channels (Telegram, WhatsApp, Discord, Slack) with orgs, invites and roles built in.",
     "logo": "nakama.svg",
     "links": {
@@ -8659,7 +8659,7 @@
   {
     "id": "navidrome",
     "name": "Navidrome",
-    "version": "latest",
+    "version": "0.66.0",
     "description": "Navidrome is a modern music server and streamer compatible with Subsonic/Airsonic. Stream your music collection anywhere.",
     "logo": "navidrome.png",
     "links": {
@@ -8679,7 +8679,7 @@
   {
     "id": "naviserver",
     "name": "NaviServer",
-    "version": "2.4.5",
+    "version": "2.6.0",
     "description": "A lightweight Minecraft server manager with a web interface, CLI, automatic JVM management, monitoring, and support for Vanilla, Paper, Fabric, Forge, and NeoForge.",
     "logo": "naviserver.png",
     "links": {
@@ -8725,7 +8725,7 @@
   {
     "id": "neko",
     "name": "Neko",
-    "version": "latest",
+    "version": "3.2.0",
     "description": "Neko is a self-hosted virtual browser that runs in Docker and allows you to share browser sessions with others.",
     "logo": "logo.png",
     "links": {
@@ -8743,7 +8743,7 @@
   {
     "id": "netbird",
     "name": "NetBird",
-    "version": "0.83.2",
+    "version": "0.86.0",
     "description": "NetBird is an open-source, WireGuard-based overlay network that connects devices, servers and containers into one private mesh — this template runs the self-hosted management server (with its embedded Dex identity provider) and the web dashboard on a single domain.",
     "logo": "netbird.png",
     "links": {
@@ -8761,7 +8761,7 @@
   {
     "id": "netbird-client",
     "name": "NetBird Client",
-    "version": "0.83.2",
+    "version": "0.86.0",
     "description": "Companion template to NetBird: runs the NetBird agent as a hardened routing peer (for example an exit node) on a Docker host, joining an existing self-hosted NetBird network with a setup key.",
     "logo": "netbird-client.png",
     "links": {

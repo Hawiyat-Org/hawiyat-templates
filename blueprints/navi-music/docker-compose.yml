@@ -1,6 +1,6 @@
 services:
   navi-music:
-    image: ghcr.io/andre-carbajal/navimusic:4.3.0
+    image: ghcr.io/andre-carbajal/navimusic:4.3.0@sha256:27000cceb2eb9491c4be70d99458ecdfa856c030fcf6b70c0002bdd83380ecfe
     restart: unless-stopped
     depends_on:
       - yt-cipher
@@ -26,7 +26,7 @@ services:
       YOUTUBE_CIPHER_PASSWORD: ${YOUTUBE_CIPHER_PASSWORD}
 
   yt-cipher:
-    image: ghcr.io/kikkia/yt-cipher:master@sha256:4c5ec381ff57336cfc24822d2b526a5ad7cd0171f61065a1bbc87bb736842449
+    image: ghcr.io/kikkia/yt-cipher@sha256:4c5ec381ff57336cfc24822d2b526a5ad7cd0171f61065a1bbc87bb736842449
     restart: unless-stopped
     environment:
       OVERRIDE_PLAYER_VARIANT: IAS

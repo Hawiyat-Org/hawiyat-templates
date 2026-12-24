@@ -1,6 +1,6 @@
 services:
   naviserver:
-    image: ghcr.io/andre-carbajal/naviserver:2.4.5
+    image: ghcr.io/andre-carbajal/naviserver:2.6.0@sha256:e17012a81e7d18fb91e467c2cfc93d9c8fb478de51aa8d0e10408e28e9a87f20
     restart: unless-stopped
     expose:
       - "23008"

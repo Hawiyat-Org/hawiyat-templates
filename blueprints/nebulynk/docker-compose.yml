@@ -4,7 +4,7 @@
 services:
   frontend:
     build:
-      context: "https://github.com/sapientorius/Nebulynk.git#${NEBULYNK_SOURCE_REF:-v0.7.1}"
+      context: "https://github.com/sapientorius/Nebulynk.git#9a2c46a97c4b5198895e67d922ea1e7ddab9350e"
       dockerfile: frontend/Dockerfile
       args:
         NODE_IMAGE: "${NEBULYNK_NODE_IMAGE:-node:22.23.1-alpine3.24}"
@@ -21,7 +21,7 @@ services:
     restart: unless-stopped
 
   postgres:
-    image: "${NEBULYNK_POSTGRES_IMAGE:-postgres:17-alpine3.24@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193}"
+    image: "postgres:17.12-alpine3.24@sha256:b1a82bbd00d3a590fa07ae000cf6043af30b41589fe4d1bfc758239d5ea610d7"
     environment:
       POSTGRES_DB: "${POSTGRES_DB:-nebulynk}"
       POSTGRES_USER: "${POSTGRES_USER:-nebulynk}"
@@ -31,14 +31,14 @@ services:
     restart: unless-stopped
 
   redis:
-    image: "${NEBULYNK_REDIS_IMAGE:-redis:7.4.7-alpine3.21}"
+    image: "redis:7.4.12-alpine3.21@sha256:c5d34a98396a4775e223c74e929162c35c5a2182901ba26b50ade939941ce14b"
     volumes:
       - nebulynk_redis_data:/data
     restart: unless-stopped
 
   # Prepare named Garage volumes for the unprivileged Garage process.
   garage-volume-init:
-    image: alpine:3.21.5
+    image: alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
     user: "0:0"
     command: ["sh", "-ec", "chown -R 65532:65532 /var/lib/garage/meta /var/lib/garage/data"]
     volumes:
@@ -47,7 +47,7 @@ services:
     restart: "no"
 
   garage:
-    image: "${NEBULYNK_GARAGE_IMAGE:-dxflrs/garage:v2.3.0}"
+    image: "dxflrs/garage:v2.6.0@sha256:4b5a318fc9fe2fbec5d3af590eeafe05d83492e6411266fa0b9e215c20264013"
     user: "65532:65532"
     depends_on:
       garage-volume-init:
@@ -69,7 +69,7 @@ services:
     restart: unless-stopped
 
   livekit:
-    image: "${NEBULYNK_LIVEKIT_SERVER_IMAGE:-livekit/livekit-server:v1.13.4}"
+    image: "livekit/livekit-server:v1.14.1@sha256:d5156d09b1053fd51a11d4cb568031185813044ea6a93a19363705fa270b1b3c"
     user: "65532:65532"
     command: --config /livekit.yaml
     depends_on:
@@ -87,7 +87,7 @@ services:
     restart: unless-stopped
 
   livekit-egress:
-    image: "${NEBULYNK_LIVEKIT_EGRESS_IMAGE:-livekit/egress:v1.13.0}"
+    image: "livekit/egress:v1.16.0@sha256:3d8094b76705887c544ebbfa322524570e4a20a9aec1d44373c8d2147bee1985"
     user: egress
     command: --config /livekit-egress.yaml
     environment:
@@ -116,7 +116,7 @@ services:
       retries: 3
       start_period: 60s
     build:
-      context: "https://github.com/sapientorius/Nebulynk.git#${NEBULYNK_SOURCE_REF:-v0.7.1}"
+      context: "https://github.com/sapientorius/Nebulynk.git#9a2c46a97c4b5198895e67d922ea1e7ddab9350e"
       dockerfile: backend/Dockerfile
       args:
         NODE_IMAGE: "${NEBULYNK_NODE_IMAGE:-node:22.23.1-alpine3.24}"
@@ -188,7 +188,7 @@ services:
 
   transcription-worker:
     build:
-      context: "https://github.com/sapientorius/Nebulynk.git#${NEBULYNK_SOURCE_REF:-v0.7.1}"
+      context: "https://github.com/sapientorius/Nebulynk.git#9a2c46a97c4b5198895e67d922ea1e7ddab9350e"
       dockerfile: backend/Dockerfile
       args:
         NODE_IMAGE: "${NEBULYNK_NODE_IMAGE:-node:22.23.1-alpine3.24}"

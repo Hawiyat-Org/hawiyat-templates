@@ -1,6 +1,6 @@
 services:
   nakama:
-    image: ghcr.io/ahmadrosid/nakama:0.4.71
+    image: ghcr.io/ahmadrosid/nakama:0.4.84@sha256:991415d891c5f32b4aba19e2b89201945fce2580a3a6e264c2b6d52955b238f7
     restart: unless-stopped
     expose:
       - 4310
@@ -24,7 +24,7 @@ services:
   # COMPOSE_PROFILES=updater in .env. It holds the Docker socket, which is root
   # on this host, so it opens no port and only upgrades the nakama service.
   updater:
-    image: docker:29-cli
+    image: docker:29.10.2-cli@sha256:cc8dfc3346c62e18fef4a763004e6a4a09edbe23c2796b5a531bc416fea27439
     profiles: ["updater"]
     environment:
       # The docker:cli image defaults to tcp://docker:2375.

@@ -1,6 +1,6 @@
 services:
   config-init:
-    image: alpine:3.20
+    image: alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
     environment:
       - NETBIRD_DOMAIN=${NETBIRD_DOMAIN}
       - NB_AUTH_SECRET=${NB_AUTH_SECRET}
@@ -42,7 +42,7 @@ services:
     volumes:
       - cfg:/cfg
   netbird-server:
-    image: netbirdio/netbird-server:0.83.2
+    image: netbirdio/netbird-server:0.86.0@sha256:b79f759fa7043cd7e8397468299e68413a04b6f784096a290d35cc08e63bdb14
     restart: unless-stopped
     depends_on:
       config-init:
@@ -79,7 +79,7 @@ services:
       - "traefik.http.services.nb-grpc.loadbalancer.server.port=80"
     command: ["--config", "/etc/netbird/config.yaml"]
   dashboard:
-    image: netbirdio/dashboard:v2.98.0
+    image: netbirdio/dashboard:v2.104.0@sha256:45b05550f40e9c77843fd5c9d17f33a64274f0e89072296a078b9ebb6655b26c
     restart: unless-stopped
     environment:
       - NETBIRD_MGMT_API_ENDPOINT=https://${NETBIRD_DOMAIN}

@@ -1,6 +1,6 @@
 services:
   n8n:
-    image: n8nio/n8n:latest
+    image: n8nio/n8n:3.8.2@sha256:8a9a8078a143bbd0ef31110b55d3cd4c3733fab5b475e18c36bca11b29974278
     restart: unless-stopped
     environment:
       - NODE_ENV=production
@@ -56,7 +56,7 @@ services:
         condition: service_healthy
 
   n8n-worker:
-    image: docker.n8n.io/n8nio/n8n:latest
+    image: n8nio/n8n:3.4.2@sha256:bcd52643198539845200949626d721142a4a37732b2db36c57d1fb55c5c9587d
     restart: always
     command: worker
     environment:
@@ -83,7 +83,7 @@ services:
       - redis
 
   n8n-runner:
-    image: n8nio/runners:nightly
+    image: n8nio/runners:3.8.2@sha256:74e458147924b05a106cdb1071e8c302c237ed00ce5dc6e346ef12a058141c33
     restart: always
     environment:
       - N8N_RUNNERS_TASK_BROKER_URI=http://n8n:5679
@@ -95,13 +95,13 @@ services:
       - n8n
 
   ollama:
-    image: ollama/ollama:latest
+    image: ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
     restart: unless-stopped
     volumes:
       - ollama_storage:/home/node/.ollama
       
   init-ollama:
-    image: ollama/ollama:latest
+    image: ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
     volumes:
       - ollama_storage:/home/node/.ollama
     entrypoint: /bin/sh
@@ -112,7 +112,7 @@ services:
       - "sleep 3; ollama pull llama3.2:latest; ollama pull gemma3:latest"
 
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     command: redis-server --appendonly yes
     healthcheck:
@@ -124,7 +124,7 @@ services:
       - redis_storage:/data
       
   postgres:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     hostname: postgres
     restart: unless-stopped
     environment:
