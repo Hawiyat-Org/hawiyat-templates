@@ -34,6 +34,18 @@ interface TemplateFiles {
   config: string | null;
 }
 
+const safeHttpUrl = (value?: string): string | undefined => {
+  if (!value) return undefined;
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:"
+      ? value
+      : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
 interface TemplateDialogProps {
   selectedTemplate: Template | null;
   templateFiles: TemplateFiles | null;
@@ -47,6 +59,12 @@ const TemplateDialog: React.FC<TemplateDialogProps> = ({
   modalLoading,
   onOpenChange,
 }) => {
+  const githubUrl = safeHttpUrl(selectedTemplate?.links.github);
+  const websiteUrl = safeHttpUrl(selectedTemplate?.links.website);
+  const docsUrl = safeHttpUrl(selectedTemplate?.links.docs);
+  const templatePath = selectedTemplate
+    ? `${encodeURIComponent(selectedTemplate.id)}/${encodeURIComponent(selectedTemplate.logo ?? "")}`
+    : "";
   const getBase64Config = () => {
     if (!templateFiles?.dockerCompose && !templateFiles?.config) return "";
 
@@ -67,7 +85,7 @@ const TemplateDialog: React.FC<TemplateDialogProps> = ({
           <div className="flex items-center gap-4">
             {selectedTemplate?.logo && (
               <img
-                src={`/blueprints/${selectedTemplate.id}/${selectedTemplate.logo}`}
+                src={`/blueprints/${templatePath}`}
                 alt={selectedTemplate.name}
                 className="w-12 h-12 object-contain"
               />
@@ -81,9 +99,9 @@ const TemplateDialog: React.FC<TemplateDialogProps> = ({
                   {selectedTemplate?.version}
                 </span>
                 <div className="flex gap-2 flex-wrap">
-                  {selectedTemplate?.links.github && (
+                  {githubUrl && (
                     <a
-                      href={selectedTemplate.links.github}
+                      href={githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-gray-600 hover:text-gray-900"
@@ -91,9 +109,9 @@ const TemplateDialog: React.FC<TemplateDialogProps> = ({
                       GitHub
                     </a>
                   )}
-                  {selectedTemplate?.links.website && (
+                  {websiteUrl && (
                     <a
-                      href={selectedTemplate.links.website}
+                      href={websiteUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-gray-600 hover:text-gray-900"
@@ -101,9 +119,9 @@ const TemplateDialog: React.FC<TemplateDialogProps> = ({
                       Website
                     </a>
                   )}
-                  {selectedTemplate?.links.docs && (
+                  {docsUrl && (
                     <a
-                      href={selectedTemplate.links.docs}
+                      href={docsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-gray-600 hover:text-gray-900"
@@ -112,7 +130,7 @@ const TemplateDialog: React.FC<TemplateDialogProps> = ({
                     </a>
                   )}
                   <a
-                    href={`https://github.com/Hawiyat-Org/hawiyat-templates/tree/main/blueprints/${selectedTemplate?.id}`}
+                    href={`https://github.com/Hawiyat-Org/hawiyat-templates/tree/main/blueprints/${encodeURIComponent(selectedTemplate?.id ?? "")}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-gray-600 hover:text-gray-900"

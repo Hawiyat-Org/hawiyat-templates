@@ -45,15 +45,11 @@ const Search = () => {
     );
   }, [uniqueTags, tagSearch]);
 
-  // Keep the URL query and local search query in sync on first load.
+  // Keep the URL query and local search query in sync (initial load/back-forward).
+  const queryFromUrl = searchParams.get("q") || "";
   React.useEffect(() => {
-    const queryFromUrl = searchParams.get("q") || "";
-    if (queryFromUrl !== searchQuery) {
-      setSearchQuery(queryFromUrl);
-    }
-    // Only react to URL navigation on initial mount/back-forward.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
+    setSearchQuery(queryFromUrl);
+  }, [queryFromUrl, setSearchQuery]);
 
   // Single owner of template filtering (name + description + tags).
   React.useEffect(() => {

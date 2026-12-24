@@ -35,12 +35,7 @@ interface TemplateGridProps {
 }
 
 const TemplateGrid: React.FC<TemplateGridProps> = ({ view }) => {
-  const {
-    setTemplates,
-    setTemplatesCount,
-    filteredTemplates,
-    setFilteredTemplates,
-  } = useStore();
+  const { setTemplates, filteredTemplates } = useStore();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const searchQuery = useStore((state) => state.searchQuery);
@@ -63,8 +58,6 @@ const TemplateGrid: React.FC<TemplateGridProps> = ({ view }) => {
         }
         const data = await response.json();
         setTemplates(data);
-        setFilteredTemplates(data);
-        setTemplatesCount(data.length);
         setLoading(false);
       } catch (err) {
         setError(err instanceof Error ? err.message : "An error occurred");
@@ -73,7 +66,7 @@ const TemplateGrid: React.FC<TemplateGridProps> = ({ view }) => {
     };
 
     fetchTemplates();
-  }, [setTemplates, setFilteredTemplates]);
+  }, [setTemplates]);
 
   const fetchTemplateFiles = async (templateId: string) => {
     setModalLoading(true);
@@ -169,7 +162,7 @@ const TemplateGrid: React.FC<TemplateGridProps> = ({ view }) => {
                   })}
                 >
                   <img
-                    src={`/blueprints/${template.id}/${template.logo}`}
+                    src={`/blueprints/${encodeURIComponent(template.id)}/${encodeURIComponent(template.logo ?? "")}`}
                     alt={template.name}
                     className={cn("w-auto h-12 s object-contain mb-2", {
                       "w-auto h-12": view === "grid",

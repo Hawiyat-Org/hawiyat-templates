@@ -16,8 +16,11 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
         with:
@@ -41,19 +44,35 @@ jobs:
         working-directory: app
         run: pnpm run build
 
+      - name: Check built catalog
+        working-directory: app
+        run: pnpm run check:dist
+
       - name: Test static server
         working-directory: app
         run: pnpm test
+
+      - name: Validate deploy assets
+        run: |
+          set -euo pipefail
+          bash -n deploy/deploy.sh
+          IMAGE_REF="ghcr.io/hawiyat-org/hawiyat-templates@sha256:$(printf '0%.0s' $(seq 1 64))" \
+            docker compose -f deploy/docker-compose.yml config >/dev/null
 
   image:
     needs: validate
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       packages: write
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
@@ -63,10 +82,14 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+      - id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           push: true
+          platforms: linux/amd64
+          build-args: |
+            GITHUB_SHA=${{ github.sha }}
           tags: |
             ghcr.io/hawiyat-org/hawiyat-templates:latest
             ghcr.io/hawiyat-org/hawiyat-templates:sha-${{ github.sha }}
@@ -77,11 +100,14 @@ jobs:
     needs: image
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       packages: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Configure SSH
         env:
@@ -90,8 +116,7 @@ jobs:
         run: |
           set -euo pipefail
           install -m 700 -d ~/.ssh
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
+          (umask 077 && printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key)
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 644 ~/.ssh/known_hosts
 
@@ -99,23 +124,35 @@ jobs:
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USERNAME }}
-          IMAGE_TAG: sha-${{ github.sha }}
+          IMAGE_REF: ghcr.io/hawiyat-org/hawiyat-templates@${{ needs.image.outputs.digest }}
+          EXPECTED_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+          COMPOSE_NEXT: /opt/hawiyat-compose-templates/docker-compose.yml.next.${{ github.run_id }}-${{ github.run_attempt }}
           GHCR_USER: ${{ github.actor }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          SSH_OPTS=(-i ~/.ssh/deploy_key -o UserKnownHostsFile="$HOME/.ssh/known_hosts" -o StrictHostKeyChecking=yes -o BatchMode=yes)
+          SSH_OPTS=(-i ~/.ssh/deploy_key -o UserKnownHostsFile="$HOME/.ssh/known_hosts" -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=15 -o IdentitiesOnly=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3)
           remote() { ssh "${SSH_OPTS[@]}" "$SSH_USER@$SSH_HOST" "$@"; }
+          cleanup() {
+            remote "sudo rm -rf /root/.docker-hawiyat-templates; sudo rm -f '$COMPOSE_NEXT'" || true
+          }
+          trap cleanup EXIT
 
-          remote "sudo install -d -m 755 -o '$SSH_USER' -g '$SSH_USER' /opt/hawiyat-compose-templates"
-          base64 -w0 deploy/docker-compose.yml | remote "base64 -d | sudo tee /opt/hawiyat-compose-templates/docker-compose.yml.next >/dev/null"
-          base64 -w0 deploy/deploy.sh | remote "base64 -d | sudo tee /opt/hawiyat-compose-templates/deploy.sh >/dev/null"
-          remote "sudo chmod 755 /opt/hawiyat-compose-templates/deploy.sh && sudo chown '$SSH_USER:$SSH_USER' /opt/hawiyat-compose-templates/docker-compose.yml.next /opt/hawiyat-compose-templates/deploy.sh"
-          printf '%s' "$GHCR_TOKEN" | remote "sudo docker login ghcr.io -u '$GHCR_USER' --password-stdin"
-          remote "sudo bash /opt/hawiyat-compose-templates/deploy.sh '$IMAGE_TAG'"
+          remote "sudo install -d -m 755 -o root -g root /opt/hawiyat-compose-templates"
+          base64 -w0 deploy/docker-compose.yml | remote "base64 -d | sudo tee '$COMPOSE_NEXT' >/dev/null"
+          remote "sudo chown root:root '$COMPOSE_NEXT' && sudo chmod 644 '$COMPOSE_NEXT'"
+          remote "sudo install -d -m 700 -o root -g root /root/.docker-hawiyat-templates"
+          printf '%s' "$GHCR_TOKEN" | remote "sudo env DOCKER_CONFIG=/root/.docker-hawiyat-templates docker login ghcr.io -u '$GHCR_USER' --password-stdin"
+          remote "sudo env DOCKER_CONFIG=/root/.docker-hawiyat-templates bash -s -- '$IMAGE_REF' '$EXPECTED_SHA' '$COMPOSE_NEXT'" < deploy/deploy.sh
+          remote "sudo rm -rf /root/.docker-hawiyat-templates"
 
-      - name: Verify public endpoint
+      - name: Verify public catalog
         run: |
           set -euo pipefail
-          curl -fsS --retry 12 --retry-delay 5 --retry-all-errors --max-time 15 https://templates.hawiyat.cloud/healthz
-          curl -fsS --max-time 15 https://templates.hawiyat.cloud/meta.json | python3 -c 'import json,sys; data=json.load(sys.stdin); assert len(data) >= 328, len(data); print("public meta count", len(data))'
+          curl -fsS --retry 6 --retry-delay 5 --max-time 15 https://templates.hawiyat.cloud/healthz
+          curl -fsS --max-time 15 "https://templates.hawiyat.cloud/version.json?v=${GITHUB_SHA}" | python3 -c 'import json,os,sys; data=json.load(sys.stdin); assert data.get("sha")==os.environ["GITHUB_SHA"], data; print("public version", data["sha"])'
+          expected="$(python3 -c 'import json; print(len(json.load(open("meta.json"))))')"
+          actual="$(curl -fsS --max-time 15 "https://templates.hawiyat.cloud/meta.json?v=${GITHUB_SHA}" | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))')"
+          echo "public meta count: $actual (expected $expected)"
+          test "$actual" = "$expected"

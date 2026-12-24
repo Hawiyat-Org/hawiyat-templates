@@ -9,8 +9,8 @@ export default defineConfig({
     viteStaticCopy({
 			targets: [
 				{
-					src: '../blueprints/**/*',
-					dest: './blueprints' // raíz de dist (public root)
+					src: '../blueprints',
+					dest: '.'
 				},
 				{
 					src: '../meta.json',

@@ -1,4 +1,5 @@
 FROM node:24-alpine AS build
+ARG GITHUB_SHA=dev
 WORKDIR /src
 RUN corepack enable && corepack prepare pnpm@10.34.9 --activate
 COPY app/package.json app/pnpm-lock.yaml ./app/
@@ -6,7 +7,9 @@ RUN cd app && pnpm install --frozen-lockfile
 COPY app ./app
 COPY blueprints ./blueprints
 COPY meta.json ./meta.json
-RUN cd app && pnpm run build
+RUN mkdir -p app/public \
+  && printf '{"sha":"%s"}\n' "$GITHUB_SHA" > app/public/version.json \
+  && cd app && pnpm run build
 
 FROM node:24-alpine AS runtime
 WORKDIR /app

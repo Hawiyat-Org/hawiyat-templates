@@ -2,8 +2,14 @@ name: hawiyat-compose-templates
 
 services:
   app:
-    image: ${IMAGE_REPO:-ghcr.io/hawiyat-org/hawiyat-templates}:${IMAGE_TAG:-latest}
+    image: ${IMAGE_REF:?IMAGE_REF is required}
     restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
     networks:
       - core-network
     mem_limit: 128m
@@ -33,8 +39,10 @@ services:
       traefik.http.routers.hawiyat-templates-web.service: "hawiyat-templates"
       traefik.http.routers.hawiyat-templates-websecure.rule: "Host(`templates.hawiyat.cloud`)"
       traefik.http.routers.hawiyat-templates-websecure.entrypoints: "websecure"
+      traefik.http.routers.hawiyat-templates-websecure.middlewares: "hawiyat-templates-compress@docker"
       traefik.http.routers.hawiyat-templates-websecure.service: "hawiyat-templates"
       traefik.http.routers.hawiyat-templates-websecure.tls.certresolver: "letsencrypt"
+      traefik.http.middlewares.hawiyat-templates-compress.compress: "true"
       traefik.http.services.hawiyat-templates.loadbalancer.server.port: "8080"
 
 networks:

@@ -10,7 +10,8 @@
     "typecheck": "tsc -b",
     "test": "node --test server.test.mjs",
     "validate": "node scripts/validate.mjs",
-    "serve": "node server.mjs"
+    "serve": "node server.mjs",
+    "check:dist": "node scripts/check-dist.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.19.1",

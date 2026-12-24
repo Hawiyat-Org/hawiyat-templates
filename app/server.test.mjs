@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, rm, symlink, writeFile } from "node:fs/promises";
+import { connect } from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { after, before, test } from "node:test";
@@ -7,6 +8,7 @@ import { after, before, test } from "node:test";
 import { createStaticServer } from "./server.mjs";
 
 let baseUrl;
+let port;
 let root;
 let server;
 
@@ -21,10 +23,12 @@ before(async () => {
 		path.join(root, "blueprints", "demo", "docker-compose.yml"),
 		"services: {}",
 	);
+	await symlink("/etc/hostname", path.join(root, "leak.txt"));
 	server = createStaticServer({ root });
 	await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 	const address = server.address();
-	baseUrl = `http://127.0.0.1:${address.port}`;
+	port = address.port;
+	baseUrl = `http://127.0.0.1:${port}`;
 });
 
 after(async () => {
@@ -32,10 +36,11 @@ after(async () => {
 	await rm(root, { recursive: true, force: true });
 });
 
-test("healthz returns ok", async () => {
+test("healthz returns ok and security headers", async () => {
 	const response = await fetch(`${baseUrl}/healthz`);
 	assert.equal(response.status, 200);
 	assert.equal(await response.text(), "ok\n");
+	assert.equal(response.headers.get("x-frame-options"), "DENY");
 });
 
 test("serves static catalog and blueprint files", async () => {
@@ -43,12 +48,20 @@ test("serves static catalog and blueprint files", async () => {
 	assert.equal(meta.status, 200);
 	assert.equal(await meta.text(), "[]");
 	assert.equal(meta.headers.get("cache-control"), "no-cache");
+	assert.match(
+		meta.headers.get("content-security-policy") ?? "",
+		/default-src 'self'/,
+	);
 
 	const compose = await fetch(
 		`${baseUrl}/blueprints/demo/docker-compose.yml`,
 	);
 	assert.equal(compose.status, 200);
 	assert.equal(await compose.text(), "services: {}");
+	assert.match(
+		compose.headers.get("content-security-policy") ?? "",
+		/sandbox/,
+	);
 
 	const asset = await fetch(`${baseUrl}/assets/app.js`);
 	assert.equal(asset.status, 200);
@@ -68,4 +81,34 @@ test("falls back only for SPA routes, not missing assets or traversal", async ()
 
 	const traversal = await fetch(`${baseUrl}/..%2f..%2fetc%2fpasswd`);
 	assert.equal(traversal.status, 400);
+
+	const symlinkLeak = await fetch(`${baseUrl}/leak.txt`);
+	assert.equal(symlinkLeak.status, 404);
+
+	const method = await fetch(`${baseUrl}/meta.json`, { method: "POST" });
+	assert.equal(method.status, 405);
+});
+
+test("malformed request targets return 400 without crashing", async () => {
+	const rawRequest = (target) =>
+		new Promise((resolve, reject) => {
+			const socket = connect(port, "127.0.0.1", () => {
+				socket.write(
+					`GET ${target} HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n`,
+				);
+			});
+			let response = "";
+			socket.on("data", (chunk) => {
+				response += chunk.toString("utf8");
+			});
+			socket.on("end", () => resolve(response));
+			socket.on("error", reject);
+		});
+
+	for (const target of ["//", "/\\", "http://["]) {
+		const response = await rawRequest(target);
+		assert.match(response, /^HTTP\/1\.1 400 /, target);
+	}
+	const healthy = await fetch(`${baseUrl}/healthz`);
+	assert.equal(healthy.status, 200);
 });

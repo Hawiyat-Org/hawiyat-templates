@@ -1,8 +1,12 @@
 .git
 .github
+.env*
 app/dist
 app/node_modules
 **/node_modules
 **/.DS_Store
 *.log
+*.pem
+*.key
 .e2e*
+deploy

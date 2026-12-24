@@ -17,7 +17,8 @@ const Navigation = () => {
           onClick={() => {
             window.open(
               "https://github.com/Hawiyat-Org/hawiyat-templates/issues/new",
-              "_blank"
+              "_blank",
+              "noopener,noreferrer"
             );
           }}
         >
@@ -27,7 +28,11 @@ const Navigation = () => {
 
         <Button
           onClick={() => {
-            window.open("https://github.com/Hawiyat-Org/hawiyat-templates", "_blank");
+            window.open(
+              "https://github.com/Hawiyat-Org/hawiyat-templates",
+              "_blank",
+              "noopener,noreferrer"
+            );
           }}
           variant="outline"
           //   className="flex cursor-pointer hover:bg-gray-400 flex-row gap-2 items-center"
