@@ -3716,6 +3716,41 @@
     ]
   },
   {
+    "id": "esphome",
+    "name": "ESPHome",
+    "version": "2026.11.1",
+    "description": "ESPHome is an open-source system to control ESP8266/ESP32 microcontrollers through simple yet powerful YAML configuration files and manage them remotely through home automation systems. Its web dashboard, the ESPHome Device Builder, lets you create, edit, validate and compile custom firmware and install it wirelessly (OTA) from the browser.",
+    "logo": "esphome.svg",
+    "links": {
+      "github": "https://github.com/esphome/esphome",
+      "website": "https://esphome.io/",
+      "docs": "https://esphome.io/"
+    },
+    "tags": [
+      "iot",
+      "smart-home",
+      "esp32",
+      "firmware"
+    ]
+  },
+  {
+    "id": "espocrm",
+    "name": "EspoCRM",
+    "version": "10.1.4",
+    "description": "EspoCRM is a free, open-source CRM for managing all your company relationships: contacts, companies, leads, opportunities, projects, email and calendars in one customizable web application for sales and support teams.",
+    "logo": "espocrm.svg",
+    "links": {
+      "github": "https://github.com/espocrm/espocrm",
+      "website": "https://www.espocrm.com",
+      "docs": "https://docs.espocrm.com"
+    },
+    "tags": [
+      "crm",
+      "business",
+      "sales"
+    ]
+  },
+  {
     "id": "etherpad",
     "name": "Etherpad",
     "version": "latest",
@@ -3733,6 +3768,38 @@
     ]
   },
   {
+    "id": "ethora-core",
+    "name": "Ethora Core",
+    "version": "2610",
+    "description": "Self-hosted chat and messaging server: API, web chat and admin panel, XMPP server (ejabberd) and file storage, with SDKs for web, iOS, Android and React Native.",
+    "logo": "ethora.svg",
+    "links": {
+      "github": "https://github.com/dappros/ethora-install",
+      "website": "https://ethora.com/",
+      "docs": "https://github.com/dappros/ethora-install/tree/main/deploy/compose"
+    },
+    "tags": [
+      "chat",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "evershop",
+    "name": "Evershop",
+    "version": "latest",
+    "description": "Your All-in-One open source ecommerce solution.",
+    "logo": "evershop.svg",
+    "links": {
+      "github": "https://github.com/evershopcommerce/evershop",
+      "website": "https://evershop.io/",
+      "docs": "https://evershop.io/docs/development/getting-started/introduction"
+    },
+    "tags": [
+      "e-commerce",
+      "shopping"
+    ]
+  },
+  {
     "id": "evolutionapi",
     "name": "Evolution API",
     "version": "v2.1.2",
@@ -3742,6 +3809,43 @@
       "github": "https://github.com/EvolutionAPI/evolution-api",
       "docs": "https://doc.evolution-api.com/v2/en/get-started/introduction",
       "website": "https://evolution-api.com/opensource-whatsapp-api/"
+    },
+    "tags": [
+      "api",
+      "whatsapp",
+      "messaging"
+    ]
+  },
+  {
+    "id": "evolutioncrm",
+    "name": "Evolution CRM",
+    "version": "latest",
+    "description": "Evo CRM Community is the open-source edition of the Evo CRM platform — a complete suite for AI-assisted customer support. It brings together authentication, CRM, AI agents, agent processing, bot pipelines and a modern frontend into a unified, self-hostable stack.",
+    "logo": "evolutionapi.png",
+    "links": {
+      "github": "https://github.com/evolution-foundation/evo-crm-community",
+      "website": "https://evolutionfoundation.com.br",
+      "docs": "https://docs.evolutionfoundation.com.br"
+    },
+    "tags": [
+      "crm",
+      "ai",
+      "agent",
+      "processing",
+      "bot",
+      "pipeline"
+    ]
+  },
+  {
+    "id": "evolutiongo",
+    "name": "Evolution GO",
+    "version": "latest",
+    "description": "Evolution Go is a high-performance implementation of the WhatsApp API, written in Go. Built with Go’s standard library and modern development practices, it provides a robust and efficient solution for WhatsApp integration using the whatsmeow library.",
+    "logo": "evolutionapi.png",
+    "links": {
+      "github": "https://github.com/evolution-foundation/evolution-go",
+      "website": "https://docs.evolutionfoundation.com.br/evolution-go",
+      "docs": "https://docs.evolutionfoundation.com.br/evolution-go"
     },
     "tags": [
       "api",
@@ -3765,6 +3869,24 @@
     ]
   },
   {
+    "id": "excaliself",
+    "name": "Excaliself",
+    "version": "0.15.1",
+    "description": "Self-hosted Excalidraw for you and your team: an open-source alternative to Excalidraw+. Shared drawings, folders, live collaboration, comments and SSO, stored in Postgres.",
+    "logo": "excaliself.svg",
+    "links": {
+      "github": "https://github.com/maciekzygmunt/excaliself",
+      "website": "https://excaliself.com/",
+      "docs": "https://excaliself.com/docs/"
+    },
+    "tags": [
+      "whiteboard",
+      "diagrams",
+      "collaboration",
+      "self-hosted"
+    ]
+  },
+  {
     "id": "ezbookkeeping",
     "name": "EZBookkeeping",
     "version": "latest",
@@ -3782,6 +3904,59 @@
       "self-hosted",
       "personal-finance",
       "business-finance"
+    ]
+  },
+  {
+    "id": "falco",
+    "name": "Falco",
+    "version": "0.45.0",
+    "description": "Monitor Linux host and container activity with Falco's modern eBPF engine. Includes Falcosidekick UI, persistent event storage, and optional Telegram alerts.",
+    "logo": "falco.svg",
+    "links": {
+      "github": "https://github.com/falcosecurity/falco",
+      "website": "https://falco.org/",
+      "docs": "https://falco.org/docs/"
+    },
+    "tags": [
+      "security",
+      "monitoring"
+    ]
+  },
+  {
+    "id": "falkordb",
+    "name": "FalkorDB",
+    "version": "4.20.4",
+    "description": "A high-performance graph database for knowledge graphs, GraphRAG, agent memory, fraud detection and other relationship-heavy workloads. Includes the FalkorDB Browser interface.",
+    "logo": "falkordb.svg",
+    "links": {
+      "github": "https://github.com/FalkorDB/FalkorDB",
+      "website": "https://www.falkordb.com/",
+      "docs": "https://docs.falkordb.com/"
+    },
+    "tags": [
+      "database",
+      "graph-database",
+      "knowledge-graph",
+      "graphrag",
+      "ai",
+      "redis"
+    ]
+  },
+  {
+    "id": "faraday",
+    "name": "Faraday",
+    "version": "5.26.0",
+    "description": "Faraday is an open-source, web-based vulnerability management platform that centralizes findings from 120+ security tools into collaborative workspaces, with agents to run scans and normalize, deduplicate and triage results.",
+    "logo": "faraday.svg",
+    "links": {
+      "github": "https://github.com/infobyte/faraday",
+      "website": "https://faradaysec.com",
+      "docs": "https://docs.faradaysec.com"
+    },
+    "tags": [
+      "security",
+      "vulnerability",
+      "pentesting"
     ]
   },
   {
