@@ -1,7 +1,7 @@
 # dokploy: allow-host-ports — RouterOS services (WinBox, API, SSH, SSTP) are raw TCP; Traefik cannot route them, so the ports must be published on the host.
 services:
   mikrotik:
-    image: ghcr.io/ramezhany/mikrotik-chr-containerized:7.20.4
+    image: ghcr.io/ramezhany/mikrotik-chr-containerized:7.20.4@sha256:5955d8b3e4449a2848a3cd4e2c6b8022c57da039e8a7f842ae7124dee1eec208
     privileged: true
     restart: unless-stopped
     mem_limit: 4g

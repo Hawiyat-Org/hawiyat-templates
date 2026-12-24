@@ -1,6 +1,6 @@
 services:
   microbin:
-    image: danielszabo99/microbin:2.1.4
+    image: danielszabo99/microbin:2.1.4@sha256:6660e5ccad0d764fa3c0032464ffb8f4b4f28c92a2eb9e39202b94cdc5b68909
     restart: unless-stopped
     environment:
       - MICROBIN_AUTH_USERNAME=${MICROBIN_AUTH_USERNAME}

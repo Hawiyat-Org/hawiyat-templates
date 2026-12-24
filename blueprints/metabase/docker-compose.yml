@@ -1,6 +1,6 @@
 services:
   metabase:
-    image: metabase/metabase:v0.63.18
+    image: metabase/metabase:v0.66.3.3@sha256:ef2ed8822dde202d6aaf4d24dcf25db723bf65c02b6e7cfdcadb464e2ee8428e
     restart: unless-stopped
     expose:
       - 3000
@@ -22,7 +22,7 @@ services:
       timeout: 5s
       retries: 5
   postgres:
-    image: postgres:16
+    image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
     restart: unless-stopped
     environment:
       POSTGRES_USER: metabase

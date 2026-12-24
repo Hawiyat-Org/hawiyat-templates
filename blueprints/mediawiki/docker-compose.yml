@@ -1,6 +1,6 @@
 services:
   mediawiki:
-    image: mediawiki:1.47.0
+    image: mediawiki:1.47.1@sha256:e2e3e9db737b3a24720bd381ebcca2952b211a1637f32a546e426ff4af40efae
     restart: unless-stopped
     depends_on:
       mediawiki-mariadb:
@@ -14,7 +14,7 @@ services:
       # LocalSettings.php the installer generates, then redeploy.
       - ../files/LocalSettings.php:/var/www/html/LocalSettings.php
   mediawiki-mariadb:
-    image: mariadb:11.8
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     restart: unless-stopped
     environment:
       MARIADB_RANDOM_ROOT_PASSWORD: "1"
