@@ -1,6 +1,6 @@
 services:
   errbit:
-    image: errbit/errbit:0.11.7
+    image: errbit/errbit:0.11.7@sha256:671a0661b46455983674d2af967aa78c039301d65f135c0b4bbaccdfeaea0fa0
     restart: unless-stopped
     depends_on:
       errbit-mongo:
@@ -19,7 +19,7 @@ services:
       ERRBIT_ADMIN_PASSWORD: ${admin_password}
       ERRBIT_DISABLE_FORCE_SSL: "false"
   errbit-init:
-    image: errbit/errbit:0.11.7
+    image: errbit/errbit:0.11.7@sha256:671a0661b46455983674d2af967aa78c039301d65f135c0b4bbaccdfeaea0fa0
     restart: "no"
     depends_on:
       errbit-mongo:
@@ -34,7 +34,7 @@ services:
       ERRBIT_ADMIN_USER: errbit
       ERRBIT_ADMIN_PASSWORD: ${admin_password}
   errbit-mongo:
-    image: mongo:7
+    image: mongo:7.0.50@sha256:2e7d41a1f44c2298ee549ab9be485f1e09fc80864b39d55b2a738d7bd8651208
     restart: unless-stopped
     command: mongod --quiet
     volumes:

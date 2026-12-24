@@ -16,7 +16,7 @@ x-logging: &logging
       max-file: "5"
 
 x-api: &api
-  image: ${ETHORA_API_IMAGE:-docker.io/dappros/ethora-api:2610}
+  image: docker.io/dappros/ethora-api:2610.79@sha256:fae71a100ec45227f904af9a00593bbe305235c91c968875ab238a0c184c1bf1
   entrypoint: ["tini", "--", "bash", "/ethora/scripts/api-entrypoint.sh"]
   volumes:
     - config:/ethora/config:ro
@@ -26,7 +26,7 @@ x-api: &api
 services:
   # ---------------------------------------------------------------- config --
   config:
-    image: ${ETHORA_XMPP_IMAGE:-docker.io/dappros/ethora-xmpp:2610}
+    image: docker.io/dappros/ethora-xmpp:2610.80@sha256:5067d7426e8a102289c6c2ff3171e697f3452971c082588e8821eef90430f25f
     user: "0:0"
     entrypoint: ["/bin/sh", "/ethora/scripts/render-config.sh"]
     # Every value in .env reaches the renderer, so any variable of the
@@ -51,7 +51,7 @@ services:
 
   # ------------------------------------------------------------- databases --
   mongo:
-    image: mongo:6.0.8
+    image: mongo:6.0.28@sha256:8b6d8f5bbedb25cb73517b65cf99f13aeb75ad5b157a56c479287a840bbad3ac
     command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
     volumes:
       - mongo:/data/db
@@ -66,7 +66,7 @@ services:
     <<: *logging
 
   mongo-init:
-    image: mongo:6.0.8
+    image: mongo:6.0.28@sha256:8b6d8f5bbedb25cb73517b65cf99f13aeb75ad5b157a56c479287a840bbad3ac
     entrypoint: ["bash", "/ethora/scripts/mongo-init.sh"]
     volumes:
       - ../files/scripts:/ethora/scripts:ro
@@ -77,7 +77,7 @@ services:
     <<: *logging
 
   mysql:
-    image: mysql:8.1.0
+    image: mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
     command: ["--default-authentication-plugin=mysql_native_password"]
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD is not set}
@@ -99,7 +99,7 @@ services:
     <<: *logging
 
   redis:
-    image: redis:7.4-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     volumes:
       - redis:/data
     restart: unless-stopped
@@ -113,7 +113,7 @@ services:
   minio:
     # Our unmodified copy of the MinIO release every install runs (AGPL-3.0);
     # MinIO withdrew its public images. Set MINIO_IMAGE for a private mirror.
-    image: ${MINIO_IMAGE:-docker.io/dappros/minio:RELEASE.2025-09-07T16-13-09Z}
+    image: docker.io/dappros/minio:RELEASE.2025-09-07T16-13-09Z-arm64@sha256:2f25127f784f002f1b98df5ae40cb1a67e0b8a877c90b6113c14b223a2ac65a5
     command: ["server", "/data"]
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:?MINIO_ROOT_USER is not set}
@@ -129,7 +129,7 @@ services:
     <<: *logging
 
   centrifugo:
-    image: centrifugo/centrifugo:v6
+    image: centrifugo/centrifugo:v6.10.6@sha256:dd6be8f36884d40c4e71196881b53afd0c10022133facb0d81acff585c4bc0fc
     command: ["centrifugo", "-c", "/ethora/config/centrifugo/config.json"]
     volumes:
       - config:/ethora/config:ro
@@ -151,7 +151,7 @@ services:
 
   # ------------------------------------------------------------------ xmpp --
   xmpp:
-    image: ${ETHORA_XMPP_IMAGE:-docker.io/dappros/ethora-xmpp:2610}
+    image: docker.io/dappros/ethora-xmpp:2610.80@sha256:5067d7426e8a102289c6c2ff3171e697f3452971c082588e8821eef90430f25f
     entrypoint: ["/bin/sh", "/ethora/scripts/xmpp-start.sh"]
     environment:
       XMPP_DOMAIN: ${XMPP_DOMAIN:-xmpp.${ROOT_DOMAIN}}
@@ -229,7 +229,7 @@ services:
 
   # -------------------------------------------------------------- frontend --
   frontend:
-    image: ${ETHORA_FRONTEND_IMAGE:-docker.io/dappros/ethora-frontend:2610}
+    image: docker.io/dappros/ethora-frontend:2610.80@sha256:d14c6ccbe73d8e54fd54974661db3b7b00d88068f2f71aced9df56940dbe97a5
     entrypoint: ["/bin/sh", "/ethora/scripts/frontend-start.sh"]
     command: ["serve"]
     volumes:

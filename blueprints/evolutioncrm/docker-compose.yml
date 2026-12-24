@@ -1,6 +1,6 @@
 services:
   evo-auth:
-    image: evoapicloud/evo-auth-service-community:latest
+    image: evoapicloud/evo-auth-service-community:1.2.0@sha256:52bc39db6696925aced15299c7c61226cc5629b582f2542b644477b850923571
     command: sh -c "bundle exec rails db:prepare && bundle exec rails s -p 3001 -b 0.0.0.0"
     restart: always
     healthcheck:
@@ -36,7 +36,7 @@ services:
       - MFA_ISSUER=${MFA_ISSUER}
 
   evo-auth-sidekiq:
-    image: evoapicloud/evo-auth-service-community:latest
+    image: evoapicloud/evo-auth-service-community:1.2.0@sha256:52bc39db6696925aced15299c7c61226cc5629b582f2542b644477b850923571
     command: ["bundle", "exec", "sidekiq", "-C", "config/sidekiq.yml"]
     restart: always
     healthcheck:
@@ -63,7 +63,7 @@ services:
       - SIDEKIQ_CONCURRENCY=10
 
   evo-crm:
-    image: evoapicloud/evo-ai-crm-community:latest
+    image: evoapicloud/evo-ai-crm-community:1.2.0@sha256:3b147a06555b2b2af0bf0f6c4569689ed54d94c5fe1eb8fb2f258e4b2e9d3be6
     command: sh -c "bundle exec rails db:prepare && bundle exec rails s -p 3000 -b 0.0.0.0"
     restart: always
     healthcheck:
@@ -105,7 +105,7 @@ services:
       - evo-crm-data:/app/storage
 
   evo-crm-sidekiq:
-    image: evoapicloud/evo-ai-crm-community:latest
+    image: evoapicloud/evo-ai-crm-community:1.2.0@sha256:3b147a06555b2b2af0bf0f6c4569689ed54d94c5fe1eb8fb2f258e4b2e9d3be6
     command: ["bundle", "exec", "sidekiq", "-C", "config/sidekiq.yml"]
     healthcheck:
       disable: true       
@@ -140,7 +140,7 @@ services:
       - SIDEKIQ_CONCURRENCY=10
 
   evo-core:
-    image: evoapicloud/evo-ai-core-service-community:latest
+    image: evoapicloud/evo-ai-core-service-community:1.2.0@sha256:c17e22fa6e0f325ae9905abe16ba1ad54c1a97f2e81e26ea22b1f23736678e69
     restart: always
     depends_on:
       postgres:
@@ -167,7 +167,7 @@ services:
       - AI_PROCESSOR_VERSION=v1
 
   evo-processor:
-    image: evoapicloud/evo-ai-processor-community:latest
+    image: evoapicloud/evo-ai-processor-community:1.2.0@sha256:189442632fde3667377c00c2f815cb6e7fcb9c06381f6aa29127488fb949c078
     depends_on:
       evo-crm:
         condition: service_healthy       
@@ -198,7 +198,7 @@ services:
       - TOOLS_CACHE_TTL=3600
 
   evo-bot-runtime:
-    image: evoapicloud/evo-bot-runtime:latest
+    image: evoapicloud/evo-bot-runtime:1.2.0@sha256:eef7543a1314bd09f18a06176767ac79d05a5c3584648648e7fdfdeb26afce13
     environment:
       - LISTEN_ADDR=0.0.0.0:8080
       - REDIS_URL=redis://:${REDIS_PASSWORD}@redis:6379/3
@@ -207,7 +207,7 @@ services:
       - AI_CALL_TIMEOUT_SECONDS=30
 
   evo-crm-frontend:
-    image: evoapicloud/evo-ai-frontend-community:latest
+    image: evoapicloud/evo-ai-frontend-community:1.2.0@sha256:ec500680b57bbc1e5412f14303e6a439a7f6563224c4352c582f581b0458ba15
     environment:
       - VITE_APP_ENV=production
       - VITE_API_URL=${BACK_URL}
@@ -218,7 +218,7 @@ services:
       - VITE_FRONT_URL=${FRONT_URL}
 
   postgres:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: always
     volumes:
       - postgres-data:/var/lib/postgresql/data
@@ -234,7 +234,7 @@ services:
       start_period: 10s
                 
   redis:
-    image: redis:alpine
+    image: redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
     restart: always
     volumes:
       - redis-data:/data

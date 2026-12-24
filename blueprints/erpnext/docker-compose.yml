@@ -1,5 +1,5 @@
 x-custom-image: &custom_image
-  image: ${IMAGE_NAME:-docker.io/frappe/erpnext}:${VERSION:-version-15}
+  image: docker.io/frappe/erpnext:v16.64.0@sha256:0a2c23f35b509d1c98acaeb55471f2c8735e24f2d5583e3020725f77a7255f76
   pull_policy: ${PULL_POLICY:-always}
   deploy:
     restart_policy:
@@ -242,7 +242,7 @@ services:
       - sites:/home/frappe/frappe-bench/sites
 
   db:
-    image: mariadb:10.6
+    image: mariadb:10.11.20@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
     deploy:
       mode: replicated
       replicas: ${ENABLE_DB:-0}
@@ -267,7 +267,7 @@ services:
     deploy:
       restart_policy:
         condition: always
-    image: redis:6.2-alpine
+    image: redis:6.2.24-alpine@sha256:3f9c6e23ed6bea3b41d0ef709fc164c1a0b7c00d5a21a60e0e9c33ada5496881
     volumes:
       - redis-cache-data:/data
     healthcheck:
@@ -283,7 +283,7 @@ services:
     deploy:
       restart_policy:
         condition: always
-    image: redis:6.2-alpine
+    image: redis:6.2.24-alpine@sha256:3f9c6e23ed6bea3b41d0ef709fc164c1a0b7c00d5a21a60e0e9c33ada5496881
     volumes:
       - redis-queue-data:/data
     healthcheck:
@@ -299,7 +299,7 @@ services:
     deploy:
       restart_policy:
         condition: always
-    image: redis:6.2-alpine
+    image: redis:6.2.24-alpine@sha256:3f9c6e23ed6bea3b41d0ef709fc164c1a0b7c00d5a21a60e0e9c33ada5496881
     volumes:
       - redis-socketio-data:/data
     healthcheck:

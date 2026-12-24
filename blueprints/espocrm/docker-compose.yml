@@ -1,6 +1,6 @@
 services:
   espocrm:
-    image: espocrm:10.1.4-apache
+    image: espocrm:10.1.8-apache@sha256:4b683fb5136b86199a651f6023504b65fe11638f84e347627d8d8605e1c43c93
     restart: unless-stopped
     depends_on:
       - db
@@ -20,7 +20,7 @@ services:
       - "80"
 
   espocrm-daemon:
-    image: espocrm:10.1.4-apache
+    image: espocrm:10.1.8-apache@sha256:4b683fb5136b86199a651f6023504b65fe11638f84e347627d8d8605e1c43c93
     restart: unless-stopped
     depends_on:
       - espocrm
@@ -29,7 +29,7 @@ services:
       - espocrm
 
   db:
-    image: mariadb:11
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     restart: unless-stopped
     environment:
       - MARIADB_DATABASE=espocrm

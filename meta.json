@@ -3661,7 +3661,7 @@
   {
     "id": "erpnext",
     "name": "ERPNext",
-    "version": "version-15",
+    "version": "16.64.0",
     "description": "ERPNext is an ERP system for managing accounting, inventory, sales, and more. Self-host it on your own server with Dokploy, which deploys ERPNext as a Docker Compose service in a few clicks.",
     "logo": "erpnext.svg",
     "links": {
@@ -3682,7 +3682,7 @@
   {
     "id": "erpnext-v16",
     "name": "ERPNext",
-    "version": "version-16",
+    "version": "16.64.0",
     "description": "100% Open Source and highly customizable ERP software.",
     "logo": "erpnext.svg",
     "links": {
@@ -3720,7 +3720,7 @@
   {
     "id": "esphome",
     "name": "ESPHome",
-    "version": "2026.11.1",
+    "version": "2026.12.2",
     "description": "ESPHome is an open-source system to control ESP8266/ESP32 microcontrollers through simple yet powerful YAML configuration files and manage them remotely through home automation systems. Its web dashboard, the ESPHome Device Builder, lets you create, edit, validate and compile custom firmware and install it wirelessly (OTA) from the browser.",
     "logo": "esphome.svg",
     "links": {
@@ -3738,7 +3738,7 @@
   {
     "id": "espocrm",
     "name": "EspoCRM",
-    "version": "10.1.4",
+    "version": "10.1.8",
     "description": "EspoCRM is a free, open-source CRM for managing all your company relationships: contacts, companies, leads, opportunities, projects, email and calendars in one customizable web application for sales and support teams.",
     "logo": "espocrm.svg",
     "links": {
@@ -3755,7 +3755,7 @@
   {
     "id": "etherpad",
     "name": "Etherpad",
-    "version": "latest",
+    "version": "3.3.30",
     "description": "Etherpad is a real-time collaborative text editor that allows multiple users to edit documents simultaneously.",
     "logo": "image.png",
     "links": {
@@ -3772,7 +3772,7 @@
   {
     "id": "ethora-core",
     "name": "Ethora Core",
-    "version": "2610",
+    "version": "2610.79",
     "description": "Self-hosted chat and messaging server: API, web chat and admin panel, XMPP server (ejabberd) and file storage, with SDKs for web, iOS, Android and React Native.",
     "logo": "ethora.svg",
     "links": {
@@ -3788,7 +3788,7 @@
   {
     "id": "evershop",
     "name": "Evershop",
-    "version": "latest",
+    "version": "2.4.0",
     "description": "Your All-in-One open source ecommerce solution.",
     "logo": "evershop.svg",
     "links": {
@@ -3804,7 +3804,7 @@
   {
     "id": "evolutionapi",
     "name": "Evolution API",
-    "version": "v2.3.7",
+    "version": "2.3.8",
     "description": "Evolution API is a robust platform dedicated to empowering small businesses with limited resources, going beyond a simple messaging solution via WhatsApp.",
     "logo": "evolutionapi.png",
     "links": {
@@ -3821,7 +3821,7 @@
   {
     "id": "evolutioncrm",
     "name": "Evolution CRM",
-    "version": "latest",
+    "version": "1.2.0",
     "description": "Evo CRM Community is the open-source edition of the Evo CRM platform — a complete suite for AI-assisted customer support. It brings together authentication, CRM, AI agents, agent processing, bot pipelines and a modern frontend into a unified, self-hostable stack.",
     "logo": "evolutionapi.png",
     "links": {
