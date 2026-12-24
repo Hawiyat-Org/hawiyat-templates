@@ -1,6 +1,6 @@
 services:
   fava-init:
-    image: busybox:1.37
+    image: busybox:buildroot-2014.02@sha256:f8cdcf3eb8fac77a9b24f37bc440feea024a5d3ec9a33f1d0a4c42c5df6a49c3
     command:
       - sh
       - -c
@@ -11,7 +11,7 @@ services:
     volumes:
       - fava-data:/bean
   fava:
-    image: yegle/fava:v1.30
+    image: yegle/fava:v1.30@sha256:d94c2011d7ed9f0adf2576c640b8f0164586fe23f32d982b5b80259f102e025e
     restart: unless-stopped
     expose:
       - "5000"

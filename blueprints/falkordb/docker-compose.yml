@@ -1,6 +1,6 @@
 services:
   falkordb:
-    image: falkordb/falkordb:v4.20.4-alpine
+    image: falkordb/falkordb:v4.24.1-alpine@sha256:cf9185b85be3a3e45830bb46e8240105348f4b8dc557a3515623b5dca4f26204
     restart: unless-stopped
     environment:
       - REDIS_ARGS=--requirepass ${FALKORDB_PASSWORD} --appendonly yes

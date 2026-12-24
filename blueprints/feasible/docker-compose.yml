@@ -1,6 +1,6 @@
 services:
   feasible:
-    image: ghcr.io/feasible-analytics/feasible:0.0.79
+    image: ghcr.io/feasible-analytics/feasible:0.0.85@sha256:6e090dbbc776331896f7d71cf53ccaa1cdb92f03a8882ab9e2240486e9930fa3
     restart: unless-stopped
     expose:
       - 19301
@@ -17,7 +17,7 @@ services:
 
   # Creates and upgrades the SQLite databases, then exits. Safe to run on every deploy.
   migrate:
-    image: ghcr.io/feasible-analytics/feasible:0.0.79
+    image: ghcr.io/feasible-analytics/feasible:0.0.85@sha256:6e090dbbc776331896f7d71cf53ccaa1cdb92f03a8882ab9e2240486e9930fa3
     restart: "no"
     command: ["db", "migrate"]
     environment:
@@ -30,7 +30,7 @@ services:
   # Creates the first account and prints its generated password in this service's log.
   # On later deploys it exits with "already registered", which is expected.
   account:
-    image: ghcr.io/feasible-analytics/feasible:0.0.79
+    image: ghcr.io/feasible-analytics/feasible:0.0.85@sha256:6e090dbbc776331896f7d71cf53ccaa1cdb92f03a8882ab9e2240486e9930fa3
     restart: "no"
     command: ["account", "create", "--email", "${FEASIBLE_OPERATOR_EMAIL}", "--name", "Owner"]
     environment:

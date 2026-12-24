@@ -3841,7 +3841,7 @@
   {
     "id": "evolutiongo",
     "name": "Evolution GO",
-    "version": "latest",
+    "version": "0.7.3",
     "description": "Evolution Go is a high-performance implementation of the WhatsApp API, written in Go. Built with Go’s standard library and modern development practices, it provides a robust and efficient solution for WhatsApp integration using the whatsmeow library.",
     "logo": "evolutionapi.png",
     "links": {
@@ -3858,7 +3858,7 @@
   {
     "id": "excalidraw",
     "name": "Excalidraw",
-    "version": "latest",
+    "version": "digest-f7ee194addd6",
     "description": "Excalidraw is an open-source whiteboard tool for sketching hand-drawn-style diagrams. Self-host it on your own server with Dokploy, which deploys Excalidraw as a Docker Compose service in a few clicks.",
     "logo": "excalidraw.jpg",
     "links": {
@@ -3873,7 +3873,7 @@
   {
     "id": "excaliself",
     "name": "Excaliself",
-    "version": "0.15.1",
+    "version": "0.22.0",
     "description": "Self-hosted Excalidraw for you and your team: an open-source alternative to Excalidraw+. Shared drawings, folders, live collaboration, comments and SSO, stored in Postgres.",
     "logo": "excaliself.svg",
     "links": {
@@ -3891,7 +3891,7 @@
   {
     "id": "ezbookkeeping",
     "name": "EZBookkeeping",
-    "version": "latest",
+    "version": "2.2.0",
     "description": "EZBookkeeping is a self-hosted bookkeeping application that helps you manage your personal and business finances. It provides features for tracking income, expenses, accounts, and generating financial reports.",
     "logo": "logo.png",
     "links": {
@@ -3911,7 +3911,7 @@
   {
     "id": "falco",
     "name": "Falco",
-    "version": "0.45.0",
+    "version": "0.45.2",
     "description": "Monitor Linux host and container activity with Falco's modern eBPF engine. Includes Falcosidekick UI, persistent event storage, and optional Telegram alerts.",
     "logo": "falco.svg",
     "links": {
@@ -3927,7 +3927,7 @@
   {
     "id": "falkordb",
     "name": "FalkorDB",
-    "version": "4.20.4",
+    "version": "4.24.1",
     "description": "A high-performance graph database for knowledge graphs, GraphRAG, agent memory, fraud detection and other relationship-heavy workloads. Includes the FalkorDB Browser interface.",
     "logo": "falkordb.svg",
     "links": {
@@ -3947,7 +3947,7 @@
   {
     "id": "faraday",
     "name": "Faraday",
-    "version": "5.26.0",
+    "version": "5.26.1",
     "description": "Faraday is an open-source, web-based vulnerability management platform that centralizes findings from 120+ security tools into collaborative workspaces, with agents to run scans and normalize, deduplicate and triage results.",
     "logo": "faraday.svg",
     "links": {
@@ -3964,7 +3964,7 @@
   {
     "id": "fava",
     "name": "Fava",
-    "version": "v1.30",
+    "version": "1.30",
     "description": "Web interface for Beancount double-entry accounting with charts and reports.",
     "logo": "fava.svg",
     "links": {
@@ -3981,7 +3981,7 @@
   {
     "id": "feasible",
     "name": "Feasible",
-    "version": "0.0.79",
+    "version": "0.0.85",
     "description": "Feasible is self-hosted web analytics with no cookies: one Go binary with a SQLite database per account.",
     "logo": "feasible.svg",
     "links": {
@@ -3998,7 +3998,7 @@
   {
     "id": "feedbacks",
     "name": "Feedbacks",
-    "version": "0.2.1",
+    "version": "0.3.3",
     "description": "Self-hosted website feedback, browser evidence and MCP handoff for coding assistants. Ships with private SeaweedFS S3 storage; external S3 is optional.",
     "logo": "logo.png",
     "links": {

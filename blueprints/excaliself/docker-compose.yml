@@ -1,6 +1,6 @@
 services:
   excaliself:
-    image: ghcr.io/maciekzygmunt/excaliself:0.15.1
+    image: ghcr.io/maciekzygmunt/excaliself:0.22.0@sha256:3817d60b93691902bae4892a92ad9075ad347228b872f1b6c5715f159e6aeb4c
     restart: unless-stopped
     expose:
       - 3000
@@ -24,7 +24,7 @@ services:
         condition: service_healthy
 
   db:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: unless-stopped
     environment:
       POSTGRES_USER: excaliself

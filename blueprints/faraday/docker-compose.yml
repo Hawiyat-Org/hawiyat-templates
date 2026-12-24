@@ -1,6 +1,6 @@
 services:
   faraday:
-    image: faradaysec/faraday:5.26.0
+    image: faradaysec/faraday:5.26.1@sha256:a0bb868eb5628a7019af7992548df95176c6e218b434f27672ca50349a45f2cb
     restart: unless-stopped
     entrypoint: "/entrypoint.sh"
     depends_on:
@@ -25,7 +25,7 @@ services:
       timeout: 5s
       retries: 10
   faraday-worker:
-    image: faradaysec/faraday:5.26.0
+    image: faradaysec/faraday:5.26.1@sha256:a0bb868eb5628a7019af7992548df95176c6e218b434f27672ca50349a45f2cb
     restart: unless-stopped
     command: ["faraday-worker"]
     depends_on:
@@ -40,7 +40,7 @@ services:
     volumes:
       - faraday:/home/faraday/.faraday
   faraday-beat:
-    image: faradaysec/faraday:5.26.0
+    image: faradaysec/faraday:5.26.1@sha256:a0bb868eb5628a7019af7992548df95176c6e218b434f27672ca50349a45f2cb
     restart: unless-stopped
     command: ["faraday-beat"]
     depends_on:
@@ -55,7 +55,7 @@ services:
     volumes:
       - faraday:/home/faraday/.faraday
   db:
-    image: postgres:12.7-alpine
+    image: postgres:12.22-alpine@sha256:7c8f4870583184ebadf7f17a6513620aac5f365a7938dc6a6911c1d5df2f481a
     restart: unless-stopped
     environment:
       - POSTGRES_USER=postgres
@@ -64,7 +64,7 @@ services:
     volumes:
       - db:/var/lib/postgresql/data
   redis:
-    image: redis:8.4-alpine
+    image: redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
     restart: unless-stopped
 volumes:
   db:
