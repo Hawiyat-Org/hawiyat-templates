@@ -776,6 +776,7 @@ export const createRegistryClient = ({
 	dockerHubToken = null,
 	registryUsername = null,
 	registryToken = null,
+	registryHost = null,
 } = {}) => {
 	const authCache = new Map();
 	const tagsCache = new Map();
@@ -790,33 +791,82 @@ export const createRegistryClient = ({
 		registryUsername.length > 0 &&
 		typeof registryToken === "string" &&
 		registryToken.length > 0;
-	const isDockerHub = (registry) =>
-		registry === "registry-1.docker.io" ||
-		registry === "docker.io" ||
-		registry === "index.docker.io";
+	const registryHosts = new Set(
+		(typeof registryHost === "string" ? registryHost : "")
+			.split(",")
+			.map((host) => host.trim().toLowerCase())
+			.filter(Boolean),
+	);
+	if (hasRegistryCredentials && registryHosts.size === 0) {
+		throw new TemplateUpdateError(
+			"registry-host-required",
+			"REGISTRY_USERNAME/REGISTRY_TOKEN require an explicit REGISTRY_HOST allowlist",
+		);
+	}
+	const registryHostname = (registry) => {
+		const value = String(registry ?? "").toLowerCase();
+		if (value.startsWith("[")) {
+			const bracket = value.indexOf("]");
+			return bracket === -1 ? value : value.slice(0, bracket + 1);
+		}
+		const colon = value.indexOf(":");
+		return colon === -1 ? value : value.slice(0, colon);
+	};
+	const isDockerHub = (registry) => {
+		const hostname = registryHostname(registry);
+		return (
+			hostname === "registry-1.docker.io" ||
+			hostname === "docker.io" ||
+			hostname === "index.docker.io"
+		);
+	};
+	const deniedGenericHostnames = new Set([
+		"ghcr.io",
+		"registry-1.docker.io",
+		"docker.io",
+		"index.docker.io",
+		"auth.docker.io",
+	]);
+	const genericCredentialsFor = (ref) => {
+		if (!hasRegistryCredentials) return false;
+		const registry = String(ref.registry ?? "").toLowerCase();
+		const hostname = registryHostname(registry);
+		if (
+			deniedGenericHostnames.has(hostname) ||
+			isDockerHub(registry)
+		) {
+			return false;
+		}
+		return registryHosts.has(registry);
+	};
 	const basicHeader = (username, token) =>
 		`Basic ${Buffer.from(`${username}:${token}`).toString("base64")}`;
 	const basicForRegistry = (ref) => {
-		if (isDockerHub(ref.registry) && hasDockerHubCredentials) {
+		if (
+			ref.registry === "registry-1.docker.io" &&
+			hasDockerHubCredentials
+		) {
 			return basicHeader(dockerHubUsername, dockerHubToken);
 		}
-		if (hasRegistryCredentials) {
+		if (genericCredentialsFor(ref)) {
 			return basicHeader(registryUsername, registryToken);
 		}
 		return null;
 	};
 	const basicForTokenEndpoint = (ref, tokenUrl) => {
-		if (isDockerHub(ref.registry) && hasDockerHubCredentials) {
-			const allowed =
-				tokenUrl.hostname === "auth.docker.io" ||
-				tokenUrl.hostname.endsWith(".docker.io");
-			return allowed ? basicHeader(dockerHubUsername, dockerHubToken) : null;
+		if (tokenUrl.protocol !== "https:") return null;
+		if (
+			ref.registry === "registry-1.docker.io" &&
+			hasDockerHubCredentials &&
+			tokenUrl.host === "auth.docker.io"
+		) {
+			return basicHeader(dockerHubUsername, dockerHubToken);
 		}
-		if (hasRegistryCredentials) {
-			const apiOrigin = new URL(ref.apiBase).origin;
-			return tokenUrl.origin === apiOrigin
-				? basicHeader(registryUsername, registryToken)
-				: null;
+		if (
+			genericCredentialsFor(ref) &&
+			tokenUrl.host === new URL(ref.apiBase).host
+		) {
+			return basicHeader(registryUsername, registryToken);
 		}
 		return null;
 	};
@@ -844,10 +894,10 @@ export const createRegistryClient = ({
 			);
 		}
 		const tokenUrl = new URL(params.realm);
-		if (tokenUrl.protocol !== "https:" && tokenUrl.protocol !== "http:") {
+		if (tokenUrl.protocol !== "https:") {
 			throw new TemplateUpdateError(
-				"registry-unauthorized",
-				"Registry token realm must use http(s)",
+				"registry-token-realm-insecure",
+				"Registry token realm must use https",
 			);
 		}
 		if (params.service && !tokenUrl.searchParams.has("service")) {
@@ -1746,6 +1796,7 @@ export const runTemplateUpdate = async (options = {}) => {
 		dockerHubToken = null,
 		registryUsername = null,
 		registryToken = null,
+		registryHost = null,
 	} = options;
 
 	if (!MODES.includes(mode)) {
@@ -1876,6 +1927,7 @@ export const runTemplateUpdate = async (options = {}) => {
 			dockerHubToken,
 			registryUsername,
 			registryToken,
+			registryHost,
 		});
 	const resolvedGithubClient =
 		githubClient || createGitHubClient({ fetchImpl, token: githubToken, timeoutMs, retries });
@@ -2092,8 +2144,12 @@ Options:
   --help                        Show this help
 
 Optional registry credential environment variables:
-  DOCKERHUB_USERNAME + DOCKERHUB_TOKEN   Docker Hub authenticated pulls/token requests
-  REGISTRY_USERNAME + REGISTRY_TOKEN     Generic registry credentials (same-origin token realm)
+  DOCKERHUB_USERNAME + DOCKERHUB_TOKEN   Docker Hub Basic auth only over HTTPS to auth.docker.io
+                                          (and Docker Hub registry Basic challenge fallback on registry-1.docker.io)
+  REGISTRY_HOST                          Required explicit host allowlist for generic credentials
+                                          (comma-separated exact registry hosts; Docker Hub/GHCR are denied)
+  REGISTRY_USERNAME + REGISTRY_TOKEN     Generic registry credentials; sent only over HTTPS token/Basic
+                                          calls when upstream registry equals REGISTRY_HOST
 
 Optional environment aliases: MODE, TEMPLATE_ID, STATUS_OVERRIDE, GITHUB_TOKEN/GH_TOKEN,
 META_PATH, BLUEPRINTS_ROOT, REPO_ROOT, CONCURRENCY, TIMEOUT_MS, RETRIES, BATCH_SIZE,
@@ -2210,6 +2266,7 @@ export const cliMain = async (
 		dockerHubToken: env.DOCKERHUB_TOKEN || null,
 		registryUsername: env.REGISTRY_USERNAME || null,
 		registryToken: env.REGISTRY_TOKEN || null,
+		registryHost: env.REGISTRY_HOST || null,
 		concurrency: parseIntegerArg(
 			"--concurrency",
 			args.concurrency ?? env.CONCURRENCY,

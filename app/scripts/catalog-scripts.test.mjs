@@ -107,6 +107,28 @@ test("validateCatalog accepts optional metadata and rejects appImage mismatches"
 	}
 });
 
+test("validateCatalog rejects overlong and traversal template IDs using shared validation", async () => {
+	const root = await mkdtemp(path.join(os.tmpdir(), "hawiyat-id-test-"));
+	try {
+		await mkdir(path.join(root, "blueprints"), { recursive: true });
+		const longId = extendedEntry();
+		longId.id = "a".repeat(129);
+		const traversalId = extendedEntry();
+		traversalId.id = "../escape";
+		await writeFile(
+			path.join(root, "meta.json"),
+			`${JSON.stringify([longId, traversalId], null, 2)}\n`,
+		);
+		const result = validateCatalog({ repoRoot: root });
+		const idErrors = result.errors.filter((error) =>
+			error.includes("id must be a safe non-empty identifier"),
+		);
+		assert.equal(idErrors.length, 2);
+	} finally {
+		await rm(root, { recursive: true, force: true });
+	}
+});
+
 test("checkDist validates optional fields, preservation and dist compose consistency", async () => {
 	const repoRoot = await createCatalogFixture();
 	const appRoot = await mkdtemp(path.join(os.tmpdir(), "hawiyat-app-test-"));
@@ -186,6 +208,8 @@ test("update workflow keeps checkout credentials unpersisted and guards scanner 
 	const scanStep = steps.find((step) => step.id === "scan");
 	assert.ok(scanStep);
 	assert.ok(!scanStep.run.includes("--allow-errors"));
+	assert.ok("REGISTRY_HOST" in scanStep.env);
+	assert.match(scanStep.env.REGISTRY_HOST, /secrets\.REGISTRY_HOST/);
 	assert.ok(
 		steps.some((step) => step.name === "Assert scanner report has no errors"),
 	);

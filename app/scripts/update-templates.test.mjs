@@ -1185,6 +1185,157 @@ test("compose rewrite handles quotes, anchors/aliases and rejects unsafe forms",
 	);
 });
 
+test("generic registry credentials require REGISTRY_HOST and only go to allowlisted HTTPS host", async () => {
+	assert.throws(
+		() =>
+			createRegistryClient({
+				registryUsername: "user",
+				registryToken: "pass",
+			}),
+		(error) => error.code === "registry-host-required",
+	);
+
+	const expectedBasic = `Basic ${Buffer.from("user:pass").toString("base64")}`;
+	const tokenRequests = [];
+	const fetchImpl = async (url, init = {}) => {
+		const target = String(url);
+		if (target.startsWith("https://registry.example.com/v2/team/app/tags/list")) {
+			if (init.headers?.Authorization !== "Bearer app-token") {
+				return new Response("unauthorized", {
+					status: 401,
+					headers: {
+						"www-authenticate":
+							'Bearer realm="https://registry.example.com/token",service="registry.example.com",scope="repository:team/app:pull"',
+					},
+				});
+			}
+			return jsonResponse({ tags: ["1.0.0"] });
+		}
+		if (target.startsWith("https://registry.example.com/token")) {
+			tokenRequests.push(init.headers?.Authorization ?? null);
+			assert.equal(init.headers?.Authorization, expectedBasic);
+			return jsonResponse({ token: "app-token" });
+		}
+		if (target.includes("/manifests/1.0.0")) {
+			assert.equal(init.headers?.Authorization, "Bearer app-token");
+			return new Response("{}", {
+				status: 200,
+				headers: { "docker-content-digest": DIGEST_C },
+			});
+		}
+		throw new Error(`unexpected fetch ${target}`);
+	};
+	const allowed = createRegistryClient({
+		fetchImpl,
+		registryHost: "registry.example.com",
+		registryUsername: "user",
+		registryToken: "pass",
+		retries: 0,
+		sleep: async () => {},
+	});
+	const resolved = await allowed.resolveLatestStable(
+		"registry.example.com/team/app",
+		"1.0.0",
+	);
+	assert.equal(resolved.digest, DIGEST_C);
+	assert.deepEqual(tokenRequests, [expectedBasic]);
+
+	// HTTP token realm is refused before any credential-bearing request.
+	let insecureFetchCalled = false;
+	const insecure = createRegistryClient({
+		registryHost: "registry.example.com",
+		registryUsername: "user",
+		registryToken: "pass",
+		retries: 0,
+		sleep: async () => {},
+		fetchImpl: async (url) => {
+			const target = String(url);
+			if (target.includes("/tags/list")) {
+				return new Response("unauthorized", {
+					status: 401,
+					headers: {
+						"www-authenticate":
+							'Bearer realm="http://registry.example.com/token",service="registry.example.com"',
+					},
+				});
+			}
+			insecureFetchCalled = true;
+			throw new Error(`unexpected fetch ${target}`);
+		},
+	});
+	await assert.rejects(
+		() => insecure.resolveLatestStable("registry.example.com/team/app", "1.0.0"),
+		(error) => error.code === "registry-token-realm-insecure",
+	);
+	assert.equal(insecureFetchCalled, false);
+});
+
+test("generic registry credentials are never sent to GHCR, Docker Hub or other hosts", async () => {
+	const tokenAuthHeaders = [];
+	const fetchImpl = async (url, init = {}) => {
+		const target = String(url);
+		if (
+			target.startsWith("https://ghcr.io/token") ||
+			target.startsWith("https://auth.docker.io/token") ||
+			target.startsWith("https://other.example.com/token")
+		) {
+			tokenAuthHeaders.push({
+				url: target,
+				auth: init.headers?.Authorization ?? null,
+			});
+			return jsonResponse({ token: "anon-token" });
+		}
+		if (target.includes("/tags/list")) {
+			if (init.headers?.Authorization !== "Bearer anon-token") {
+				let realm = "https://other.example.com/token";
+				if (target.startsWith("https://ghcr.io/")) {
+					realm = "https://ghcr.io/token";
+				} else if (target.startsWith("https://registry-1.docker.io/")) {
+					realm = "https://auth.docker.io/token";
+				}
+				return new Response("unauthorized", {
+					status: 401,
+					headers: {
+						"www-authenticate": `Bearer realm="${realm}",service="test"`,
+					},
+				});
+			}
+			return jsonResponse({ tags: ["1.0.0"] });
+		}
+		if (target.includes("/manifests/1.0.0")) {
+			if (init.headers?.Authorization !== "Bearer anon-token") {
+				return new Response("unauthorized", { status: 401 });
+			}
+			return new Response("{}", {
+				status: 200,
+				headers: { "docker-content-digest": DIGEST_C },
+			});
+		}
+		throw new Error(`unexpected fetch ${target}`);
+	};
+	const client = createRegistryClient({
+		fetchImpl,
+		// Even when GHCR/Docker Hub are explicitly allowlisted, generic creds
+		// are denied for them; other.example.com is not allowlisted.
+		registryHost: "ghcr.io,registry-1.docker.io,auth.docker.io",
+		registryUsername: "user",
+		registryToken: "pass",
+		retries: 0,
+		sleep: async () => {},
+	});
+	await client.resolveLatestStable("ghcr.io/acme/demo", "1.0.0");
+	await client.resolveLatestStable("redis", "1.0.0");
+	await client.resolveLatestStable("other.example.com/foo/bar", "1.0.0");
+	assert.equal(tokenAuthHeaders.length, 3);
+	for (const request of tokenAuthHeaders) {
+		assert.equal(
+			request.auth,
+			null,
+			`generic credentials leaked to ${request.url}`,
+		);
+	}
+});
+
 const cliFixtureReport = (errors = 0) => ({
 	mode: "update-all",
 	templateId: null,
@@ -1246,7 +1397,7 @@ test("CLI parsing supports boolean false values and rejects invalid numbers", as
 				"--report-file",
 				reportFile,
 			],
-			{},
+			{ REGISTRY_HOST: "registry.example.com" },
 			{
 				runTemplateUpdate: async (options) => {
 					seenOptions = options;
@@ -1261,6 +1412,7 @@ test("CLI parsing supports boolean false values and rejects invalid numbers", as
 		assert.equal(seenOptions.timeoutMs, 2500);
 		assert.equal(seenOptions.retries, 0);
 		assert.equal(seenOptions.concurrency, 2);
+		assert.equal(seenOptions.registryHost, "registry.example.com");
 		assert.match(stdout.text, /## Template update report/);
 		assert.equal(
 			await readFile(reportFile, "utf8"),

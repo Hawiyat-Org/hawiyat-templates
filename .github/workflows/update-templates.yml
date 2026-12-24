@@ -10,7 +10,8 @@ name: Update template catalog
 # Checkout does not persist the token; push authentication is configured only in the
 # final push step (temporary askpass helper removed on exit).
 # Optional registry credential secrets: DOCKERHUB_USERNAME/DOCKERHUB_TOKEN and/or
-# REGISTRY_USERNAME/REGISTRY_TOKEN (used only by the scanner step).
+# REGISTRY_HOST (required allowlist) + REGISTRY_USERNAME/REGISTRY_TOKEN (used only by
+# the scanner step; generic credentials never go to GHCR/Docker Hub/other hosts).
 
 on:
   workflow_dispatch:
@@ -116,6 +117,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.TEMPLATES_BOT_TOKEN }}
           DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          REGISTRY_HOST: ${{ secrets.REGISTRY_HOST }}
           REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
           MODE: ${{ inputs.mode }}

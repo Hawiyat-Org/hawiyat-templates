@@ -6,6 +6,7 @@ import TOML from "@iarna/toml";
 import YAML from "yaml";
 
 import {
+	isSafeTemplateId,
 	validateAppImageInCompose,
 	validateOptionalMetaFields,
 } from "./meta-schema.mjs";
@@ -13,7 +14,6 @@ import {
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const defaultRepoRoot = path.resolve(scriptDir, "../..");
 
-const ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 const LOGO_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 const DISALLOWED_EXTENSIONS = new Set([".html", ".htm", ".js", ".mjs", ".cjs"]);
 
@@ -92,11 +92,7 @@ export const validateCatalog = ({ repoRoot = defaultRepoRoot } = {}) => {
 				fail(`${label}: missing ${field}`);
 			}
 		}
-		if (
-			typeof template.id !== "string" ||
-			!ID_PATTERN.test(template.id) ||
-			template.id.includes("..")
-		) {
+		if (!isSafeTemplateId(template.id)) {
 			fail(`${label}: id must be a safe non-empty identifier`);
 			continue;
 		}

@@ -38,10 +38,15 @@ via a temporary mode-700 askpass helper removed on exit. The token is not
 available to install/build/test steps.
 
 Optional registry credential secrets can be added to raise rate limits:
-`DOCKERHUB_USERNAME` + `DOCKERHUB_TOKEN` (Docker Hub token endpoint Basic
-auth; sent only to `auth.docker.io`) and/or `REGISTRY_USERNAME` +
-`REGISTRY_TOKEN` (same-origin registry token endpoint). Locally, set the same
-environment variables for the scanner. Registry tag/digest responses are cached
+`DOCKERHUB_USERNAME` + `DOCKERHUB_TOKEN` (Basic auth sent only over HTTPS to
+the `auth.docker.io` Docker Hub token endpoint, with a Basic-challenge fallback
+only against `registry-1.docker.io`), and/or, for another registry,
+`REGISTRY_HOST` (required explicit allowlist; comma-separated exact registry
+hostnames) plus `REGISTRY_USERNAME` + `REGISTRY_TOKEN`. Generic credentials are
+attached only when the upstream registry equals an allowlisted host, only over
+HTTPS, and only to token/Basic endpoints on that same host; they are never sent
+to GHCR, Docker Hub, or any other host. All token realms must use HTTPS.
+Locally, set the same environment variables for the scanner. Registry tag/digest responses are cached
 per repository for the run; rate-limit exhaustion (HTTP 429) or any other
 scanner error makes the CLI/workflow fail instead of opening a partial PR
 (`--allow-errors` is the explicit local opt-out; the workflow never uses it).

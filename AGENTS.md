@@ -7,7 +7,7 @@
 - `meta.json` - **Array of template objects**, NOT `{templates: [...]}`
 - `process-meta.js` - CLI tool for deduplication/validation (`node process-meta.js --help`)
 - `.github/workflows/deploy.yml` - CI validation, GHCR image build/push, and Hetzner deploy on `main`
-- `.github/workflows/update-templates.yml` - manual catalog update workflow (`workflow_dispatch`, requires `TEMPLATES_BOT_TOKEN`, optional registry credential secrets; checkout credentials not persisted; opens draft PR only; fails on scanner errors; asserts report `Errors (0)` before PR)
+- `.github/workflows/update-templates.yml` - manual catalog update workflow (`workflow_dispatch`, requires `TEMPLATES_BOT_TOKEN`; optional `DOCKERHUB_*` and `REGISTRY_HOST`+`REGISTRY_*` secrets; generic registry creds require explicit `REGISTRY_HOST` allowlist and are never sent to GHCR/Docker Hub; checkout credentials not persisted; opens draft PR only; fails on scanner errors; asserts report `Errors (0)` before PR)
 - `app/scripts/update-templates.mjs` - Node 24 scanner for `appImage` updates (same major/version family + variant preservation, date/build suffix aware), version history, cached registry lookups, GitHub archived status and `set-status`; CLI exits non-zero on errors unless `--allow-errors`
 - `app/scripts/meta-schema.mjs` - shared validation for optional meta fields (`appImage`, `versions`, status fields; manual status requires `statusOverride` when `githubArchived` is absent)
 - **Sequencing:** this branch is based on `main` (328 templates). PR #9 (`feat/dokploy-template-sync`, 857 templates, still draft) must land first; then run `backfill-app-image` before `update-all`.
