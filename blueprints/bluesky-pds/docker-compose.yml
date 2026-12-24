@@ -1,6 +1,6 @@
 services:
   pds:
-    image: 'ghcr.io/bluesky-social/pds:0.4.182'
+    image: 'ghcr.io/bluesky-social/pds:0.4.7001@sha256:3d8625e1294ccd4642fdc9a1e23eb6f502847e582f9599262761beaac57dbdfa'
     volumes:
       - pds-data:/pds
     environment:

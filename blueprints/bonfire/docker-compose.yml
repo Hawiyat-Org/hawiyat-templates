@@ -1,6 +1,6 @@
 services:
   bonfire:
-    image: bonfirenetworks/bonfire:1.0.5-social-amd64
+    image: bonfirenetworks/bonfire:1.1.2-social-amd64@sha256:d78bf7143fb67399071f4773aae2ef804c9c0200eb60d085877990277d558006
     restart: unless-stopped
     depends_on:
       db:
@@ -53,7 +53,7 @@ services:
       start_period: 120s
 
   db:
-    image: postgis/postgis:17-3.5-alpine
+    image: postgis/postgis:17-3.5-alpine@sha256:894f570c0cf0664ed5576a8fd5d5bfb8fb1b19d592885b686c3a88c8bd90c41f
     restart: unless-stopped
     environment:
       - POSTGRES_USER=postgres
@@ -68,7 +68,7 @@ services:
       retries: 10
 
   search:
-    image: getmeili/meilisearch:v1.11
+    image: getmeili/meilisearch:v1.60.2@sha256:b157ba34b1b66bd0a9bfe88a67b50bcd75048a33eea23d5b3a421b42de9fcc64
     restart: unless-stopped
     environment:
       - MEILI_MASTER_KEY=${MEILI_MASTER_KEY}

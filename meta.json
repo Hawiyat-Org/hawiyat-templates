@@ -1052,7 +1052,7 @@
   {
     "id": "billmora",
     "name": "Billmora",
-    "version": "latest",
+    "version": "1.1.3",
     "description": "Billmora (Billing Management, Operation, and Recurring Automation) is a free, open-source platform for hosting providers to manage clients, invoicing, and server provisioning.",
     "logo": "billmora.svg",
     "links": {
@@ -1087,7 +1087,7 @@
   {
     "id": "blender",
     "name": "Blender",
-    "version": "latest",
+    "version": "5.3.1",
     "description": "Blender is a free and open-source 3D creation suite. It supports the entire 3D pipelineâ€”modeling, rigging, animation, simulation, rendering, compositing and motion tracking, video editing and 2D animation pipeline.",
     "logo": "blender.svg",
     "links": {
@@ -1104,7 +1104,7 @@
   {
     "id": "blinko",
     "name": "Blinko",
-    "version": "latest",
+    "version": "1.8.9",
     "description": "Blinko is a modern web application for managing and organizing your digital content and workflows.",
     "logo": "blinko.svg",
     "links": {
@@ -1122,7 +1122,7 @@
   {
     "id": "blogfactory",
     "name": "BlogFactory",
-    "version": "v0.1.0",
+    "version": "0.1.0",
     "description": "Self-hosted control plane for AI-assisted content operations and human-approved CMS draft delivery.",
     "logo": "blogfactory.svg",
     "links": {
@@ -1156,7 +1156,7 @@
   {
     "id": "bluesky-pds",
     "name": "Bluesky PDS",
-    "version": "0.4.182",
+    "version": "0.4.7001",
     "description": "Bluesky PDS is a personal data server for Bluesky.",
     "logo": "bluesky-pds.svg",
     "links": {
@@ -1174,7 +1174,7 @@
   {
     "id": "bolt.diy",
     "name": "bolt.diy",
-    "version": "latest",
+    "version": "1.0.3",
     "description": "Prompt, run, edit, and deploy full-stack web applications using any LLM you want!",
     "logo": "logo.jpg",
     "links": {
@@ -1194,7 +1194,7 @@
   {
     "id": "bonfire",
     "name": "Bonfire",
-    "version": "1.0.5",
+    "version": "1.1.2",
     "description": "Federated social networking toolkit for communities: customizable digital spaces with ActivityPub federation, flexible boundaries and moderation tools.",
     "logo": "bonfire.svg",
     "links": {
@@ -1211,7 +1211,7 @@
   {
     "id": "booklore",
     "name": "Booklore",
-    "version": "latest",
+    "version": "2.4.0",
     "description": "Booklore is an application for managing and serving book-related data, backed by a MariaDB database.",
     "logo": "image.png",
     "links": {

@@ -1,6 +1,6 @@
 services:
   bludit:
-    image: bludit/docker:3.20.0
+    image: bludit/docker:3.20.0@sha256:907e1ac53ecb6d4a43f71031532375f7d00ab3927df78353c71a4fdc3b317a6a
     restart: unless-stopped
     expose:
       - "80"
