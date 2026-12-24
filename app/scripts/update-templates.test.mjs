@@ -1021,6 +1021,56 @@ test("Docker Hub manifest rate limit falls back to public Docker Hub API digest"
 	);
 });
 
+test("Docker Hub API digest fallback handles legacy single-image and multi-platform tags", async () => {
+	const fetchFor = (hubBody) => async (url) => {
+		const target = String(url);
+		if (target.startsWith("https://auth.docker.io/token")) {
+			return jsonResponse({ token: "hub-token" });
+		}
+		if (target.includes("/tags/list")) {
+			return jsonResponse({ tags: ["1.0.0"] });
+		}
+		if (target.includes("registry-1.docker.io") && target.includes("/manifests/1.0.0")) {
+			return new Response("rate", { status: 429, headers: { "retry-after": "0" } });
+		}
+		if (target.startsWith("https://hub.docker.com/v2/repositories/")) {
+			return jsonResponse(hubBody);
+		}
+		if (target.startsWith("https://mirror.gcr.io/v2/")) {
+			return new Response(null, {
+				status: 200,
+				headers: { "docker-content-digest": DIGEST_B },
+			});
+		}
+		throw new Error(`unexpected fetch ${target}`);
+	};
+	const single = createRegistryClient({
+		fetchImpl: fetchFor({
+			digest: null,
+			images: [{ digest: DIGEST_A, architecture: "amd64" }],
+		}),
+		retries: 0,
+	});
+	assert.equal(
+		(await single.resolveLatestStable("acme/single", "1.0.0")).digest,
+		DIGEST_A,
+	);
+	const multi = createRegistryClient({
+		fetchImpl: fetchFor({
+			digest: null,
+			images: [
+				{ digest: DIGEST_A, architecture: "amd64" },
+				{ digest: DIGEST_B, architecture: "arm64" },
+			],
+		}),
+		retries: 0,
+	});
+	assert.equal(
+		(await multi.resolveLatestStable("acme/multi", "1.0.0")).digest,
+		DIGEST_B,
+	);
+});
+
 test("registry rate-limit exhaustion fails loudly with registry-rate-limited", async () => {
 	let requests = 0;
 	const sleeps = [];

@@ -1084,13 +1084,37 @@ export const createRegistryClient = ({
 		}
 		const digest =
 			typeof data?.digest === "string" ? data.digest.trim().toLowerCase() : "";
-		if (!isSafeDigest(digest)) {
-			throw new TemplateUpdateError(
-				"invalid-registry-digest",
-				`Docker Hub API returned an invalid digest for ${ref.repository}:${tag}`,
-			);
+		if (isSafeDigest(digest)) return digest;
+		// Legacy single-platform tags expose their manifest digest through images.
+		const images = Array.isArray(data?.images) ? data.images : [];
+		if (images.length === 1) {
+			const singleDigest =
+				typeof images[0]?.digest === "string"
+					? images[0].digest.trim().toLowerCase()
+					: "";
+			if (isSafeDigest(singleDigest)) return singleDigest;
 		}
-		return digest;
+		// Multi-platform tags can omit the manifest-list digest in the Hub API;
+		// Google's public Docker Hub mirror returns the same digest header.
+		if (images.length > 1) {
+			const mirrorUrl = `https://mirror.gcr.io/v2/${ref.repository}/manifests/${encodeURIComponent(tag)}`;
+			const mirrorRes = await request(
+				mirrorUrl,
+				{ method: "HEAD", headers: { Accept: MANIFEST_ACCEPT } },
+				"registry-manifest-failed",
+			);
+			if (mirrorRes.ok) {
+				const mirrorDigest = mirrorRes.headers
+					?.get?.("docker-content-digest")
+					?.trim()
+					?.toLowerCase();
+				if (isSafeDigest(mirrorDigest)) return mirrorDigest;
+			}
+		}
+		throw new TemplateUpdateError(
+			"invalid-registry-digest",
+			`Docker Hub API returned an invalid digest for ${ref.repository}:${tag}`,
+		);
 	};
 
 	const fetchDigest = async (ref, tag) => {
