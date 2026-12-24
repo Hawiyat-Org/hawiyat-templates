@@ -2478,7 +2478,7 @@
   {
     "id": "crowdsec",
     "name": "Crowdsec",
-    "version": "latest",
+    "version": "1.8.3",
     "description": "CrowdSec provides open source solution for detecting and blocking malicious IPs, safeguarding both infrastructure and application security.",
     "logo": "crowdsec_logo.png",
     "links": {
@@ -2528,7 +2528,7 @@
   {
     "id": "cup",
     "name": "Cup",
-    "version": "latest",
+    "version": "3.6.0",
     "description": "Cup is a self-hosted Docker container management UI.",
     "logo": "image.png",
     "links": {
@@ -2547,7 +2547,7 @@
   {
     "id": "customermates",
     "name": "Customermates",
-    "version": "sha-4f4d61c",
+    "version": "1.10.1",
     "description": "Customermates is a CRM for contacts, organizations, deals, services and tasks, with a REST API, webhooks and an MCP endpoint for external AI clients. Self-hosted, it runs on PostgreSQL 16 and uses the Starter feature set.",
     "logo": "customermates.svg",
     "links": {
@@ -2580,7 +2580,7 @@
   {
     "id": "cybedefend",
     "name": "CybeDefend",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "description": "Open source application security platform: SAST, SCA, secrets, IaC and CI findings in one dashboard, with an MCP server for coding agents. A self-hosted Snyk alternative.",
     "logo": "cybedefend.svg",
     "links": {
@@ -2597,7 +2597,7 @@
   {
     "id": "cyberchef",
     "name": "CyberChef",
-    "version": "latest",
+    "version": "11.7.0",
     "description": "CyberChef is a web application for encryption, encoding, compression, and data analysis, developed by GCHQ.",
     "logo": "cyberchef.svg",
     "links": {
@@ -2614,7 +2614,7 @@
   {
     "id": "cypht",
     "name": "Cypht",
-    "version": "2.13.0",
+    "version": "2.15.0",
     "description": "Lightweight open source webmail aggregator. Read and send mail from multiple IMAP, SMTP, JMAP and EWS accounts in one place.",
     "logo": "cypht.svg",
     "links": {

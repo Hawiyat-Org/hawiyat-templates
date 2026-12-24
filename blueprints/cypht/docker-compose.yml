@@ -1,6 +1,6 @@
 services:
   cypht:
-    image: cypht/cypht:2.13.0
+    image: cypht/cypht:2.15.0@sha256:3ba9247d42aa2906ab94eb49cf72bcef5914fe1b89e833d5a95b2644a9677c18
     restart: unless-stopped
     depends_on:
       cypht-db:
@@ -41,7 +41,7 @@ services:
       - cypht-attachments:/var/lib/hm3/attachments
 
   cypht-db:
-    image: mariadb:10.11
+    image: mariadb:10.11.20@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: cypht
@@ -57,7 +57,7 @@ services:
       retries: 5
 
   cypht-redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD}

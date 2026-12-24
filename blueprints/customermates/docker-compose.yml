@@ -1,6 +1,6 @@
 services:
   customermates:
-    image: ghcr.io/customermates/customermates:sha-4f4d61c
+    image: ghcr.io/customermates/customermates:1.10.1@sha256:a4a723ba2ff522565979e85aeb24b193dd11af311d9322c485c3471696eec134
     restart: unless-stopped
     depends_on:
       customermates-postgres:
@@ -20,7 +20,7 @@ services:
       - 4000
 
   customermates-postgres:
-    image: postgres:16.15-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER}

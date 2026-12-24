@@ -1,6 +1,6 @@
 services:
   cut:
-    image: ghcr.io/mendylanda/cut:latest
+    image: ghcr.io/mendylanda/cut:0.1.0@sha256:1c1a55388dae38876466d69b00019d0b91ccf5ec193e053fbb15802df7a7807b
     restart: unless-stopped
     depends_on:
       redis:
@@ -20,7 +20,7 @@ services:
       retries: 10
 
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     # appendonly = durable across restarts; noeviction because this is Cut's
     # primary datastore, not a cache (don't drop links under memory pressure).
