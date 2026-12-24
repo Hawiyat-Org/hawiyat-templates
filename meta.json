@@ -12029,6 +12029,65 @@
     ]
   },
   {
+    "id": "rustrak",
+    "name": "Rustrak",
+    "version": "latest",
+    "description": "Self-hosted error tracking compatible with Sentry SDKs. Server only, written in Rust: 32 MB of memory at idle, with SQLite storage. No external database required.",
+    "logo": "rustrak.svg",
+    "links": {
+      "github": "https://github.com/rustrak/rustrak",
+      "website": "https://rustrak.github.io/rustrak/",
+      "docs": "https://rustrak.github.io/rustrak/getting-started/overview"
+    },
+    "tags": [
+      "monitoring",
+      "error-tracking",
+      "sentry",
+      "rust",
+      "observability"
+    ]
+  },
+  {
+    "id": "rustrak-full",
+    "name": "Rustrak (Full Stack)",
+    "version": "latest",
+    "description": "Self-hosted error tracking compatible with Sentry SDKs. Full stack: Rust server, web dashboard and PostgreSQL.",
+    "logo": "rustrak.svg",
+    "links": {
+      "github": "https://github.com/rustrak/rustrak",
+      "website": "https://rustrak.github.io/rustrak/",
+      "docs": "https://rustrak.github.io/rustrak/getting-started/overview"
+    },
+    "tags": [
+      "monitoring",
+      "error-tracking",
+      "sentry",
+      "rust",
+      "observability",
+      "postgresql"
+    ]
+  },
+  {
+    "id": "rustrak-sqlite",
+    "name": "Rustrak (Full Stack SQLite)",
+    "version": "latest",
+    "description": "Self-hosted error tracking compatible with Sentry SDKs. Full stack with the Rust server, web dashboard and built-in SQLite storage. No external database required.",
+    "logo": "rustrak.svg",
+    "links": {
+      "github": "https://github.com/rustrak/rustrak",
+      "website": "https://rustrak.github.io/rustrak/",
+      "docs": "https://rustrak.github.io/rustrak/getting-started/overview"
+    },
+    "tags": [
+      "monitoring",
+      "error-tracking",
+      "sentry",
+      "rust",
+      "observability",
+      "sqlite"
+    ]
+  },
+  {
     "id": "rutorrent",
     "name": "ruTorrent",
     "version": "latest",
@@ -12079,6 +12138,75 @@
     ]
   },
   {
+    "id": "sable",
+    "name": "Sable",
+    "version": "1.6.1",
+    "description": "Sable is a modern, high-performance DNS platform with recursive and authoritative DNS, blocking, DNSSEC, observability, clustering, and a polished web console.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/drudge/sable",
+      "website": "https://www.sabledns.io",
+      "docs": "https://www.sabledns.io/docs"
+    },
+    "tags": [
+      "dns",
+      "security",
+      "privacy",
+      "ad-blocking"
+    ]
+  },
+  {
+    "id": "satgas",
+    "name": "Satgas",
+    "version": "0.1.13",
+    "description": "Your own AI team, self-hosted. Describe what you want, and a lead hires the right agents, runs them in parallel on the model you choose, and puts the results on a shared canvas you can watch and edit.",
+    "logo": "satgas.svg",
+    "links": {
+      "github": "https://github.com/zeative/satgas",
+      "website": "https://github.com/zeative/satgas",
+      "docs": "https://github.com/zeative/satgas#self-hosting"
+    },
+    "tags": [
+      "ai",
+      "agents",
+      "developer-tools",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "screego",
+    "name": "Screego",
+    "version": "1.12.6",
+    "description": "Self-hosted WebRTC screen sharing for developers, with an integrated TURN server.",
+    "logo": "screego.svg",
+    "links": {
+      "github": "https://github.com/screego/server",
+      "website": "https://screego.net",
+      "docs": "https://github.com/screego/server#readme"
+    },
+    "tags": [
+      "screen-sharing",
+      "webrtc",
+      "collaboration"
+    ]
+  },
+  {
+    "id": "scrutiny",
+    "name": "Scrutiny",
+    "version": "v0.8.3-omnibus",
+    "description": "Hard Drive S.M.A.R.T Monitoring, Historical Trends & Real World Failure Thresholds",
+    "logo": "scrutiny.png",
+    "links": {
+      "github": "https://github.com/AnalogJ/scrutiny/",
+      "website": "",
+      "docs": ""
+    },
+    "tags": [
+      "monitoring",
+      "nas"
+    ]
+  },
+  {
     "id": "scrypted",
     "name": "Scrypted",
     "version": "latest",
@@ -12114,6 +12242,23 @@
     ]
   },
   {
+    "id": "seanime",
+    "name": "Seanime",
+    "version": "3.6.1-rootless",
+    "description": "A self-hosted anime streaming platform.",
+    "logo": "seanime.png",
+    "links": {
+      "github": "https://github.com/5rahim/seanime",
+      "website": "https://seanime.app/",
+      "docs": "https://seanime.app/docs"
+    },
+    "tags": [
+      "media",
+      "anime",
+      "streaming"
+    ]
+  },
+  {
     "id": "searxng",
     "name": "SearXNG",
     "version": "latest",
@@ -12130,6 +12275,45 @@
       "privacy",
       "self-hosted",
       "aggregator"
+    ]
+  },
+  {
+    "id": "seaweedfs",
+    "name": "SeaweedFS",
+    "version": "latest",
+    "description": "SeaweedFS is a fast distributed storage system for blobs, objects, and files. Features S3-compatible API, POSIX FUSE mount, and WebDAV support.",
+    "logo": "seaweedfs.svg",
+    "links": {
+      "github": "https://github.com/seaweedfs/seaweedfs",
+      "website": "https://seaweedfs.com/",
+      "docs": "https://github.com/seaweedfs/seaweedfs/wiki"
+    },
+    "tags": [
+      "storage",
+      "s3",
+      "distributed",
+      "object-storage",
+      "file-system"
+    ]
+  },
+  {
+    "id": "semantius",
+    "name": "Semantius",
+    "version": "0.3.21",
+    "description": "Semantius brings the configurable data model of platforms like Salesforce, Dataverse or ServiceNow into your own PostgreSQL: custom objects, fields, permissions and validation rules, defined at runtime and enforced by Postgres itself.",
+    "logo": "semantius.svg",
+    "links": {
+      "github": "https://github.com/semantius/semantius-self-hosted",
+      "website": "https://semantius.com",
+      "docs": "https://github.com/semantius/semantius-self-hosted"
+    },
+    "tags": [
+      "postgres",
+      "postgrest",
+      "data-platform",
+      "low-code",
+      "no-code",
+      "admin"
     ]
   },
   {
