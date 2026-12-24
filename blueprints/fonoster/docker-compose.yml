@@ -1,7 +1,7 @@
 # dokploy: allow-host-ports — VoIP stack: SIP signaling (5060-5063 TCP/UDP), RTP media (10000-10100/udp) and the gRPC API endpoints (envoy 8449, rtpengine control 8080) are reached directly by phones/SDKs; these protocols cannot be routed by Traefik.
 services:
   dashboard:
-    image: fonoster/dashboard:0.15.15
+    image: fonoster/dashboard:0.72.0@sha256:43e40a84d7e422e19ea9e548973c0f6644394e83b391a45fa0b36a85f9417694
     restart: unless-stopped
     expose:
       - 3030
@@ -9,7 +9,7 @@ services:
       - SERVER_DASHBOARD_SESSION_SECRET=${SERVER_DASHBOARD_SESSION_SECRET}
 
   apiserver:
-    image: fonoster/apiserver:0.15.15
+    image: fonoster/apiserver:20@sha256:20111a1e21444a2fb107853e37f34995edd82faed733a5296a84ad101a041a74
     restart: unless-stopped
     depends_on:
       postgres:
@@ -65,7 +65,7 @@ services:
       - ../files/config/integrations.json:/opt/fonoster/integrations.json:ro
 
   autopilot:
-    image: fonoster/autopilot:0.15.15
+    image: fonoster/autopilot:20@sha256:14471fc201801fad6f65c8a039493d41faf5722a3f8b73316be428e14e206536
     restart: unless-stopped
     expose:
       - 50061
@@ -86,7 +86,7 @@ services:
       - ../files/config/integrations.json:/opt/fonoster/integrations.json:ro
 
   routr:
-    image: fonoster/routr-one:2.13.13
+    image: fonoster/routr-one:3.1.4@sha256:77ce79c7691fe64c002b1705a2561be9e7d2b4a1f9646b5173f93d1564c23170
     restart: unless-stopped
     depends_on:
       postgres:
@@ -122,7 +122,7 @@ services:
   #
   # We recommend that when using Linux you use network_mode: host and remove the ports section.
   rtpengine:
-    image: fonoster/rtpengine:0.3.17
+    image: fonoster/rtpengine:20230926.1@sha256:740029a5f2728347e98a9471478b1a83847057fc2ec01823a2f293db87580661
     restart: unless-stopped
     platform: linux/x86_64
     ports: 
@@ -134,7 +134,7 @@ services:
       PUBLIC_IP: ${RTPENGINE_PUBLIC_IP}
 
   asterisk:
-    image: fonoster/asterisk:20
+    image: fonoster/asterisk:20@sha256:702d33dbd06903bdf1588a62643b68a163b331b8a12de7ccc0fa0fba42dd69ae
     restart: unless-stopped
     environment:
       ARI_PROXY_URL: ${ASTERISK_ARI_PROXY_URL}
@@ -152,7 +152,7 @@ services:
       - 6060
 
   postgres:
-    image: postgres:16.10-alpine3.22
+    image: postgres:16.14-alpine3.22@sha256:786dab398303b8ce7cb76b407bb21ef2e4dfbbbd4c6abcf3d29b3130467ffdbc
     restart: unless-stopped
     environment:
       PGTZ: UTC
@@ -172,7 +172,7 @@ services:
       retries: 10
 
   influxdb:
-    image: influxdb:2.7
+    image: influxdb:2.10.3@sha256:31744e294887be53884d2f1dc4b933d652c6be0517f3334171ca3be2d945b065
     restart: unless-stopped
     expose:
       - 8086
@@ -187,13 +187,13 @@ services:
       - influxdb:/var/lib/influxdb2
 
   nats:
-    image: nats:2.11.8
+    image: nats:2.15.4@sha256:a12897667ebef56d372cf2d3cc18bdea3491c1af362e641e28668f71e83fe23d
     restart: unless-stopped
     expose:
       - 4222
 
   envoy:
-    image: envoyproxy/envoy:v1.35.0
+    image: envoyproxy/envoy:v1.35.0@sha256:cfe1c570e72aa4207853a37bd1c32c808a0036a351b16f73732dcfd0e5775175
     restart: unless-stopped
     command: ["/usr/local/bin/envoy", "-c", "/etc/envoy/envoy.yaml"]
     volumes:

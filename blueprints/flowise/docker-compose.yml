@@ -1,12 +1,12 @@
 services:
   redis:
-    image: redis:alpine
+    image: redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
     restart: always
     volumes:
       - redis_data:/data
 
   flowise:
-    image: flowiseai/flowise:latest
+    image: flowiseai/flowise:3.1.4@sha256:3922767afb52a5777759fd8b28a3c9eee864daea96018a791f2429eae2a76571
     restart: always
     expose:
       - 3000
@@ -30,7 +30,7 @@ services:
       - redis
 
   flowise-worker:
-    image: flowiseai/flowise-worker:latest
+    image: flowiseai/flowise-worker:3.1.4@sha256:11f4f4f9cb37cfebdce83e9f54c14f53fbd1721f1e1721d91488b906dac16c55
     restart: always
     volumes:
       - flowise_data:/root/.flowise

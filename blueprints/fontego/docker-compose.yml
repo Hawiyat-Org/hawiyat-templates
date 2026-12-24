@@ -1,6 +1,6 @@
 services:
   fontego:
-    image: ghcr.io/fontego-ai/fontego-server:0.4.0
+    image: ghcr.io/fontego-ai/fontego-server:0.4.0@sha256:90309bdef2d8307583e650ced3434d180be08c32e337f215739a4e70d964ef09
     restart: unless-stopped
     # Locked down: it writes only to /data and /tmp, holds no Linux capabilities, can't gain privileges, and has a
     # ceiling of memory, CPU and processes. The image runs as its own user (1000) and checks itself on /v1/health.

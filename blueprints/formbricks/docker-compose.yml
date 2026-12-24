@@ -13,7 +13,7 @@ x-environment: &environment
 services:
   postgres:
     restart: always
-    image: pgvector/pgvector:pg17
+    image: pgvector/pgvector:1.0.0-pg19@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837
     volumes:
       - postgres:/var/lib/postgresql/data
     environment:
@@ -22,7 +22,7 @@ services:
 
   formbricks:
     restart: always
-    image: ghcr.io/formbricks/formbricks:v3.1.5
+    image: ghcr.io/formbricks/formbricks:6.3.2@sha256:ddc80b2d2183d9139cd310aff28bf0d3cefe089821c17e47a57136abffab0dbf
     depends_on:
       - postgres
     expose:

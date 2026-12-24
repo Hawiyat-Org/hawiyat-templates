@@ -1,6 +1,6 @@
 services:
   foliowiki:
-    image: ghcr.io/evergreen-it-dev/folio:v0.4.6
+    image: ghcr.io/evergreen-it-dev/folio:v0.4.15@sha256:59f233dd73077db25d636e86b78e3ce99c08895f455c50ad5a35b15adf6118d6
     restart: unless-stopped
     environment:
       NODE_ENV: production
@@ -35,7 +35,7 @@ services:
       start_period: 60s
 
   postgres:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: unless-stopped
     environment:
       POSTGRES_USER: folio
@@ -51,7 +51,7 @@ services:
 
   # Transient data only (presence, rate limits): persistence is off on purpose.
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     command: redis-server --save '' --appendonly no
     healthcheck:
