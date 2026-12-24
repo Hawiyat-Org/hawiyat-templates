@@ -134,27 +134,39 @@ jobs:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          DOCKER_CONFIG_REMOTE="/root/.docker-hawiyat-templates-${RUN_ID}"
           SSH_OPTS=(-i ~/.ssh/deploy_key -o UserKnownHostsFile="$HOME/.ssh/known_hosts" -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=15 -o IdentitiesOnly=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3)
           remote() { ssh "${SSH_OPTS[@]}" "$SSH_USER@$SSH_HOST" "$@"; }
           cleanup() {
-            remote "sudo rm -rf /root/.docker-hawiyat-templates; sudo rm -f '$COMPOSE_NEXT'" || true
+            remote "sudo rm -rf '$DOCKER_CONFIG_REMOTE'; sudo rm -f '$COMPOSE_NEXT'" || true
           }
           trap cleanup EXIT
 
           remote "sudo install -d -m 755 -o root -g root /opt/hawiyat-compose-templates"
           base64 -w0 deploy/docker-compose.yml | remote "base64 -d | sudo tee '$COMPOSE_NEXT' >/dev/null"
           remote "sudo chown root:root '$COMPOSE_NEXT' && sudo chmod 644 '$COMPOSE_NEXT'"
-          remote "sudo install -d -m 700 -o root -g root /root/.docker-hawiyat-templates"
-          printf '%s' "$GHCR_TOKEN" | remote "sudo env DOCKER_CONFIG=/root/.docker-hawiyat-templates docker login ghcr.io -u '$GHCR_USER' --password-stdin"
-          remote "sudo env DOCKER_CONFIG=/root/.docker-hawiyat-templates bash -s -- '$IMAGE_REF' '$EXPECTED_SHA' '$COMPOSE_NEXT'" < deploy/deploy.sh
-          remote "sudo rm -rf /root/.docker-hawiyat-templates"
+          remote "sudo install -d -m 700 -o root -g root '$DOCKER_CONFIG_REMOTE'"
+          printf '%s' "$GHCR_TOKEN" | remote "sudo env DOCKER_CONFIG='$DOCKER_CONFIG_REMOTE' docker login ghcr.io -u '$GHCR_USER' --password-stdin"
+          remote "sudo env DOCKER_CONFIG='$DOCKER_CONFIG_REMOTE' bash -s -- '$IMAGE_REF' '$EXPECTED_SHA' '$COMPOSE_NEXT'" < deploy/deploy.sh
+          remote "sudo rm -rf '$DOCKER_CONFIG_REMOTE'"
 
       - name: Verify public catalog
         run: |
           set -euo pipefail
-          curl -fsS --retry 6 --retry-delay 5 --max-time 15 https://templates.hawiyat.cloud/healthz
-          curl -fsS --max-time 15 "https://templates.hawiyat.cloud/version.json?v=${GITHUB_SHA}" | python3 -c 'import json,os,sys; data=json.load(sys.stdin); assert data.get("sha")==os.environ["GITHUB_SHA"], data; print("public version", data["sha"])'
+          for attempt in $(seq 1 24); do
+            health="$(curl -4 -fsS --max-time 10 "https://templates.hawiyat.cloud/healthz?v=${GITHUB_RUN_ID}-${attempt}" 2>/dev/null || true)"
+            version="$(curl -4 -fsS --max-time 10 "https://templates.hawiyat.cloud/version.json?v=${GITHUB_RUN_ID}-${attempt}" 2>/dev/null || true)"
+            if [ "$health" = "ok" ] && printf '%s' "$version" | EXPECTED_SHA="$GITHUB_SHA" python3 -c 'import json,os,sys; data=json.load(sys.stdin); assert data.get("sha")==os.environ["EXPECTED_SHA"], data' 2>/dev/null; then
+              echo "public healthz/version ok: $GITHUB_SHA"
+              break
+            fi
+            if [ "$attempt" -eq 24 ]; then
+              echo "public endpoint did not serve expected release" >&2
+              exit 1
+            fi
+            sleep 5
+          done
           expected="$(python3 -c 'import json; print(len(json.load(open("meta.json"))))')"
-          actual="$(curl -fsS --max-time 15 "https://templates.hawiyat.cloud/meta.json?v=${GITHUB_SHA}" | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))')"
+          actual="$(curl -4 -fsS --max-time 15 "https://templates.hawiyat.cloud/meta.json?v=${GITHUB_SHA}" | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))')"
           echo "public meta count: $actual (expected $expected)"
           test "$actual" = "$expected"

@@ -9,7 +9,7 @@ COPY blueprints ./blueprints
 COPY meta.json ./meta.json
 RUN mkdir -p app/public \
   && printf '{"sha":"%s"}\n' "$GITHUB_SHA" > app/public/version.json \
-  && cd app && pnpm run build
+  && cd app && pnpm run build && pnpm run check:dist
 
 FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS runtime
 WORKDIR /app

@@ -29,7 +29,7 @@ if [ ! -d "$ROOT" ] || [ -L "$ROOT" ]; then
   echo "invalid deploy root: $ROOT" >&2
   exit 1
 fi
-for path in "$COMPOSE_NEXT" "$ROOT/.env.next" "$ROOT/.deploy.lock" "$ROOT/docker-compose.yml" "$ROOT/.env" "$ROOT/.env.prev" "$ROOT/docker-compose.yml.prev"; do
+for path in "$COMPOSE_NEXT" "$ROOT/.env.next" "$ROOT/.env.restore" "$ROOT/docker-compose.yml.restore" "$ROOT/.deploy.lock" "$ROOT/docker-compose.yml" "$ROOT/.env" "$ROOT/.env.good" "$ROOT/docker-compose.yml.good" "$ROOT/.env.prev" "$ROOT/docker-compose.yml.prev"; do
   if [ -L "$path" ]; then
     echo "refusing symlink in deploy directory: $path" >&2
     exit 1
@@ -47,7 +47,7 @@ if ! flock -n 9; then
 fi
 
 cleanup_stage() {
-  rm -f "$COMPOSE_NEXT" "$ROOT/.env.next"
+  rm -f "$COMPOSE_NEXT" "$ROOT/.env.next" "$ROOT/.env.restore" "$ROOT/docker-compose.yml.restore"
 }
 trap cleanup_stage EXIT
 
@@ -69,17 +69,6 @@ for active in "$ROOT/.env" "$ROOT/docker-compose.yml"; do
     exit 1
   fi
 done
-if [ -f "$ROOT/.env" ]; then
-  cp "$ROOT/.env" "$ROOT/.env.prev"
-  chown root:root "$ROOT/.env.prev"
-  chmod 600 "$ROOT/.env.prev"
-fi
-if [ -f "$ROOT/docker-compose.yml" ]; then
-  cp "$ROOT/docker-compose.yml" "$ROOT/docker-compose.yml.prev"
-  chown root:root "$ROOT/docker-compose.yml.prev"
-  chmod 644 "$ROOT/docker-compose.yml.prev"
-fi
-
 {
   if [ -f "$ROOT/.env" ]; then
     grep -v '^IMAGE_REF=' "$ROOT/.env" || true
@@ -129,31 +118,48 @@ wait_healthy() {
   return 1
 }
 
-wait_public_healthy() {
+# Verify the origin route through host Traefik without depending on public DNS/TLS.
+wait_traefik_healthy() {
+  local expected_sha="${1:-}" body
   for _ in $(seq 1 18); do
-    if curl -fsS --max-time 10 https://templates.hawiyat.cloud/healthz >/dev/null 2>&1 && \
-       curl -fsS --max-time 10 https://templates.hawiyat.cloud/version.json 2>/dev/null | grep -q "\"sha\":\"${EXPECTED_SHA}\""; then
-      echo "public healthz/version ok"
+    body="$(curl -ksS --max-time 5 --resolve templates.hawiyat.cloud:443:127.0.0.1 \
+      "https://templates.hawiyat.cloud/version.json?t=$(date +%s)" 2>/dev/null || true)"
+    if [ -n "$expected_sha" ]; then
+      if printf '%s' "$body" | grep -q "\"sha\":\"${expected_sha}\""; then
+        echo "traefik route healthy: $expected_sha"
+        return 0
+      fi
+    elif printf '%s' "$body" | grep -q '"sha":'; then
+      echo "traefik route healthy"
       return 0
     fi
-    sleep 5
+    sleep 3
   done
   return 1
 }
 
-if compose up -d --remove-orphans && wait_healthy "$IMAGE_REF" "$EXPECTED_SHA" && wait_public_healthy; then
+if compose up -d --remove-orphans && wait_healthy "$IMAGE_REF" "$EXPECTED_SHA" && wait_traefik_healthy "$EXPECTED_SHA"; then
+  cp "$ROOT/.env" "$ROOT/.env.good"
+  chown root:root "$ROOT/.env.good"
+  chmod 600 "$ROOT/.env.good"
+  cp "$ROOT/docker-compose.yml" "$ROOT/docker-compose.yml.good"
+  chown root:root "$ROOT/docker-compose.yml.good"
+  chmod 644 "$ROOT/docker-compose.yml.good"
   echo "deployed image: $IMAGE_REF"
   exit 0
 fi
 
 echo "new release failed health check; rolling back if previous release exists" >&2
 compose logs --tail=100 app || true
-if [ -f "$ROOT/.env.prev" ] && [ -f "$ROOT/docker-compose.yml.prev" ]; then
-  mv "$ROOT/.env.prev" "$ROOT/.env"
-  mv "$ROOT/docker-compose.yml.prev" "$ROOT/docker-compose.yml"
-  chown root:root "$ROOT/.env" "$ROOT/docker-compose.yml"
-  chmod 600 "$ROOT/.env"
-  chmod 644 "$ROOT/docker-compose.yml"
+if [ -f "$ROOT/.env.good" ] && [ -f "$ROOT/docker-compose.yml.good" ]; then
+  cp "$ROOT/.env.good" "$ROOT/.env.restore"
+  chown root:root "$ROOT/.env.restore"
+  chmod 600 "$ROOT/.env.restore"
+  mv "$ROOT/.env.restore" "$ROOT/.env"
+  cp "$ROOT/docker-compose.yml.good" "$ROOT/docker-compose.yml.restore"
+  chown root:root "$ROOT/docker-compose.yml.restore"
+  chmod 644 "$ROOT/docker-compose.yml.restore"
+  mv "$ROOT/docker-compose.yml.restore" "$ROOT/docker-compose.yml"
   PREV_IMAGE_REF="$(grep -m1 '^IMAGE_REF=' "$ROOT/.env" | cut -d= -f2- || true)"
   if [ -z "$PREV_IMAGE_REF" ]; then
     PREV_IMAGE_TAG="$(grep -m1 '^IMAGE_TAG=' "$ROOT/.env" | cut -d= -f2- || true)"
@@ -161,7 +167,7 @@ if [ -f "$ROOT/.env.prev" ] && [ -f "$ROOT/docker-compose.yml.prev" ]; then
       PREV_IMAGE_REF="ghcr.io/hawiyat-org/hawiyat-templates:${PREV_IMAGE_TAG}"
     fi
   fi
-  if compose up -d --remove-orphans && { [ -z "$PREV_IMAGE_REF" ] || wait_healthy "$PREV_IMAGE_REF"; }; then
+  if compose up -d --remove-orphans && { [ -z "$PREV_IMAGE_REF" ] || wait_healthy "$PREV_IMAGE_REF"; } && wait_traefik_healthy; then
     echo "rolled back to previous release${PREV_IMAGE_REF:+: $PREV_IMAGE_REF}" >&2
   else
     echo "rollback health check failed" >&2
