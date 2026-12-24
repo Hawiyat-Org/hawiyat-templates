@@ -1,6 +1,6 @@
 services:
   wallos:
-    image: bellamy/wallos:latest
+    image: bellamy/wallos:6.2.0@sha256:2bafb54e0068af7a7841a4d88769c485ae6d155c4b7fcfcf3f1086dfb6621842
     expose:
       - '80'
     environment:

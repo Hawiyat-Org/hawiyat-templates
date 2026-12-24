@@ -1,6 +1,6 @@
 services:
   velix-api:
-    image: ghcr.io/paulolinder/velix-api:1.1.0
+    image: ghcr.io/paulolinder/velix-api:1.5.0@sha256:c82b0fc111888e7b5ab38bf35dcd8a7c1f57ec6f238f5d0c1400d762fdb946a5
     restart: always
     environment:
       - DATABASE_URL=postgres://postgres:${DB_PASSWORD}@postgres:5432/velix?sslmode=disable
@@ -21,7 +21,7 @@ services:
       - redis
 
   postgres:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: always
     environment:
       - POSTGRES_DB=velix
@@ -30,7 +30,7 @@ services:
       - postgres-data:/var/lib/postgresql/data
 
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: always
     volumes:
       - redis-data:/data

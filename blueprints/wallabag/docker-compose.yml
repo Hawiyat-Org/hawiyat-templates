@@ -1,6 +1,6 @@
 services:
   wallabag:
-    image: wallabag/wallabag:2.6.14
+    image: wallabag/wallabag:2.6.19@sha256:957dd984804462367132482c37d7bd1512cabe8a9503ec22e06efddc2872942b
     restart: unless-stopped
     expose:
       - "80"
@@ -29,7 +29,7 @@ services:
       - wallabag-images:/var/www/wallabag/web/assets/images
 
   wallabag-db:
-    image: mariadb:11.4
+    image: mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
     restart: unless-stopped
     environment:
       # Only the root password is set on purpose: the wallabag entrypoint
@@ -46,7 +46,7 @@ services:
       retries: 10
 
   wallabag-redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     volumes:
       - wallabag-redis-data:/data

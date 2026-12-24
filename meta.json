@@ -14239,7 +14239,7 @@
   {
     "id": "vaultwarden",
     "name": "Vaultwarden",
-    "version": "1.37.5",
+    "version": "1.38.0",
     "description": "Vaultwarden is a lightweight password manager that works with Bitwarden apps. Self-host it on your own server with Dokploy, which deploys Vaultwarden as a Docker Compose service in a few clicks.",
     "logo": "vaultwarden.svg",
     "links": {
@@ -14254,7 +14254,7 @@
   {
     "id": "velix-api",
     "name": "Velix API",
-    "version": "1.1.0",
+    "version": "1.5.0",
     "description": "Self-hosted WhatsApp API with multi-instance support, webhooks, n8n node, and Chatwoot integration.",
     "logo": "velix-api.svg",
     "links": {
@@ -14273,7 +14273,7 @@
   {
     "id": "verdaccio",
     "name": "Verdaccio",
-    "version": "6",
+    "version": "7.2.0",
     "description": "A lightweight Node.js private proxy registry",
     "logo": "verdaccio.svg",
     "links": {
@@ -14290,7 +14290,7 @@
   {
     "id": "versitygw",
     "name": "VersityGW",
-    "version": "1.8.0",
+    "version": "1.12.0",
     "description": "VersityGW is a high-performance S3-compatible gateway that exposes POSIX filesystems, ScoutFS, Azure Blob, or other S3 servers over the S3 API, with a built-in WebUI for bucket and user management.",
     "logo": "versitygw.svg",
     "links": {
@@ -14308,7 +14308,7 @@
   {
     "id": "victoriametrics",
     "name": "VictoriaMetrics",
-    "version": "v1.108.1",
+    "version": "1.159.0",
     "description": "VictoriaMetrics is a fast, cost-effective, and scalable monitoring solution and time series database. It is a drop-in replacement for Prometheus.",
     "logo": "victoriametrics.png",
     "links": {
@@ -14326,7 +14326,7 @@
   {
     "id": "vikunja",
     "name": "Vikunja",
-    "version": "0.23.0",
+    "version": "2.9.1",
     "description": "Vikunja is an open-source to-do list and task management app. Self-host it on your own server with Dokploy, which deploys Vikunja as a Docker Compose service in a few clicks.",
     "logo": "image.png",
     "links": {
@@ -14344,7 +14344,7 @@
   {
     "id": "wakapi",
     "name": "Wakapi",
-    "version": "latest",
+    "version": "2.20.0",
     "description": "Wakapi is a self-hosted WakaTime-compatible backend for tracking coding activity and developer statistics.",
     "logo": "wakapi.svg",
     "links": {
@@ -14362,7 +14362,7 @@
   {
     "id": "wallabag",
     "name": "wallabag",
-    "version": "2.6.14",
+    "version": "2.6.19",
     "description": "wallabag is a self-hosted read-it-later application for saving, classifying, and reading web articles.",
     "logo": "wallabag.svg",
     "links": {
@@ -14380,7 +14380,7 @@
   {
     "id": "wallos",
     "name": "Wallos",
-    "version": "latest",
+    "version": "6.2.0",
     "description": "Wallos is a self-hosted subscription tracking application that helps you manage and monitor your subscriptions, providing insights into your spending habits.",
     "logo": "wallos.png",
     "links": {
@@ -14399,7 +14399,7 @@
   {
     "id": "wanderer",
     "name": "Wanderer",
-    "version": "1.0.0",
+    "version": "0.21.2",
     "description": "Wanderer is a self-hosted mapping and geolocation platform powered by Meilisearch, PocketBase, and a web frontend.",
     "logo": "image.png",
     "links": {
