@@ -1,6 +1,6 @@
 services:
   mysql:
-    image: mysql:8.4
+    image: mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: loopforge
@@ -17,7 +17,7 @@ services:
       retries: 60
 
   loopforge:
-    image: ghcr.io/tencent/loopforge:0.4.3
+    image: ghcr.io/tencent/loopforge:browser-0.4.6@sha256:2d2c892a35ed1ea5b705f1408c91e2bc08cb769378db34fe995be8f6bc8c7a0e
     restart: unless-stopped
     # Workspace ownership includes the host name; keep it stable across recreates.
     hostname: loopforge-platform

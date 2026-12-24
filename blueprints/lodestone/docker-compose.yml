@@ -1,7 +1,7 @@
 # dokploy: allow-host-ports — Lodestone hosts game servers (Minecraft et al.) on 25565-25590 (raw TCP) and the dashboard talks to the core agent on 16662 directly by server address; neither is routable through Traefik.
 services:
   lodestone:
-    image: ghcr.io/lodestone-team/lodestone_core
+    image: ghcr.io/lodestone-team/lodestone_core:0.5.1@sha256:de5e85e9ec67fdb0561b98bd5ae9dcdd2de7fe9ef0ab9da1f4db23c5c10ade61
     ports:
       - "16662:16662"
       - "25565-25590:25565-25590" 
@@ -10,7 +10,7 @@ services:
     restart: unless-stopped
 
   lodestone_dashboard:
-    image: ghcr.io/lodestone-team/lodestone_dashboard:v0.5.1
+    image: ghcr.io/lodestone-team/lodestone_dashboard:v0.5.1@sha256:6017a75672c77ff5c8bef4830841a69ef101def1404cb1f865de43999730f8bf
     restart: always  
 
 volumes:

@@ -1,6 +1,6 @@
 services:
   lldap:
-    image: lldap/lldap:v0.6.4-debian
+    image: lldap/lldap:v0.6.4-debian@sha256:b366578678c8c11c3ed74c83384ddbde0c9b9e38b5c36b949eb0fe1084039451
     restart: unless-stopped
     environment:
       - LLDAP_JWT_SECRET=<redacted>      - LLDAP_KEY_SEED=${LLDAP_KEY_SEED}

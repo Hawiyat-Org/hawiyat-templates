@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/logto-io/logto:1.41.0
+    image: ghcr.io/logto-io/logto:1.47.0@sha256:178f43826ac7fca253e1bb730ad6b18a969bec17894fd462ad655f8de4cd8bbf
     restart: unless-stopped
     depends_on:
       postgres:
@@ -14,7 +14,7 @@ services:
     volumes:
       - logto-connectors:/etc/logto/packages/core/connectors
   postgres:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: unless-stopped
     environment:
       POSTGRES_USER: logto

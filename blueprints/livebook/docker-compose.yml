@@ -1,13 +1,13 @@
 services:
   livebook-init:
-    image: busybox:1.37
+    image: busybox:buildroot-2014.02@sha256:f8cdcf3eb8fac77a9b24f37bc440feea024a5d3ec9a33f1d0a4c42c5df6a49c3
     restart: "no"
     user: "0:0"
     command: ["sh", "-c", "mkdir -p /data/.livebook && chown -R 1000:1000 /data"]
     volumes:
       - livebook-data:/data
   livebook:
-    image: ghcr.io/livebook-dev/livebook:0.19.10
+    image: ghcr.io/livebook-dev/livebook:latest-cuda12.1@sha256:eb95b31c8c67bdee95c6d44fa918a0fc8e20b0e4b9994ff57e7d35cec285ed5f
     restart: unless-stopped
     expose:
       - "8080"

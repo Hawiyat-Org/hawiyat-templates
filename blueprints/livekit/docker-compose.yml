@@ -1,6 +1,6 @@
 services:
   livekit:
-    image: livekit/livekit-server:v1.9.0
+    image: livekit/livekit-server:v1.14.1@sha256:d5156d09b1053fd51a11d4cb568031185813044ea6a93a19363705fa270b1b3c
     restart: unless-stopped
     command: --config /etc/livekit.yaml
     volumes:
@@ -19,7 +19,7 @@ services:
         condition: service_healthy
 
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     command: redis-server /etc/redis.conf
     volumes:
@@ -31,7 +31,7 @@ services:
       retries: 6
 
   egress:
-    image: livekit/egress:latest
+    image: livekit/egress:v1.16.0@sha256:3d8094b76705887c544ebbfa322524570e4a20a9aec1d44373c8d2147bee1985
     restart: unless-stopped
     environment:
       - EGRESS_CONFIG_FILE=/etc/egress.yaml
@@ -44,7 +44,7 @@ services:
         condition: service_healthy
 
   ingress:
-    image: livekit/ingress:latest
+    image: livekit/ingress:v1.7.0@sha256:7ba04f453e83b6a7b3fbf8db27e1f97791d275ebe58cef03bbe5d56d693bac3f
     restart: unless-stopped
     environment:
       - INGRESS_CONFIG_FILE=/etc/ingress.yaml
