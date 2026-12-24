@@ -1,6 +1,6 @@
 services:
   planka:
-    image: ghcr.io/plankanban/planka:2.3.1
+    image: ghcr.io/plankanban/planka:2.3.1@sha256:f767ab97b878265ea1fff826867718d6ffa95dac04cd979fb5db82489806fb51
     restart: unless-stopped
     depends_on:
       postgres:
@@ -32,7 +32,7 @@ services:
       - "1337"
 
   postgres:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     environment:
       - POSTGRES_DB=planka

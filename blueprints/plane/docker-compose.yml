@@ -73,7 +73,7 @@ x-app-env: &app-env
 
 services:
   plane-web:
-    image: makeplane/plane-frontend:${APP_RELEASE:-v1.3.1}
+    image: makeplane/plane-frontend:fixsecurity-scan-2026-11-05-v4.0.2@sha256:3628393c5f25a697b6add3b10d4a66c49ca3bf20f75a1607fd08de6b03a4722e
     restart: unless-stopped
     depends_on:
       plane-api:
@@ -82,7 +82,7 @@ services:
         condition: service_started
 
   plane-space:
-    image: makeplane/plane-space:${APP_RELEASE:-v1.3.1}
+    image: makeplane/plane-space:fixsecurity-scan-2026-11-05-v4.0.2@sha256:10ff533b3b8e1a35e3c80218e8031097fa6a9f9bd937e3fcea286c2b88767eca
     restart: unless-stopped
     depends_on:
       plane-api:
@@ -93,7 +93,7 @@ services:
         condition: service_started
 
   plane-admin:
-    image: makeplane/plane-admin:${APP_RELEASE:-v1.3.1}
+    image: makeplane/plane-admin:fixsecurity-scan-2026-11-05-v4.0.2@sha256:9afafa47ed9f7ba5bf23bc9e11d3e4b18dfd5e3c8d190300710b46ce670a1075
     restart: unless-stopped
     depends_on:
       plane-api:
@@ -102,7 +102,7 @@ services:
         condition: service_started
 
   plane-live:
-    image: makeplane/plane-live:${APP_RELEASE:-v1.3.1}
+    image: makeplane/plane-live:fixsecurity-scan-2026-11-05-v4.0.2@sha256:8f77da72ad3112e7146d670d72dffadb763d4991857dd091e1461510a8b335a4
     restart: unless-stopped
     environment:
       <<: [*live-env, *redis-env]
@@ -113,7 +113,7 @@ services:
         condition: service_started
 
   plane-api:
-    image: makeplane/plane-backend:${APP_RELEASE:-v1.3.1}
+    image: makeplane/plane-backend:fixsecurity-scan-2026-11-05-v4.0.2@sha256:be29b8a67f6d741e21b88596d04f539b4102c88ee7ef5fbda487a815d3e466c3
     restart: unless-stopped
     command: ./bin/docker-entrypoint-api.sh
     volumes:
@@ -131,7 +131,7 @@ services:
         condition: service_completed_successfully
 
   plane-worker:
-    image: makeplane/plane-backend:${APP_RELEASE:-v1.3.1}
+    image: makeplane/plane-backend:fixsecurity-scan-2026-11-05-v4.0.2@sha256:be29b8a67f6d741e21b88596d04f539b4102c88ee7ef5fbda487a815d3e466c3
     restart: unless-stopped
     command: ./bin/docker-entrypoint-worker.sh
     volumes:
@@ -149,7 +149,7 @@ services:
         condition: service_completed_successfully
 
   plane-beat-worker:
-    image: makeplane/plane-backend:${APP_RELEASE:-v1.3.1}
+    image: makeplane/plane-backend:fixsecurity-scan-2026-11-05-v4.0.2@sha256:be29b8a67f6d741e21b88596d04f539b4102c88ee7ef5fbda487a815d3e466c3
     restart: unless-stopped
     command: ./bin/docker-entrypoint-beat.sh
     volumes:
@@ -167,7 +167,7 @@ services:
         condition: service_completed_successfully
 
   plane-migrator:
-    image: makeplane/plane-backend:${APP_RELEASE:-v1.3.1}
+    image: makeplane/plane-backend:fixsecurity-scan-2026-11-05-v4.0.2@sha256:be29b8a67f6d741e21b88596d04f539b4102c88ee7ef5fbda487a815d3e466c3
     restart: on-failure
     command: ./bin/docker-entrypoint-migrator.sh
     volumes:
@@ -181,7 +181,7 @@ services:
         condition: service_healthy
 
   plane-db:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: unless-stopped
     command: postgres -c 'max_connections=1000'
     environment:
@@ -196,7 +196,7 @@ services:
       start_period: 10s
 
   plane-redis:
-    image: valkey/valkey:7.2.11-alpine
+    image: valkey/valkey:7.2.17-alpine@sha256:7dbb7a46179bc0761ec69e549b1d389074e1d110234c68d8e4bbee120e0e9b8a
     restart: unless-stopped
     volumes:
       - redisdata:/data
@@ -208,7 +208,7 @@ services:
       start_period: 5s
 
   plane-mq:
-    image: rabbitmq:3.13.6-management-alpine
+    image: rabbitmq:3.13.7-management-alpine@sha256:606d8c0d6b3c18d1da9afc53bc7cdb2a8d5486df91b5a9830e9e07626c9ae281
     restart: unless-stopped
     environment:
       <<: *mq-env
@@ -222,7 +222,7 @@ services:
       start_period: 30s
 
   plane-minio:
-    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372
     restart: unless-stopped
     command: server /export --console-address ":9090"
     environment:
@@ -231,7 +231,7 @@ services:
       - uploads:/export
 
   proxy:
-    image: makeplane/plane-proxy:${APP_RELEASE:-v1.3.1}
+    image: makeplane/plane-proxy:fixsecurity-scan-2026-11-05-v4.0.2@sha256:0b5f81f0dc17f9f1696a96f5f6a17625059865251921a5b0dd9afa07e794daa5
     restart: unless-stopped
     expose:
       - "80"

@@ -10735,7 +10735,7 @@
   {
     "id": "plane",
     "name": "Plane",
-    "version": "v1.3.1",
+    "version": "4.0.2",
     "description": "Plane is a project management tool and an open-source alternative to Jira and Asana. Self-host it on your own server with Dokploy, which deploys Plane as a Docker Compose service in a few clicks.",
     "logo": "plane.png",
     "links": {
@@ -10785,7 +10785,7 @@
   {
     "id": "plark",
     "name": "Plark",
-    "version": "latest",
+    "version": "1.2.1",
     "description": "Self-hosted Website Builder",
     "logo": "plark.svg",
     "links": {
@@ -10802,7 +10802,7 @@
   {
     "id": "plausible",
     "name": "Plausible",
-    "version": "v3.2.1",
+    "version": "3.2.2",
     "description": "Plausible is an open-source, lightweight, and privacy-friendly web analytics tool. Self-host it on your own server with Dokploy, which deploys Plausible as a Docker Compose service in a few clicks.",
     "logo": "logo.svg",
     "links": {
@@ -10817,7 +10817,7 @@
   {
     "id": "playmat",
     "name": "Playmat",
-    "version": "v0.4.0",
+    "version": "0.5.0",
     "description": "Self-hosted web client and server for XMage, the open-source Magic: The Gathering rules engine. Play against AI, Career mode, or friends in any browser with no desktop install required.",
     "logo": "playmat.png",
     "links": {
@@ -10851,7 +10851,7 @@
   {
     "id": "plunk",
     "name": "Plunk",
-    "version": "latest",
+    "version": "0.21.0",
     "description": "Plunk is the open-source, affordable email platform that brings together marketing, transactional and broadcast emails into one single, complete solution",
     "logo": "logo.png",
     "links": {
@@ -10869,7 +10869,7 @@
   {
     "id": "pocket-id",
     "name": "Pocket ID",
-    "version": "2.14.0",
+    "version": "3.4.0",
     "description": "Pocket ID is a simple OpenID Connect and OAuth 2.0 provider that lets users authenticate to applications with passkeys.",
     "logo": "pocket-id.svg",
     "links": {
@@ -10892,7 +10892,7 @@
     "id": "pocketbase",
     "name": "PocketBase",
     "description": "Open Source backend in 1 file",
-    "version": "latest",
+    "version": "0.43.3",
     "logo": "logo.svg",
     "links": {
       "github": "https://github.com/pocketbase/pocketbase",
