@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:18-alpine@sha256:9a8afca54e7861fd90fab5fdf4c42477a6b1cb7d293595148e674e0a3181de15
+    image: postgres:18.7-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
     environment:
       POSTGRES_USER: orbit
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
@@ -16,7 +16,7 @@ services:
       retries: 20
     restart: unless-stopped
   redis:
-    image: redis:8-alpine@sha256:978f0e01593e65eed801f2402944efcd936d43b5027e4908a7897baf88ed6241
+    image: redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
     command:
     - redis-server
     - --appendonly
@@ -34,7 +34,7 @@ services:
     restart: unless-stopped
   storage:
     # SeaweedFS S3 gateway (MinIO images are no longer publicly pullable).
-    image: chrislusf/seaweedfs:4.48
+    image: chrislusf/seaweedfs:4.59@sha256:99e4fa17c0e5e449e75faa67957a6216b4c342f9c5ab868474c25d5f028c3aef
     entrypoint:
     - /bin/sh
     - -c
@@ -59,7 +59,7 @@ services:
     - '9000'
   bucket:
     # Reuses the mc client from orbit-bucket to create the bucket and its CORS rule on SeaweedFS.
-    image: ghcr.io/noveum/orbit-bucket:2026.09.24
+    image: ghcr.io/noveum/orbit-bucket:2026.09.24@sha256:f1a1b6f69ff9e4b5821559fc03b8c2f58f17f8b93090fea4cf21ee934b4f0e6d
     entrypoint:
     - /bin/sh
     - -c
@@ -87,7 +87,7 @@ services:
       timeout: 3s
       retries: 30
   web:
-    image: ghcr.io/noveum/orbit-runtime:2026.09.24
+    image: ghcr.io/noveum/orbit-runtime:2026.09.24@sha256:9cb8eb623dfcc1a2fe2a402832ce7d412c2277bd49e16f3a21e3a69a56a09be3
     environment:
       DATABASE_URL: postgres://orbit:${POSTGRES_PASSWORD:?required}@postgres:5432/orbit
       DIRECT_URL: postgres://orbit:${POSTGRES_PASSWORD:?required}@postgres:5432/orbit
@@ -142,7 +142,7 @@ services:
         condition: service_healthy
     restart: unless-stopped
   realtime:
-    image: ghcr.io/noveum/orbit-runtime:2026.09.24
+    image: ghcr.io/noveum/orbit-runtime:2026.09.24@sha256:9cb8eb623dfcc1a2fe2a402832ce7d412c2277bd49e16f3a21e3a69a56a09be3
     command:
     - node
     - apps/web/realtime.mjs
@@ -197,7 +197,7 @@ services:
         condition: service_healthy
     restart: unless-stopped
   scheduler:
-    image: ghcr.io/noveum/orbit-runtime:2026.09.24
+    image: ghcr.io/noveum/orbit-runtime:2026.09.24@sha256:9cb8eb623dfcc1a2fe2a402832ce7d412c2277bd49e16f3a21e3a69a56a09be3
     command:
     - node
     - apps/web/scheduler.mjs
@@ -210,7 +210,7 @@ services:
         condition: service_healthy
     restart: unless-stopped
   orbit:
-    image: ghcr.io/noveum/orbit-gateway:2026.09.24
+    image: ghcr.io/noveum/orbit-gateway:2026.09.24@sha256:8312019cf64a0042bdd76db63b712c32a16dbaab32b82222d22d91ccaddd9598
     environment:
       ORBIT_TRUSTED_PROXIES: ${ORBIT_TRUSTED_PROXIES:-private_ranges}
     depends_on:

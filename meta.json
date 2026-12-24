@@ -10023,7 +10023,7 @@
   {
     "id": "opentodo",
     "name": "OpenTodo",
-    "version": "1.20.0",
+    "version": "1.28.0",
     "description": "Open-source, local-first task manager. Works offline and syncs every device from one small container.",
     "logo": "opentodo.svg",
     "links": {
@@ -10041,7 +10041,7 @@
   {
     "id": "openwa",
     "name": "OpenWA",
-    "version": "0.25.0",
+    "version": "0.41.5",
     "description": "OpenWA is a free, self-hosted WhatsApp API gateway with a REST API, webhooks, multi-session support, and a bundled web dashboard.",
     "logo": "openwa.svg",
     "links": {
@@ -10078,7 +10078,7 @@
   {
     "id": "orbit-coollabs",
     "name": "Orbit by Coolify",
-    "version": "0.3.0",
+    "version": "0.6.0",
     "description": "Self-hosted workspace for teams: tasks, docs and chat in one app on your own server, with an MCP endpoint for AI clients. By the team behind Coolify, on the latest stable release, without the inbound mail server.",
     "logo": "orbit.png",
     "links": {
@@ -10131,7 +10131,7 @@
   {
     "id": "orderrestro",
     "name": "OrderRestro",
-    "version": "1.49.0",
+    "version": "1.58.2",
     "description": "OrderRestro is a free, open-source, offline-first restaurant management platform: point of sale, live kitchen display, table and QR ordering, reservations, inventory and customer loyalty.",
     "logo": "orderrestro.png",
     "links": {
@@ -10148,7 +10148,7 @@
   {
     "id": "organizr",
     "name": "Organizr",
-    "version": "latest",
+    "version": "digest-52183b1eeb25",
     "description": "Organizr is a self-hosted HTPC and homelab services organizer that puts all of your server's web services behind one unified dashboard, with custom tabs, user accounts and access control. Deploy it with Dokploy in a few clicks.",
     "logo": "organizr.png",
     "links": {
@@ -10166,7 +10166,7 @@
   {
     "id": "oryx",
     "name": "Oryx",
-    "version": "5.15.20",
+    "version": "7.15.26",
     "description": "Oryx (formerly SRS Stack) is an all-in-one, open-source video streaming server with a web console. It ingests RTMP, WebRTC (WHIP) and SRT streams and plays them back over HLS, HTTP-FLV and WebRTC (WHEP), with built-in recording, forwarding, transcoding and virtual live streaming.",
     "logo": "logo.svg",
     "links": {

@@ -1,6 +1,6 @@
 services:
   openwa:
-    image: ghcr.io/rmyndharis/openwa:0.25.0
+    image: ghcr.io/rmyndharis/openwa:0.41.5@sha256:1366b26607d3efcb3a2aeb9c342c919fa97e689e272368035e84912dd3811407
     restart: unless-stopped
     # Bounded teardown: drain + engines + webhook flush + queue closes can take up to
     # 63s in the worst case; the process force-exits after 67s.

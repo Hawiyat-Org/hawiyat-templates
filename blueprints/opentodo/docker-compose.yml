@@ -1,6 +1,6 @@
 services:
   opentodo:
-    image: ghcr.io/opentodoapp/opentodo:1.20.0
+    image: ghcr.io/opentodoapp/opentodo:1.28.0@sha256:1e29abd76f32826b165c61853f3ae07bf1b19ec1107115a88816758c09e35362
     restart: unless-stopped
     expose:
       - 8080

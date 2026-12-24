@@ -1,6 +1,6 @@
 services:
   orchard-core:
-    image: orchardproject/orchardcore-cms-linux:3.0.1
+    image: orchardproject/orchardcore-cms-linux:3.0.1@sha256:2085462dbeb1f77dc7e4425f3ed711c1328395ee1cde1ef32fc71ce7ed2931cf
     restart: unless-stopped
     expose:
       - "80"

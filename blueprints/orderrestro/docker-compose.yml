@@ -1,6 +1,6 @@
 services:
   orderrestro:
-    image: ghcr.io/raktim94/nodedr-restaurant-pos-web:1.49.0
+    image: ghcr.io/raktim94/nodedr-restaurant-pos-web:1.58.2@sha256:5f7b3b92d41d4bbc5456c3a78cbe4018f2526723e5652b5dc149ed4528af36d2
     restart: unless-stopped
     depends_on:
       - backend
@@ -10,7 +10,7 @@ services:
       - 3000
 
   backend:
-    image: ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.49.0
+    image: ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.58.2@sha256:8d32b915a08b5b94d2610c9401db8f59cac2f1f00eb69f4811cc10de4f14716f
     restart: unless-stopped
     depends_on:
       db:
@@ -27,7 +27,7 @@ services:
       - orderrestro-state:/data/state
 
   db:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     environment:
       POSTGRES_USER: nodedr

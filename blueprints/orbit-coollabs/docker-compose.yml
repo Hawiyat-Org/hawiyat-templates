@@ -1,6 +1,6 @@
 services:
   orbit:
-    image: ghcr.io/coollabsio/orbit:0.3.0
+    image: ghcr.io/coollabsio/orbit:0.6.0@sha256:901024f527f9027afde8889c0cc3a3b30521556be81303b6f08d33ba75b129f9
     restart: unless-stopped
     read_only: true
     cap_drop: [ALL]

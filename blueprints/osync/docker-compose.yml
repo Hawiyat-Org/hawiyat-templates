@@ -16,7 +16,7 @@
 
 services:
   osync:
-    image: thomasjeong/osync:2.6.0
+    image: thomasjeong/osync:2.6.0@sha256:7778ecd1e58dba5d96596d6db93018190a56a80e53ca8a1768bba894647ee43a
     restart: unless-stopped
     env_file: .env
     environment:
@@ -34,7 +34,7 @@ services:
         condition: service_healthy
 
   osync-postgres:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -49,7 +49,7 @@ services:
       retries: 5
 
   osync-minio:
-    image: pgsty/silo:RELEASE.2026-10-26T00-00-00Z
+    image: pgsty/silo:RELEASE.2026-12-16T00-00-00Z-distroless-arm64@sha256:3d25af07ce319afe50a36bf279712986ed59153a5cfe839f64bb5ab0d1bafb9a
     restart: unless-stopped
     command: server /data --console-address ":9001"
     environment:
