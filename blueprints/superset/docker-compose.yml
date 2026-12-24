@@ -21,7 +21,7 @@
 
 services:
   superset:
-    image: amancevice/superset:6.0.0
+    image: amancevice/superset:6.1.0@sha256:ee50e86fc1949e3edd40c774cb83e1d4976ef372b51fe71267fc79d8cb372fd1
     restart: unless-stopped
     #networks:
     #  - dokploy-network
@@ -43,7 +43,7 @@ services:
       REDIS_HOST: superset_redis
 
   superset_postgres:
-    image: postgres:18
+    image: postgres:18.7@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -58,7 +58,7 @@ services:
       retries: 3
 
   superset_redis:
-    image: redis:8
+    image: redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
     restart: unless-stopped
     volumes:
       - superset_redis_data:/data

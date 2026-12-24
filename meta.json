@@ -13221,7 +13221,7 @@
   {
     "id": "superset",
     "name": "Superset (Unofficial)",
-    "version": "6.0.0",
+    "version": "6.1.0",
     "description": "Data visualization and data exploration platform.",
     "logo": "superset.svg",
     "links": {
@@ -13240,7 +13240,7 @@
   {
     "id": "supertokens",
     "name": "SuperTokens",
-    "version": "12.5.1",
+    "version": "12.6.0",
     "description": "SuperTokens is an open-source authentication core — sign-up, sign-in, sessions, password reset and MFA — that your own backend talks to over HTTP, with ready-made recipes and SDKs.",
     "logo": "supertokens.png",
     "links": {
@@ -13272,7 +13272,7 @@
   {
     "id": "sure",
     "name": "Sure",
-    "version": "0.7.6-hotfix.2",
+    "version": "0.7.6",
     "description": "Sure is an open-source personal finance application for tracking accounts, transactions, budgets, investments and net worth. It is a community-maintained fork of Maybe Finance.",
     "logo": "sure.svg",
     "links": {
@@ -13289,7 +13289,7 @@
   {
     "id": "surrealdb",
     "name": "SurrealDB",
-    "version": "2.3.10",
+    "version": "4.1.5",
     "description": "SurrealDB is a native, open-source, multi-model database that lets you store and manage data across relational, document, graph, time-series, vector & search, and geospatial modelsâ€”all in one place.",
     "logo": "surrealdb.svg",
     "links": {
@@ -13340,7 +13340,7 @@
   {
     "id": "synapse",
     "name": "Synapse",
-    "version": "v1.156.0",
+    "version": "1.167.1",
     "description": "Synapse is the reference homeserver implementation for Matrix, an open standard for secure, decentralised, real-time communication.",
     "logo": "synapse.svg",
     "links": {
@@ -13356,7 +13356,7 @@
   {
     "id": "syncthing",
     "name": "Syncthing",
-    "version": "latest",
+    "version": "2.2.0",
     "description": "Syncthing keeps your devices and files continuously in sync. Self-host it on your own server with Dokploy, which deploys Syncthing as a Docker Compose service in a few clicks.",
     "logo": "syncthing.svg",
     "links": {
@@ -13373,7 +13373,7 @@
   {
     "id": "systemprompt",
     "name": "systemprompt",
-    "version": "0.21.0",
+    "version": "0.49.0",
     "description": "Self-owned AI control plane: governance gateway for Claude, OpenAI, and Gemini with policy checks, audit trails, rate limits, and MCP orchestration. Requires at least one AI provider API key.",
     "logo": "logo.svg",
     "links": {

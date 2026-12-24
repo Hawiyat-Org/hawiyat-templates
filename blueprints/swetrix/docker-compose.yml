@@ -1,6 +1,6 @@
 services:
   swetrix:
-    image: swetrix/swetrix-fe:v5.5.4
+    image: swetrix/swetrix-fe:v5.5.4@sha256:29edb8211782bf6a4487d09b460861fbf740d12520920b2e608b7d990e2eb4ed
     restart: unless-stopped
     depends_on:
       - swetrix-api
@@ -13,7 +13,7 @@ services:
       retries: 5
       start_period: 15s
   swetrix-api:
-    image: swetrix/swetrix-api:v5.5.4
+    image: swetrix/swetrix-api:v5.5.4@sha256:4444c3445e1d7b233e20371771ed044b335c1d952cd20b8fb2cc984ddedb653d
     restart: unless-stopped
     environment:
       - SECRET_KEY_BASE=${SECRET_KEY_BASE}
@@ -43,7 +43,7 @@ services:
       retries: 5
       start_period: 15s
   redis:
-    image: redis:8.10.3-alpine
+    image: redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
     restart: unless-stopped
     environment:
       - REDIS_PORT=6379
@@ -56,7 +56,7 @@ services:
       retries: 6
       start_period: 10s
   clickhouse:
-    image: clickhouse/clickhouse-server:26.8.36.3-alpine
+    image: clickhouse/clickhouse-server:26.12.5.12-alpine@sha256:60f70857aff98cae9ea2ad17b4e9292ebbabcac8eae2f8c664fed24c8736ee15
     restart: unless-stopped
     environment:
       - CLICKHOUSE_DB=analytics
@@ -86,7 +86,7 @@ services:
       retries: 8
       start_period: 20s
   nginx-proxy:
-    image: nginx:1.31.8-alpine
+    image: nginx:1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
     restart: unless-stopped
     depends_on:
       swetrix:
