@@ -1,6 +1,6 @@
 services:
   chirpstack:
-    image: chirpstack/chirpstack:4 
+    image: chirpstack/chirpstack:4.20.2@sha256:8dc272e14f323c1cbc437a3fda2eff6a130bea060db9eb906d3a5bbdba772f74 
     command: -c /etc/chirpstack
     restart: unless-stopped
     volumes:
@@ -17,7 +17,7 @@ services:
       - redis
 
   chirpstack-gateway-bridge:
-    image: chirpstack/chirpstack-gateway-bridge:4
+    image: chirpstack/chirpstack-gateway-bridge:4.1.2@sha256:cc820a195e739fa653c6d7fd403abe73b9b0c79b5dd4ab0f4bf9c6443470121b
     restart: unless-stopped
     volumes:
       - ../files/chirpstack-gateway-bridge:/etc/chirpstack-gateway-bridge
@@ -31,7 +31,7 @@ services:
       - mosquitto
 
   chirpstack-gateway-bridge-basicstation:
-    image: chirpstack/chirpstack-gateway-bridge:4
+    image: chirpstack/chirpstack-gateway-bridge:4.1.2@sha256:cc820a195e739fa653c6d7fd403abe73b9b0c79b5dd4ab0f4bf9c6443470121b
     command: -c /etc/chirpstack-gateway-bridge/chirpstack-gateway-bridge-basicstation-eu868.toml
     restart: unless-stopped
     volumes:
@@ -42,7 +42,7 @@ services:
       - mosquitto
 
   chirpstack-rest-api:
-    image: chirpstack/chirpstack-rest-api:4
+    image: chirpstack/chirpstack-rest-api:4.20.2@sha256:b02bef2022f35ba99c9e05be86db687907e8d4aac4dfce9571d54c8c7c2a8f20
     restart: unless-stopped
     command: --server chirpstack:8080 --bind 0.0.0.0:8090 --insecure
     expose:
@@ -51,7 +51,7 @@ services:
       - chirpstack
 
   postgres:
-    image: postgres:14-alpine
+    image: postgres:14.25-alpine@sha256:e7d9e6aac7fe3232f7661da103aebc0ce38b04105b46af5e9edd5ef6bc343f20
     restart: unless-stopped
     volumes:
       - postgresqldata:/var/lib/postgresql/data
@@ -62,14 +62,14 @@ services:
       - POSTGRES_DB=chirpstack
 
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     command: redis-server --save 300 1 --save 60 100 --appendonly no
     volumes:
       - redisdata:/data
 
   mosquitto:
-    image: eclipse-mosquitto:2
+    image: eclipse-mosquitto:2.0.23@sha256:6a332cc7a8dbe011cbc076180cbb76b37c6f0f55809682ea08e7980ef0112ad9
     restart: unless-stopped
     volumes:
       - ../files/mosquitto/config/:/mosquitto/config/

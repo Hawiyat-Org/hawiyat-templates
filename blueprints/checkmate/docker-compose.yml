@@ -1,6 +1,6 @@
 services:
   server:
-    image: ghcr.io/bluewave-labs/checkmate-backend-mono:latest
+    image: ghcr.io/bluewave-labs/checkmate-backend-mono:v4.3.0@sha256:09349a32ea312bd542492f1b2b57706dd6186644bbbc7d62cd7366328b64086b
     restart: always
     expose:
       - 52345
@@ -14,7 +14,7 @@ services:
     depends_on:
       - mongodb
   mongodb:
-    image: ghcr.io/bluewave-labs/checkmate-mongo:latest
+    image: ghcr.io/bluewave-labs/checkmate-mongo:v3.9.2@sha256:f6947013b737a96be73d22e5cfe61f0e4fdf38cb38652bf0b116257b74efbd94
     restart: always
     command: ["mongod", "--quiet", "--replSet", "rs0", "--bind_ip_all"]
     volumes:

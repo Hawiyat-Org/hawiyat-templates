@@ -1,6 +1,6 @@
 services:
   chiefonboarding:
-    image: chiefonboarding/chiefonboarding:v2.2.5
+    image: chiefonboarding/chiefonboarding:v2.5.3@sha256:e95d5c030951cab71a90eec2829b1f3b7abadc1ac532e555ebfd6cc67e6450e8
     restart: unless-stopped
     environment:
       - SECRET_KEY=${SECRET_KEY}
@@ -12,7 +12,7 @@ services:
       - db
 
   db:
-    image: postgres:13
+    image: postgres:13.23@sha256:4689940c683801b4ab839ab3b0a0a3555a5fe425371422310944e89eca7d8068
     restart: unless-stopped
     environment:
       - POSTGRES_PASSWORD=${DB_PASSWORD}

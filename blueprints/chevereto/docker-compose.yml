@@ -1,6 +1,6 @@
 services:
   chevereto:
-    image: chevereto/chevereto:4
+    image: chevereto/chevereto:5.0.2@sha256:6a9a3057031d98c2a7e7321b9ad88330e470f03bc1983b1513b368e5251d8eb9
     restart: unless-stopped
     environment:
       - CHEVERETO_DB_HOST=mysql
@@ -21,7 +21,7 @@ services:
       - mysql
 
   mysql:
-    image: mysql:8
+    image: mysql:8.4.13.1@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
     restart: unless-stopped
     environment:
       - MYSQL_ROOT_PASSWORD=${DB_PASSWORD}

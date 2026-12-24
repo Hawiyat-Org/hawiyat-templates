@@ -5,7 +5,7 @@
 #   PASSWORD: admin
 services:
   chibisafe:
-    image: chibisafe/chibisafe:latest
+    image: chibisafe/chibisafe:v7.0.5@sha256:7aebdc0ebe25359e02084c3f92f4d385349b7167d61913751109e65c6f161d8a
     environment:
       - BASE_API_URL=http://chibisafe_server:8000
     restart: unless-stopped
@@ -17,7 +17,7 @@ services:
       start_period: 10s
 
   chibisafe_server:
-    image: chibisafe/chibisafe-server:latest
+    image: chibisafe/chibisafe-server:v6.7.0@sha256:db8a632617e0c2e668f8302dac1dcebf2a169d1347b126ddf0ceb3ce03f69f32
     volumes:
       - database:/app/database:rw
       - uploads:/app/uploads:rw
@@ -38,7 +38,7 @@ services:
       start_period: 10s
 
   caddy:
-    image: caddy:2-alpine
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     volumes:
       - ../files/Caddyfile:/etc/caddy/Caddyfile:ro
       - uploads:/app/uploads:ro
