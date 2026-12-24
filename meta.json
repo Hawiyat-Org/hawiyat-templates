@@ -11558,6 +11558,59 @@
     ]
   },
   {
+    "id": "qui",
+    "name": "qui",
+    "version": "latest",
+    "description": "A fast, modern web interface for qBittorrent. Manage multiple qBittorrent instances from a single, lightweight application built by autobrr.",
+    "logo": "qui.png",
+    "links": {
+      "github": "https://github.com/autobrr/qui",
+      "website": "https://getqui.com",
+      "docs": "https://getqui.com"
+    },
+    "tags": [
+      "torrent",
+      "qbittorrent",
+      "download",
+      "media",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "quickwit",
+    "name": "Quickwit",
+    "version": "0.9.3",
+    "description": "Cloud-native search engine for logs and traces, with a web UI and REST API.",
+    "logo": "quickwit.svg",
+    "links": {
+      "github": "https://github.com/quickwit-oss/quickwit",
+      "website": "https://quickwit.io",
+      "docs": "https://quickwit.io/docs/"
+    },
+    "tags": [
+      "search",
+      "observability",
+      "logs"
+    ]
+  },
+  {
+    "id": "quireink",
+    "name": "Quire Ink",
+    "version": "2.2.1",
+    "description": "A self-hosted blog in one container: a real editor over Markdown with tables, footnotes and mathematics, scheduled publishing, newsletters over your own SMTP, comments with a built-in spam gate, cookie-free analytics, full-text search and a book reading mode. Importers bring a WordPress, Ghost, Substack or Medium blog across with its redirects and images. There is no database service to run and nothing is fetched from a third party: two SQLite files and an uploads folder are the whole of it. After the first start, open the container logs for the one-time link that claims the blog and creates your account.",
+    "logo": "quireink.png",
+    "links": {
+      "github": "https://github.com/joiha-steven/quireink",
+      "website": "https://quireink.com",
+      "docs": "https://github.com/joiha-steven/quireink/blob/main/docs/self-host-docker.md"
+    },
+    "tags": [
+      "cms",
+      "self-hosted",
+      "blog"
+    ]
+  },
+  {
     "id": "rabbitmq",
     "name": "RabbitMQ",
     "version": "4.1-management",
@@ -11572,6 +11625,128 @@
       "message-broker",
       "queue",
       "rabbitmq"
+    ]
+  },
+  {
+    "id": "radarr",
+    "name": "Radarr",
+    "version": "7.0.3",
+    "description": "Radarr is a movie collection manager for Usenet and BitTorrent users — it monitors RSS feeds for new releases of your wanted movies and grabs, sorts and renames them for your media server.",
+    "logo": "radarr.png",
+    "links": {
+      "github": "https://github.com/Radarr/Radarr",
+      "website": "https://radarr.video",
+      "docs": "https://wiki.servarr.com/radarr"
+    },
+    "tags": [
+      "media",
+      "movies",
+      "automation"
+    ]
+  },
+  {
+    "id": "rakazo",
+    "name": "Rakazo",
+    "version": "v0.15.0",
+    "description": "Rakazo runs a team of persistent AI teammates, each with its own memory, routines, apps and computer. Self-host it with the model of your choice.",
+    "logo": "rakazo.png",
+    "links": {
+      "github": "https://github.com/elie222/rakazo",
+      "website": "https://rakazo.com",
+      "docs": "https://github.com/elie222/rakazo/blob/main/docs/self-host.md"
+    },
+    "tags": [
+      "ai",
+      "agents",
+      "productivity"
+    ]
+  },
+  {
+    "id": "rallly",
+    "name": "Rallly",
+    "version": "4.11.1",
+    "description": "Rallly is an open-source scheduling and collaboration tool for organizing events and meetings.",
+    "logo": "rallly.svg",
+    "links": {
+      "github": "https://github.com/lukevella/rallly",
+      "website": "https://rallly.co/",
+      "docs": "https://support.rallly.co/self-hosting/introduction"
+    },
+    "tags": [
+      "scheduling",
+      "polls",
+      "collaboration"
+    ]
+  },
+  {
+    "id": "rclone",
+    "name": "Rclone",
+    "version": "1.76.0",
+    "description": "Sync files to and from cloud storage, with the rclone web GUI for managing remotes and transfers.",
+    "logo": "rclone.svg",
+    "links": {
+      "github": "https://github.com/rclone/rclone",
+      "website": "https://rclone.org",
+      "docs": "https://rclone.org/docs/"
+    },
+    "tags": [
+      "storage",
+      "sync",
+      "files"
+    ]
+  },
+  {
+    "id": "reactive-resume",
+    "name": "Reactive Resume",
+    "version": "v6",
+    "description": "A free and open-source resume builder that simplifies the process of creating, updating, and sharing your resume.",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/AmruthPillai/Reactive-Resume",
+      "website": "https://rxresu.me/",
+      "docs": "https://docs.rxresu.me/"
+    },
+    "tags": [
+      "resume",
+      "cv",
+      "productivity",
+      "document"
+    ]
+  },
+  {
+    "id": "readeck",
+    "name": "Readeck",
+    "version": "0.23.6",
+    "description": "Readeck is a simple, self-hosted read-it-later app: save web pages and it keeps a clean, readable copy of the article — text, images and highlights — in your own archive, forever, with labels, collections, full-text search and e-book export.",
+    "logo": "readeck.svg",
+    "links": {
+      "github": "https://codeberg.org/readeck/readeck",
+      "website": "https://readeck.org/",
+      "docs": "https://readeck.org/en/docs/"
+    },
+    "tags": [
+      "bookmarks",
+      "reading",
+      "archiving",
+      "productivity"
+    ]
+  },
+  {
+    "id": "redis-insight",
+    "name": "Redis Insight",
+    "version": "3.10.2",
+    "description": "Redis Insight is the official visual GUI for Redis by Redis - browse and edit keys, run commands in the built-in CLI, profile queries and monitor your Redis databases.",
+    "logo": "redis-insight.svg",
+    "links": {
+      "github": "https://github.com/RedisInsight/RedisInsight",
+      "website": "https://redis.io/insight/",
+      "docs": "https://redis.io/insight/"
+    },
+    "tags": [
+      "redis",
+      "database",
+      "monitoring",
+      "gui"
     ]
   },
   {
