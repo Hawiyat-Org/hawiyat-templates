@@ -5796,6 +5796,40 @@
     ]
   },
   {
+    "id": "hydrodactyl",
+    "name": "Hydrodactyl",
+    "version": "v6.4.2",
+    "description": "Hydrodactyl is a modern, performance-focused game server management panel forked from Pterodactyl with smaller bundles and a reimagined interface.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/blueprintframework/hydrodactyl",
+      "website": "https://hydrodactyl.dev",
+      "docs": "https://hydrodactyl.dev/docs/hydrodactyl"
+    },
+    "tags": [
+      "gaming",
+      "dashboard",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "hyperdx",
+    "name": "HyperDX",
+    "version": "2.38.0",
+    "description": "HyperDX searches and visualizes logs, traces, metrics, and session replays. Includes ClickHouse, MongoDB, and the ClickStack OpenTelemetry collector.",
+    "logo": "hyperdx.svg",
+    "links": {
+      "github": "https://github.com/hyperdxio/hyperdx",
+      "website": "https://hyperdx.io/",
+      "docs": "https://clickhouse.com/docs/use-cases/observability/clickstack"
+    },
+    "tags": [
+      "monitoring",
+      "logging",
+      "observability"
+    ]
+  },
+  {
     "id": "i18n-blog",
     "name": "i18n Blog (Kuno)",
     "version": "latest",
@@ -5832,6 +5866,44 @@
       "self-hosted",
       "money-management",
       "group-finances"
+    ]
+  },
+  {
+    "id": "imgcompress",
+    "name": "ImgCompress",
+    "version": "1.0.0",
+    "description": "ImgCompress is a self-hosted image processing toolbox — compression, conversion between 70+ formats, an image editor, AI upscaling and AI background removal — in a single web interface, running fully offline in one container.",
+    "logo": "imgcompress.png",
+    "links": {
+      "github": "https://github.com/karimz1/imgcompress",
+      "website": "https://imgcompress.karimzouine.com/",
+      "docs": "https://imgcompress.karimzouine.com/"
+    },
+    "tags": [
+      "images",
+      "compression",
+      "converter",
+      "ai",
+      "media"
+    ]
+  },
+  {
+    "id": "imgproxy",
+    "name": "imgproxy",
+    "version": "v3.31.4",
+    "description": "imgproxy is a fast and secure image processing server, fronted by nginx with built-in response caching for repeated transformations.",
+    "logo": "imgproxy.png",
+    "links": {
+      "github": "https://github.com/imgproxy/imgproxy",
+      "website": "https://imgproxy.net/",
+      "docs": "https://docs.imgproxy.net/"
+    },
+    "tags": [
+      "images",
+      "media",
+      "proxy",
+      "cdn",
+      "caching"
     ]
   },
   {
@@ -5887,6 +5959,24 @@
     ]
   },
   {
+    "id": "inkvoice",
+    "name": "Inkvoice",
+    "version": "0.3.0",
+    "description": "Open-source invoicing for freelancers and small teams: invoices, online payments (Stripe & PayPal), expenses, multi-currency and reports.",
+    "logo": "inkvoice.svg",
+    "links": {
+      "github": "https://github.com/pigontech/inkvoice",
+      "website": "https://inkvoice.app",
+      "docs": "https://docs.inkvoice.app"
+    },
+    "tags": [
+      "invoicing",
+      "billing",
+      "finance",
+      "self-hosted"
+    ]
+  },
+  {
     "id": "inngest",
     "name": "Inngest",
     "version": "v1.12.1",
@@ -5906,6 +5996,74 @@
     ]
   },
   {
+    "id": "instantdb",
+    "name": "InstantDB",
+    "version": "latest",
+    "description": "InstantDB is a real-time database server that provides instant data synchronization and real-time updates for applications.",
+    "logo": "instant.svg",
+    "links": {
+      "github": "https://github.com/instantdb/instant/tree/main/server",
+      "website": "https://github.com/instantdb/instant",
+      "docs": "https://github.com/instantdb/instant"
+    },
+    "tags": [
+      "database",
+      "real-time",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "instatic",
+    "name": "Instatic",
+    "version": "0.0.18",
+    "description": "Instatic is a self-hosted, open-source visual CMS combining a canvas editor, content engine, and static site publisher, producing clean semantic HTML with no framework runtime shipped to visitors.",
+    "logo": "instatic.svg",
+    "links": {
+      "github": "https://github.com/corebunch/instatic",
+      "website": "https://instatic.com",
+      "docs": "https://github.com/corebunch/instatic/tree/main/docs"
+    },
+    "tags": [
+      "cms",
+      "website-builder",
+      "static-site"
+    ]
+  },
+  {
+    "id": "invoice-ninja",
+    "name": "Invoice Ninja",
+    "version": "5.13.56",
+    "description": "Invoice Ninja is open-source software for invoicing, payments, expenses and time tracking: create and send invoices, accept online payments, manage clients and projects, and automate recurring billing.",
+    "logo": "invoice-ninja.svg",
+    "links": {
+      "github": "https://github.com/invoiceninja/invoiceninja",
+      "website": "https://invoiceninja.com",
+      "docs": "https://invoiceninja.github.io"
+    },
+    "tags": [
+      "invoicing",
+      "billing",
+      "business"
+    ]
+  },
+  {
+    "id": "invoiceplane",
+    "name": "InvoicePlane",
+    "version": "1.7.2.6",
+    "description": "Self-hosted invoicing app for quotes, invoices, clients and payments.",
+    "logo": "invoiceplane.svg",
+    "links": {
+      "github": "https://github.com/InvoicePlane/InvoicePlane",
+      "website": "https://www.invoiceplane.com",
+      "docs": "https://wiki.invoiceplane.com"
+    },
+    "tags": [
+      "invoicing",
+      "finance",
+      "business"
+    ]
+  },
+  {
     "id": "invoiceshelf",
     "name": "InvoiceShelf",
     "version": "latest",
@@ -5920,6 +6078,24 @@
       "invoice",
       "business",
       "finance"
+    ]
+  },
+  {
+    "id": "ipfs",
+    "name": "IPFS (Kubo)",
+    "version": "latest",
+    "description": "IPFS (Kubo) is a decentralized peer-to-peer file sharing and storage network node. Host your own IPFS gateway and API.",
+    "logo": "ipfs.svg",
+    "links": {
+      "github": "https://github.com/ipfs/kubo",
+      "website": "https://ipfs.tech/",
+      "docs": "https://docs.ipfs.tech/"
+    },
+    "tags": [
+      "storage",
+      "decentralized",
+      "p2p",
+      "self-hosted"
     ]
   },
   {
