@@ -68,7 +68,7 @@ services:
   # funnel UDFs from the PostHog repo (pinned to the same commit as the app
   # image) plus the GeoLite2 GeoIP database. Idempotent across redeploys.
   init-assets:
-    image: alpine:3.21
+    image: alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
     restart: on-failure
     logging: *default-logging
     entrypoint: /bin/sh
@@ -103,7 +103,7 @@ services:
       - geoip-data:/share
 
   db:
-    image: postgres:15.12-alpine
+    image: postgres:15.20-alpine@sha256:9b8a3e9df409af98166c2faa940273f65a7a09fe4d5639c12027106aaaf3f8c1
     restart: unless-stopped
     logging: *default-logging
     environment:
@@ -121,7 +121,7 @@ services:
       - ../files/db-init:/docker-entrypoint-initdb.d:ro
 
   redis7:
-    image: redis:7.2-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     logging: *default-logging
     command: redis-server --maxmemory-policy allkeys-lru --maxmemory 200mb
@@ -136,7 +136,7 @@ services:
   # Required by ClickHouse for distributed DDL (docker/clickhouse/config.xml
   # points at zookeeper:2181)
   zookeeper:
-    image: zookeeper:3.7.0
+    image: zookeeper:3.10.0@sha256:e77e33de6270b455200e45c331aa247df422b1c4b9b7ee82767899daaf49be69
     restart: unless-stopped
     logging: *default-logging
     environment:
@@ -148,7 +148,7 @@ services:
 
   # Kafka API provided by Redpanda (as upstream), tuned down for small servers
   kafka:
-    image: docker.io/redpandadata/redpanda:v25.1.9
+    image: docker.io/redpandadata/redpanda:v26.3.2@sha256:ba4172f2ca0b196344b96a41e0ce557ddd3fab46523b0724df313ab87886ecdd
     restart: unless-stopped
     logging: *default-logging
     command:
@@ -177,7 +177,7 @@ services:
 
   # One-shot: pre-creates the Kafka topics that consumers check at startup
   kafka-init:
-    image: docker.io/redpandadata/redpanda:v25.1.9
+    image: docker.io/redpandadata/redpanda:v26.3.2@sha256:ba4172f2ca0b196344b96a41e0ce557ddd3fab46523b0724df313ab87886ecdd
     restart: on-failure
     logging: *default-logging
     entrypoint: /bin/sh
@@ -214,7 +214,7 @@ services:
         echo "Kafka topics ready"
 
   clickhouse:
-    image: clickhouse/clickhouse-server:26.6.1.1193
+    image: clickhouse/clickhouse-server:26.12.5.12@sha256:30aaf1793584875cc525690af0bb7c8efe96523fc1346e03a29fd9345e1a292d
     restart: unless-stopped
     logging: *default-logging
     depends_on:
@@ -266,7 +266,7 @@ services:
 
   # Django app: runs migrations, then serves the API + UI on :8000
   web:
-    image: posthog/posthog:${POSTHOG_VERSION}
+    image: posthog/posthog:1e7b36ebe0da38a738fed250d175809a899ef422@sha256:b0d822a6c369bc577d99323a9b2752801d857c7322ee4486c370c50579d3635a
     restart: unless-stopped
     logging: *default-logging
     command: ["sh", "-c", "./bin/migrate && exec ./bin/docker-server"]
@@ -295,7 +295,7 @@ services:
 
   # Celery worker + scheduler
   worker:
-    image: posthog/posthog:${POSTHOG_VERSION}
+    image: posthog/posthog:1e7b36ebe0da38a738fed250d175809a899ef422@sha256:b0d822a6c369bc577d99323a9b2752801d857c7322ee4486c370c50579d3635a
     restart: unless-stopped
     logging: *default-logging
     command: ./bin/docker-worker-celery --with-scheduler
@@ -317,7 +317,7 @@ services:
 
   # Node plugin server: CDP (destinations, webhooks, transformations)
   plugins:
-    image: posthog/posthog-node:${POSTHOG_NODE_VERSION}
+    image: posthog/posthog-node@sha256:863e76e040ad41aef79f605c33ec71f1529bddf94cfd88941c935da9bde97235
     restart: unless-stopped
     logging: *default-logging
     depends_on:
@@ -374,7 +374,7 @@ services:
 
   # Node plugin server: event ingestion (Kafka -> person processing -> ClickHouse)
   ingestion-general:
-    image: posthog/posthog-node:${POSTHOG_NODE_VERSION}
+    image: posthog/posthog-node@sha256:863e76e040ad41aef79f605c33ec71f1529bddf94cfd88941c935da9bde97235
     restart: unless-stopped
     logging: *default-logging
     depends_on:
@@ -414,7 +414,7 @@ services:
 
   # Node plugin server: session replay blob ingestion (Kafka -> S3)
   ingestion-sessionreplay:
-    image: posthog/posthog-node:${POSTHOG_NODE_VERSION}
+    image: posthog/posthog-node@sha256:863e76e040ad41aef79f605c33ec71f1529bddf94cfd88941c935da9bde97235
     restart: unless-stopped
     logging: *default-logging
     depends_on:
@@ -441,7 +441,7 @@ services:
 
   # Node plugin server: session replay playback API
   recording-api:
-    image: posthog/posthog-node:${POSTHOG_NODE_VERSION}
+    image: posthog/posthog-node@sha256:863e76e040ad41aef79f605c33ec71f1529bddf94cfd88941c935da9bde97235
     restart: unless-stopped
     logging: *default-logging
     depends_on:
@@ -470,7 +470,7 @@ services:
 
   # Rust event capture endpoint (/e, /batch, /capture, /i/v0)
   capture:
-    image: ghcr.io/posthog/posthog/capture:master
+    image: ghcr.io/posthog/posthog/capture@sha256:03bc2a9b467d3c2848214174e2b4b0308c88ecb9eceb7eb6513aa18c9347fb9e
     restart: unless-stopped
     logging: *default-logging
     depends_on:
@@ -497,7 +497,7 @@ services:
 
   # Rust capture endpoint for session recordings (/s)
   replay-capture:
-    image: ghcr.io/posthog/posthog/capture:master
+    image: ghcr.io/posthog/posthog/capture@sha256:03bc2a9b467d3c2848214174e2b4b0308c88ecb9eceb7eb6513aa18c9347fb9e
     restart: unless-stopped
     logging: *default-logging
     depends_on:
@@ -514,7 +514,7 @@ services:
 
   # Rust feature flag evaluation service (/flags)
   feature-flags:
-    image: ghcr.io/posthog/posthog/feature-flags:master
+    image: ghcr.io/posthog/posthog/feature-flags@sha256:41247ff870545c79a6d34dfc560d94c1f06ff6a342795dc73cbcb4fd8a92720a
     restart: unless-stopped
     logging: *default-logging
     depends_on:
@@ -540,7 +540,7 @@ services:
 
   # Rust hypercache server (/array remote config + /surveys)
   hypercache-server:
-    image: ghcr.io/posthog/posthog/hypercache-server:master
+    image: ghcr.io/posthog/posthog/hypercache-server@sha256:343dec54c121c7b536bda7a72ac27619d19d50280761f8277cfe7f746dd7765e
     restart: unless-stopped
     logging: *default-logging
     depends_on:
@@ -553,7 +553,7 @@ services:
 
   # Live events stream (/livestream)
   livestream:
-    image: ghcr.io/posthog/posthog/livestream:master
+    image: ghcr.io/posthog/posthog/livestream@sha256:437a5ba9877586a3b7458b12f9823e43c683c14eace1a74bd2b5859c315ee826
     restart: unless-stopped
     logging: *default-logging
     depends_on:
@@ -565,7 +565,7 @@ services:
       - ../files/livestream/configs.yml:/configs/configs.yml:ro
 
   objectstorage:
-    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372
     restart: unless-stopped
     logging: *default-logging
     environment:
@@ -579,7 +579,7 @@ services:
   # Caddy routes the single public domain to the right internal service,
   # exactly like the upstream hobby deployment (TLS is terminated by Traefik)
   proxy:
-    image: caddy:2.10-alpine
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     restart: unless-stopped
     logging: *default-logging
     depends_on:

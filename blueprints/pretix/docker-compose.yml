@@ -1,6 +1,6 @@
 services:
   pretix:
-    image: pretix/standalone:2026.8.0
+    image: pretix/standalone:2026.10.2@sha256:3aa8636a9f1ff26c0a8cd1c44f25e75ca98be035ecb8b6512ac805ad409c1cfb
     restart: unless-stopped
     command: ["all"]
     expose:
@@ -38,7 +38,7 @@ services:
       redis:
         condition: service_healthy
   postgres:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     restart: unless-stopped
     environment:
       POSTGRES_USER: pretix
@@ -52,7 +52,7 @@ services:
       timeout: 5s
       retries: 10
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     restart: unless-stopped
     volumes:
       - pretix-redis:/data

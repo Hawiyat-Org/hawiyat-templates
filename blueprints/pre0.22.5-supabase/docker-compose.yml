@@ -12,7 +12,7 @@ services:
 
   studio:
     container_name: ${CONTAINER_PREFIX}-studio
-    image: supabase/studio:2025.04.21-sha-173cc56
+    image: supabase/studio:2025.04.21-sha-173cc56@sha256:95cef30b11d488865a6760defef903397ca1d64c90a76e76eb7af084fd23c987
     restart: unless-stopped
     healthcheck:
       test:
@@ -52,7 +52,7 @@ services:
 
   kong:
     container_name: ${CONTAINER_PREFIX}-kong
-    image: kong:2.8.1
+    image: kong:3.9.5@sha256:f39e2df1b00f104c8c430f423e6753b669a901da7bb420803524dafdf6594683
     restart: unless-stopped
     # ports:
     #   - ${KONG_HTTP_PORT}:8000/tcp
@@ -83,7 +83,7 @@ services:
 
   auth:
     container_name: ${CONTAINER_PREFIX}-auth
-    image: supabase/gotrue:v2.171.0
+    image: supabase/gotrue:v2.200.0@sha256:d802683e59043f37d2e08be01cdbdc496f0003d971b0baff6963060180cc601e
     restart: unless-stopped
     healthcheck:
       test:
@@ -168,7 +168,7 @@ services:
 
   rest:
     container_name: ${CONTAINER_PREFIX}-rest
-    image: postgrest/postgrest:v12.2.11
+    image: postgrest/postgrest:v16.8@sha256:ffef8afee67c1496cf617f21720073295ea5cf8809e8b9b9c1adbb58853f68fe
     restart: unless-stopped
     depends_on:
       db:
@@ -192,7 +192,7 @@ services:
   realtime:
     # This container name looks inconsistent but is correct because realtime constructs tenant id by parsing the subdomain
     container_name: realtime-dev.${CONTAINER_PREFIX}-realtime
-    image: supabase/realtime:v2.34.47
+    image: supabase/realtime:v2.196.0@sha256:7e5b1383b82991ee40949925a0a764646bcf8a27678da977f2f2b5a47bc5a9a0
     restart: unless-stopped
     depends_on:
       db:
@@ -237,7 +237,7 @@ services:
   # To use S3 backed storage: docker compose -f docker-compose.yml -f docker-compose.s3.yml up
   storage:
     container_name: ${CONTAINER_PREFIX}-storage
-    image: supabase/storage-api:v1.22.7
+    image: supabase/storage-api:v1.112.44@sha256:35a13a04afa2eb73973c070b9cdb7aeeb349c4d28b8b6ecb3e2321b0fbeb0e48
     restart: unless-stopped
     volumes:
       - ../files/volumes/storage:/var/lib/storage:z
@@ -280,7 +280,7 @@ services:
 
   imgproxy:
     container_name: ${CONTAINER_PREFIX}-imgproxy
-    image: darthsim/imgproxy:v3.8.0
+    image: darthsim/imgproxy:v4.0.28@sha256:ad2742dd009b8b19d4056b0caa2299ca1f89151edb3a6a8060e2e59555470cae
     restart: unless-stopped
     volumes:
       - ../files/volumes/storage:/var/lib/storage:z
@@ -302,7 +302,7 @@ services:
 
   meta:
     container_name: ${CONTAINER_PREFIX}-meta
-    image: supabase/postgres-meta:v0.88.9
+    image: supabase/postgres-meta:v1.1.2@sha256:4255e718f90ef83fd5b30b46be4639b14f71dc5f1b740e54feae25377a402508
     restart: unless-stopped
     depends_on:
       db:
@@ -320,7 +320,7 @@ services:
 
   functions:
     container_name: ${CONTAINER_PREFIX}-edge-functions
-    image: supabase/edge-runtime:v1.67.4
+    image: supabase/edge-runtime:v1.84.1@sha256:a2aaa904f7e51b98b5167dc7a5e7e07b60f19097fc35dfa817bced48d7a8da35
     restart: unless-stopped
     volumes:
       - ../files/volumes/functions:/home/deno/functions:Z
@@ -344,7 +344,7 @@ services:
 
   analytics:
     container_name: ${CONTAINER_PREFIX}-analytics
-    image: supabase/logflare:1.12.0
+    image: supabase/logflare:1.57.4@sha256:b83a663f763f1602ebfe24e64b2556eba0e9caced2647a28ccc3928871bf9f9c
     restart: unless-stopped
     # ports:
     #   - 4000:4000
@@ -394,7 +394,7 @@ services:
   # Comment out everything below this point if you are using an external Postgres database
   db:
     container_name: ${CONTAINER_PREFIX}-db
-    image: supabase/postgres:15.8.1.060
+    image: supabase/postgres:15.20.0.013@sha256:425374cb5f6a7a14a7aaf1b02ea6012e7ecd6c04160de8a14cbac90e5f614feb
     restart: unless-stopped
     volumes:
       - ../files/volumes/db/realtime.sql:/docker-entrypoint-initdb.d/migrations/99-realtime.sql:Z
@@ -451,7 +451,7 @@ services:
 
   vector:
     container_name: ${CONTAINER_PREFIX}-vector
-    image: timberio/vector:0.28.1-alpine
+    image: timberio/vector:0.64.0-alpine@sha256:27d3b143120b514d456d5bb0efbce544971321cbefe158c57995506fe45608c7
     restart: unless-stopped
     volumes:
       - ../files/volumes/logs/vector.yml:/etc/vector/vector.yml:ro,z
@@ -482,7 +482,7 @@ services:
   # Update the DATABASE_URL if you are using an external Postgres database
   supavisor:
     container_name: ${CONTAINER_PREFIX}-pooler
-    image: supabase/supavisor:2.5.1
+    image: supabase/supavisor:2.10.6@sha256:add87f574aa2d4b6de482c39b78c335496b6d6966ee1d678724dfa5856b1ad96
     restart: unless-stopped
     ports: # expose supavisor to the host to enable db pooler connection
       - ${POSTGRES_PORT}:5432

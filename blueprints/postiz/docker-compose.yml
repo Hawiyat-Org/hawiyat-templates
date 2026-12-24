@@ -1,6 +1,6 @@
 services:
   postiz-app:
-    image: ghcr.io/gitroomhq/postiz-app:latest
+    image: ghcr.io/gitroomhq/postiz-app:v2.31.0@sha256:60ea50479116d319b1feda4a74398492c251a5cae0cc1b9a1889ca64aa017397
     restart: always
 
     environment:
@@ -56,7 +56,7 @@ services:
         condition: service_healthy
 
   postiz-postgres:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: always
 
     environment:
@@ -73,7 +73,7 @@ services:
       start_period: 10s
 
   postiz-redis:
-    image: redis:7.2
+    image: redis:7.4.12@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
     restart: always
 
     healthcheck:
@@ -85,7 +85,7 @@ services:
       - postiz-redis-data:/data
 
   temporal-elasticsearch:
-    image: elasticsearch:7.17.27
+    image: elasticsearch:7.17.28@sha256:a06b03a2db8db2be43d3c3851e7bcebdd4fff79f4db08c7da6bad7a8776d3e15
     restart: always
     environment:
       - cluster.routing.allocation.disk.threshold_enabled=true
@@ -99,7 +99,7 @@ services:
       - temporal-es-data:/usr/share/elasticsearch/data
 
   temporal-postgresql:
-    image: postgres:16
+    image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
     restart: always
     environment:
       POSTGRES_PASSWORD: ${TEMPORAL_PASSWORD}
@@ -113,7 +113,7 @@ services:
       retries: 5
 
   temporal:
-    image: temporalio/auto-setup:1.28.1
+    image: temporalio/auto-setup:1.29.7@sha256:f14912b699cf73015ad5c4fc18d522d4b014db90e794039214dfb7c022c2644f
     restart: always
     depends_on:
       temporal-postgresql:

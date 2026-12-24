@@ -1,6 +1,6 @@
 services:
   postgres-pgdog:
-    image: ${PGDOG_IMAGE}
+    image: ghcr.io/pgdogdev/pgdog:v0.1.69@sha256:09ca303e578b8cf281f6d45fc3acadd37f501ea6bd7112d7a292fa6b6d64a995
     restart: unless-stopped
     # Uncomment 'ports' settings below to enable external access
     # ports:
@@ -15,7 +15,7 @@ services:
         condition: service_healthy
 
   postgres:
-    image: ${POSTGRES_IMAGE}
+    image: postgres:18.7-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
     restart: unless-stopped
     environment:
       - POSTGRES_USER=${POSTGRES_USER}

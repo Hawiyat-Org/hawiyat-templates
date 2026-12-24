@@ -1,6 +1,6 @@
 services:
   privatepaste:
-    image: ghcr.io/dynamicsninja/privatepaste:0.5.0
+    image: ghcr.io/dynamicsninja/privatepaste:0.6.4@sha256:e1f3c761fbaa61c7e9055ec635cbecbabd73de8ea588545c561073c686f7f7d1
     restart: unless-stopped
     stop_grace_period: 15s
     environment:

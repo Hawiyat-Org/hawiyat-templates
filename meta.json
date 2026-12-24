@@ -11137,7 +11137,7 @@
   {
     "id": "postgresus",
     "name": "Postgresus",
-    "version": "v2.15.3",
+    "version": "2.15.3",
     "description": "Deprecated: the project was renamed to Databasus, use the Databasus template instead. Free, open source and self-hosted solution for automated PostgreSQL backups, frozen at its final release",
     "logo": "postgresus.svg",
     "links": {
@@ -11154,7 +11154,7 @@
   {
     "id": "posthog",
     "name": "PostHog",
-    "version": "master-2026-07-14",
+    "version": "1",
     "description": "PostHog is an open-source product analytics platform with feature flags and session replay. Self-host it on your own server with Dokploy, which deploys PostHog as a Docker Compose service in a few clicks.",
     "logo": "posthog.svg",
     "links": {
@@ -11173,7 +11173,7 @@
   {
     "id": "postiz",
     "name": "Postiz",
-    "version": "latest",
+    "version": "2.31.0",
     "description": "Postiz is a modern, open-source platform for managing and publishing content across multiple channels.",
     "logo": "postiz.png",
     "links": {
@@ -11190,7 +11190,7 @@
   {
     "id": "powersync",
     "name": "PowerSync",
-    "version": "1.21.0",
+    "version": "1.32.4",
     "description": "PowerSync is a sync engine for local-first apps. Syncs PostgreSQL data to mobile devices and browsers with real-time replication.",
     "logo": "powersync.png",
     "links": {
@@ -11209,7 +11209,7 @@
   {
     "id": "pre0.22.5-supabase",
     "name": "SupaBase",
-    "version": "1.25.04 / dokploy < 0.22.5",
+    "version": "1.112.44",
     "description": "The open source Firebase alternative. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications. This is for dokploy version < 0.22.5.",
     "logo": "supabase.svg",
     "links": {
@@ -11226,7 +11226,7 @@
   {
     "id": "prefect",
     "name": "Prefect",
-    "version": "3.7.5-python3.12",
+    "version": "3.6.21",
     "description": "Prefect is an open-source workflow orchestration platform for building, scheduling, monitoring, and managing data pipelines and Python workflows.",
     "logo": "prefect.svg",
     "links": {
@@ -11243,7 +11243,7 @@
   {
     "id": "pretix",
     "name": "Pretix",
-    "version": "2026.8.0",
+    "version": "2026.10.2",
     "description": "Ticket shop application for conferences, festivals, concerts, tech events, shows, workshops, etc.",
     "logo": "pretix.svg",
     "links": {
@@ -11260,7 +11260,7 @@
   {
     "id": "privatebin",
     "name": "PrivateBin",
-    "version": "2.0.4",
+    "version": "2.1.1",
     "description": "PrivateBin is a minimalist, open-source online pastebin where the server has zero knowledge of pasted data.",
     "logo": "privatebin.svg",
     "links": {
@@ -11277,7 +11277,7 @@
   {
     "id": "privatepaste",
     "name": "PrivatePaste",
-    "version": "0.5.0",
+    "version": "0.6.4",
     "description": "Self-hosted clipboard sync: copy on one device, paste on your others, with an encrypted, searchable history and apps for Windows, macOS, Linux and Android.",
     "logo": "privatepaste.svg",
     "links": {

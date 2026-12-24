@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:17-alpine
+    image: postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     restart: unless-stopped
     command: ["postgres", "-c", "wal_level=logical"]
     environment:
@@ -17,7 +17,7 @@ services:
       retries: 12
 
   powersync:
-    image: journeyapps/powersync-service:1.21.0
+    image: journeyapps/powersync-service:1.32.4@sha256:4b6ea04c510abac8fd3854690cfa0445224cc8327afa3328b125e60adfc91a77
     restart: unless-stopped
     depends_on:
       postgres:
