@@ -14511,6 +14511,59 @@
     ]
   },
   {
+    "id": "weblate",
+    "name": "Weblate",
+    "version": "2026.7.1.1",
+    "description": "Weblate is a libre web-based continuous localization platform with tight version control integration, quality checks, and support for over 50 file formats including PO, XLIFF, JSON, and Android resources.",
+    "logo": "weblate.svg",
+    "links": {
+      "github": "https://github.com/WeblateOrg/weblate",
+      "website": "https://weblate.org/",
+      "docs": "https://docs.weblate.org/en/latest/admin/install/docker.html"
+    },
+    "tags": [
+      "localization",
+      "translation",
+      "i18n",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "webtop",
+    "name": "Webtop",
+    "version": "ubuntu-xfce",
+    "description": "Webtop is a LinuxServer.io container with a full Ubuntu XFCE desktop environment accessible from any modern web browser - a complete desktop that runs in a tab.",
+    "logo": "webtop.svg",
+    "links": {
+      "github": "https://github.com/linuxserver/docker-webtop",
+      "website": "https://www.linuxserver.io",
+      "docs": "https://docs.linuxserver.io/images/docker-webtop"
+    },
+    "tags": [
+      "desktop",
+      "remote-desktop",
+      "browser",
+      "ubuntu"
+    ]
+  },
+  {
+    "id": "wekan",
+    "name": "WeKan",
+    "version": "13.64",
+    "description": "Open-source collaborative kanban board application (Trello alternative) built with Meteor.",
+    "logo": "wekan.svg",
+    "links": {
+      "github": "https://github.com/wekan/wekan",
+      "website": "https://wekan.fi",
+      "docs": "https://github.com/wekan/wekan/wiki"
+    },
+    "tags": [
+      "kanban",
+      "project-management",
+      "collaboration"
+    ]
+  },
+  {
     "id": "wg-easy",
     "name": "WG-Easy",
     "version": "15",
@@ -14525,6 +14578,23 @@
       "vpn",
       "wireguard",
       "networking"
+    ]
+  },
+  {
+    "id": "whatomate",
+    "name": "Whatomate",
+    "version": "0.1.1-beta-0.16.1",
+    "description": "Modern, open-source WhatsApp Business Platform with real-time chat, chatbot automation, bulk campaigns, template management, and voice calling via Meta's Cloud API.",
+    "logo": "whatomate.svg",
+    "links": {
+      "github": "https://github.com/shridarpatil/whatomate",
+      "website": "https://whatomate.io/",
+      "docs": "https://shridarpatil.github.io/whatomate/"
+    },
+    "tags": [
+      "communication",
+      "automation",
+      "crm"
     ]
   },
   {
@@ -14579,6 +14649,59 @@
     ]
   },
   {
+    "id": "windshift",
+    "name": "Windshift",
+    "version": "v1.0.0-rc3",
+    "description": "Self-hosted work management platform with projects, tasks, sprints, and team collaboration.",
+    "logo": "windshift.png",
+    "links": {
+      "github": "https://github.com/Windshiftapp/windshift",
+      "website": "https://windshift.sh/",
+      "docs": "https://windshift.sh/docs"
+    },
+    "tags": [
+      "project-management",
+      "collaboration",
+      "productivity",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "wise-mcp",
+    "name": "Wise MCP (unofficial)",
+    "version": "1.1.1",
+    "description": "Self-hosted MCP connector that lets Claude and ChatGPT read your Wise balances, card payments and transfers, and prepare transfers you approve twice.",
+    "logo": "wise-mcp.svg",
+    "links": {
+      "github": "https://github.com/BlanketByte/wise-mcp",
+      "website": "https://blanketbyte.com",
+      "docs": "https://github.com/BlanketByte/wise-mcp#readme"
+    },
+    "tags": [
+      "ai",
+      "mcp",
+      "finance"
+    ]
+  },
+  {
+    "id": "wizarr",
+    "name": "Wizarr",
+    "version": "2026.12.0",
+    "description": "Invitation and user onboarding manager for Plex, Jellyfin and Emby media servers.",
+    "logo": "wizarr.svg",
+    "links": {
+      "github": "https://github.com/wizarrrr/wizarr",
+      "website": "",
+      "docs": ""
+    },
+    "tags": [
+      "media",
+      "invitations",
+      "plex",
+      "jellyfin"
+    ]
+  },
+  {
     "id": "wordpress",
     "name": "Wordpress",
     "version": "latest",
@@ -14591,6 +14714,59 @@
     },
     "tags": [
       "cms"
+    ]
+  },
+  {
+    "id": "wrenlore",
+    "name": "WrenLore",
+    "version": "0.2.0",
+    "description": "A self-hosted team wiki for people and AI agents with real-time editing, SAML and a built-in MCP server. For public use, enable HTTPS and match APP_URL to your domain before signing in.",
+    "logo": "wrenlore.svg",
+    "links": {
+      "github": "https://github.com/wrenlore/wrenlore",
+      "website": "https://wrenlore.com/",
+      "docs": "https://wrenlore.com/docs/"
+    },
+    "tags": [
+      "wiki",
+      "knowledge-base",
+      "documentation",
+      "collaboration",
+      "ai",
+      "mcp"
+    ]
+  },
+  {
+    "id": "writefreely",
+    "name": "WriteFreely",
+    "version": "0.17.3",
+    "description": "WriteFreely is a minimalist, Markdown-first blogging platform. This template runs it with SQLite and an init service that writes the config, initializes the database and generates keys automatically, so no SSH setup is needed.",
+    "logo": "writefreely.svg",
+    "links": {
+      "github": "https://github.com/writefreely/writefreely",
+      "website": "https://writefreely.org",
+      "docs": "https://writefreely.org/docs"
+    },
+    "tags": [
+      "blog",
+      "fediverse"
+    ]
+  },
+  {
+    "id": "wud",
+    "name": "WUD (What's Up Docker?)",
+    "version": "9.5.0",
+    "description": "WUD monitors Docker containers for image updates and shows available versions in a web dashboard. This template includes administrator authentication, persistent storage, and a Docker socket proxy that blocks write requests.",
+    "logo": "wud.svg",
+    "links": {
+      "github": "https://github.com/getwud/wud",
+      "website": "https://getwud.app/",
+      "docs": "https://getwud.app/docs/quickstart/"
+    },
+    "tags": [
+      "monitoring",
+      "docker",
+      "devops"
     ]
   },
   {
