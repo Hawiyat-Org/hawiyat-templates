@@ -10412,6 +10412,42 @@
     ]
   },
   {
+    "id": "parseable",
+    "name": "Parseable",
+    "version": "v1.6.5",
+    "description": "Fast observability and log analytics platform on object storage",
+    "logo": "logo.svg",
+    "links": {
+      "github": "https://github.com/parseablehq/parseable",
+      "website": "https://www.parseable.com/",
+      "docs": "https://www.parseable.com/docs"
+    },
+    "tags": [
+      "observability",
+      "logging",
+      "analytics",
+      "monitoring"
+    ]
+  },
+  {
+    "id": "passbolt",
+    "name": "Passbolt",
+    "version": "latest-ce",
+    "description": "Passbolt is an open-source password manager built for teams. Self-host it on your own server with Dokploy, which deploys Passbolt as a Docker Compose service in a few clicks.",
+    "logo": "passbolt.svg",
+    "links": {
+      "github": "https://github.com/passbolt/passbolt_api",
+      "website": "https://www.passbolt.com/",
+      "docs": "https://www.passbolt.com/docs/"
+    },
+    "tags": [
+      "password-manager",
+      "security",
+      "team-collaboration",
+      "encryption"
+    ]
+  },
+  {
     "id": "pastefy",
     "name": "Pastefy",
     "version": "latest",
@@ -10451,6 +10487,42 @@
     ]
   },
   {
+    "id": "peerdb",
+    "name": "PeerDB",
+    "version": "v0.35.5",
+    "description": "Data integration platform that synchronizes and federates data across databases with a unified API.",
+    "logo": "peerdb.jpeg",
+    "links": {
+      "github": "https://github.com/peerdb-io/peerdb",
+      "website": "https://peerdb.io",
+      "docs": "https://docs.peerdb.io"
+    },
+    "tags": [
+      "database",
+      "integration",
+      "sync",
+      "sql",
+      "workflow"
+    ]
+  },
+  {
+    "id": "peertube",
+    "name": "PeerTube",
+    "version": "8.3.2",
+    "description": "PeerTube is a decentralized, federated video platform (ActivityPub) — host and share videos on your own instance, stream with peer-to-peer assistance, and follow channels across the fediverse.",
+    "logo": "peertube.png",
+    "links": {
+      "github": "https://github.com/Chocobozzz/PeerTube",
+      "website": "https://joinpeertube.org",
+      "docs": "https://docs.joinpeertube.org"
+    },
+    "tags": [
+      "video",
+      "streaming",
+      "media"
+    ]
+  },
+  {
     "id": "penpot",
     "name": "Penpot",
     "version": "2.3.2",
@@ -10484,6 +10556,25 @@
     ]
   },
   {
+    "id": "pg-pinecone",
+    "name": "pg_pinecone",
+    "version": "pg18",
+    "description": "PostgreSQL 18 with pg_pinecone. Same SQL as pgvector, and the rows stay in Postgres.",
+    "logo": "pg-pinecone.svg",
+    "links": {
+      "github": "https://github.com/pinecone-io/pg_pinecone",
+      "website": "https://www.pinecone.io/",
+      "docs": "https://docs.pinecone.io/guides/pg-pinecone/overview"
+    },
+    "tags": [
+      "database",
+      "postgres",
+      "postgresql",
+      "vector",
+      "search"
+    ]
+  },
+  {
     "id": "pgadmin",
     "name": "pgAdmin",
     "version": "8.3",
@@ -10498,6 +10589,24 @@
       "database",
       "postgres",
       "admin"
+    ]
+  },
+  {
+    "id": "pgbackweb",
+    "name": "PG Back Web",
+    "version": "0.5.2",
+    "description": "PG Back Web is an open-source PostgreSQL backup manager with a user-friendly web interface: scheduled backups powered by pg_dump, local and S3 destinations, execution logs, instant download and restore, database health checks and webhooks.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/eduardolat/pgbackweb",
+      "website": "https://github.com/eduardolat/pgbackweb",
+      "docs": "https://github.com/eduardolat/pgbackweb#readme"
+    },
+    "tags": [
+      "database",
+      "postgresql",
+      "backup",
+      "devops"
     ]
   },
   {
@@ -10551,6 +10660,23 @@
     ]
   },
   {
+    "id": "pigallery2",
+    "name": "PiGallery2",
+    "version": "3.8.0",
+    "description": "A fast self-hosted photo gallery that serves images and videos from a folder.",
+    "logo": "pigallery2.svg",
+    "links": {
+      "github": "https://github.com/bpatrik/pigallery2",
+      "website": "",
+      "docs": ""
+    },
+    "tags": [
+      "photos",
+      "gallery",
+      "media"
+    ]
+  },
+  {
     "id": "pinchflat",
     "name": "Pinchflat",
     "version": "latest",
@@ -10568,6 +10694,40 @@
     ]
   },
   {
+    "id": "pingvin-share",
+    "name": "Pingvin Share",
+    "version": "v1.13.0",
+    "description": "Pingvin Share is a self-hosted file sharing platform — a private WeTransfer alternative: upload files and share them with a link, optional password, expiry date and download limits.",
+    "logo": "pingvin-share.png",
+    "links": {
+      "github": "https://github.com/stonith404/pingvin-share",
+      "website": "https://stonith404.github.io/pingvin-share/",
+      "docs": "https://stonith404.github.io/pingvin-share/"
+    },
+    "tags": [
+      "files",
+      "sharing",
+      "upload"
+    ]
+  },
+  {
+    "id": "piwigo",
+    "name": "Piwigo",
+    "version": "16.5.0b",
+    "description": "Open-source photo gallery software to publish and manage picture collections on your own server.",
+    "logo": "piwigo.svg",
+    "links": {
+      "github": "https://github.com/Piwigo/Piwigo",
+      "website": "https://piwigo.org",
+      "docs": "https://doc.piwigo.org"
+    },
+    "tags": [
+      "photos",
+      "gallery",
+      "media"
+    ]
+  },
+  {
     "id": "plane",
     "name": "Plane",
     "version": "v0.27.1",
@@ -10580,6 +10740,23 @@
     },
     "tags": [
       "kanban"
+    ]
+  },
+  {
+    "id": "planka",
+    "name": "PLANKA",
+    "version": "2.3.1",
+    "description": "PLANKA is an elegant, Trello-like kanban board for team project tracking: projects, boards, lists and cards with real-time updates, labels, members, due dates, checklists and attachments — self-hosted, with a free Community edition.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/plankanban/planka",
+      "website": "https://planka.app",
+      "docs": "https://docs.planka.cloud"
+    },
+    "tags": [
+      "productivity",
+      "kanban",
+      "project-management"
     ]
   },
   {
