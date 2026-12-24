@@ -8056,6 +8056,23 @@
     ]
   },
   {
+    "id": "mediawiki",
+    "name": "MediaWiki",
+    "version": "1.47.0",
+    "description": "Free and open-source wiki software, the platform behind Wikipedia, for collaborative knowledge bases.",
+    "logo": "mediawiki.svg",
+    "links": {
+      "github": "https://github.com/wikimedia/mediawiki",
+      "website": "https://www.mediawiki.org",
+      "docs": "https://www.mediawiki.org"
+    },
+    "tags": [
+      "wiki",
+      "knowledge-base",
+      "collaboration"
+    ]
+  },
+  {
     "id": "meilisearch",
     "name": "Meilisearch",
     "version": "v1.8.3",
@@ -8121,6 +8138,109 @@
     ]
   },
   {
+    "id": "microbin",
+    "name": "MicroBin",
+    "version": "2.1.4",
+    "description": "MicroBin is a super tiny, feature rich, configurable, self-hosted pastebin web application - share text snippets and files through expiring, optionally password-protected links.",
+    "logo": "microbin.svg",
+    "links": {
+      "github": "https://github.com/szabodanika/microbin",
+      "website": "https://microbin.eu/",
+      "docs": "https://microbin.eu/"
+    },
+    "tags": [
+      "pastebin",
+      "sharing",
+      "notes"
+    ]
+  },
+  {
+    "id": "mikrodash",
+    "name": "MikroDash",
+    "version": "0.9.4",
+    "description": "Real-time command center for MikroTik RouterOS v7: live CPU, traffic, wireless and client monitoring.",
+    "logo": "mikrodash.svg",
+    "links": {
+      "github": "https://github.com/SecOps-7/MikroDash",
+      "website": "",
+      "docs": ""
+    },
+    "tags": [
+      "networking",
+      "mikrotik",
+      "monitoring"
+    ]
+  },
+  {
+    "id": "mikrotik",
+    "name": "MikroTik RouterOS",
+    "version": "7.20.4",
+    "description": "MikroTik RouterOS CHR running in a container — routing and firewall managed with WinBox, WebFig and SSH, with an SSTP passthrough on host port 1010.",
+    "logo": "mikrotik.svg",
+    "links": {
+      "github": "https://github.com/RamezHany/Mikrotik-CHR-Containerized",
+      "website": "https://mikrotik.com",
+      "docs": "https://help.mikrotik.com/docs/"
+    },
+    "tags": [
+      "networking",
+      "vpn",
+      "router"
+    ]
+  },
+  {
+    "id": "mindsdb",
+    "name": "MindsDB",
+    "version": "26.1.0",
+    "description": "MindsDB turns databases and apps into AI knowledge bases — connect your data sources, then ask questions and build AI agents over them with SQL and a built-in editor.",
+    "logo": "mindsdb.svg",
+    "links": {
+      "github": "https://github.com/mindsdb/mindshub",
+      "website": "https://mindsdb.com",
+      "docs": "https://docs.mindsdb.com"
+    },
+    "tags": [
+      "ai",
+      "database",
+      "machine-learning"
+    ]
+  },
+  {
+    "id": "minepanel",
+    "name": "Minepanel",
+    "version": "1.7.1",
+    "description": "Web panel for managing Minecraft servers with Docker. Create, configure, start/stop, and monitor multiple instances from a modern UI.",
+    "logo": "minepanel.webp",
+    "links": {
+      "github": "https://github.com/Ketbome/minepanel",
+      "website": "https://minepanel.ketbome.lat",
+      "docs": "https://minepanel.ketbome.lat"
+    },
+    "tags": [
+      "gaming",
+      "minecraft",
+      "server-management",
+      "docker"
+    ]
+  },
+  {
+    "id": "miniflux",
+    "name": "Miniflux",
+    "version": "2.2.19",
+    "description": "Miniflux is a minimalist and opinionated feed reader for self-hosted RSS and Atom subscriptions.",
+    "logo": "miniflux.svg",
+    "links": {
+      "github": "https://github.com/miniflux/v2",
+      "website": "https://miniflux.app/",
+      "docs": "https://miniflux.app/docs/"
+    },
+    "tags": [
+      "rss",
+      "feed-reader",
+      "news"
+    ]
+  },
+  {
     "id": "minio",
     "name": "Minio",
     "description": "Minio is an open source object storage server compatible with Amazon S3 cloud storage service.",
@@ -8133,6 +8253,23 @@
     },
     "tags": [
       "storage"
+    ]
+  },
+  {
+    "id": "misaka-danmu-server",
+    "name": "Misaka Danmu Server",
+    "version": "latest",
+    "description": "A self-hosted danmaku (bullet comments) server for live streaming and video platforms.",
+    "logo": "misaka-danmu-server.png",
+    "links": {
+      "github": "https://github.com/l429609201/misaka_danmu_server",
+      "website": "https://github.com/l429609201/misaka_danmu_server",
+      "docs": "https://github.com/l429609201/misaka_danmu_server#readme"
+    },
+    "tags": [
+      "streaming",
+      "danmaku",
+      "live"
     ]
   },
   {
@@ -8150,6 +8287,44 @@
       "social-media",
       "management",
       "scheduling"
+    ]
+  },
+  {
+    "id": "mockserver",
+    "name": "MockServer",
+    "version": "9.4.0",
+    "description": "HTTP mock server and proxy for testing APIs, with a live dashboard of requests and expectations.",
+    "logo": "mockserver.svg",
+    "links": {
+      "github": "https://github.com/mock-server/mockserver",
+      "website": "https://www.mock-server.com",
+      "docs": "https://www.mock-server.com/mock_server/getting_started.html"
+    },
+    "tags": [
+      "testing",
+      "mock",
+      "api"
+    ]
+  },
+  {
+    "id": "moltbot",
+    "name": "Moltbot",
+    "version": "2026.1.25",
+    "description": "WhatsApp gateway CLI with Pi RPC agent - self-hosted AI-powered messaging platform",
+    "logo": "moltbot.svg",
+    "links": {
+      "github": "https://github.com/moltbot/moltbot",
+      "website": "https://molt.bot",
+      "docs": "https://docs.molt.bot"
+    },
+    "tags": [
+      "whatsapp",
+      "ai",
+      "messaging",
+      "chatbot",
+      "gateway",
+      "self-hosted",
+      "automation"
     ]
   },
   {
