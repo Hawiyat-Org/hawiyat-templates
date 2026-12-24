@@ -2332,6 +2332,23 @@
     ]
   },
   {
+    "id": "copyparty",
+    "name": "Copyparty",
+    "version": "1.20.29",
+    "description": "Copyparty is a portable file server that turns almost any device into a file server with resumable uploads and downloads, deduplication, a media player, thumbnails and a web UI - all in one file.",
+    "logo": "copyparty.svg",
+    "links": {
+      "github": "https://github.com/9001/copyparty",
+      "website": "https://copyparty.eu/",
+      "docs": "https://github.com/9001/copyparty"
+    },
+    "tags": [
+      "file-sharing",
+      "files",
+      "media"
+    ]
+  },
+  {
     "id": "coralproject",
     "name": "Coral",
     "version": "9.7.0",
@@ -2346,6 +2363,23 @@
       "communication",
       "community",
       "privacy"
+    ]
+  },
+  {
+    "id": "corsfix",
+    "name": "Corsfix",
+    "version": "8899bb15e71c7238285ccefc4c95a0cd47daeaf0",
+    "description": "Corsfix is an open source CORS proxy platform for fetching APIs from browser applications, with origin and target allowlists, encrypted API secrets, response caching, and a management dashboard.",
+    "logo": "corsfix.svg",
+    "links": {
+      "github": "https://github.com/corsfix/corsfix",
+      "website": "https://corsfix.com",
+      "docs": "https://corsfix.com/docs/open-source/self-hosting"
+    },
+    "tags": [
+      "proxy",
+      "developer-tools",
+      "networking"
     ]
   },
   {
@@ -2384,6 +2418,61 @@
     ]
   },
   {
+    "id": "crawlab-master",
+    "name": "Crawlab (Master)",
+    "version": "latest",
+    "description": "Crawlab is a distributed web crawler admin platform supporting multiple programming languages and frameworks. This template deploys the master node with MongoDB.",
+    "logo": "crawlab.jpeg",
+    "links": {
+      "github": "https://github.com/crawlab-team/crawlab",
+      "website": "https://crawlab.cn",
+      "docs": "https://docs.crawlab.cn"
+    },
+    "tags": [
+      "crawler",
+      "scraping",
+      "distributed",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "crawlab-worker",
+    "name": "Crawlab (Worker)",
+    "version": "latest",
+    "description": "Crawlab worker node for distributed web crawling. Connects to an existing Crawlab master node via gRPC.",
+    "logo": "crawlab.jpeg",
+    "links": {
+      "github": "https://github.com/crawlab-team/crawlab",
+      "website": "https://crawlab.cn",
+      "docs": "https://docs.crawlab.cn"
+    },
+    "tags": [
+      "crawler",
+      "scraping",
+      "distributed",
+      "self-hosted"
+    ]
+  },
+  {
+    "id": "creed",
+    "name": "Creed",
+    "version": "e9b096d",
+    "description": "One personal context file every AI agent reads before answering and proposes updates to as it learns about you. Requires an external Supabase project (see instructions).",
+    "logo": "creed.svg",
+    "links": {
+      "github": "https://github.com/hpbrn/creed",
+      "website": "https://creed.md",
+      "docs": "https://docs.creed.md/"
+    },
+    "tags": [
+      "ai",
+      "productivity",
+      "mcp",
+      "nextjs",
+      "supabase"
+    ]
+  },
+  {
     "id": "crowdsec",
     "name": "Crowdsec",
     "version": "latest",
@@ -2397,6 +2486,40 @@
     "tags": [
       "security",
       "firewall"
+    ]
+  },
+  {
+    "id": "cryptgeon",
+    "name": "Cryptgeon",
+    "version": "2.9.3",
+    "description": "Cryptgeon is a secure, end-to-end encrypted note and file sharing service inspired by PrivNote: notes are encrypted in the browser, self-destruct after being read, and the server never sees the plain text.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/cupcakearmy/cryptgeon",
+      "website": "https://cryptgeon.org",
+      "docs": "https://github.com/cupcakearmy/cryptgeon#readme"
+    },
+    "tags": [
+      "privacy",
+      "security",
+      "file-sharing"
+    ]
+  },
+  {
+    "id": "cryptpad",
+    "name": "CryptPad",
+    "version": "2026.10.2",
+    "description": "End-to-end encrypted collaborative office suite: documents, sheets, kanban, forms.",
+    "logo": "cryptpad.svg",
+    "links": {
+      "github": "https://github.com/cryptpad/cryptpad",
+      "website": "https://cryptpad.org",
+      "docs": "https://docs.cryptpad.org"
+    },
+    "tags": [
+      "collaboration",
+      "office",
+      "encryption"
     ]
   },
   {
@@ -2416,6 +2539,56 @@
       "management",
       "ui",
       "self-hosted"
+    ]
+  },
+  {
+    "id": "customermates",
+    "name": "Customermates",
+    "version": "sha-4f4d61c",
+    "description": "Customermates is a CRM for contacts, organizations, deals, services and tasks, with a REST API, webhooks and an MCP endpoint for external AI clients. Self-hosted, it runs on PostgreSQL 16 and uses the Starter feature set.",
+    "logo": "customermates.svg",
+    "links": {
+      "github": "https://github.com/customermates/customermates",
+      "website": "https://customermates.com",
+      "docs": "https://customermates.com/docs/self-hosting"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "business"
+    ]
+  },
+  {
+    "id": "cut",
+    "name": "Cut",
+    "version": "0.1.0",
+    "description": "A tiny, self-hosted URL shortener — short links that are entirely yours, with per-link passwords, expiries, and click limits.",
+    "logo": "cut.svg",
+    "links": {
+      "github": "https://github.com/MendyLanda/cut",
+      "website": "https://github.com/MendyLanda/cut",
+      "docs": "https://github.com/MendyLanda/cut#readme"
+    },
+    "tags": [
+      "url-shortener",
+      "links"
+    ]
+  },
+  {
+    "id": "cybedefend",
+    "name": "CybeDefend",
+    "version": "1.0.2",
+    "description": "Open source application security platform: SAST, SCA, secrets, IaC and CI findings in one dashboard, with an MCP server for coding agents. A self-hosted Snyk alternative.",
+    "logo": "cybedefend.svg",
+    "links": {
+      "github": "https://github.com/CybeDefend/cybedefend",
+      "website": "https://www.cybedefend.com/open-source",
+      "docs": "https://github.com/CybeDefend/cybedefend/blob/main/deploy/community/README.md"
+    },
+    "tags": [
+      "security",
+      "devops",
+      "developer-tools"
     ]
   },
   {
