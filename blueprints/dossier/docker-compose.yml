@@ -1,6 +1,6 @@
 services:
   dossier:
-    image: ghcr.io/aientech/dossier:v1.16.0
+    image: ghcr.io/aientech/dossier:v1.16.0@sha256:fb58521c7ca775b84b0dbabbda7ecac96c5b46d79976147078413f81cf9d66df
     restart: unless-stopped
     env_file:
       - path: .env
@@ -57,7 +57,7 @@ services:
         max-file: "3"
 
   dossier-postgres:
-    image: postgres:18.6-alpine
+    image: postgres:18.7-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
     restart: unless-stopped
     environment:
       POSTGRES_USER: dossier

@@ -3158,7 +3158,7 @@
   {
     "id": "domoticz",
     "name": "Domoticz",
-    "version": "2025.2",
+    "version": "2026.4",
     "description": "Home automation system to monitor and control devices and sensors from a web dashboard.",
     "logo": "domoticz.png",
     "links": {
@@ -3175,7 +3175,7 @@
   {
     "id": "donetick",
     "name": "Donetick",
-    "version": "0.1.79",
+    "version": "0.1.91",
     "description": "A chore and task manager for households with recurring tasks and points.",
     "logo": "donetick.svg",
     "links": {
@@ -3192,7 +3192,7 @@
   {
     "id": "dossier",
     "name": "Dossier",
-    "version": "v1.16.0",
+    "version": "1.16.0",
     "description": "Dossier is a personal job search app with a career profile, resume and cover letter drafting, PDF export, and an application tracking board. It supports local and hosted AI providers.",
     "logo": "dossier.svg",
     "links": {
@@ -3209,7 +3209,7 @@
   {
     "id": "doublezero",
     "name": "Double Zero",
-    "version": "v0.2.1",
+    "version": "0.2.1",
     "description": "00 is a self hostable SES dashboard for sending and monitoring emails with AWS",
     "logo": "doublezero.svg",
     "links": {
@@ -3224,7 +3224,7 @@
   {
     "id": "dozzle",
     "name": "Dozzle",
-    "version": "latest",
+    "version": "11.6.6",
     "description": "Dozzle is a real-time log viewer for Docker containers. Self-host it on your own server with Dokploy, which deploys Dozzle as a Docker Compose service in a few clicks.",
     "logo": "image.png",
     "links": {
@@ -3241,7 +3241,7 @@
   {
     "id": "dragonfly-db",
     "name": "Dragonfly",
-    "version": "1.28.1",
+    "version": "2.2.1",
     "description": "Dragonfly is a drop-in Redis replacement that is designed for heavy data workloads running on modern cloud hardware.",
     "logo": "dragonfly-db.png",
     "links": {
@@ -3257,7 +3257,7 @@
   {
     "id": "drawio",
     "name": "draw.io",
-    "version": "24.7.17",
+    "version": "33.0.9",
     "description": "draw.io is a configurable diagramming/whiteboarding visualization application.",
     "logo": "drawio.svg",
     "links": {
@@ -3273,7 +3273,7 @@
   {
     "id": "drawnix",
     "name": "Drawnix",
-    "version": "latest",
+    "version": "0.4.1",
     "description": "Drawnix is an application for generating and managing visual content, powered by pubuzhixing/drawnix Docker image.",
     "logo": "image.png",
     "links": {
@@ -3289,7 +3289,7 @@
   {
     "id": "drizzle-gateway",
     "name": "drizzle gateway",
-    "version": "latest",
+    "version": "1.8.0",
     "description": "Drizzle Gateway is a self-hosted database gateway that allows you to connect to your databases from anywhere.",
     "logo": "drizzle-gateway.svg",
     "links": {
@@ -3305,7 +3305,7 @@
   {
     "id": "dufs",
     "name": "Dufs",
-    "version": "0.47.0",
+    "version": "0.48.0",
     "description": "Dufs is a single-binary file server written in Rust - serve and browse files over HTTP with uploads, downloads, searching, WebDAV, access control and a clean web UI.",
     "logo": "dufs.svg",
     "links": {
