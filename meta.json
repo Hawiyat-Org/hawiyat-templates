@@ -12967,6 +12967,39 @@
     ]
   },
   {
+    "id": "spliit",
+    "name": "Spliit",
+    "version": "latest",
+    "description": "Spliit is a lightweight, self-hosted alternative to Auth0 and Clerk. Open-source, cost-effective, and developer-friendly, it provides secure authentication (OAuth, email/password, social logins) with full control over your data. No per-user fees, easy to integrate, and perfect for startups or privacy-focused projects.",
+    "logo": "spliit.png",
+    "links": {
+      "github": "https://github.com/spliit-app/spliit",
+      "website": "https://spliit.app/",
+      "docs": "https://github.com/spliit-app"
+    },
+    "tags": [
+      "budgeting",
+      "finance",
+      "money"
+    ]
+  },
+  {
+    "id": "srs",
+    "name": "SRS",
+    "version": "6.0-r4",
+    "description": "Simple high-efficiency live streaming server for RTMP, WebRTC, HLS, HTTP-FLV and SRT, with a built-in web console and players.",
+    "logo": "srs.svg",
+    "links": {
+      "github": "https://github.com/ossrs/srs",
+      "website": "https://ossrs.io",
+      "docs": "https://ossrs.io/lts/en-us/docs/v6/doc/getting-started"
+    },
+    "tags": [
+      "streaming",
+      "media"
+    ]
+  },
+  {
     "id": "stack-auth",
     "name": "Stack Auth",
     "version": "latest",
@@ -13021,6 +13054,39 @@
     ]
   },
   {
+    "id": "statusnook",
+    "name": "Statusnook",
+    "version": "0.3.0",
+    "description": "Statusnook is an open-source status page and monitoring tool - deploy a status page for your services and start monitoring endpoints in minutes, with alerts and a public history page.",
+    "logo": "statusnook.svg",
+    "links": {
+      "github": "https://github.com/goksan/statusnook",
+      "website": "https://statusnook.com",
+      "docs": "https://get.statusnook.com"
+    },
+    "tags": [
+      "monitoring",
+      "status-page",
+      "uptime"
+    ]
+  },
+  {
+    "id": "steedos",
+    "name": "Steedos",
+    "version": "3.0.14",
+    "description": "Steedos is an open-source low-code platform and alternative to Salesforce, designed to help you build enterprise applications like CRM with clicks, not code.",
+    "logo": "steedos.png",
+    "links": {
+      "github": "https://github.com/steedos/steedos-platform",
+      "website": "https://www.steedos.com/",
+      "docs": "https://docs.steedos.com/"
+    },
+    "tags": [
+      "crm",
+      "low-code"
+    ]
+  },
+  {
     "id": "stirling",
     "name": "Stirling PDF",
     "version": "0.30.1",
@@ -13056,6 +13122,60 @@
     ]
   },
   {
+    "id": "strapi",
+    "name": "Strapi",
+    "version": "v5.33.0",
+    "description": "Strapi is an open-source headless CMS for building APIs and managing content. Self-host it on your own server with Dokploy, which deploys Strapi as a Docker Compose service in a few clicks.",
+    "logo": "strapi.svg",
+    "links": {
+      "github": "https://github.com/strapi/strapi",
+      "website": "https://strapi.io",
+      "docs": "https://docs.strapi.io"
+    },
+    "tags": [
+      "headless",
+      "cms",
+      "content-management"
+    ]
+  },
+  {
+    "id": "streamflow",
+    "name": "StreamFlow",
+    "version": "2.1",
+    "description": "StreamFlow is a multi-platform live streaming web application that enables simultaneous RTMP streaming to YouTube, Facebook, and other platforms with video gallery, scheduled streaming, and real-time monitoring.",
+    "logo": "streamflow.png",
+    "links": {
+      "github": "https://github.com/bangtutorial/streamflow",
+      "website": "https://github.com/bangtutorial/streamflow",
+      "docs": "https://github.com/bangtutorial/streamflow#readme"
+    },
+    "tags": [
+      "streaming",
+      "rtmp",
+      "video",
+      "live-streaming",
+      "media"
+    ]
+  },
+  {
+    "id": "struxa",
+    "name": "Struxa",
+    "version": "latest",
+    "description": "Struxa is a self-hosted, open-source server management panel — a modern, fully typed replacement for Pterodactyl.",
+    "logo": "struxa.svg",
+    "links": {
+      "github": "https://github.com/struxadotcloud/struxa",
+      "website": "https://struxa.cloud",
+      "docs": "https://docs.struxa.cloud"
+    },
+    "tags": [
+      "hosting",
+      "game-server",
+      "panel",
+      "self-hosted"
+    ]
+  },
+  {
     "id": "supabase",
     "name": "SupaBase",
     "version": "1.25.04 / hawiyat >= 0.22.5",
@@ -13074,6 +13194,23 @@
     "hawiyat_version": ">=0.22.5"
   },
   {
+    "id": "super-productivity",
+    "name": "Super Productivity",
+    "version": "20.3.2",
+    "description": "Super Productivity is a free, open-source to-do list, time tracker and daily planner for focused personal work. This template serves the web app from a single lightweight container; data stays in your browser (local-first), with optional sync via WebDAV/Dropbox configured in the app.",
+    "logo": "super-productivity.png",
+    "links": {
+      "github": "https://github.com/super-productivity/super-productivity",
+      "website": "https://super-productivity.com",
+      "docs": "https://super-productivity.com/docs/"
+    },
+    "tags": [
+      "productivity",
+      "tasks",
+      "time-tracking"
+    ]
+  },
+  {
     "id": "superset",
     "name": "Superset (Unofficial)",
     "version": "latest",
@@ -13090,6 +13227,38 @@
       "dashboard",
       "database",
       "sql"
+    ]
+  },
+  {
+    "id": "supertokens",
+    "name": "SuperTokens",
+    "version": "12.5.1",
+    "description": "SuperTokens is an open-source authentication core — sign-up, sign-in, sessions, password reset and MFA — that your own backend talks to over HTTP, with ready-made recipes and SDKs.",
+    "logo": "supertokens.png",
+    "links": {
+      "github": "https://github.com/supertokens/supertokens-core",
+      "website": "https://supertokens.com",
+      "docs": "https://supertokens.com/docs"
+    },
+    "tags": [
+      "auth",
+      "security"
+    ]
+  },
+  {
+    "id": "supertokens-mysql",
+    "name": "SuperTokens with MySQL",
+    "version": "10.1.4",
+    "description": "SuperTokens is an open-source authentication core - sign-up, sign-in, sessions, password reset and MFA - that your own backend talks to over HTTP. This variant runs the core against MySQL instead of PostgreSQL.",
+    "logo": "supertokens.svg",
+    "links": {
+      "github": "https://github.com/supertokens/supertokens-core",
+      "website": "https://supertokens.com",
+      "docs": "https://supertokens.com/docs"
+    },
+    "tags": [
+      "auth",
+      "security"
     ]
   },
   {
