@@ -91,6 +91,16 @@ const TemplateDialog: React.FC<TemplateDialogProps> = ({
                       GitHub
                     </a>
                   )}
+                  {selectedTemplate?.links.website && (
+                    <a
+                      href={selectedTemplate.links.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-gray-600 hover:text-gray-900"
+                    >
+                      Website
+                    </a>
+                  )}
                   {selectedTemplate?.links.docs && (
                     <a
                       href={selectedTemplate.links.docs}
@@ -102,7 +112,7 @@ const TemplateDialog: React.FC<TemplateDialogProps> = ({
                     </a>
                   )}
                   <a
-                    href={`https://github.com/Hawiyat/templates/tree/main/blueprints/${selectedTemplate?.id}`}
+                    href={`https://github.com/Hawiyat-Org/hawiyat-templates/tree/main/blueprints/${selectedTemplate?.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-gray-600 hover:text-gray-900"
@@ -224,7 +234,7 @@ const TemplateDialog: React.FC<TemplateDialogProps> = ({
                             Configuration
                           </span>
                           <span className="leading-tight text-sm text-gray-500">
-                            template.yml
+                            template.toml
                           </span>
                         </Label>
                         <div className="relative w-full rounded-md overflow-hidden border">

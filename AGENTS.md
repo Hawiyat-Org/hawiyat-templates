@@ -3,10 +3,12 @@
 ## Repository Structure
 
 - `app/` - React 19 + TypeScript + Vite frontend (pnpm, not npm/yarn)
-- `blueprints/` - 326 Docker template folders
+- `blueprints/` - 328 Docker template folders
 - `meta.json` - **Array of template objects**, NOT `{templates: [...]}`
 - `process-meta.js` - CLI tool for deduplication/validation (`node process-meta.js --help`)
-- `.github/workflows/validate.yml` - CI validation script
+- `.github/workflows/deploy.yml` - CI validation, GHCR image build/push, and Hetzner deploy on `main`
+- `app/server.mjs` - dependency-free Node static server (`PORT`, default 8080; `/healthz`)
+- `Dockerfile` / `deploy/docker-compose.yml` - static runtime image + Traefik stack for `templates.hawiyat.cloud`
 
 ## Key Commands
 
@@ -14,8 +16,10 @@
 cd app
 pnpm install
 pnpm run dev      # http://localhost:5173/
+pnpm run validate # validate meta.json, YAML compose, TOML templates
 pnpm run build    # TypeScript + Vite build, copies blueprints/ + meta.json to dist/
-pnpm run lint
+pnpm run test     # static server tests
+pnpm run serve    # run app/server.mjs against app/dist
 ```
 
 ## Template Requirements
@@ -52,21 +56,10 @@ Each `blueprints/<id>/` folder **must** contain:
 ## CI Validation (run locally before commit)
 
 ```bash
-# Validate blueprint structure
-for dir in blueprints/*; do [ -d "$dir" ] && [ ! -f "$dir/docker-compose.yml" ] && echo "Missing: $dir/docker-compose.yml"; done
-for dir in blueprints/*; do [ -d "$dir" ] && [ ! -f "$dir/template.toml" ] && echo "Missing: $dir/template.toml"; done
-
-# Validate meta.json with jq
-jq empty meta.json
-
-# Validate each entry has required fields
-for i in $(seq 0 $(($(jq 'length' meta.json) - 1))); do
-  for f in id name version description logo links tags; do
-    [ "$(jq ".[$i] | has(\"$f\")" meta.json)" != "true" ] && echo "Missing $f at index $i"
-  done
-done
-
-# Cross-reference folders with meta.json IDs
+cd app
+pnpm run validate
+pnpm run build
+pnpm test
 ```
 
 ## Vite Build Behavior

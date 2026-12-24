@@ -1,0 +1,153 @@
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+import TOML from "@iarna/toml";
+import YAML from "yaml";
+
+const appRoot = path.resolve(
+	path.dirname(fileURLToPath(import.meta.url)),
+	"..",
+);
+const repoRoot = path.resolve(appRoot, "..");
+const blueprintsRoot = path.join(repoRoot, "blueprints");
+const metaFile = path.join(repoRoot, "meta.json");
+
+const errors = [];
+const warnings = [];
+const fail = (message) => errors.push(message);
+
+const meta = JSON.parse(readFileSync(metaFile, "utf8"));
+if (!Array.isArray(meta)) {
+	throw new Error("meta.json must be an array");
+}
+
+const ids = new Set();
+const blueprints = new Set(
+	readdirSync(blueprintsRoot).filter((entry) =>
+		statSync(path.join(blueprintsRoot, entry)).isDirectory(),
+	),
+);
+
+for (const [index, template] of meta.entries()) {
+	const label = template?.id || `meta[${index}]`;
+	if (!template || typeof template !== "object") {
+		fail(`${label}: must be an object`);
+		continue;
+	}
+	for (const field of [
+		"id",
+		"name",
+		"version",
+		"description",
+		"logo",
+		"links",
+		"tags",
+	]) {
+		if (template[field] === undefined || template[field] === null) {
+			fail(`${label}: missing ${field}`);
+		}
+	}
+	if (typeof template.id !== "string" || template.id.length === 0) {
+		fail(`${label}: id must be a non-empty string`);
+		continue;
+	}
+	if (ids.has(template.id)) fail(`${label}: duplicate id`);
+	ids.add(template.id);
+	if (!blueprints.has(template.id)) {
+		fail(`${label}: no matching blueprints/${template.id} directory`);
+		continue;
+	}
+	if (!Array.isArray(template.tags) || template.tags.length === 0) {
+		fail(`${label}: tags must be a non-empty array`);
+	}
+	if (!template.logo || typeof template.logo !== "string") {
+		fail(`${label}: logo must be a filename`);
+	} else if (
+		!statSync(path.join(blueprintsRoot, template.id, template.logo), {
+			throwIfNoEntry: false,
+		})?.isFile()
+	) {
+		fail(`${label}: logo ${template.logo} is missing`);
+	}
+	if (!template.links || typeof template.links !== "object") {
+		fail(`${label}: links must be an object`);
+	} else {
+		for (const key of ["github", "website", "docs"]) {
+			const value = template.links[key];
+			if (typeof value !== "string") {
+				fail(`${label}: links.${key} must be a string`);
+				continue;
+			}
+			if (value.length === 0) {
+				warnings.push(`${label}: links.${key} is empty`);
+				continue;
+			}
+			try {
+				const url = new URL(value);
+				if (url.protocol !== "http:" && url.protocol !== "https:") {
+					fail(`${label}: links.${key} must be http(s)`);
+				}
+			} catch {
+				fail(`${label}: links.${key} is not a valid URL: ${value}`);
+			}
+		}
+	}
+}
+
+for (const id of [...blueprints].sort()) {
+	if (!ids.has(id)) fail(`blueprints/${id}: missing meta.json entry`);
+	const dir = path.join(blueprintsRoot, id);
+	for (const required of ["docker-compose.yml", "template.toml"]) {
+		if (
+			!statSync(path.join(dir, required), { throwIfNoEntry: false })?.isFile()
+		) {
+			fail(`blueprints/${id}: missing ${required}`);
+		}
+	}
+	try {
+		const compose = YAML.parse(
+			readFileSync(path.join(dir, "docker-compose.yml"), "utf8"),
+		);
+		if (!compose || typeof compose !== "object") {
+			fail(`blueprints/${id}: docker-compose.yml is empty`);
+		} else if (
+			compose.services &&
+			(typeof compose.services !== "object" ||
+				Array.isArray(compose.services) ||
+				Object.keys(compose.services).length === 0)
+		) {
+			fail(`blueprints/${id}: docker-compose.yml has no services`);
+		}
+	} catch (error) {
+		fail(
+			`blueprints/${id}: invalid docker-compose.yml: ${error instanceof Error ? error.message : String(error)}`,
+		);
+	}
+	try {
+		const config = TOML.parse(
+			readFileSync(path.join(dir, "template.toml"), "utf8"),
+		);
+		const domains = config?.config?.domains;
+		if (domains !== undefined && !Array.isArray(domains)) {
+			fail(`blueprints/${id}: template.toml config.domains must be an array`);
+		}
+	} catch (error) {
+		fail(
+			`blueprints/${id}: invalid template.toml: ${error instanceof Error ? error.message : String(error)}`,
+		);
+	}
+}
+
+if (warnings.length > 0) {
+	console.warn(`validate: ${warnings.length} warning(s)`);
+	for (const warning of warnings) console.warn(`  - ${warning}`);
+}
+if (errors.length > 0) {
+	console.error(`validate: ${errors.length} error(s)`);
+	for (const error of errors) console.error(`  - ${error}`);
+	process.exit(1);
+}
+console.log(
+	`validate: ${meta.length} templates, ${blueprints.size} blueprint folders OK`,
+);

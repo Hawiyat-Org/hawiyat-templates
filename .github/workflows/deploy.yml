@@ -1,0 +1,121 @@
+name: CI and Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: templates-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
+        with:
+          version: 10.34.9
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: app
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate blueprints and metadata
+        working-directory: app
+        run: pnpm run validate
+
+      - name: Build static site
+        working-directory: app
+        run: pnpm run build
+
+      - name: Test static server
+        working-directory: app
+        run: pnpm test
+
+  image:
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/hawiyat-org/hawiyat-templates:latest
+            ghcr.io/hawiyat-org/hawiyat-templates:sha-${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    needs: image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Deploy to Hetzner
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USERNAME }}
+          IMAGE_TAG: sha-${{ github.sha }}
+          GHCR_USER: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          SSH_OPTS=(-i ~/.ssh/deploy_key -o UserKnownHostsFile="$HOME/.ssh/known_hosts" -o StrictHostKeyChecking=yes -o BatchMode=yes)
+          remote() { ssh "${SSH_OPTS[@]}" "$SSH_USER@$SSH_HOST" "$@"; }
+
+          remote "sudo install -d -m 755 -o '$SSH_USER' -g '$SSH_USER' /opt/hawiyat-compose-templates"
+          base64 -w0 deploy/docker-compose.yml | remote "base64 -d | sudo tee /opt/hawiyat-compose-templates/docker-compose.yml.next >/dev/null"
+          base64 -w0 deploy/deploy.sh | remote "base64 -d | sudo tee /opt/hawiyat-compose-templates/deploy.sh >/dev/null"
+          remote "sudo chmod 755 /opt/hawiyat-compose-templates/deploy.sh && sudo chown '$SSH_USER:$SSH_USER' /opt/hawiyat-compose-templates/docker-compose.yml.next /opt/hawiyat-compose-templates/deploy.sh"
+          printf '%s' "$GHCR_TOKEN" | remote "sudo docker login ghcr.io -u '$GHCR_USER' --password-stdin"
+          remote "sudo bash /opt/hawiyat-compose-templates/deploy.sh '$IMAGE_TAG'"
+
+      - name: Verify public endpoint
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 12 --retry-delay 5 --retry-all-errors --max-time 15 https://templates.hawiyat.cloud/healthz
+          curl -fsS --max-time 15 https://templates.hawiyat.cloud/meta.json | python3 -c 'import json,sys; data=json.load(sys.stdin); assert len(data) >= 328, len(data); print("public meta count", len(data))'

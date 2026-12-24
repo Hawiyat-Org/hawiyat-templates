@@ -1,6 +1,7 @@
+import type { ComponentProps } from "react";
 import logoSrc from "@/assets/logo.svg";
 
-const Logo = ({ ...props }: React.ComponentProps<"div">) => {
+const Logo = ({ ...props }: ComponentProps<"div">) => {
   return (
     <div {...props}>
       <img 
