@@ -437,6 +437,22 @@
     ]
   },
   {
+    "id": "anubis",
+    "name": "Anubis",
+    "version": "latest",
+    "description": "Anubis is a bot protector, It will block bots from accessing your website.",
+    "logo": "anubis.webp",
+    "links": {
+      "github": "https://github.com/TecharoHQ/anubis",
+      "website": "https://anubis.techaro.lol",
+      "docs": "https://anubis.techaro.lol/docs/"
+    },
+    "tags": [
+      "self-hosted",
+      "bot-protection"
+    ]
+  },
+  {
     "id": "anythingllm",
     "name": "AnythingLLM",
     "version": "latest",
@@ -451,6 +467,23 @@
       "ai",
       "llm",
       "chatbot"
+    ]
+  },
+  {
+    "id": "anytype",
+    "name": "Anytype",
+    "version": "latest",
+    "description": "Anytype is a private, offline-first app for notes and personal knowledge. Self-host it on your own server with Dokploy, which deploys Anytype as a Docker Compose service in a few clicks.",
+    "logo": "logo.png",
+    "links": {
+      "github": "https://github.com/grishy/any-sync-bundle",
+      "website": "https://anytype.io/",
+      "docs": "https://doc.anytype.io/anytype-docs"
+    },
+    "tags": [
+      "note-taking",
+      "local-first",
+      "peer-to-peer"
     ]
   },
   {
@@ -554,6 +587,59 @@
     ]
   },
   {
+    "id": "arcane",
+    "name": "Arcane",
+    "version": "v3.4.0",
+    "description": "Arcane is a modern web interface for managing Docker containers, images, volumes, networks, and Compose projects.",
+    "logo": "arcane.svg",
+    "links": {
+      "github": "https://github.com/getarcaneapp/arcane",
+      "website": "https://getarcane.app",
+      "docs": "https://getarcane.app/docs"
+    },
+    "tags": [
+      "docker",
+      "compose",
+      "management"
+    ]
+  },
+  {
+    "id": "arche",
+    "name": "Arche",
+    "version": "latest",
+    "description": "Arche is a self-hosted AI workspace platform that spawns per-user OpenCode coding containers backed by a shared Knowledge Base. Requires the `arche-internal` external Docker network and `/opt/arche/{kb-content,kb-config,users}` directories on the host before deploy. Images are linux/amd64 by default; override `ARCHE_WEB_IMAGE` and `ARCHE_WORKSPACE_IMAGE` to the `-arm64` tag variants for ARM64 hosts.",
+    "logo": "arche.svg",
+    "links": {
+      "github": "https://github.com/peaberry-studio/arche",
+      "website": "https://github.com/peaberry-studio/arche",
+      "docs": "https://github.com/peaberry-studio/arche#readme"
+    },
+    "tags": [
+      "ai",
+      "coding",
+      "workspace",
+      "self-hosted",
+      "llm"
+    ]
+  },
+  {
+    "id": "archivebox",
+    "name": "ArchiveBox",
+    "version": "latest",
+    "description": "ArchiveBox is a self-hosted internet archiving solution for saving websites, media, and documents.",
+    "logo": "archivebox.svg",
+    "links": {
+      "github": "https://github.com/ArchiveBox/ArchiveBox",
+      "website": "https://archivebox.io/",
+      "docs": "https://docs.archivebox.io/"
+    },
+    "tags": [
+      "archive",
+      "bookmarks",
+      "web"
+    ]
+  },
+  {
     "id": "argilla",
     "name": "Argilla",
     "version": "latest",
@@ -568,6 +654,41 @@
       "machine-learning",
       "data-labeling",
       "ai"
+    ]
+  },
+  {
+    "id": "artex",
+    "name": "ARTEX",
+    "version": "0.7.1",
+    "description": "ARTEX is a self-hosted, AI-driven autonomous penetration testing platform - a planner and workers run real security tools against scoped targets and record every finding with captured HTTP evidence, with a Go server, embedded web UI and PostgreSQL.",
+    "logo": "artex.svg",
+    "links": {
+      "github": "https://github.com/baarai/artex",
+      "website": "https://github.com/baarai/artex",
+      "docs": "https://github.com/baarai/artex/blob/main/INSTALL.md"
+    },
+    "tags": [
+      "security",
+      "pentesting",
+      "ai",
+      "devops"
+    ]
+  },
+  {
+    "id": "atlantis",
+    "name": "Atlantis",
+    "version": "0.50.0",
+    "description": "Terraform pull request automation: plan and apply from PR comments, with a web UI for locks and logs.",
+    "logo": "atlantis.png",
+    "links": {
+      "github": "https://github.com/runatlantis/atlantis",
+      "website": "https://www.runatlantis.io",
+      "docs": "https://www.runatlantis.io/docs"
+    },
+    "tags": [
+      "terraform",
+      "devops",
+      "automation"
     ]
   },
   {
@@ -666,6 +787,23 @@
     ]
   },
   {
+    "id": "autogpt",
+    "name": "AutoGPT",
+    "version": "v0.12.2",
+    "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations.",
+    "logo": "autogpt.png",
+    "links": {
+      "github": "https://github.com/Significant-Gravitas/AutoGPT",
+      "website": "https://agpt.co",
+      "docs": "https://agpt.co/docs/platform/self-hosting/single-container"
+    },
+    "tags": [
+      "ai",
+      "agents",
+      "automation"
+    ]
+  },
+  {
     "id": "automatisch",
     "name": "Automatisch",
     "version": "2.0",
@@ -680,6 +818,41 @@
       "automation",
       "workflow",
       "integration"
+    ]
+  },
+  {
+    "id": "autotouch-webhook-starter",
+    "name": "Autotouch Webhook Starter",
+    "version": "0.1.0",
+    "description": "Lightweight TypeScript inbound webhook receiver and B2B lead/company sync service for Autotouch AI with HMAC-SHA256 verification and dry-run preview mode.",
+    "logo": "autotouch.svg",
+    "links": {
+      "github": "https://github.com/Autotouch-AI/autotouch-webhook-starter",
+      "website": "https://www.autotouch.ai",
+      "docs": "https://www.autotouch.ai/docs/api"
+    },
+    "tags": [
+      "webhooks",
+      "crm",
+      "sales",
+      "automation"
+    ]
+  },
+  {
+    "id": "azerothcore",
+    "name": "AzerothCore",
+    "version": "17.0.0-dev",
+    "description": "A modular open source World of Warcraft: Wrath of the Lich King 3.3.5a game server emulator.",
+    "logo": "azerothcore.svg",
+    "links": {
+      "github": "https://github.com/azerothcore/azerothcore-wotlk",
+      "website": "https://www.azerothcore.org/",
+      "docs": "https://www.azerothcore.org/wiki/install-with-docker"
+    },
+    "tags": [
+      "gaming",
+      "mmorpg",
+      "server"
     ]
   },
   {
