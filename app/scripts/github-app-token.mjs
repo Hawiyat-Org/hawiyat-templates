@@ -3,7 +3,7 @@ import { appendFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const DEFAULT_API_URL = "https://api.github.com";
+const GITHUB_API_ORIGIN = "https://api.github.com";
 const REQUEST_TIMEOUT_MS = 15000;
 // GitHub caps App JWTs at 10 minutes; back-date iat for clock drift and stay
 // under the cap.
@@ -16,6 +16,34 @@ export class GitHubAppAuthError extends Error {
 		this.name = "GitHubAppAuthError";
 	}
 }
+
+export const resolveGitHubApiUrl = (value) => {
+	const raw = value == null ? "" : String(value).trim();
+	if (raw === "") return GITHUB_API_ORIGIN;
+	let url;
+	try {
+		url = new URL(raw);
+	} catch {
+		throw new GitHubAppAuthError(
+			"GITHUB_API_URL must be https://api.github.com",
+		);
+	}
+	const cleanPath = url.pathname === "" || url.pathname === "/";
+	if (
+		url.protocol !== "https:" ||
+		url.origin !== GITHUB_API_ORIGIN ||
+		!cleanPath ||
+		url.search !== "" ||
+		url.hash !== "" ||
+		url.username !== "" ||
+		url.password !== ""
+	) {
+		throw new GitHubAppAuthError(
+			"GITHUB_API_URL must be https://api.github.com",
+		);
+	}
+	return GITHUB_API_ORIGIN;
+};
 
 const base64url = (value) =>
 	Buffer.from(value, "utf8").toString("base64url");
@@ -36,13 +64,20 @@ export const parsePrivateKey = (raw) => {
 			"GitHub App private key is not a valid PEM (provide raw PEM or base64-encoded PEM)",
 		);
 	}
+	let key;
 	try {
-		return createPrivateKey({ key: value, format: "pem" });
+		key = createPrivateKey({ key: value, format: "pem" });
 	} catch {
 		throw new GitHubAppAuthError(
 			"GitHub App private key could not be parsed",
 		);
 	}
+	if (key.asymmetricKeyType !== "rsa") {
+		throw new GitHubAppAuthError(
+			"GitHub App private key must be an RSA key",
+		);
+	}
+	return key;
 };
 
 export const createAppJwt = (appId, privateKey, nowMs = Date.now()) => {
@@ -57,11 +92,16 @@ export const createAppJwt = (appId, privateKey, nowMs = Date.now()) => {
 		}),
 	);
 	const signingInput = `${header}.${payload}`;
-	const signature = sign(
-		"RSA-SHA256",
-		Buffer.from(signingInput, "utf8"),
-		privateKey,
-	).toString("base64url");
+	let signature;
+	try {
+		signature = sign(
+			"RSA-SHA256",
+			Buffer.from(signingInput, "utf8"),
+			privateKey,
+		).toString("base64url");
+	} catch {
+		throw new GitHubAppAuthError("GitHub App JWT signing failed");
+	}
 	return `${signingInput}.${signature}`;
 };
 
@@ -95,12 +135,13 @@ const requestJson = async (fetchImpl, url, init, label) => {
 export const resolveInstallationId = async ({
 	jwt,
 	repository,
-	apiUrl = DEFAULT_API_URL,
+	apiUrl = GITHUB_API_ORIGIN,
 	fetchImpl = fetch,
 }) => {
+	const resolvedApiUrl = resolveGitHubApiUrl(apiUrl);
 	const body = await requestJson(
 		fetchImpl,
-		`${apiUrl}/repos/${repository}/installation`,
+		`${resolvedApiUrl}/repos/${repository}/installation`,
 		{ headers: githubHeaders(jwt) },
 		"GitHub App installation lookup",
 	);
@@ -117,10 +158,11 @@ export const mintInstallationToken = async ({
 	appId,
 	privateKey,
 	repository,
-	apiUrl = DEFAULT_API_URL,
+	apiUrl = GITHUB_API_ORIGIN,
 	fetchImpl = fetch,
 	nowMs = Date.now(),
 }) => {
+	const resolvedApiUrl = resolveGitHubApiUrl(apiUrl);
 	const trimmedAppId = String(appId ?? "").trim();
 	if (!/^[0-9]+$/.test(trimmedAppId)) {
 		throw new GitHubAppAuthError(
@@ -140,12 +182,12 @@ export const mintInstallationToken = async ({
 	const installationId = await resolveInstallationId({
 		jwt,
 		repository,
-		apiUrl,
+		apiUrl: resolvedApiUrl,
 		fetchImpl,
 	});
 	const body = await requestJson(
 		fetchImpl,
-		`${apiUrl}/app/installations/${installationId}/access_tokens`,
+		`${resolvedApiUrl}/app/installations/${installationId}/access_tokens`,
 		{ method: "POST", headers: githubHeaders(jwt) },
 		"GitHub App token request",
 	);
@@ -170,7 +212,7 @@ export const resolveGithubAuth = async ({
 			appId,
 			privateKey,
 			repository: env.GITHUB_REPOSITORY,
-			apiUrl: env.GITHUB_API_URL || DEFAULT_API_URL,
+			apiUrl: env.GITHUB_API_URL || GITHUB_API_ORIGIN,
 			fetchImpl,
 			nowMs,
 		});

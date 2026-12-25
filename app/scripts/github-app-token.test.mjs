@@ -11,6 +11,7 @@ import {
 	createAppJwt,
 	mintInstallationToken,
 	parsePrivateKey,
+	resolveGitHubApiUrl,
 	resolveGithubAuth,
 } from "./github-app-token.mjs";
 
@@ -134,6 +135,89 @@ test("parsePrivateKey rejects malformed keys without echoing material", () => {
 			return true;
 		},
 	);
+});
+
+test("parsePrivateKey rejects non-RSA keys safely", () => {
+	const ecPem = generateKeyPairSync("ec", { namedCurve: "P-256" })
+		.privateKey.export({ type: "pkcs8", format: "pem" })
+		.toString();
+	assert.throws(
+		() => parsePrivateKey(ecPem),
+		(error) => {
+			assert.ok(error instanceof GitHubAppAuthError);
+			assert.match(error.message, /must be an RSA key/);
+			assert.ok(!error.message.includes(ecPem));
+			return true;
+		},
+	);
+});
+
+test("createAppJwt wraps signing failures in a safe error", () => {
+	assert.throws(
+		() => createAppJwt("123456", {}),
+		(error) => {
+			assert.ok(error instanceof GitHubAppAuthError);
+			assert.match(error.message, /JWT signing failed/);
+			return true;
+		},
+	);
+});
+
+test("GITHUB_API_URL only allows https://api.github.com", async () => {
+	assert.equal(resolveGitHubApiUrl(undefined), "https://api.github.com");
+	assert.equal(resolveGitHubApiUrl(""), "https://api.github.com");
+	assert.equal(
+		resolveGitHubApiUrl("https://api.github.com/"),
+		"https://api.github.com",
+	);
+
+	const invalid = [
+		"http://api.github.com",
+		"https://evil.example",
+		"https://api.github.com.evil.example",
+		"https://api.github.com/v1",
+		"https://api.github.com?x=1",
+		"https://user:pass@api.github.com",
+		"http://169.254.169.254",
+		"not-a-url",
+	];
+	for (const apiUrl of invalid) {
+		assert.throws(
+			() => resolveGitHubApiUrl(apiUrl),
+			(error) => {
+				assert.ok(error instanceof GitHubAppAuthError);
+				assert.match(error.message, /GITHUB_API_URL must be https:\/\/api\.github\.com/);
+				return true;
+			},
+		);
+		const { fetchImpl, calls } = createFetch([]);
+		await assert.rejects(
+			resolveGithubAuth({
+				env: {
+					TEMPLATES_APP_ID: "123456",
+					TEMPLATES_APP_PRIVATE_KEY: PRIVATE_KEY_BASE64,
+					GITHUB_REPOSITORY: "Hawiyat-Org/hawiyat-templates",
+					GITHUB_API_URL: apiUrl,
+				},
+				fetchImpl,
+			}),
+			/GITHUB_API_URL must be https:\/\/api\.github\.com/,
+		);
+		assert.equal(calls.length, 0, `no request for ${apiUrl}`);
+	}
+	// The helper itself enforces the allowlist even when called directly.
+	const { fetchImpl, calls } = createFetch([]);
+	await assert.rejects(
+		mintInstallationToken({
+			appId: "123456",
+			privateKey: PRIVATE_KEY_BASE64,
+			repository: "Hawiyat-Org/hawiyat-templates",
+			apiUrl: "http://api.github.com",
+			fetchImpl,
+		}),
+		/GITHUB_API_URL must be https:\/\/api\.github\.com/,
+	);
+	assert.equal(calls.length, 0);
 });
 
 test("resolveGithubAuth prefers App credentials and falls back to TEMPLATES_BOT_TOKEN", async () => {
