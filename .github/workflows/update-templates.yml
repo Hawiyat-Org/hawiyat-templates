@@ -1,10 +1,23 @@
 name: Update template catalog
 
 # Manual maintenance workflow.
-# Required repository secret: TEMPLATES_BOT_TOKEN
-#   A fine-grained PAT (or GitHub App installation token) for this repository with:
+# Authentication (preferred: GitHub App; fallback: PAT):
+# - GitHub App: repository secrets TEMPLATES_APP_ID and TEMPLATES_APP_PRIVATE_KEY
+#   (raw PEM or base64-encoded single-line PEM: `base64 -w0 app.pem`).
+#   The App must be installed on this repository with:
+#   - Actions: Read and write
 #   - Contents: Read and write
 #   - Pull requests: Read and write
+#   - Metadata: Read-only
+#   The workflow mints a short-lived installation token with Node's built-in
+#   crypto, masks it, and passes it only to the steps that need it.
+# - Fallback PAT: repository secret TEMPLATES_BOT_TOKEN, a fine-grained PAT
+#   scoped to this repository with:
+#   - Contents: Read and write
+#   - Pull requests: Read and write
+#   - Metadata: Read-only (GitHub status checks)
+# If neither is configured the workflow fails before making changes.
+# Checkout uses the default read-only GitHub token and never persists credentials.
 # The workflow only pushes a unique chore/template-update-* branch and opens a DRAFT PR.
 # It never pushes main, never force-pushes, and never merges or auto-merges.
 # Checkout does not persist the token; push authentication is configured only in the
@@ -53,22 +66,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Require TEMPLATES_BOT_TOKEN secret
-        env:
-          TEMPLATES_BOT_TOKEN: ${{ secrets.TEMPLATES_BOT_TOKEN }}
-        run: |
-          set -euo pipefail
-          if [ -z "${TEMPLATES_BOT_TOKEN:-}" ]; then
-            echo "::error::Missing repository secret TEMPLATES_BOT_TOKEN. Add a token with Contents: Read and write and Pull requests: Read and write as an Actions secret named TEMPLATES_BOT_TOKEN. See README.md."
-            exit 1
-          fi
-
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           fetch-depth: 0
           persist-credentials: false
-          token: ${{ secrets.TEMPLATES_BOT_TOKEN }}
+          token: ${{ github.token }}
 
       - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
         with:
@@ -80,13 +83,22 @@ jobs:
           cache: pnpm
           cache-dependency-path: app/pnpm-lock.yaml
 
+      - name: Authenticate to GitHub
+        id: auth
+        env:
+          TEMPLATES_APP_ID: ${{ secrets.TEMPLATES_APP_ID }}
+          TEMPLATES_APP_PRIVATE_KEY: ${{ secrets.TEMPLATES_APP_PRIVATE_KEY }}
+          TEMPLATES_BOT_TOKEN: ${{ secrets.TEMPLATES_BOT_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node app/scripts/github-app-token.mjs
+
       - name: Install dependencies
         working-directory: app
         run: pnpm install --frozen-lockfile
 
       - name: Guard against an existing open update PR
         env:
-          GH_TOKEN: ${{ secrets.TEMPLATES_BOT_TOKEN }}
+          GH_TOKEN: ${{ steps.auth.outputs.token }}
         run: |
           set -euo pipefail
           existing="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --base main --limit 100 \
@@ -114,7 +126,7 @@ jobs:
       - name: Scan and update templates
         id: scan
         env:
-          GITHUB_TOKEN: ${{ secrets.TEMPLATES_BOT_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.auth.outputs.token }}
           DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
           REGISTRY_HOST: ${{ secrets.REGISTRY_HOST }}
@@ -201,7 +213,7 @@ jobs:
         if: steps.scan.outputs.has_changes == 'true'
         id: pr
         env:
-          GH_TOKEN: ${{ secrets.TEMPLATES_BOT_TOKEN }}
+          GH_TOKEN: ${{ steps.auth.outputs.token }}
           BRANCH: ${{ steps.branch.outputs.branch }}
           MODE: ${{ inputs.mode }}
           TEMPLATE_ID: ${{ inputs.templateId }}

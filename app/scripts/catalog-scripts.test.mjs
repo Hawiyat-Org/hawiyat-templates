@@ -205,8 +205,35 @@ test("update workflow keeps checkout credentials unpersisted and guards scanner 
 	const steps = workflow.jobs.update.steps;
 	const checkout = steps.find((step) => step.uses?.startsWith("actions/checkout@"));
 	assert.equal(checkout.with["persist-credentials"], false);
+	assert.match(checkout.with.token, /github\.token/);
+	assert.ok(!checkout.with.token.includes("secrets."));
+	const authStep = steps.find((step) => step.id === "auth");
+	assert.ok(authStep, "expected an auth step with id auth");
+	assert.equal(authStep.run, "node app/scripts/github-app-token.mjs");
+	assert.match(authStep.env.TEMPLATES_APP_ID, /secrets\.TEMPLATES_APP_ID/);
+	assert.match(
+		authStep.env.TEMPLATES_APP_PRIVATE_KEY,
+		/secrets\.TEMPLATES_APP_PRIVATE_KEY/,
+	);
+	assert.match(authStep.env.TEMPLATES_BOT_TOKEN, /secrets\.TEMPLATES_BOT_TOKEN/);
 	const scanStep = steps.find((step) => step.id === "scan");
 	assert.ok(scanStep);
+	assert.match(scanStep.env.GITHUB_TOKEN, /steps\.auth\.outputs\.token/);
+	const guardStep = steps.find(
+		(step) => step.name === "Guard against an existing open update PR",
+	);
+	assert.ok(guardStep);
+	assert.match(guardStep.env.GH_TOKEN, /steps\.auth\.outputs\.token/);
+	assert.ok(
+		steps
+			.filter((step) => step.env?.GITHUB_TOKEN || step.env?.GH_TOKEN)
+			.every(
+				(step) =>
+					!String(
+						step.env.GITHUB_TOKEN ?? step.env.GH_TOKEN,
+					).includes("secrets.TEMPLATES_BOT_TOKEN"),
+			),
+	);
 	assert.ok(!scanStep.run.includes("--allow-errors"));
 	assert.ok("REGISTRY_HOST" in scanStep.env);
 	assert.match(scanStep.env.REGISTRY_HOST, /secrets\.REGISTRY_HOST/);
