@@ -20,22 +20,52 @@ Workflow inputs:
 - `statusOverride`: `auto`, `active`, `deprecated`, or `archived` (used by
   `set-status`).
 
-The workflow requires a repository Actions secret named `TEMPLATES_BOT_TOKEN`.
-Create a fine-grained personal access token (or GitHub App installation token)
-scoped to this repository with **Contents: Read and write** and **Pull
-requests: Read and write**, then add it under
-`Settings → Secrets and variables → Actions → New repository secret`. If the
-secret is missing, the workflow fails before making changes with a setup
-message. The workflow creates a unique `chore/template-update-*` branch, commits
+#### GitHub authentication
+
+The workflow authenticates with a GitHub App when these repository secrets are
+set (preferred):
+
+- `TEMPLATES_APP_ID` — the GitHub App id.
+- `TEMPLATES_APP_PRIVATE_KEY` — the App private key, raw PEM or base64-encoded
+  PEM. Store it base64-encoded on one line:
+  `base64 -w0 your-app.private-key.pem` and paste the result under
+  `Settings → Secrets and variables → Actions → New repository secret`.
+
+Install the App on `Hawiyat-Org/hawiyat-templates` with these repository
+permissions:
+
+- Actions: Read and write
+- Contents: Read and write
+- Pull requests: Read and write
+- Metadata: Read-only
+
+The auth step (`node app/scripts/github-app-token.mjs`) creates an RS256 App
+JWT with Node's built-in crypto, resolves the App installation for the
+repository, exchanges it for a short-lived installation token, masks the token
+in the workflow log, and exposes it as the step output consumed by the scanner
+(`GITHUB_TOKEN`/`GH_TOKEN`) and the final push/draft-PR step.
+
+The workflow creates a unique `chore/template-update-*` branch, commits
 changes in batches, validates (`validate`, `build`, `check:dist`, `test`),
 pushes the branch, and opens a **draft PR** to `main`. It never pushes to
 `main`, force-pushes, merges, or auto-merges; failed runs clean up pushed
 branches/draft PRs. PR CI runs again before merge.
 
-Checkout uses `persist-credentials: false`; the token is only supplied to the
-scanner step (GitHub API) and to push authentication inside the final push step
-via a temporary mode-700 askpass helper removed on exit. The token is not
-available to install/build/test steps.
+`TEMPLATES_BOT_TOKEN` remains supported as a fallback when the App secrets are
+absent: create a fine-grained personal access token scoped to this repository
+with **Contents: Read and write**, **Pull requests: Read and write**, and
+**Metadata: Read-only** (for GitHub status checks), then add it under
+`Settings → Secrets and variables → Actions → New repository secret`. If the
+secret is missing, the workflow fails before making changes with a setup
+message.
+
+The resolved App installation token (or `TEMPLATES_BOT_TOKEN` fallback) is only
+supplied to the guard/scan steps and to push authentication inside the final
+push step via a temporary mode-700 askpass helper removed on exit; it is never
+written to logs or persisted in git config.
+
+Checkout uses `persist-credentials: false` with the default read-only
+`github.token`; the token is not available to install/build/test steps.
 
 Optional registry credential secrets can be added to raise rate limits:
 `DOCKERHUB_USERNAME` + `DOCKERHUB_TOKEN` (Basic auth sent only over HTTPS to
