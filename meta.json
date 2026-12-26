@@ -7811,7 +7811,7 @@
   {
     "id": "fluxer",
     "name": "Fluxer",
-    "version": "2026.1224.194027",
+    "version": "2026.1226.51642",
     "description": "Fluxer is a self-hosted, scalable chat and community platform.",
     "logo": "logo.svg",
     "links": {
@@ -7827,10 +7827,14 @@
     "appImage": {
       "service": "api",
       "repository": "ghcr.io/fluxerapp/fluxer-api",
-      "tag": "2026.1224.194027",
-      "digest": "sha256:a1259c6d884726ac10679390b1b9ea82ca19bb5f2ebeb9d4179060be9366da4c"
+      "tag": "2026.1226.51642",
+      "digest": "sha256:ba568d9f272f53224a3a2772ff9a90a9e7b6fc9302ae9529138573e5e708dc06"
     },
     "versions": [
+      {
+        "tag": "2026.1226.51642",
+        "digest": "sha256:ba568d9f272f53224a3a2772ff9a90a9e7b6fc9302ae9529138573e5e708dc06"
+      },
       {
         "tag": "2026.1224.194027",
         "digest": "sha256:a1259c6d884726ac10679390b1b9ea82ca19bb5f2ebeb9d4179060be9366da4c"
@@ -8186,7 +8190,7 @@
   {
     "id": "freeframe",
     "name": "FreeFrame",
-    "version": "v1.24.1",
+    "version": "v1.25.0",
     "description": "FreeFrame is an open-source, self-hostable alternative to Frame.io: frame-accurate video, image and audio review with annotations, version comparison, share links and approvals.",
     "logo": "freeframe.png",
     "links": {
@@ -8204,10 +8208,14 @@
     "appImage": {
       "service": "freeframe",
       "repository": "ghcr.io/techiebutler/freeframe-web",
-      "tag": "v1.24.1",
-      "digest": "sha256:7b25cc273f4952b2d127ceb09a1c55c9e7450ce8bb1d2a87e4fa18ecc8cc3f97"
+      "tag": "v1.25.0",
+      "digest": "sha256:7d053c7652fca310f42da0a5ca9757848428832055d8b08cf19bd40eaa7d841c"
     },
     "versions": [
+      {
+        "tag": "v1.25.0",
+        "digest": "sha256:7d053c7652fca310f42da0a5ca9757848428832055d8b08cf19bd40eaa7d841c"
+      },
       {
         "tag": "v1.24.1",
         "digest": "sha256:7b25cc273f4952b2d127ceb09a1c55c9e7450ce8bb1d2a87e4fa18ecc8cc3f97"
@@ -8220,7 +8228,7 @@
   {
     "id": "freellmapi",
     "name": "FreeLLMAPI",
-    "version": "v0.16.84",
+    "version": "v0.16.87",
     "description": "FreeLLMAPI aggregates free tiers from 29 LLM providers into a single OpenAI-compatible endpoint with smart routing, automatic failover, per-key rate tracking, and encrypted key storage.",
     "logo": "freellmapi.svg",
     "links": {
@@ -8238,10 +8246,14 @@
     "appImage": {
       "service": "freellmapi",
       "repository": "ghcr.io/tashfeenahmed/freellmapi",
-      "tag": "v0.16.84",
-      "digest": "sha256:856d0b3b5691d84e33e19de62ac7fbac6055ee51f2dff0bd68f2bfa2e643e1f1"
+      "tag": "v0.16.87",
+      "digest": "sha256:2288897b7c8b7303b3a76803817fc970ebb68386b76e1ea38e5969d63783bea2"
     },
     "versions": [
+      {
+        "tag": "v0.16.87",
+        "digest": "sha256:2288897b7c8b7303b3a76803817fc970ebb68386b76e1ea38e5969d63783bea2"
+      },
       {
         "tag": "v0.16.84",
         "digest": "sha256:856d0b3b5691d84e33e19de62ac7fbac6055ee51f2dff0bd68f2bfa2e643e1f1"
@@ -8254,7 +8266,7 @@
   {
     "id": "freescout",
     "name": "FreeScout",
-    "version": "2.2.30",
+    "version": "2.2.31",
     "description": "FreeScout is a free open source help desk and shared inbox system. It's a self-hosted alternative to HelpScout, Zendesk, and similar services that allows you to manage customer communications through email and a clean web interface. FreeScout makes it easy to organize support requests, track customer conversations, and collaborate with your team.",
     "links": {
       "github": "https://github.com/freescout-helpdesk/freescout",
@@ -8272,10 +8284,14 @@
     "appImage": {
       "service": "freescout",
       "repository": "nfrastack/freescout",
-      "tag": "2.2.30",
-      "digest": "sha256:1fe2734fba7f590e41ba7996cdbdb9f8fac034345d6c7802659dc7869c79e9f6"
+      "tag": "2.2.31",
+      "digest": "sha256:ca115eebe6560ef44641ca2a20c8e6cff9dd6a253b992c0f91012e298bbe9b89"
     },
     "versions": [
+      {
+        "tag": "2.2.31",
+        "digest": "sha256:ca115eebe6560ef44641ca2a20c8e6cff9dd6a253b992c0f91012e298bbe9b89"
+      },
       {
         "tag": "2.2.30",
         "digest": "sha256:1fe2734fba7f590e41ba7996cdbdb9f8fac034345d6c7802659dc7869c79e9f6"
@@ -8543,7 +8559,7 @@
   {
     "id": "ghost",
     "name": "Ghost",
-    "version": "6.85.0-alpine",
+    "version": "6.85.1-alpine",
     "description": "Ghost is an open-source publishing platform for blogs, newsletters, and paid memberships. Self-host it on your own server with Dokploy, which deploys Ghost as a Docker Compose service in a few clicks.",
     "logo": "ghost.jpeg",
     "links": {
@@ -8557,10 +8573,14 @@
     "appImage": {
       "service": "ghost",
       "repository": "ghost",
-      "tag": "6.85.0-alpine",
-      "digest": "sha256:da2b390ea846189117828a85531ce9720ae25823e179815c1e2dbe6241945ceb"
+      "tag": "6.85.1-alpine",
+      "digest": "sha256:835ae2abd78903126254746aa4ec47e9fb2572d347dd92c29958780f252785b8"
     },
     "versions": [
+      {
+        "tag": "6.85.1-alpine",
+        "digest": "sha256:835ae2abd78903126254746aa4ec47e9fb2572d347dd92c29958780f252785b8"
+      },
       {
         "tag": "6.85.0-alpine",
         "digest": "sha256:da2b390ea846189117828a85531ce9720ae25823e179815c1e2dbe6241945ceb"

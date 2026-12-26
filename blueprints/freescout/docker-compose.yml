@@ -26,7 +26,7 @@ services:
     restart: unless-stopped
 
   freescout:
-    image: nfrastack/freescout:2.2.30@sha256:1fe2734fba7f590e41ba7996cdbdb9f8fac034345d6c7802659dc7869c79e9f6
+    image: nfrastack/freescout:2.2.31@sha256:ca115eebe6560ef44641ca2a20c8e6cff9dd6a253b992c0f91012e298bbe9b89
     volumes:
       - freescout-data:/data
       - freescout-html:/www/html
