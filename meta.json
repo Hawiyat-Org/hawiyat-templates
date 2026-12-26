@@ -24610,7 +24610,7 @@
   {
     "id": "trackhop",
     "name": "Trackhop",
-    "version": "2.4.6",
+    "version": "2.5.0",
     "description": "Trackhop keeps your playlists in sync between music services (Spotify, YouTube Music, TIDAL, Navidrome, Jellyfin, Plex, Last.fm and more), one way or both ways, on a schedule, from a web page on your server. Open source, in beta.",
     "logo": "trackhop.png",
     "links": {
@@ -24626,10 +24626,14 @@
     "appImage": {
       "service": "trackhop",
       "repository": "ghcr.io/xlollx/trackhop",
-      "tag": "2.4.6",
-      "digest": "sha256:15b5ff87dceda72c90be01fb04ad416c8fa349f2dad87c9be005590041fdba7d"
+      "tag": "2.5.0",
+      "digest": "sha256:97b1696101fcc17581492b60e824f5702c01320de744dc7da2b91926a1896fb6"
     },
     "versions": [
+      {
+        "tag": "2.5.0",
+        "digest": "sha256:97b1696101fcc17581492b60e824f5702c01320de744dc7da2b91926a1896fb6"
+      },
       {
         "tag": "2.4.6",
         "digest": "sha256:15b5ff87dceda72c90be01fb04ad416c8fa349f2dad87c9be005590041fdba7d"
@@ -24851,7 +24855,7 @@
   {
     "id": "trilium-next",
     "name": "TriliumNext",
-    "version": "v0.108.1",
+    "version": "v0.109.0",
     "description": "Is a free and open-source, cross-platform hierarchical note taking application with focus on building large personal knowledge bases.",
     "logo": "trilium-next-logo.svg",
     "links": {
@@ -24867,10 +24871,14 @@
     "appImage": {
       "service": "trilium_next",
       "repository": "triliumnext/trilium",
-      "tag": "v0.108.1",
-      "digest": "sha256:a023f1a6ffec527b0c4bff509f2f9a910aabeed7ec9be7858067646b99487bce"
+      "tag": "v0.109.0",
+      "digest": "sha256:c7552787839c7a4971d11680f414934115b352275dc4731822502fb88e0bdcbd"
     },
     "versions": [
+      {
+        "tag": "v0.109.0",
+        "digest": "sha256:c7552787839c7a4971d11680f414934115b352275dc4731822502fb88e0bdcbd"
+      },
       {
         "tag": "v0.108.1",
         "digest": "sha256:a023f1a6ffec527b0c4bff509f2f9a910aabeed7ec9be7858067646b99487bce"
@@ -24999,7 +25007,7 @@
   {
     "id": "tududi",
     "name": "Tududi",
-    "version": "2.1.8",
+    "version": "2.1.9",
     "description": "A self-hosted task manager with boards, lists and team collaboration.",
     "logo": "tududi.svg",
     "links": {
@@ -25015,10 +25023,14 @@
     "appImage": {
       "service": "tududi",
       "repository": "chrisvel/tududi",
-      "tag": "2.1.8",
-      "digest": "sha256:d165e61db5b5cc6abf0e04954b8b71396fe2b49fd34caf03b9e0482dd3e17b57"
+      "tag": "2.1.9",
+      "digest": "sha256:6f0fe7def8ae4676a5de93ea822f65383d29be894162c6c8efc78ed6effaf58e"
     },
     "versions": [
+      {
+        "tag": "2.1.9",
+        "digest": "sha256:6f0fe7def8ae4676a5de93ea822f65383d29be894162c6c8efc78ed6effaf58e"
+      },
       {
         "tag": "2.1.8",
         "digest": "sha256:d165e61db5b5cc6abf0e04954b8b71396fe2b49fd34caf03b9e0482dd3e17b57"
@@ -25064,7 +25076,7 @@
   {
     "id": "twenty",
     "name": "Twenty CRM",
-    "version": "v2.75.0",
+    "version": "v2.75.2",
     "description": "Twenty is a modern CRM and an open-source alternative to Salesforce. Self-host it on your own server with Dokploy, which deploys Twenty as a Docker Compose service in a few clicks.",
     "logo": "twenty.svg",
     "links": {
@@ -25080,10 +25092,14 @@
     "appImage": {
       "service": "twenty-server",
       "repository": "twentycrm/twenty",
-      "tag": "v2.75.0",
-      "digest": "sha256:9f3ee89cc9c002ac83a2d71e08dd7b2574b26ca5fed6fe197a02e665c4180653"
+      "tag": "v2.75.2",
+      "digest": "sha256:22bf95ef7e3205107913689073e5da8a8a60f8376c70488172d5395085a1e28a"
     },
     "versions": [
+      {
+        "tag": "v2.75.2",
+        "digest": "sha256:22bf95ef7e3205107913689073e5da8a8a60f8376c70488172d5395085a1e28a"
+      },
       {
         "tag": "v2.75.0",
         "digest": "sha256:9f3ee89cc9c002ac83a2d71e08dd7b2574b26ca5fed6fe197a02e665c4180653"
@@ -25096,7 +25112,7 @@
   {
     "id": "typebot",
     "name": "Typebot",
-    "version": "3.21.0",
+    "version": "3.21.1",
     "description": "Typebot is an open-source chatbot builder platform.",
     "logo": "typebot.svg",
     "links": {
@@ -25112,10 +25128,14 @@
     "appImage": {
       "service": "typebot-builder",
       "repository": "baptistearno/typebot-builder",
-      "tag": "3.21.0",
-      "digest": "sha256:70b95f6c502a37a69199712eb5e7c8ded96c1fe3213a55588a0b2c479002c5d7"
+      "tag": "3.21.1",
+      "digest": "sha256:45ec28a38b6fc625b3aef1bfd200ce37c90b5282c2d7194c73a199f4d270ced3"
     },
     "versions": [
+      {
+        "tag": "3.21.1",
+        "digest": "sha256:45ec28a38b6fc625b3aef1bfd200ce37c90b5282c2d7194c73a199f4d270ced3"
+      },
       {
         "tag": "3.21.0",
         "digest": "sha256:70b95f6c502a37a69199712eb5e7c8ded96c1fe3213a55588a0b2c479002c5d7"
