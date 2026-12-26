@@ -12054,7 +12054,7 @@
   {
     "id": "kortix",
     "name": "Kortix",
-    "version": "0.18.27",
+    "version": "0.18.29",
     "description": "Kortix is an open source AI Operating System: AI agents that do real work for your team, with your own models and tools. Self-host it on your own server with Dokploy in a few clicks.",
     "logo": "kortix.svg",
     "links": {
@@ -12071,10 +12071,14 @@
     "appImage": {
       "service": "api",
       "repository": "kortix/kortix-api",
-      "tag": "0.18.27",
-      "digest": "sha256:3683c89f4a959fa4d5ef8a3449442f5e8a0dd98eeed925005780215015b53812"
+      "tag": "0.18.29",
+      "digest": "sha256:1c0362851d4ec5c842fbfc995b80eb487dc9fe369184e89134b281f587c6a48e"
     },
     "versions": [
+      {
+        "tag": "0.18.29",
+        "digest": "sha256:1c0362851d4ec5c842fbfc995b80eb487dc9fe369184e89134b281f587c6a48e"
+      },
       {
         "tag": "0.18.27",
         "digest": "sha256:3683c89f4a959fa4d5ef8a3449442f5e8a0dd98eeed925005780215015b53812"
@@ -12120,7 +12124,7 @@
   {
     "id": "kroki",
     "name": "Kroki",
-    "version": "0.38.0",
+    "version": "0.39.0",
     "description": "Kroki renders diagrams from text for many diagram languages (PlantUML, Graphviz, BlockDiag and more) through a web UI and an HTTP API. This template runs the core Kroki image.",
     "logo": "kroki.svg",
     "links": {
@@ -12136,10 +12140,14 @@
     "appImage": {
       "service": "kroki",
       "repository": "yuzutech/kroki",
-      "tag": "0.38.0",
-      "digest": "sha256:9aba2e09c41bffffe211550d361f94f8e040ed0bfdb39e23658a079ded563fc8"
+      "tag": "0.39.0",
+      "digest": "sha256:e60f29057e7446c709c200671b324903ea042bad8c0603580e7b546d18062a3e"
     },
     "versions": [
+      {
+        "tag": "0.39.0",
+        "digest": "sha256:e60f29057e7446c709c200671b324903ea042bad8c0603580e7b546d18062a3e"
+      },
       {
         "tag": "0.38.0",
         "digest": "sha256:9aba2e09c41bffffe211550d361f94f8e040ed0bfdb39e23658a079ded563fc8"
@@ -12249,7 +12257,7 @@
   {
     "id": "kwant",
     "name": "kwant",
-    "version": "0.12.38",
+    "version": "0.12.42",
     "description": "Open-source, self-hosted team of AI bots in one Rust binary + SQLite — with isolated spaces, @mention handoffs, routines, approvals, MCP tools, and local Ollama support.",
     "logo": "kwant.svg",
     "links": {
@@ -12267,10 +12275,14 @@
     "appImage": {
       "service": "kwant",
       "repository": "ghcr.io/alexsergivan/kwnt",
-      "tag": "0.12.38",
-      "digest": "sha256:4db797c3954673a3f1c146bf94caf30f309735109db2be5132d1f15a7f478a82"
+      "tag": "0.12.42",
+      "digest": "sha256:1e54b783c0c001357ee28bfd94a8cfca8c3d3e80c021bb2f7af37d8784f20eb8"
     },
     "versions": [
+      {
+        "tag": "0.12.42",
+        "digest": "sha256:1e54b783c0c001357ee28bfd94a8cfca8c3d3e80c021bb2f7af37d8784f20eb8"
+      },
       {
         "tag": "0.12.38",
         "digest": "sha256:4db797c3954673a3f1c146bf94caf30f309735109db2be5132d1f15a7f478a82"

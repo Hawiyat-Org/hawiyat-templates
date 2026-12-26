@@ -1,6 +1,6 @@
 services:
   kroki:
-    image: yuzutech/kroki:0.38.0@sha256:9aba2e09c41bffffe211550d361f94f8e040ed0bfdb39e23658a079ded563fc8
+    image: yuzutech/kroki:0.39.0@sha256:e60f29057e7446c709c200671b324903ea042bad8c0603580e7b546d18062a3e
     restart: unless-stopped
     expose:
       - "8000"
