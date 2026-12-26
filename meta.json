@@ -25841,7 +25841,7 @@
   {
     "id": "wallos",
     "name": "Wallos",
-    "version": "6.2.0",
+    "version": "6.2.1",
     "description": "Wallos is a self-hosted subscription tracking application that helps you manage and monitor your subscriptions, providing insights into your spending habits.",
     "logo": "wallos.png",
     "links": {
@@ -25859,10 +25859,14 @@
     "appImage": {
       "service": "wallos",
       "repository": "bellamy/wallos",
-      "tag": "6.2.0",
-      "digest": "sha256:2bafb54e0068af7a7841a4d88769c485ae6d155c4b7fcfcf3f1086dfb6621842"
+      "tag": "6.2.1",
+      "digest": "sha256:4a1307d062877f39b741844dcd9b2ea33aaf7a9abf33590ecc0c72a186377225"
     },
     "versions": [
+      {
+        "tag": "6.2.1",
+        "digest": "sha256:4a1307d062877f39b741844dcd9b2ea33aaf7a9abf33590ecc0c72a186377225"
+      },
       {
         "tag": "6.2.0",
         "digest": "sha256:2bafb54e0068af7a7841a4d88769c485ae6d155c4b7fcfcf3f1086dfb6621842"
@@ -25973,7 +25977,7 @@
   {
     "id": "wbo",
     "name": "WBO",
-    "version": "v2.18.64",
+    "version": "v2.18.67",
     "description": "WBO (Whitebophir) is a collaborative online whiteboard where many users draw together in real time. Boards are persisted in a volume.",
     "logo": "wbo.svg",
     "links": {
@@ -25989,10 +25993,14 @@
     "appImage": {
       "service": "wbo",
       "repository": "lovasoa/wbo",
-      "tag": "v2.18.64",
-      "digest": "sha256:b9bcc1804810de16ba325f4e7b14032a58cdd2fffdff72034aabefa953e47151"
+      "tag": "v2.18.67",
+      "digest": "sha256:636212f5ffa8adf188907daaf7e40d191fb01ab1163417343eaf59f5f6380aaa"
     },
     "versions": [
+      {
+        "tag": "v2.18.67",
+        "digest": "sha256:636212f5ffa8adf188907daaf7e40d191fb01ab1163417343eaf59f5f6380aaa"
+      },
       {
         "tag": "v2.18.64",
         "digest": "sha256:b9bcc1804810de16ba325f4e7b14032a58cdd2fffdff72034aabefa953e47151"
