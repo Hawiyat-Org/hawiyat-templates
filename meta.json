@@ -18841,12 +18841,12 @@
       "service": "peertube",
       "repository": "chocobozzz/peertube",
       "tag": "v9.0.1",
-      "digest": "sha256:a2d9fae39711a24ea8a6448e348e6e1606cc204a5284e54331e0e910ee99eb75"
+      "digest": "sha256:df206639739d8259311293504de7952332b1b8f122b7f902fd3cd17a4c016a21"
     },
     "versions": [
       {
         "tag": "v9.0.1",
-        "digest": "sha256:a2d9fae39711a24ea8a6448e348e6e1606cc204a5284e54331e0e910ee99eb75"
+        "digest": "sha256:df206639739d8259311293504de7952332b1b8f122b7f902fd3cd17a4c016a21"
       }
     ],
     "githubArchived": false,
