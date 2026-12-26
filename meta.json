@@ -1811,7 +1811,7 @@
   {
     "id": "bigcapital",
     "name": "BigCapital",
-    "version": "v0.25.58",
+    "version": "v0.25.59",
     "description": "BigCapital is a great open source alternative to QuickBooks. A comprehensive accounting and financial management system for businesses.",
     "logo": "logo.svg",
     "links": {
@@ -1830,10 +1830,14 @@
     "appImage": {
       "service": "server",
       "repository": "bigcapitalhq/server",
-      "tag": "v0.25.58",
-      "digest": "sha256:5bf61c24b8904c3f72661c603c27f4cceb96307dcc08d903b648a6a3e303c763"
+      "tag": "v0.25.59",
+      "digest": "sha256:46476ef931d8153d0829529d537c0e5a9b2fb473415a2d2c432292c113802fe2"
     },
     "versions": [
+      {
+        "tag": "v0.25.59",
+        "digest": "sha256:46476ef931d8153d0829529d537c0e5a9b2fb473415a2d2c432292c113802fe2"
+      },
       {
         "tag": "v0.25.58",
         "digest": "sha256:5bf61c24b8904c3f72661c603c27f4cceb96307dcc08d903b648a6a3e303c763"
