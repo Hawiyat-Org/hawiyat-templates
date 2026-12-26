@@ -26862,7 +26862,7 @@
   {
     "id": "zeqqat",
     "name": "Zeqqat",
-    "version": "0.16.2",
+    "version": "0.19.1",
     "description": "Give AI agents access to your Dokploy without handing them your API key. Per-tool permissions, team roles and a full log of every call.",
     "logo": "zeqqat.svg",
     "links": {
@@ -26879,10 +26879,14 @@
     "appImage": {
       "service": "zeqqat",
       "repository": "ghcr.io/zeqqat/zeqqat",
-      "tag": "0.16.2",
-      "digest": "sha256:6a5d12b56073552be295a588262c564f474a07f8cf8a228984476dcdfa3900a3"
+      "tag": "0.19.1",
+      "digest": "sha256:4fbc7406b7b3836e23bef3c762831fd7f965d2772eb7d538087fa0b8fcdb1756"
     },
     "versions": [
+      {
+        "tag": "0.19.1",
+        "digest": "sha256:4fbc7406b7b3836e23bef3c762831fd7f965d2772eb7d538087fa0b8fcdb1756"
+      },
       {
         "tag": "0.16.2",
         "digest": "sha256:6a5d12b56073552be295a588262c564f474a07f8cf8a228984476dcdfa3900a3"
