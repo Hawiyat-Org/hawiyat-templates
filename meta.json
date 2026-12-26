@@ -14234,7 +14234,7 @@
   {
     "id": "mcp-inspector",
     "name": "MCP Inspector",
-    "version": "2.20.0",
+    "version": "2.21.0",
     "description": "Visual testing tool for Model Context Protocol servers, with a web UI to inspect tools, resources and prompts.",
     "logo": "mcp-inspector.svg",
     "links": {
@@ -14250,10 +14250,14 @@
     "appImage": {
       "service": "mcp-inspector",
       "repository": "ghcr.io/modelcontextprotocol/inspector",
-      "tag": "2.20.0",
-      "digest": "sha256:3f0059ccf9504abe8341e39576812e3886cd40b581509fbf9b907a6f3e3616ac"
+      "tag": "2.21.0",
+      "digest": "sha256:52d8b90533b0eaf18ab73332d75556f325a578c4b97264114e13a66672e929dc"
     },
     "versions": [
+      {
+        "tag": "2.21.0",
+        "digest": "sha256:52d8b90533b0eaf18ab73332d75556f325a578c4b97264114e13a66672e929dc"
+      },
       {
         "tag": "2.20.0",
         "digest": "sha256:3f0059ccf9504abe8341e39576812e3886cd40b581509fbf9b907a6f3e3616ac"
@@ -14520,7 +14524,7 @@
   {
     "id": "metabase",
     "name": "Metabase",
-    "version": "v0.66.3.3",
+    "version": "v0.66.3.4",
     "description": "Metabase is an open-source business intelligence tool for exploring and visualizing data. Self-host it on your own server with Dokploy, which deploys Metabase as a Docker Compose service in a few clicks.",
     "logo": "metabase.png",
     "links": {
@@ -14535,10 +14539,14 @@
     "appImage": {
       "service": "metabase",
       "repository": "metabase/metabase",
-      "tag": "v0.66.3.3",
-      "digest": "sha256:ef2ed8822dde202d6aaf4d24dcf25db723bf65c02b6e7cfdcadb464e2ee8428e"
+      "tag": "v0.66.3.4",
+      "digest": "sha256:da29289d0ef13444c6e78384812dfc0f3190297e900b4367552970172ad67f9c"
     },
     "versions": [
+      {
+        "tag": "v0.66.3.4",
+        "digest": "sha256:da29289d0ef13444c6e78384812dfc0f3190297e900b4367552970172ad67f9c"
+      },
       {
         "tag": "v0.66.3.3",
         "digest": "sha256:ef2ed8822dde202d6aaf4d24dcf25db723bf65c02b6e7cfdcadb464e2ee8428e"
@@ -14551,7 +14559,7 @@
   {
     "id": "metube",
     "name": "MeTube",
-    "version": "2026.12.24",
+    "version": "2026.12.25",
     "description": "MeTube is a web-based YouTube downloader that allows downloading videos and audio using yt-dlp.",
     "logo": "logo.png",
     "links": {
@@ -14567,10 +14575,14 @@
     "appImage": {
       "service": "metube",
       "repository": "ghcr.io/alexta69/metube",
-      "tag": "2026.12.24",
-      "digest": "sha256:fe1db8c44aab65141376a7e4057fee1bc42e5ed3277cada2432cf83992566132"
+      "tag": "2026.12.25",
+      "digest": "sha256:15d846d0d1f1aefc49f8b8e1f975023bd5701a1c9d3e2c45c6005f26196232df"
     },
     "versions": [
+      {
+        "tag": "2026.12.25",
+        "digest": "sha256:15d846d0d1f1aefc49f8b8e1f975023bd5701a1c9d3e2c45c6005f26196232df"
+      },
       {
         "tag": "2026.12.24",
         "digest": "sha256:fe1db8c44aab65141376a7e4057fee1bc42e5ed3277cada2432cf83992566132"
@@ -14715,7 +14727,7 @@
   {
     "id": "minepanel",
     "name": "Minepanel",
-    "version": "1.14.9",
+    "version": "1.14.10",
     "description": "Web panel for managing Minecraft servers with Docker. Create, configure, start/stop, and monitor multiple instances from a modern UI.",
     "logo": "minepanel.webp",
     "links": {
@@ -14732,10 +14744,14 @@
     "appImage": {
       "service": "backend",
       "repository": "ketbom/minepanel-backend",
-      "tag": "1.14.9",
-      "digest": "sha256:4a1e8285baa61c45eb9fc7d53bcfd5bb73c5cfe5a99c8f27a45d826923caff78"
+      "tag": "1.14.10",
+      "digest": "sha256:b40d4eb07b0e820aa43e7e4ae887f56e7651077daf539afdd7f541d1c76deede"
     },
     "versions": [
+      {
+        "tag": "1.14.10",
+        "digest": "sha256:b40d4eb07b0e820aa43e7e4ae887f56e7651077daf539afdd7f541d1c76deede"
+      },
       {
         "tag": "1.14.9",
         "digest": "sha256:4a1e8285baa61c45eb9fc7d53bcfd5bb73c5cfe5a99c8f27a45d826923caff78"
