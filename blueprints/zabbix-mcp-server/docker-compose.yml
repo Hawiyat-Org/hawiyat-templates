@@ -1,6 +1,6 @@
 services:
   zabbix-mcp-server:
-    image: ghcr.io/initmax/zabbix-mcp-server:1.51@sha256:8af8285f6ba346981dc082e7ead0c74802e96c042e9a9a0962578709aaea1267
+    image: ghcr.io/initmax/zabbix-mcp-server:1.51.2@sha256:6f2a076523e8d4d639bd42c5669d008bc586b2a19b280df423a8b4fabe402563
     restart: unless-stopped
     environment:
       ZABBIX_URL: ${ZABBIX_URL}
