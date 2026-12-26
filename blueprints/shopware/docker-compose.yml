@@ -269,7 +269,7 @@ services:
     volumes: *shopware-runtime-volumes
 
   shopware:
-    image: shopware/docker-base:8.5.14-nginx@sha256:16d06420d03f26517ccbec81a99cdef2408b8661e359ea090e78084d448041ed
+    image: shopware/docker-base:8.5.14-nginx@sha256:dc92a0803878b89cbdadf833fa12c385f8f87388e7122c257405b524c837ea17
     restart: unless-stopped
     expose:
       - "8000"

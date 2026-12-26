@@ -22442,12 +22442,12 @@
       "service": "shopware",
       "repository": "shopware/docker-base",
       "tag": "8.5.14-nginx",
-      "digest": "sha256:16d06420d03f26517ccbec81a99cdef2408b8661e359ea090e78084d448041ed"
+      "digest": "sha256:dc92a0803878b89cbdadf833fa12c385f8f87388e7122c257405b524c837ea17"
     },
     "versions": [
       {
         "tag": "8.5.14-nginx",
-        "digest": "sha256:16d06420d03f26517ccbec81a99cdef2408b8661e359ea090e78084d448041ed"
+        "digest": "sha256:dc92a0803878b89cbdadf833fa12c385f8f87388e7122c257405b524c837ea17"
       }
     ],
     "githubArchived": false,
@@ -22798,7 +22798,7 @@
   {
     "id": "smtp4dev",
     "name": "smtp4dev",
-    "version": "3.20.1",
+    "version": "3.21.0",
     "description": "Fake SMTP email server for development and testing, with a web UI to inspect received mail.",
     "logo": "smtp4dev.svg",
     "links": {
@@ -22814,10 +22814,14 @@
     "appImage": {
       "service": "smtp4dev",
       "repository": "rnwood/smtp4dev",
-      "tag": "3.20.1",
-      "digest": "sha256:985fa60515e75e57f528879cb88030fddcaee2feb9e21346f7b5501780146c5c"
+      "tag": "3.21.0",
+      "digest": "sha256:d5a9bbbab36dde9f8e838378fd06ad4c244d83adafaeb37c27270b15aed31b83"
     },
     "versions": [
+      {
+        "tag": "3.21.0",
+        "digest": "sha256:d5a9bbbab36dde9f8e838378fd06ad4c244d83adafaeb37c27270b15aed31b83"
+      },
       {
         "tag": "3.20.1",
         "digest": "sha256:985fa60515e75e57f528879cb88030fddcaee2feb9e21346f7b5501780146c5c"
