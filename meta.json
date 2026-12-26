@@ -6326,7 +6326,7 @@
   {
     "id": "emqx",
     "name": "EMQX",
-    "version": "6.3.3",
+    "version": "6.3.4",
     "description": "A scalable and reliable MQTT broker for AI, IoT, IIoT and connected vehicles",
     "logo": "emqx.svg",
     "links": {
@@ -6342,10 +6342,14 @@
     "appImage": {
       "service": "emqx",
       "repository": "emqx/emqx-enterprise",
-      "tag": "6.3.3",
-      "digest": "sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900"
+      "tag": "6.3.4",
+      "digest": "sha256:3822631a3805bff8ce84ef14ff8191c49032182efaf8b0ec254ba4128d94dcd1"
     },
     "versions": [
+      {
+        "tag": "6.3.4",
+        "digest": "sha256:3822631a3805bff8ce84ef14ff8191c49032182efaf8b0ec254ba4128d94dcd1"
+      },
       {
         "tag": "6.3.3",
         "digest": "sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900"
@@ -6675,7 +6679,7 @@
   {
     "id": "etherpad",
     "name": "Etherpad",
-    "version": "3.3.31",
+    "version": "3.4.0",
     "description": "Etherpad is a real-time collaborative text editor that allows multiple users to edit documents simultaneously.",
     "logo": "image.png",
     "links": {
@@ -6691,10 +6695,14 @@
     "appImage": {
       "service": "app",
       "repository": "etherpad/etherpad",
-      "tag": "3.3.31",
-      "digest": "sha256:6120af0f1a8882c0927681eb9d54be257664b86a92a3b9bf0dd7ef5dbfecbffd"
+      "tag": "3.4.0",
+      "digest": "sha256:0651f5a6b283430062cb211023693afa339fbb84ba7309032c0df1d7f0dae125"
     },
     "versions": [
+      {
+        "tag": "3.4.0",
+        "digest": "sha256:0651f5a6b283430062cb211023693afa339fbb84ba7309032c0df1d7f0dae125"
+      },
       {
         "tag": "3.3.31",
         "digest": "sha256:6120af0f1a8882c0927681eb9d54be257664b86a92a3b9bf0dd7ef5dbfecbffd"
@@ -6890,7 +6898,7 @@
   {
     "id": "excaliself",
     "name": "Excaliself",
-    "version": "0.22.0",
+    "version": "0.23.1",
     "description": "Self-hosted Excalidraw for you and your team: an open-source alternative to Excalidraw+. Shared drawings, folders, live collaboration, comments and SSO, stored in Postgres.",
     "logo": "excaliself.svg",
     "links": {
@@ -6907,10 +6915,14 @@
     "appImage": {
       "service": "excaliself",
       "repository": "ghcr.io/maciekzygmunt/excaliself",
-      "tag": "0.22.0",
-      "digest": "sha256:3817d60b93691902bae4892a92ad9075ad347228b872f1b6c5715f159e6aeb4c"
+      "tag": "0.23.1",
+      "digest": "sha256:b5fdc3413fc1b513d72fbe68706a8d533923ac6136605b19ea7a51158d696c0a"
     },
     "versions": [
+      {
+        "tag": "0.23.1",
+        "digest": "sha256:b5fdc3413fc1b513d72fbe68706a8d533923ac6136605b19ea7a51158d696c0a"
+      },
       {
         "tag": "0.22.0",
         "digest": "sha256:3817d60b93691902bae4892a92ad9075ad347228b872f1b6c5715f159e6aeb4c"

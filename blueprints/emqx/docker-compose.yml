@@ -10,7 +10,7 @@
 
 services:
   emqx:
-    image: emqx/emqx-enterprise:6.3.3@sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900
+    image: emqx/emqx-enterprise:6.3.4@sha256:3822631a3805bff8ce84ef14ff8191c49032182efaf8b0ec254ba4128d94dcd1
     hostname: node1.emqx.com
     environment:
       EMQX_NODE_NAME: emqx@node1.emqx.com
