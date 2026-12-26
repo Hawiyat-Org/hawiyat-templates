@@ -5575,12 +5575,12 @@
       "service": "dolibarr",
       "repository": "dolibarr/dolibarr",
       "tag": "24.0.4",
-      "digest": "sha256:59b09a17550232765a92c4128dac21204c47d72fbf1a4dd4389d36ddef352fe4"
+      "digest": "sha256:e99d28ab21eac13e46ee708c351a061e651bda1c432d59f133816954281b8cd7"
     },
     "versions": [
       {
         "tag": "24.0.4",
-        "digest": "sha256:59b09a17550232765a92c4128dac21204c47d72fbf1a4dd4389d36ddef352fe4"
+        "digest": "sha256:e99d28ab21eac13e46ee708c351a061e651bda1c432d59f133816954281b8cd7"
       }
     ],
     "githubArchived": false,
@@ -5749,7 +5749,7 @@
   {
     "id": "dozzle",
     "name": "Dozzle",
-    "version": "v11.6.6",
+    "version": "v11.6.7",
     "description": "Dozzle is a real-time log viewer for Docker containers. Self-host it on your own server with Dokploy, which deploys Dozzle as a Docker Compose service in a few clicks.",
     "logo": "image.png",
     "links": {
@@ -5765,10 +5765,14 @@
     "appImage": {
       "service": "dozzle",
       "repository": "amir20/dozzle",
-      "tag": "v11.6.6",
-      "digest": "sha256:c3760318c983f5766db1999e100b26bbc7772e9625afeb9ea2ee1b85b45b89a9"
+      "tag": "v11.6.7",
+      "digest": "sha256:2bfe2e4a8616969a5a6e640a9c56919b11ac10257537d05ce4d250fede45a4b9"
     },
     "versions": [
+      {
+        "tag": "v11.6.7",
+        "digest": "sha256:2bfe2e4a8616969a5a6e640a9c56919b11ac10257537d05ce4d250fede45a4b9"
+      },
       {
         "tag": "v11.6.6",
         "digest": "sha256:c3760318c983f5766db1999e100b26bbc7772e9625afeb9ea2ee1b85b45b89a9"
@@ -5902,7 +5906,7 @@
   {
     "id": "dufs",
     "name": "Dufs",
-    "version": "v0.48.0",
+    "version": "v0.49.0",
     "description": "Dufs is a single-binary file server written in Rust - serve and browse files over HTTP with uploads, downloads, searching, WebDAV, access control and a clean web UI.",
     "logo": "dufs.svg",
     "links": {
@@ -5918,10 +5922,14 @@
     "appImage": {
       "service": "dufs",
       "repository": "sigoden/dufs",
-      "tag": "v0.48.0",
-      "digest": "sha256:edaa694b073a502b040d2c6cb5ba3aa2115c385ea42baf4f1a24c1c707ec082d"
+      "tag": "v0.49.0",
+      "digest": "sha256:bfe3a7c89e8354598b0885f4159c6f8387f344034ed067e8390d13fe7e4b9ee1"
     },
     "versions": [
+      {
+        "tag": "v0.49.0",
+        "digest": "sha256:bfe3a7c89e8354598b0885f4159c6f8387f344034ed067e8390d13fe7e4b9ee1"
+      },
       {
         "tag": "v0.48.0",
         "digest": "sha256:edaa694b073a502b040d2c6cb5ba3aa2115c385ea42baf4f1a24c1c707ec082d"
@@ -6056,12 +6064,12 @@
       "service": "duplicati",
       "repository": "lscr.io/linuxserver/duplicati",
       "tag": "2.4.1",
-      "digest": "sha256:ad0dc81adb25dffd4d48151d0c23dea78ceaa35356c272b681bdd94ac4ec4900"
+      "digest": "sha256:3846db878ab3452e1be2e0094fab217821e3ccaa85a86074d90db91a7b390847"
     },
     "versions": [
       {
         "tag": "2.4.1",
-        "digest": "sha256:ad0dc81adb25dffd4d48151d0c23dea78ceaa35356c272b681bdd94ac4ec4900"
+        "digest": "sha256:3846db878ab3452e1be2e0094fab217821e3ccaa85a86074d90db91a7b390847"
       }
     ],
     "githubArchived": false,
