@@ -19608,12 +19608,12 @@
       "service": "podfetch",
       "repository": "samuel19982/podfetch",
       "tag": "v6.1.1",
-      "digest": "sha256:f8b06bfcff49e35ea050a7ad8fc1b5101084ca026dbb3d40b81e8ff8b878986a"
+      "digest": "sha256:e5c7abc9cde453af2b372cc557929ba070294bbf473854ea347ef962451741d4"
     },
     "versions": [
       {
         "tag": "v6.1.1",
-        "digest": "sha256:f8b06bfcff49e35ea050a7ad8fc1b5101084ca026dbb3d40b81e8ff8b878986a"
+        "digest": "sha256:e5c7abc9cde453af2b372cc557929ba070294bbf473854ea347ef962451741d4"
       }
     ],
     "githubArchived": false,
