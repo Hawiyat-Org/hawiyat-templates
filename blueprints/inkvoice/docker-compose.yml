@@ -1,6 +1,6 @@
 services:
   inkvoice:
-    image: ghcr.io/pigontech/inkvoice:0.7.1@sha256:afdf33dfbed82245c14502334e1decf58f4adb3a2e8c916a82ec2ba9ce722945
+    image: ghcr.io/pigontech/inkvoice:0.9.0@sha256:37d4eb68d0d306b08d6e95222b6e9c0a9f6953a517c1da49eae6a1b6ff4c740a
     restart: unless-stopped
     environment:
       - ADMIN_USER=${ADMIN_USER}

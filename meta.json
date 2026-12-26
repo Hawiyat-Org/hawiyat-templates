@@ -10650,7 +10650,7 @@
   {
     "id": "inkvoice",
     "name": "Inkvoice",
-    "version": "0.7.1",
+    "version": "0.9.0",
     "description": "Open-source invoicing for freelancers and small teams: invoices, online payments (Stripe & PayPal), expenses, multi-currency and reports.",
     "logo": "inkvoice.svg",
     "links": {
@@ -10667,10 +10667,14 @@
     "appImage": {
       "service": "inkvoice",
       "repository": "ghcr.io/pigontech/inkvoice",
-      "tag": "0.7.1",
-      "digest": "sha256:afdf33dfbed82245c14502334e1decf58f4adb3a2e8c916a82ec2ba9ce722945"
+      "tag": "0.9.0",
+      "digest": "sha256:37d4eb68d0d306b08d6e95222b6e9c0a9f6953a517c1da49eae6a1b6ff4c740a"
     },
     "versions": [
+      {
+        "tag": "0.9.0",
+        "digest": "sha256:37d4eb68d0d306b08d6e95222b6e9c0a9f6953a517c1da49eae6a1b6ff4c740a"
+      },
       {
         "tag": "0.7.1",
         "digest": "sha256:afdf33dfbed82245c14502334e1decf58f4adb3a2e8c916a82ec2ba9ce722945"
@@ -10929,7 +10933,7 @@
   {
     "id": "itemized",
     "name": "Itemized",
-    "version": "1.22.0",
+    "version": "1.23.0",
     "description": "Self-hosted household inventory management, expiration tracking, barcode scanning, push notifications, and universal QR label printing.",
     "logo": "itemized.svg",
     "links": {
@@ -10947,10 +10951,14 @@
     "appImage": {
       "service": "itemized",
       "repository": "ghcr.io/itemizedapp/itemized",
-      "tag": "1.22.0",
-      "digest": "sha256:22ecf76657a610c9f82fbd4a7efd89c712c897a54590667d5c2d094b5860a1cc"
+      "tag": "1.23.0",
+      "digest": "sha256:ab3c9eaa556b228a8d86b210141e99ca415836ff42701cd84703155298077cbd"
     },
     "versions": [
+      {
+        "tag": "1.23.0",
+        "digest": "sha256:ab3c9eaa556b228a8d86b210141e99ca415836ff42701cd84703155298077cbd"
+      },
       {
         "tag": "1.22.0",
         "digest": "sha256:22ecf76657a610c9f82fbd4a7efd89c712c897a54590667d5c2d094b5860a1cc"
