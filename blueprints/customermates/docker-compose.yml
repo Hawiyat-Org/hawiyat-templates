@@ -1,6 +1,6 @@
 services:
   customermates:
-    image: ghcr.io/customermates/customermates:1.11.0@sha256:317773d355cc94a20d92585368be50d85c7e2d29a579e9b9760cd67018c5019d
+    image: ghcr.io/customermates/customermates:1.14.0@sha256:d3cb46359c218635dd51af7aaaef8ff09a0c2cddc9c6e6315fcf7863885b21e6
     restart: unless-stopped
     depends_on:
       customermates-postgres:

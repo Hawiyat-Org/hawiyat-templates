@@ -100,7 +100,7 @@ services:
     restart: "no"
 
   api:
-    image: langgenius/dify-api:1.21.0@sha256:9b695216a19781423c88a1498d9e8350139d510e7ec47e74ffc234d242c6300a
+    image: langgenius/dify-api:1.21.1@sha256:e7d9b9d287abba816d9cbfe070194af7d0c59d291d667f11ed8485363b262942
     restart: always
     environment:
       <<: *shared-api-env

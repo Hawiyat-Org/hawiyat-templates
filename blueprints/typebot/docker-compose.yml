@@ -14,7 +14,7 @@ services:
 
 
   typebot-builder:
-    image: baptistearno/typebot-builder:3.21.0@sha256:70b95f6c502a37a69199712eb5e7c8ded96c1fe3213a55588a0b2c479002c5d7
+    image: baptistearno/typebot-builder:3.21.1@sha256:45ec28a38b6fc625b3aef1bfd200ce37c90b5282c2d7194c73a199f4d270ced3
     restart: always
     depends_on:
       - typebot-db

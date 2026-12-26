@@ -1,6 +1,6 @@
 services:
   backend:
-    image: ketbom/minepanel-backend:1.14.9@sha256:4a1e8285baa61c45eb9fc7d53bcfd5bb73c5cfe5a99c8f27a45d826923caff78
+    image: ketbom/minepanel-backend:1.14.10@sha256:b40d4eb07b0e820aa43e7e4ae887f56e7651077daf539afdd7f541d1c76deede
     restart: unless-stopped
     environment:
       - NODE_ENV=production

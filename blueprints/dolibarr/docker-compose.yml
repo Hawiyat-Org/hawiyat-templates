@@ -1,6 +1,6 @@
 services:
   dolibarr:
-    image: dolibarr/dolibarr:24.0.4@sha256:59b09a17550232765a92c4128dac21204c47d72fbf1a4dd4389d36ddef352fe4
+    image: dolibarr/dolibarr:24.0.4@sha256:e99d28ab21eac13e46ee708c351a061e651bda1c432d59f133816954281b8cd7
     restart: always
     environment:
       DOLI_DB_HOST: db

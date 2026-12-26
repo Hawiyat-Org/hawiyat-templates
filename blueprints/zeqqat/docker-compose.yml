@@ -1,6 +1,6 @@
 services:
   zeqqat:
-    image: ghcr.io/zeqqat/zeqqat:0.16.2@sha256:6a5d12b56073552be295a588262c564f474a07f8cf8a228984476dcdfa3900a3
+    image: ghcr.io/zeqqat/zeqqat:0.19.1@sha256:4fbc7406b7b3836e23bef3c762831fd7f965d2772eb7d538087fa0b8fcdb1756
     # Pull on every deploy, so redeploying picks up a new "latest" instead of
     # reusing an older image Docker already has.
     pull_policy: always

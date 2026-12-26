@@ -1,6 +1,6 @@
 services:
   freellmapi:
-    image: ghcr.io/tashfeenahmed/freellmapi:v0.16.84@sha256:856d0b3b5691d84e33e19de62ac7fbac6055ee51f2dff0bd68f2bfa2e643e1f1
+    image: ghcr.io/tashfeenahmed/freellmapi:v0.16.87@sha256:2288897b7c8b7303b3a76803817fc970ebb68386b76e1ea38e5969d63783bea2
     restart: unless-stopped
     environment:
       NODE_ENV: production

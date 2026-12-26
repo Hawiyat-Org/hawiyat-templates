@@ -1,6 +1,6 @@
 services:
   joomla:
-    image: joomla:6.2.2-apache@sha256:3cf32db257d49ed3927a11964468022c1a2a6107c1a22cd404bd409895a82e7b
+    image: joomla:6.2.2-apache@sha256:c02ed43cf567752a7d61d1f1f4e449a0065d0ff776e05afbedefb0e86b2c0620
     restart: unless-stopped
     depends_on:
       joomla-db:

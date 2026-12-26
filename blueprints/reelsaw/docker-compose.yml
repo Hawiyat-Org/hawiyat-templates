@@ -1,6 +1,6 @@
 services:
   reelsaw:
-    image: ghcr.io/osbytes/reelsaw:0.60.9@sha256:a68d981b8787a42a79f0d9a5c6847cbc934e238b042c3c0b479f91d6132e5e13
+    image: ghcr.io/osbytes/reelsaw:0.60.10@sha256:ff9c136a953af8d186e4450711df201b7ad087674d6d2c8369f40b90aa60e847
     restart: always
     # a deploy waits for running renders instead of killing them (SHUTDOWN_GRACE_SECONDS=300)
     stop_grace_period: 330s

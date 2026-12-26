@@ -1,6 +1,6 @@
 services:
   navi-music:
-    image: ghcr.io/andre-carbajal/navimusic:4.3.0@sha256:27000cceb2eb9491c4be70d99458ecdfa856c030fcf6b70c0002bdd83380ecfe
+    image: ghcr.io/andre-carbajal/navimusic:4.3.1@sha256:c4d4d8240889b3eb06b82f214cdfb63c0f54d19806fb4dc7249f64fc94ae29b3
     restart: unless-stopped
     depends_on:
       - yt-cipher

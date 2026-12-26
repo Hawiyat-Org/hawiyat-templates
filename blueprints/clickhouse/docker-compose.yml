@@ -1,6 +1,6 @@
 services:
   clickhouse:
-    image: clickhouse/clickhouse-server:26.12.6.9@sha256:f6cfd40b6becef3de88dd7e678409711d76f63baa4756b541e49ee50f64896c2
+    image: clickhouse/clickhouse-server:26.12.8.12@sha256:a5b738bf011047fd0ffa6f3bc404741babb3a54329dd9e908ea87e4b8034c773
     restart: unless-stopped
     environment:
       - CLICKHOUSE_USER=${CLICKHOUSE_USER}

@@ -1,6 +1,6 @@
 services:
   almyty:
-    image: almyty/almyty:0.2.74@sha256:2133320c64d2e742ef9938a30cdc16a8a3b34db2e71aa84830505b2b8014b307
+    image: almyty/almyty:0.2.76@sha256:5b4f62aa8cc472aa0f8d6dd8bc19da83b1fa2db67d7e84f0ec9cade51385b1d2
     restart: unless-stopped
     expose:
       - 3000

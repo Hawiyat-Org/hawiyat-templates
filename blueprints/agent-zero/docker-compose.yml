@@ -1,6 +1,6 @@
 services:
   agent-zero:
-    image: agent0ai/agent-zero:v3@sha256:9ba31a8a13a1075c212d85c22949f3b3ad84c06d8b06a63b6bcabbbeef791a76
+    image: agent0ai/agent-zero:v3@sha256:28e51a2fa5199c13ac174e594754e705fe5ab1ea130c4e7cb73fc68d5625f9c2
     restart: unless-stopped
     expose:
       - "80"

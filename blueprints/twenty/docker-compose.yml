@@ -12,7 +12,7 @@ services:
       && chown -R 1000:1000 /tmp/docker-data"
 
   twenty-server:
-    image: twentycrm/twenty:v2.75.0@sha256:9f3ee89cc9c002ac83a2d71e08dd7b2574b26ca5fed6fe197a02e665c4180653
+    image: twentycrm/twenty:v2.75.2@sha256:22bf95ef7e3205107913689073e5da8a8a60f8376c70488172d5395085a1e28a
 
     volumes:
       - twenty-server-local-data:/app/packages/twenty-server/${STORAGE_LOCAL_PATH:-.local-storage}

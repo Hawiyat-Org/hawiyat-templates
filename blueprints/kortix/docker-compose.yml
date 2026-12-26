@@ -219,7 +219,7 @@ services:
       start_period: 20s
     mem_limit: 384m
   api:
-    image: kortix/kortix-api:0.18.27@sha256:3683c89f4a959fa4d5ef8a3449442f5e8a0dd98eeed925005780215015b53812
+    image: kortix/kortix-api:0.18.29@sha256:1c0362851d4ec5c842fbfc995b80eb487dc9fe369184e89134b281f587c6a48e
     restart: unless-stopped
     entrypoint:
     - /bin/sh

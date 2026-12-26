@@ -7,7 +7,7 @@ services:
     expose:
       - '80'
   server:
-    image: bigcapitalhq/server:v0.25.58@sha256:5bf61c24b8904c3f72661c603c27f4cceb96307dcc08d903b648a6a3e303c763
+    image: bigcapitalhq/server:v0.25.59@sha256:46476ef931d8153d0829529d537c0e5a9b2fb473415a2d2c432292c113802fe2
     restart: unless-stopped
     depends_on:
       mysql:

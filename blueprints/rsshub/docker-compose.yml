@@ -3,7 +3,7 @@ services:
         # two ways to enable puppeteer:
         # * comment out marked lines, then use this image instead: diygod/rsshub:chromium-bundled
         # * (consumes more disk space and memory) leave everything unchanged
-        image: diygod/rsshub:2026-12-24@sha256:a2f4d9d58cdd0ca003243055be3565685aa4c427970c5fcc0b696a94e11c1517
+        image: diygod/rsshub:2026-12-24@sha256:b328909c597d48ebeeb5a86e5b38f6cdbdedcaa3853aa76ac5f1a1502919137d
         restart: always
         expose:
             - 1200

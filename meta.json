@@ -331,12 +331,12 @@
       "service": "agent-zero",
       "repository": "agent0ai/agent-zero",
       "tag": "v3",
-      "digest": "sha256:9ba31a8a13a1075c212d85c22949f3b3ad84c06d8b06a63b6bcabbbeef791a76"
+      "digest": "sha256:28e51a2fa5199c13ac174e594754e705fe5ab1ea130c4e7cb73fc68d5625f9c2"
     },
     "versions": [
       {
         "tag": "v3",
-        "digest": "sha256:9ba31a8a13a1075c212d85c22949f3b3ad84c06d8b06a63b6bcabbbeef791a76"
+        "digest": "sha256:28e51a2fa5199c13ac174e594754e705fe5ab1ea130c4e7cb73fc68d5625f9c2"
       }
     ],
     "githubArchived": false,
@@ -619,7 +619,7 @@
   {
     "id": "almyty",
     "name": "almyty",
-    "version": "0.2.74",
+    "version": "0.2.76",
     "description": "Open platform for building, deploying, and running AI agents. Build your team's AI assistant with the models and tools you choose, then use it in Slack, web chat or your application.",
     "logo": "almyty.svg",
     "links": {
@@ -636,10 +636,14 @@
     "appImage": {
       "service": "almyty",
       "repository": "almyty/almyty",
-      "tag": "0.2.74",
-      "digest": "sha256:2133320c64d2e742ef9938a30cdc16a8a3b34db2e71aa84830505b2b8014b307"
+      "tag": "0.2.76",
+      "digest": "sha256:5b4f62aa8cc472aa0f8d6dd8bc19da83b1fa2db67d7e84f0ec9cade51385b1d2"
     },
     "versions": [
+      {
+        "tag": "0.2.76",
+        "digest": "sha256:5b4f62aa8cc472aa0f8d6dd8bc19da83b1fa2db67d7e84f0ec9cade51385b1d2"
+      },
       {
         "tag": "0.2.74",
         "digest": "sha256:2133320c64d2e742ef9938a30cdc16a8a3b34db2e71aa84830505b2b8014b307"
@@ -850,7 +854,7 @@
   {
     "id": "appflowy",
     "name": "App Flowy",
-    "version": "0.23.3",
+    "version": "0.23.6",
     "description": "AppFlowy is a workspace app for notes, docs, and projects, and an open-source alternative to Notion. Self-host it on your own server with Dokploy, which deploys AppFlowy as a Docker Compose service in a few clicks.",
     "logo": "appflowy.png",
     "links": {
@@ -868,10 +872,14 @@
     "appImage": {
       "service": "appflowy_cloud",
       "repository": "appflowyinc/appflowy_cloud",
-      "tag": "0.23.3",
-      "digest": "sha256:3925f19c14d5a5fdba2896da57d3319bb79de7a1c7d6d4d0b4e5655bb0a80a6e"
+      "tag": "0.23.6",
+      "digest": "sha256:f30190933364ad3972fe6f36ca31d5abdb2c34b1943febafe450e30318dbee5c"
     },
     "versions": [
+      {
+        "tag": "0.23.6",
+        "digest": "sha256:f30190933364ad3972fe6f36ca31d5abdb2c34b1943febafe450e30318dbee5c"
+      },
       {
         "tag": "0.23.3",
         "digest": "sha256:3925f19c14d5a5fdba2896da57d3319bb79de7a1c7d6d4d0b4e5655bb0a80a6e"
@@ -1384,7 +1392,7 @@
   {
     "id": "autogpt",
     "name": "AutoGPT",
-    "version": "v0.12.18",
+    "version": "v0.12.24",
     "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations.",
     "logo": "autogpt.png",
     "links": {
@@ -1400,10 +1408,14 @@
     "appImage": {
       "service": "autogpt",
       "repository": "significantgravitas/autogpt",
-      "tag": "v0.12.18",
-      "digest": "sha256:d6f16a1dabc528ccb4dad5b04f1a29a20e15e895d671765ea0f17a4999f921cc"
+      "tag": "v0.12.24",
+      "digest": "sha256:dcb024dcdbb4b446e53c4f16d7fe1ce3f193aa7566bb27809bf5d8c2938caddd"
     },
     "versions": [
+      {
+        "tag": "v0.12.24",
+        "digest": "sha256:dcb024dcdbb4b446e53c4f16d7fe1ce3f193aa7566bb27809bf5d8c2938caddd"
+      },
       {
         "tag": "v0.12.18",
         "digest": "sha256:d6f16a1dabc528ccb4dad5b04f1a29a20e15e895d671765ea0f17a4999f921cc"
@@ -1799,7 +1811,7 @@
   {
     "id": "bigcapital",
     "name": "BigCapital",
-    "version": "v0.25.58",
+    "version": "v0.25.59",
     "description": "BigCapital is a great open source alternative to QuickBooks. A comprehensive accounting and financial management system for businesses.",
     "logo": "logo.svg",
     "links": {
@@ -1818,10 +1830,14 @@
     "appImage": {
       "service": "server",
       "repository": "bigcapitalhq/server",
-      "tag": "v0.25.58",
-      "digest": "sha256:5bf61c24b8904c3f72661c603c27f4cceb96307dcc08d903b648a6a3e303c763"
+      "tag": "v0.25.59",
+      "digest": "sha256:46476ef931d8153d0829529d537c0e5a9b2fb473415a2d2c432292c113802fe2"
     },
     "versions": [
+      {
+        "tag": "v0.25.59",
+        "digest": "sha256:46476ef931d8153d0829529d537c0e5a9b2fb473415a2d2c432292c113802fe2"
+      },
       {
         "tag": "v0.25.58",
         "digest": "sha256:5bf61c24b8904c3f72661c603c27f4cceb96307dcc08d903b648a6a3e303c763"
@@ -2311,7 +2327,7 @@
   {
     "id": "browserless",
     "name": "Browserless",
-    "version": "v2.67.0",
+    "version": "v2.68.0",
     "description": "Browserless allows remote clients to connect and execute headless work, all inside of docker. It supports the standard, unforked Puppeteer and Playwright libraries, as well offering REST-based APIs for common actions like data collection, PDF generation and more.",
     "logo": "browserless.svg",
     "links": {
@@ -2326,10 +2342,14 @@
     "appImage": {
       "service": "browserless",
       "repository": "ghcr.io/browserless/chromium",
-      "tag": "v2.67.0",
-      "digest": "sha256:33a1c40c9da0801c2ef9a8c360c20289081c245e1e23ed585f2d14205e87c7d9"
+      "tag": "v2.68.0",
+      "digest": "sha256:73ac8ef8dad161361ca3c4f1087db845670690b593861e7147f0d9b8ab02ceb4"
     },
     "versions": [
+      {
+        "tag": "v2.68.0",
+        "digest": "sha256:73ac8ef8dad161361ca3c4f1087db845670690b593861e7147f0d9b8ab02ceb4"
+      },
       {
         "tag": "v2.67.0",
         "digest": "sha256:33a1c40c9da0801c2ef9a8c360c20289081c245e1e23ed585f2d14205e87c7d9"
@@ -2473,7 +2493,7 @@
   {
     "id": "bulwarkmail",
     "name": "Bulwark Webmail",
-    "version": "v1.25.1",
+    "version": "v1.25.2",
     "description": "Bulwark is a self-hosted webmail client for JMAP mail servers such as Stalwart: mail, calendar, contacts, and files behind one login, plus an admin dashboard. You bring your own mail server; Bulwark is the interface.",
     "logo": "bulwarkmail.png",
     "links": {
@@ -2491,10 +2511,14 @@
     "appImage": {
       "service": "bulwarkmail",
       "repository": "ghcr.io/bulwarkmail/webmail",
-      "tag": "v1.25.1",
-      "digest": "sha256:d189335476743d47350d49fe1c2b30d31c15e288d0267e3f6f794896c6214295"
+      "tag": "v1.25.2",
+      "digest": "sha256:0cc53003a3d563d826911610b062d1202f1717f642019c6fe5fc1fa958b7ff62"
     },
     "versions": [
+      {
+        "tag": "v1.25.2",
+        "digest": "sha256:0cc53003a3d563d826911610b062d1202f1717f642019c6fe5fc1fa958b7ff62"
+      },
       {
         "tag": "v1.25.1",
         "digest": "sha256:d189335476743d47350d49fe1c2b30d31c15e288d0267e3f6f794896c6214295"
@@ -3107,12 +3131,12 @@
       "service": "server",
       "repository": "ghcr.io/bluewave-labs/checkmate-backend-mono",
       "tag": "v4.4.0",
-      "digest": "sha256:38891a648e065e87e8230c5401f0739ec1e720e6f16bf0e3dccd5337324c6808"
+      "digest": "sha256:de55a2836efb55879c3011e1d6e8a28f14c43615b8d0cf72f8a3bb1fa685e198"
     },
     "versions": [
       {
         "tag": "v4.4.0",
-        "digest": "sha256:38891a648e065e87e8230c5401f0739ec1e720e6f16bf0e3dccd5337324c6808"
+        "digest": "sha256:de55a2836efb55879c3011e1d6e8a28f14c43615b8d0cf72f8a3bb1fa685e198"
       },
       {
         "tag": "v4.3.0",
@@ -3346,7 +3370,7 @@
   {
     "id": "clickhouse",
     "name": "ClickHouse",
-    "version": "26.12.6.9",
+    "version": "26.12.8.12",
     "description": "ClickHouse is a fast, open-source columnar database built for real-time analytics. Self-host it on your own server with Dokploy, which deploys ClickHouse as a Docker Compose service in a few clicks.",
     "logo": "clickhouse_logo.png",
     "links": {
@@ -3364,10 +3388,14 @@
     "appImage": {
       "service": "clickhouse",
       "repository": "clickhouse/clickhouse-server",
-      "tag": "26.12.6.9",
-      "digest": "sha256:f6cfd40b6becef3de88dd7e678409711d76f63baa4756b541e49ee50f64896c2"
+      "tag": "26.12.8.12",
+      "digest": "sha256:a5b738bf011047fd0ffa6f3bc404741babb3a54329dd9e908ea87e4b8034c773"
     },
     "versions": [
+      {
+        "tag": "26.12.8.12",
+        "digest": "sha256:a5b738bf011047fd0ffa6f3bc404741babb3a54329dd9e908ea87e4b8034c773"
+      },
       {
         "tag": "26.12.6.9",
         "digest": "sha256:f6cfd40b6becef3de88dd7e678409711d76f63baa4756b541e49ee50f64896c2"
@@ -4471,7 +4499,7 @@
   {
     "id": "customermates",
     "name": "Customermates",
-    "version": "1.11.0",
+    "version": "1.14.0",
     "description": "Customermates is a CRM for contacts, organizations, deals, services and tasks, with a REST API, webhooks and an MCP endpoint for external AI clients. Self-hosted, it runs on PostgreSQL 16 and uses the Starter feature set.",
     "logo": "customermates.svg",
     "links": {
@@ -4487,10 +4515,14 @@
     "appImage": {
       "service": "customermates",
       "repository": "ghcr.io/customermates/customermates",
-      "tag": "1.11.0",
-      "digest": "sha256:317773d355cc94a20d92585368be50d85c7e2d29a579e9b9760cd67018c5019d"
+      "tag": "1.14.0",
+      "digest": "sha256:d3cb46359c218635dd51af7aaaef8ff09a0c2cddc9c6e6315fcf7863885b21e6"
     },
     "versions": [
+      {
+        "tag": "1.14.0",
+        "digest": "sha256:d3cb46359c218635dd51af7aaaef8ff09a0c2cddc9c6e6315fcf7863885b21e6"
+      },
       {
         "tag": "1.11.0",
         "digest": "sha256:317773d355cc94a20d92585368be50d85c7e2d29a579e9b9760cd67018c5019d"
@@ -4731,7 +4763,7 @@
   {
     "id": "databasus",
     "name": "Databasus",
-    "version": "v3.85.0",
+    "version": "v3.86.0",
     "description": "Free, open source and self-hosted tool to backup PostgreSQL, MySQL, MariaDB and MongoDB. Multiple storages (S3, Google Drive, FTP, etc.), notifications and Point-in-Time Recovery. Successor of Postgresus",
     "logo": "databasus.svg",
     "links": {
@@ -4747,10 +4779,14 @@
     "appImage": {
       "service": "databasus",
       "repository": "databasus/databasus",
-      "tag": "v3.85.0",
-      "digest": "sha256:a187f79ffdfa97e4c5bdffb22b26ef7e8f5a3addc3d78d655d8f88717e026425"
+      "tag": "v3.86.0",
+      "digest": "sha256:79d99dca0e8a74e3ea341f5e97bcb0806eaf8853c6efdf82ec62d656a4a9590b"
     },
     "versions": [
+      {
+        "tag": "v3.86.0",
+        "digest": "sha256:79d99dca0e8a74e3ea341f5e97bcb0806eaf8853c6efdf82ec62d656a4a9590b"
+      },
       {
         "tag": "v3.85.0",
         "digest": "sha256:a187f79ffdfa97e4c5bdffb22b26ef7e8f5a3addc3d78d655d8f88717e026425"
@@ -5047,7 +5083,7 @@
   {
     "id": "dify",
     "name": "Dify",
-    "version": "1.21.0",
+    "version": "1.21.1",
     "description": "Dify is an open-source LLM app development platform. Build AI workflows, RAG pipelines, agents and chatbots with a visual interface and publish them as APIs or web apps.",
     "logo": "logo.svg",
     "links": {
@@ -5063,10 +5099,14 @@
     "appImage": {
       "service": "api",
       "repository": "langgenius/dify-api",
-      "tag": "1.21.0",
-      "digest": "sha256:9b695216a19781423c88a1498d9e8350139d510e7ec47e74ffc234d242c6300a"
+      "tag": "1.21.1",
+      "digest": "sha256:e7d9b9d287abba816d9cbfe070194af7d0c59d291d667f11ed8485363b262942"
     },
     "versions": [
+      {
+        "tag": "1.21.1",
+        "digest": "sha256:e7d9b9d287abba816d9cbfe070194af7d0c59d291d667f11ed8485363b262942"
+      },
       {
         "tag": "1.21.0",
         "digest": "sha256:9b695216a19781423c88a1498d9e8350139d510e7ec47e74ffc234d242c6300a"
@@ -5190,12 +5230,12 @@
       "service": "discourse-app",
       "repository": "discourse/discourse",
       "tag": "2026.7.8",
-      "digest": "sha256:278b0f3ebfa394217bf529dcd8b733256510b60ecfa3d066f2d5ca894e5da220"
+      "digest": "sha256:fcb6bcce2125131aa3922c844f76be13c11116ba260dc5c1054ca6dfea388a61"
     },
     "versions": [
       {
         "tag": "2026.7.8",
-        "digest": "sha256:278b0f3ebfa394217bf529dcd8b733256510b60ecfa3d066f2d5ca894e5da220"
+        "digest": "sha256:fcb6bcce2125131aa3922c844f76be13c11116ba260dc5c1054ca6dfea388a61"
       }
     ],
     "githubArchived": false,
@@ -5535,12 +5575,12 @@
       "service": "dolibarr",
       "repository": "dolibarr/dolibarr",
       "tag": "24.0.4",
-      "digest": "sha256:59b09a17550232765a92c4128dac21204c47d72fbf1a4dd4389d36ddef352fe4"
+      "digest": "sha256:e99d28ab21eac13e46ee708c351a061e651bda1c432d59f133816954281b8cd7"
     },
     "versions": [
       {
         "tag": "24.0.4",
-        "digest": "sha256:59b09a17550232765a92c4128dac21204c47d72fbf1a4dd4389d36ddef352fe4"
+        "digest": "sha256:e99d28ab21eac13e46ee708c351a061e651bda1c432d59f133816954281b8cd7"
       }
     ],
     "githubArchived": false,
@@ -5709,7 +5749,7 @@
   {
     "id": "dozzle",
     "name": "Dozzle",
-    "version": "v11.6.6",
+    "version": "v11.6.7",
     "description": "Dozzle is a real-time log viewer for Docker containers. Self-host it on your own server with Dokploy, which deploys Dozzle as a Docker Compose service in a few clicks.",
     "logo": "image.png",
     "links": {
@@ -5725,10 +5765,14 @@
     "appImage": {
       "service": "dozzle",
       "repository": "amir20/dozzle",
-      "tag": "v11.6.6",
-      "digest": "sha256:c3760318c983f5766db1999e100b26bbc7772e9625afeb9ea2ee1b85b45b89a9"
+      "tag": "v11.6.7",
+      "digest": "sha256:2bfe2e4a8616969a5a6e640a9c56919b11ac10257537d05ce4d250fede45a4b9"
     },
     "versions": [
+      {
+        "tag": "v11.6.7",
+        "digest": "sha256:2bfe2e4a8616969a5a6e640a9c56919b11ac10257537d05ce4d250fede45a4b9"
+      },
       {
         "tag": "v11.6.6",
         "digest": "sha256:c3760318c983f5766db1999e100b26bbc7772e9625afeb9ea2ee1b85b45b89a9"
@@ -5862,7 +5906,7 @@
   {
     "id": "dufs",
     "name": "Dufs",
-    "version": "v0.48.0",
+    "version": "v0.49.0",
     "description": "Dufs is a single-binary file server written in Rust - serve and browse files over HTTP with uploads, downloads, searching, WebDAV, access control and a clean web UI.",
     "logo": "dufs.svg",
     "links": {
@@ -5878,10 +5922,14 @@
     "appImage": {
       "service": "dufs",
       "repository": "sigoden/dufs",
-      "tag": "v0.48.0",
-      "digest": "sha256:edaa694b073a502b040d2c6cb5ba3aa2115c385ea42baf4f1a24c1c707ec082d"
+      "tag": "v0.49.0",
+      "digest": "sha256:bfe3a7c89e8354598b0885f4159c6f8387f344034ed067e8390d13fe7e4b9ee1"
     },
     "versions": [
+      {
+        "tag": "v0.49.0",
+        "digest": "sha256:bfe3a7c89e8354598b0885f4159c6f8387f344034ed067e8390d13fe7e4b9ee1"
+      },
       {
         "tag": "v0.48.0",
         "digest": "sha256:edaa694b073a502b040d2c6cb5ba3aa2115c385ea42baf4f1a24c1c707ec082d"
@@ -6016,12 +6064,12 @@
       "service": "duplicati",
       "repository": "lscr.io/linuxserver/duplicati",
       "tag": "2.4.1",
-      "digest": "sha256:ad0dc81adb25dffd4d48151d0c23dea78ceaa35356c272b681bdd94ac4ec4900"
+      "digest": "sha256:3846db878ab3452e1be2e0094fab217821e3ccaa85a86074d90db91a7b390847"
     },
     "versions": [
       {
         "tag": "2.4.1",
-        "digest": "sha256:ad0dc81adb25dffd4d48151d0c23dea78ceaa35356c272b681bdd94ac4ec4900"
+        "digest": "sha256:3846db878ab3452e1be2e0094fab217821e3ccaa85a86074d90db91a7b390847"
       }
     ],
     "githubArchived": false,
@@ -6278,7 +6326,7 @@
   {
     "id": "emqx",
     "name": "EMQX",
-    "version": "6.3.3",
+    "version": "6.3.4",
     "description": "A scalable and reliable MQTT broker for AI, IoT, IIoT and connected vehicles",
     "logo": "emqx.svg",
     "links": {
@@ -6294,10 +6342,14 @@
     "appImage": {
       "service": "emqx",
       "repository": "emqx/emqx-enterprise",
-      "tag": "6.3.3",
-      "digest": "sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900"
+      "tag": "6.3.4",
+      "digest": "sha256:3822631a3805bff8ce84ef14ff8191c49032182efaf8b0ec254ba4128d94dcd1"
     },
     "versions": [
+      {
+        "tag": "6.3.4",
+        "digest": "sha256:3822631a3805bff8ce84ef14ff8191c49032182efaf8b0ec254ba4128d94dcd1"
+      },
       {
         "tag": "6.3.3",
         "digest": "sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900"
@@ -6627,7 +6679,7 @@
   {
     "id": "etherpad",
     "name": "Etherpad",
-    "version": "3.3.31",
+    "version": "3.4.0",
     "description": "Etherpad is a real-time collaborative text editor that allows multiple users to edit documents simultaneously.",
     "logo": "image.png",
     "links": {
@@ -6643,10 +6695,14 @@
     "appImage": {
       "service": "app",
       "repository": "etherpad/etherpad",
-      "tag": "3.3.31",
-      "digest": "sha256:6120af0f1a8882c0927681eb9d54be257664b86a92a3b9bf0dd7ef5dbfecbffd"
+      "tag": "3.4.0",
+      "digest": "sha256:0651f5a6b283430062cb211023693afa339fbb84ba7309032c0df1d7f0dae125"
     },
     "versions": [
+      {
+        "tag": "3.4.0",
+        "digest": "sha256:0651f5a6b283430062cb211023693afa339fbb84ba7309032c0df1d7f0dae125"
+      },
       {
         "tag": "3.3.31",
         "digest": "sha256:6120af0f1a8882c0927681eb9d54be257664b86a92a3b9bf0dd7ef5dbfecbffd"
@@ -6842,7 +6898,7 @@
   {
     "id": "excaliself",
     "name": "Excaliself",
-    "version": "0.22.0",
+    "version": "0.23.1",
     "description": "Self-hosted Excalidraw for you and your team: an open-source alternative to Excalidraw+. Shared drawings, folders, live collaboration, comments and SSO, stored in Postgres.",
     "logo": "excaliself.svg",
     "links": {
@@ -6859,10 +6915,14 @@
     "appImage": {
       "service": "excaliself",
       "repository": "ghcr.io/maciekzygmunt/excaliself",
-      "tag": "0.22.0",
-      "digest": "sha256:3817d60b93691902bae4892a92ad9075ad347228b872f1b6c5715f159e6aeb4c"
+      "tag": "0.23.1",
+      "digest": "sha256:b5fdc3413fc1b513d72fbe68706a8d533923ac6136605b19ea7a51158d696c0a"
     },
     "versions": [
+      {
+        "tag": "0.23.1",
+        "digest": "sha256:b5fdc3413fc1b513d72fbe68706a8d533923ac6136605b19ea7a51158d696c0a"
+      },
       {
         "tag": "0.22.0",
         "digest": "sha256:3817d60b93691902bae4892a92ad9075ad347228b872f1b6c5715f159e6aeb4c"
@@ -7103,7 +7163,7 @@
   {
     "id": "ferret",
     "name": "Ferret",
-    "version": "2026.12.9",
+    "version": "2026.12.10",
     "description": "Self-hosted home inventory: find anything you own. Photos, barcodes, QR labels, warranties, maintenance and an insurance report, with a REST API, an MCP server and optional AI on your own models.",
     "logo": "ferret.svg",
     "links": {
@@ -7120,10 +7180,14 @@
     "appImage": {
       "service": "ferret",
       "repository": "ghcr.io/ferret-project/ferret",
-      "tag": "2026.12.9",
-      "digest": "sha256:62a336b732f155363984d56a289ffbeb0667afad0ced8c9b1157da4bae20d16e"
+      "tag": "2026.12.10",
+      "digest": "sha256:0d12558a4704e8bc3db6914c1b5f8771d6535f0909750632d6f12367b2b06293"
     },
     "versions": [
+      {
+        "tag": "2026.12.10",
+        "digest": "sha256:0d12558a4704e8bc3db6914c1b5f8771d6535f0909750632d6f12367b2b06293"
+      },
       {
         "tag": "2026.12.9",
         "digest": "sha256:62a336b732f155363984d56a289ffbeb0667afad0ced8c9b1157da4bae20d16e"
@@ -7747,7 +7811,7 @@
   {
     "id": "fluxer",
     "name": "Fluxer",
-    "version": "2026.1224.194027",
+    "version": "2026.1226.51642",
     "description": "Fluxer is a self-hosted, scalable chat and community platform.",
     "logo": "logo.svg",
     "links": {
@@ -7763,10 +7827,14 @@
     "appImage": {
       "service": "api",
       "repository": "ghcr.io/fluxerapp/fluxer-api",
-      "tag": "2026.1224.194027",
-      "digest": "sha256:a1259c6d884726ac10679390b1b9ea82ca19bb5f2ebeb9d4179060be9366da4c"
+      "tag": "2026.1226.51642",
+      "digest": "sha256:ba568d9f272f53224a3a2772ff9a90a9e7b6fc9302ae9529138573e5e708dc06"
     },
     "versions": [
+      {
+        "tag": "2026.1226.51642",
+        "digest": "sha256:ba568d9f272f53224a3a2772ff9a90a9e7b6fc9302ae9529138573e5e708dc06"
+      },
       {
         "tag": "2026.1224.194027",
         "digest": "sha256:a1259c6d884726ac10679390b1b9ea82ca19bb5f2ebeb9d4179060be9366da4c"
@@ -8122,7 +8190,7 @@
   {
     "id": "freeframe",
     "name": "FreeFrame",
-    "version": "v1.24.1",
+    "version": "v1.25.0",
     "description": "FreeFrame is an open-source, self-hostable alternative to Frame.io: frame-accurate video, image and audio review with annotations, version comparison, share links and approvals.",
     "logo": "freeframe.png",
     "links": {
@@ -8140,10 +8208,14 @@
     "appImage": {
       "service": "freeframe",
       "repository": "ghcr.io/techiebutler/freeframe-web",
-      "tag": "v1.24.1",
-      "digest": "sha256:7b25cc273f4952b2d127ceb09a1c55c9e7450ce8bb1d2a87e4fa18ecc8cc3f97"
+      "tag": "v1.25.0",
+      "digest": "sha256:7d053c7652fca310f42da0a5ca9757848428832055d8b08cf19bd40eaa7d841c"
     },
     "versions": [
+      {
+        "tag": "v1.25.0",
+        "digest": "sha256:7d053c7652fca310f42da0a5ca9757848428832055d8b08cf19bd40eaa7d841c"
+      },
       {
         "tag": "v1.24.1",
         "digest": "sha256:7b25cc273f4952b2d127ceb09a1c55c9e7450ce8bb1d2a87e4fa18ecc8cc3f97"
@@ -8156,7 +8228,7 @@
   {
     "id": "freellmapi",
     "name": "FreeLLMAPI",
-    "version": "v0.16.84",
+    "version": "v0.16.87",
     "description": "FreeLLMAPI aggregates free tiers from 29 LLM providers into a single OpenAI-compatible endpoint with smart routing, automatic failover, per-key rate tracking, and encrypted key storage.",
     "logo": "freellmapi.svg",
     "links": {
@@ -8174,10 +8246,14 @@
     "appImage": {
       "service": "freellmapi",
       "repository": "ghcr.io/tashfeenahmed/freellmapi",
-      "tag": "v0.16.84",
-      "digest": "sha256:856d0b3b5691d84e33e19de62ac7fbac6055ee51f2dff0bd68f2bfa2e643e1f1"
+      "tag": "v0.16.87",
+      "digest": "sha256:2288897b7c8b7303b3a76803817fc970ebb68386b76e1ea38e5969d63783bea2"
     },
     "versions": [
+      {
+        "tag": "v0.16.87",
+        "digest": "sha256:2288897b7c8b7303b3a76803817fc970ebb68386b76e1ea38e5969d63783bea2"
+      },
       {
         "tag": "v0.16.84",
         "digest": "sha256:856d0b3b5691d84e33e19de62ac7fbac6055ee51f2dff0bd68f2bfa2e643e1f1"
@@ -8190,7 +8266,7 @@
   {
     "id": "freescout",
     "name": "FreeScout",
-    "version": "2.2.30",
+    "version": "2.2.31",
     "description": "FreeScout is a free open source help desk and shared inbox system. It's a self-hosted alternative to HelpScout, Zendesk, and similar services that allows you to manage customer communications through email and a clean web interface. FreeScout makes it easy to organize support requests, track customer conversations, and collaborate with your team.",
     "links": {
       "github": "https://github.com/freescout-helpdesk/freescout",
@@ -8208,10 +8284,14 @@
     "appImage": {
       "service": "freescout",
       "repository": "nfrastack/freescout",
-      "tag": "2.2.30",
-      "digest": "sha256:1fe2734fba7f590e41ba7996cdbdb9f8fac034345d6c7802659dc7869c79e9f6"
+      "tag": "2.2.31",
+      "digest": "sha256:ca115eebe6560ef44641ca2a20c8e6cff9dd6a253b992c0f91012e298bbe9b89"
     },
     "versions": [
+      {
+        "tag": "2.2.31",
+        "digest": "sha256:ca115eebe6560ef44641ca2a20c8e6cff9dd6a253b992c0f91012e298bbe9b89"
+      },
       {
         "tag": "2.2.30",
         "digest": "sha256:1fe2734fba7f590e41ba7996cdbdb9f8fac034345d6c7802659dc7869c79e9f6"
@@ -8479,7 +8559,7 @@
   {
     "id": "ghost",
     "name": "Ghost",
-    "version": "6.85.0-alpine",
+    "version": "6.85.1-alpine",
     "description": "Ghost is an open-source publishing platform for blogs, newsletters, and paid memberships. Self-host it on your own server with Dokploy, which deploys Ghost as a Docker Compose service in a few clicks.",
     "logo": "ghost.jpeg",
     "links": {
@@ -8493,10 +8573,14 @@
     "appImage": {
       "service": "ghost",
       "repository": "ghost",
-      "tag": "6.85.0-alpine",
-      "digest": "sha256:da2b390ea846189117828a85531ce9720ae25823e179815c1e2dbe6241945ceb"
+      "tag": "6.85.1-alpine",
+      "digest": "sha256:835ae2abd78903126254746aa4ec47e9fb2572d347dd92c29958780f252785b8"
     },
     "versions": [
+      {
+        "tag": "6.85.1-alpine",
+        "digest": "sha256:835ae2abd78903126254746aa4ec47e9fb2572d347dd92c29958780f252785b8"
+      },
       {
         "tag": "6.85.0-alpine",
         "digest": "sha256:da2b390ea846189117828a85531ce9720ae25823e179815c1e2dbe6241945ceb"
@@ -8509,7 +8593,7 @@
   {
     "id": "ghostfolio",
     "name": "Ghostfolio",
-    "version": "3.108.0",
+    "version": "3.109.0",
     "description": "Ghostfolio is an open-source wealth management software that helps you track your assets — stocks, ETFs, cryptocurrencies and bank accounts — with performance, allocation and dividend analytics.",
     "logo": "ghostfolio.png",
     "links": {
@@ -8525,10 +8609,14 @@
     "appImage": {
       "service": "ghostfolio",
       "repository": "ghostfolio/ghostfolio",
-      "tag": "3.108.0",
-      "digest": "sha256:00693f77fe5490b73242bf02db8ef12ef8afa13fafe9b72053f0445238afc46e"
+      "tag": "3.109.0",
+      "digest": "sha256:e760ae17f055ccf09810a922edd6d82b0b9a33c0876b0010361c027846d1967e"
     },
     "versions": [
+      {
+        "tag": "3.109.0",
+        "digest": "sha256:e760ae17f055ccf09810a922edd6d82b0b9a33c0876b0010361c027846d1967e"
+      },
       {
         "tag": "3.108.0",
         "digest": "sha256:00693f77fe5490b73242bf02db8ef12ef8afa13fafe9b72053f0445238afc46e"
@@ -8571,7 +8659,7 @@
   {
     "id": "gitea-mirror",
     "name": "Gitea Mirror",
-    "version": "v3.98.1",
+    "version": "v3.99.4",
     "description": "Gitea Mirror is a modern web app for automatically mirroring repositories from GitHub to your self-hosted Gitea instance. It features a user-friendly interface to sync public, private, or starred GitHub repos, mirror entire organizations with structure preservation, and optionally mirror issues and labels. The application includes smart filtering, detailed logs, and scheduled automatic mirroring.",
     "logo": "gitea-mirror.png",
     "links": {
@@ -8590,10 +8678,14 @@
     "appImage": {
       "service": "gitea-mirror",
       "repository": "ghcr.io/raylabshq/gitea-mirror",
-      "tag": "v3.98.1",
-      "digest": "sha256:436f3e353fc5872b0977fa9352b057d63a2f22d3cf19dae75e3c852ff3bb1871"
+      "tag": "v3.99.4",
+      "digest": "sha256:f91398610b3bd63d6f46fbf90b824118be7fdc1c78321efc984d48e73edfcdd3"
     },
     "versions": [
+      {
+        "tag": "v3.99.4",
+        "digest": "sha256:f91398610b3bd63d6f46fbf90b824118be7fdc1c78321efc984d48e73edfcdd3"
+      },
       {
         "tag": "v3.98.1",
         "digest": "sha256:436f3e353fc5872b0977fa9352b057d63a2f22d3cf19dae75e3c852ff3bb1871"
@@ -8771,7 +8863,7 @@
   {
     "id": "glance",
     "name": "Glance",
-    "version": "v0.8.8",
+    "version": "v0.8.9",
     "description": "A self-hosted dashboard that puts all your feeds in one place. Features RSS feeds, weather, bookmarks, site monitoring, and more in a minimal, fast interface.",
     "logo": "glance.png",
     "links": {
@@ -8788,10 +8880,14 @@
     "appImage": {
       "service": "glance",
       "repository": "glanceapp/glance",
-      "tag": "v0.8.8",
-      "digest": "sha256:4d7445bc7971836858ffddee5d7501f1efbabb6e694a45b1dde1a789bb1943bb"
+      "tag": "v0.8.9",
+      "digest": "sha256:fc61df09f3fcd996df2a860687af6103556bcf88477c9b6a58b2754ef295a24a"
     },
     "versions": [
+      {
+        "tag": "v0.8.9",
+        "digest": "sha256:fc61df09f3fcd996df2a860687af6103556bcf88477c9b6a58b2754ef295a24a"
+      },
       {
         "tag": "v0.8.8",
         "digest": "sha256:4d7445bc7971836858ffddee5d7501f1efbabb6e694a45b1dde1a789bb1943bb"
@@ -9041,7 +9137,7 @@
   {
     "id": "gotenberg",
     "name": "Gotenberg",
-    "version": "9.16.0",
+    "version": "9.17.0",
     "description": "Gotenberg is a Docker-powered stateless API for PDF files.",
     "logo": "gotenberg.png",
     "links": {
@@ -9058,10 +9154,14 @@
     "appImage": {
       "service": "gotenberg",
       "repository": "gotenberg/gotenberg",
-      "tag": "9.16.0",
-      "digest": "sha256:bb1516dc41ef6cfdea4a38101db56613d21238c6e7bd4cc0066c054a83634c1d"
+      "tag": "9.17.0",
+      "digest": "sha256:eac714ad0bcbf9d89bc714ad25798ee2518eea819f2774034d2ac9531bad64f3"
     },
     "versions": [
+      {
+        "tag": "9.17.0",
+        "digest": "sha256:eac714ad0bcbf9d89bc714ad25798ee2518eea819f2774034d2ac9531bad64f3"
+      },
       {
         "tag": "9.16.0",
         "digest": "sha256:bb1516dc41ef6cfdea4a38101db56613d21238c6e7bd4cc0066c054a83634c1d"
@@ -9722,7 +9822,7 @@
   {
     "id": "heym",
     "name": "Heym Core",
-    "version": "0.0.194",
+    "version": "0.1.0",
     "description": "Heym Core is a free, source-available runtime for AI agents. Build visual workflows, connect models and tools, and inspect each run on your own infrastructure.",
     "logo": "logo.svg",
     "links": {
@@ -9739,10 +9839,14 @@
     "appImage": {
       "service": "heym",
       "repository": "ghcr.io/heymrun/heym",
-      "tag": "0.0.194",
-      "digest": "sha256:90864145ea81696cb68d14267b7a423499308fcef8460072fe909056a96b97c4"
+      "tag": "0.1.0",
+      "digest": "sha256:ef6950dc9631ebf65650e7206384daefa5e355923157e690352f87c6f1dbdb83"
     },
     "versions": [
+      {
+        "tag": "0.1.0",
+        "digest": "sha256:ef6950dc9631ebf65650e7206384daefa5e355923157e690352f87c6f1dbdb83"
+      },
       {
         "tag": "0.0.194",
         "digest": "sha256:90864145ea81696cb68d14267b7a423499308fcef8460072fe909056a96b97c4"
@@ -10546,7 +10650,7 @@
   {
     "id": "inkvoice",
     "name": "Inkvoice",
-    "version": "0.7.1",
+    "version": "0.9.0",
     "description": "Open-source invoicing for freelancers and small teams: invoices, online payments (Stripe & PayPal), expenses, multi-currency and reports.",
     "logo": "inkvoice.svg",
     "links": {
@@ -10563,10 +10667,14 @@
     "appImage": {
       "service": "inkvoice",
       "repository": "ghcr.io/pigontech/inkvoice",
-      "tag": "0.7.1",
-      "digest": "sha256:afdf33dfbed82245c14502334e1decf58f4adb3a2e8c916a82ec2ba9ce722945"
+      "tag": "0.9.0",
+      "digest": "sha256:37d4eb68d0d306b08d6e95222b6e9c0a9f6953a517c1da49eae6a1b6ff4c740a"
     },
     "versions": [
+      {
+        "tag": "0.9.0",
+        "digest": "sha256:37d4eb68d0d306b08d6e95222b6e9c0a9f6953a517c1da49eae6a1b6ff4c740a"
+      },
       {
         "tag": "0.7.1",
         "digest": "sha256:afdf33dfbed82245c14502334e1decf58f4adb3a2e8c916a82ec2ba9ce722945"
@@ -10825,7 +10933,7 @@
   {
     "id": "itemized",
     "name": "Itemized",
-    "version": "1.22.0",
+    "version": "1.23.0",
     "description": "Self-hosted household inventory management, expiration tracking, barcode scanning, push notifications, and universal QR label printing.",
     "logo": "itemized.svg",
     "links": {
@@ -10843,10 +10951,14 @@
     "appImage": {
       "service": "itemized",
       "repository": "ghcr.io/itemizedapp/itemized",
-      "tag": "1.22.0",
-      "digest": "sha256:22ecf76657a610c9f82fbd4a7efd89c712c897a54590667d5c2d094b5860a1cc"
+      "tag": "1.23.0",
+      "digest": "sha256:ab3c9eaa556b228a8d86b210141e99ca415836ff42701cd84703155298077cbd"
     },
     "versions": [
+      {
+        "tag": "1.23.0",
+        "digest": "sha256:ab3c9eaa556b228a8d86b210141e99ca415836ff42701cd84703155298077cbd"
+      },
       {
         "tag": "1.22.0",
         "digest": "sha256:22ecf76657a610c9f82fbd4a7efd89c712c897a54590667d5c2d094b5860a1cc"
@@ -11130,12 +11242,12 @@
       "service": "joomla",
       "repository": "joomla",
       "tag": "6.2.2-apache",
-      "digest": "sha256:3cf32db257d49ed3927a11964468022c1a2a6107c1a22cd404bd409895a82e7b"
+      "digest": "sha256:c02ed43cf567752a7d61d1f1f4e449a0065d0ff776e05afbedefb0e86b2c0620"
     },
     "versions": [
       {
         "tag": "6.2.2-apache",
-        "digest": "sha256:3cf32db257d49ed3927a11964468022c1a2a6107c1a22cd404bd409895a82e7b"
+        "digest": "sha256:c02ed43cf567752a7d61d1f1f4e449a0065d0ff776e05afbedefb0e86b2c0620"
       }
     ],
     "githubArchived": false,
@@ -11942,7 +12054,7 @@
   {
     "id": "kortix",
     "name": "Kortix",
-    "version": "0.18.27",
+    "version": "0.18.29",
     "description": "Kortix is an open source AI Operating System: AI agents that do real work for your team, with your own models and tools. Self-host it on your own server with Dokploy in a few clicks.",
     "logo": "kortix.svg",
     "links": {
@@ -11959,10 +12071,14 @@
     "appImage": {
       "service": "api",
       "repository": "kortix/kortix-api",
-      "tag": "0.18.27",
-      "digest": "sha256:3683c89f4a959fa4d5ef8a3449442f5e8a0dd98eeed925005780215015b53812"
+      "tag": "0.18.29",
+      "digest": "sha256:1c0362851d4ec5c842fbfc995b80eb487dc9fe369184e89134b281f587c6a48e"
     },
     "versions": [
+      {
+        "tag": "0.18.29",
+        "digest": "sha256:1c0362851d4ec5c842fbfc995b80eb487dc9fe369184e89134b281f587c6a48e"
+      },
       {
         "tag": "0.18.27",
         "digest": "sha256:3683c89f4a959fa4d5ef8a3449442f5e8a0dd98eeed925005780215015b53812"
@@ -12008,7 +12124,7 @@
   {
     "id": "kroki",
     "name": "Kroki",
-    "version": "0.38.0",
+    "version": "0.39.0",
     "description": "Kroki renders diagrams from text for many diagram languages (PlantUML, Graphviz, BlockDiag and more) through a web UI and an HTTP API. This template runs the core Kroki image.",
     "logo": "kroki.svg",
     "links": {
@@ -12024,10 +12140,14 @@
     "appImage": {
       "service": "kroki",
       "repository": "yuzutech/kroki",
-      "tag": "0.38.0",
-      "digest": "sha256:9aba2e09c41bffffe211550d361f94f8e040ed0bfdb39e23658a079ded563fc8"
+      "tag": "0.39.0",
+      "digest": "sha256:e60f29057e7446c709c200671b324903ea042bad8c0603580e7b546d18062a3e"
     },
     "versions": [
+      {
+        "tag": "0.39.0",
+        "digest": "sha256:e60f29057e7446c709c200671b324903ea042bad8c0603580e7b546d18062a3e"
+      },
       {
         "tag": "0.38.0",
         "digest": "sha256:9aba2e09c41bffffe211550d361f94f8e040ed0bfdb39e23658a079ded563fc8"
@@ -12137,7 +12257,7 @@
   {
     "id": "kwant",
     "name": "kwant",
-    "version": "0.12.38",
+    "version": "0.12.42",
     "description": "Open-source, self-hosted team of AI bots in one Rust binary + SQLite — with isolated spaces, @mention handoffs, routines, approvals, MCP tools, and local Ollama support.",
     "logo": "kwant.svg",
     "links": {
@@ -12155,10 +12275,14 @@
     "appImage": {
       "service": "kwant",
       "repository": "ghcr.io/alexsergivan/kwnt",
-      "tag": "0.12.38",
-      "digest": "sha256:4db797c3954673a3f1c146bf94caf30f309735109db2be5132d1f15a7f478a82"
+      "tag": "0.12.42",
+      "digest": "sha256:1e54b783c0c001357ee28bfd94a8cfca8c3d3e80c021bb2f7af37d8784f20eb8"
     },
     "versions": [
+      {
+        "tag": "0.12.42",
+        "digest": "sha256:1e54b783c0c001357ee28bfd94a8cfca8c3d3e80c021bb2f7af37d8784f20eb8"
+      },
       {
         "tag": "0.12.38",
         "digest": "sha256:4db797c3954673a3f1c146bf94caf30f309735109db2be5132d1f15a7f478a82"
@@ -12473,7 +12597,7 @@
   {
     "id": "legejo",
     "name": "Legejo",
-    "version": "1.53.1",
+    "version": "1.54.0",
     "description": "Legejo is a self-hosted library for your EPUB books, with a web reader, Kobo sync, OPDS for reading apps, KOReader progress sync, shared shelves and audiobooks. Runs on SQLite with no other services needed.",
     "logo": "legejo.svg",
     "links": {
@@ -12491,10 +12615,14 @@
     "appImage": {
       "service": "legejo",
       "repository": "slurvdjur/legejo",
-      "tag": "1.53.1",
-      "digest": "sha256:7a7083bb7cda10cb852043acb3cb044b74f147f6a80123527c2ba4ea63139df1"
+      "tag": "1.54.0",
+      "digest": "sha256:bffda98ff084066f254c81c158c29b1cda985a91c3895452637eb5630e05d21c"
     },
     "versions": [
+      {
+        "tag": "1.54.0",
+        "digest": "sha256:bffda98ff084066f254c81c158c29b1cda985a91c3895452637eb5630e05d21c"
+      },
       {
         "tag": "1.53.1",
         "digest": "sha256:7a7083bb7cda10cb852043acb3cb044b74f147f6a80123527c2ba4ea63139df1"
@@ -12595,7 +12723,7 @@
   {
     "id": "libredb-studio",
     "name": "LibreDB Studio",
-    "version": "2.6.0",
+    "version": "2.7.0",
     "description": "The open-source SQL IDE you host yourself. Query PostgreSQL, MySQL, Oracle, SQL Server, MongoDB, Redis, ClickHouse, Cassandra and more from your browser, forty-two drivers reaching sixty-nine named engines.",
     "logo": "libredb-studio.svg",
     "links": {
@@ -12610,10 +12738,14 @@
     "appImage": {
       "service": "libredb-studio",
       "repository": "ghcr.io/libredb/libredb-studio",
-      "tag": "2.6.0",
-      "digest": "sha256:5beeedd5e45ca34deb6b217167c2ef53b5c486e0d46e72429e0bedcd8a3ae90a"
+      "tag": "2.7.0",
+      "digest": "sha256:e65e4e08d9c74f9a9355c5c8da68849ef4630fdbc97bd83e4afe5d44821fee3e"
     },
     "versions": [
+      {
+        "tag": "2.7.0",
+        "digest": "sha256:e65e4e08d9c74f9a9355c5c8da68849ef4630fdbc97bd83e4afe5d44821fee3e"
+      },
       {
         "tag": "2.6.0",
         "digest": "sha256:5beeedd5e45ca34deb6b217167c2ef53b5c486e0d46e72429e0bedcd8a3ae90a"
@@ -13046,7 +13178,7 @@
   {
     "id": "litellm",
     "name": "LiteLLM",
-    "version": "v1.115.0",
+    "version": "v1.115.1",
     "description": "LiteLLM is a lightweight OpenAI API-compatible proxy for managing multiple LLM providers with a single endpoint.",
     "logo": "image.png",
     "links": {
@@ -13064,10 +13196,14 @@
     "appImage": {
       "service": "litellm",
       "repository": "ghcr.io/berriai/litellm",
-      "tag": "v1.115.0",
-      "digest": "sha256:985c86adab944dc7d8dc88ff8a1b8d325c221b196c965ab1747f29eb5a33fc07"
+      "tag": "v1.115.1",
+      "digest": "sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110"
     },
     "versions": [
+      {
+        "tag": "v1.115.1",
+        "digest": "sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110"
+      },
       {
         "tag": "v1.115.0",
         "digest": "sha256:985c86adab944dc7d8dc88ff8a1b8d325c221b196c965ab1747f29eb5a33fc07"
@@ -13314,7 +13450,7 @@
   {
     "id": "louez",
     "name": "Louez",
-    "version": "3.2.0",
+    "version": "3.2.1",
     "description": "Open-source equipment rental platform: a branded booking storefront with live availability, plus a back office for reservations, customers, PDF contracts and revenue statistics. Ships with its database and a private image store, and installs its own schema on first boot.",
     "logo": "louez.svg",
     "links": {
@@ -13333,10 +13469,14 @@
     "appImage": {
       "service": "louez",
       "repository": "synapsr/louez",
-      "tag": "3.2.0",
-      "digest": "sha256:0dc0f3e89e018be88d97d12cbb086b51880940069c00041cbf2d44fe38ddc4dc"
+      "tag": "3.2.1",
+      "digest": "sha256:cfbc2e87c4f71d18b958f2ffdc0c43a5c8fb9ff130293da8ada76d7f6489762a"
     },
     "versions": [
+      {
+        "tag": "3.2.1",
+        "digest": "sha256:cfbc2e87c4f71d18b958f2ffdc0c43a5c8fb9ff130293da8ada76d7f6489762a"
+      },
       {
         "tag": "3.2.0",
         "digest": "sha256:0dc0f3e89e018be88d97d12cbb086b51880940069c00041cbf2d44fe38ddc4dc"
@@ -13882,12 +14022,12 @@
       "service": "matomo",
       "repository": "matomo",
       "tag": "6.0.1-apache",
-      "digest": "sha256:d6b3ed2ed0f34aa7982f6a27c04b313501d5ebf91423b6ce0a5b289eae4f83d6"
+      "digest": "sha256:f1ce5d6f3462d2f3e62839ebfa9653134c36772111bd3ff7cdd57ed7b17ab051"
     },
     "versions": [
       {
         "tag": "6.0.1-apache",
-        "digest": "sha256:d6b3ed2ed0f34aa7982f6a27c04b313501d5ebf91423b6ce0a5b289eae4f83d6"
+        "digest": "sha256:f1ce5d6f3462d2f3e62839ebfa9653134c36772111bd3ff7cdd57ed7b17ab051"
       }
     ],
     "githubArchived": false,
@@ -14094,7 +14234,7 @@
   {
     "id": "mcp-inspector",
     "name": "MCP Inspector",
-    "version": "2.20.0",
+    "version": "2.21.0",
     "description": "Visual testing tool for Model Context Protocol servers, with a web UI to inspect tools, resources and prompts.",
     "logo": "mcp-inspector.svg",
     "links": {
@@ -14110,10 +14250,14 @@
     "appImage": {
       "service": "mcp-inspector",
       "repository": "ghcr.io/modelcontextprotocol/inspector",
-      "tag": "2.20.0",
-      "digest": "sha256:3f0059ccf9504abe8341e39576812e3886cd40b581509fbf9b907a6f3e3616ac"
+      "tag": "2.21.0",
+      "digest": "sha256:52d8b90533b0eaf18ab73332d75556f325a578c4b97264114e13a66672e929dc"
     },
     "versions": [
+      {
+        "tag": "2.21.0",
+        "digest": "sha256:52d8b90533b0eaf18ab73332d75556f325a578c4b97264114e13a66672e929dc"
+      },
       {
         "tag": "2.20.0",
         "digest": "sha256:3f0059ccf9504abe8341e39576812e3886cd40b581509fbf9b907a6f3e3616ac"
@@ -14380,7 +14524,7 @@
   {
     "id": "metabase",
     "name": "Metabase",
-    "version": "v0.66.3.3",
+    "version": "v0.66.3.4",
     "description": "Metabase is an open-source business intelligence tool for exploring and visualizing data. Self-host it on your own server with Dokploy, which deploys Metabase as a Docker Compose service in a few clicks.",
     "logo": "metabase.png",
     "links": {
@@ -14395,10 +14539,14 @@
     "appImage": {
       "service": "metabase",
       "repository": "metabase/metabase",
-      "tag": "v0.66.3.3",
-      "digest": "sha256:ef2ed8822dde202d6aaf4d24dcf25db723bf65c02b6e7cfdcadb464e2ee8428e"
+      "tag": "v0.66.3.4",
+      "digest": "sha256:da29289d0ef13444c6e78384812dfc0f3190297e900b4367552970172ad67f9c"
     },
     "versions": [
+      {
+        "tag": "v0.66.3.4",
+        "digest": "sha256:da29289d0ef13444c6e78384812dfc0f3190297e900b4367552970172ad67f9c"
+      },
       {
         "tag": "v0.66.3.3",
         "digest": "sha256:ef2ed8822dde202d6aaf4d24dcf25db723bf65c02b6e7cfdcadb464e2ee8428e"
@@ -14411,7 +14559,7 @@
   {
     "id": "metube",
     "name": "MeTube",
-    "version": "2026.12.24",
+    "version": "2026.12.25",
     "description": "MeTube is a web-based YouTube downloader that allows downloading videos and audio using yt-dlp.",
     "logo": "logo.png",
     "links": {
@@ -14427,10 +14575,14 @@
     "appImage": {
       "service": "metube",
       "repository": "ghcr.io/alexta69/metube",
-      "tag": "2026.12.24",
-      "digest": "sha256:fe1db8c44aab65141376a7e4057fee1bc42e5ed3277cada2432cf83992566132"
+      "tag": "2026.12.25",
+      "digest": "sha256:15d846d0d1f1aefc49f8b8e1f975023bd5701a1c9d3e2c45c6005f26196232df"
     },
     "versions": [
+      {
+        "tag": "2026.12.25",
+        "digest": "sha256:15d846d0d1f1aefc49f8b8e1f975023bd5701a1c9d3e2c45c6005f26196232df"
+      },
       {
         "tag": "2026.12.24",
         "digest": "sha256:fe1db8c44aab65141376a7e4057fee1bc42e5ed3277cada2432cf83992566132"
@@ -14575,7 +14727,7 @@
   {
     "id": "minepanel",
     "name": "Minepanel",
-    "version": "1.14.9",
+    "version": "1.14.10",
     "description": "Web panel for managing Minecraft servers with Docker. Create, configure, start/stop, and monitor multiple instances from a modern UI.",
     "logo": "minepanel.webp",
     "links": {
@@ -14592,10 +14744,14 @@
     "appImage": {
       "service": "backend",
       "repository": "ketbom/minepanel-backend",
-      "tag": "1.14.9",
-      "digest": "sha256:4a1e8285baa61c45eb9fc7d53bcfd5bb73c5cfe5a99c8f27a45d826923caff78"
+      "tag": "1.14.10",
+      "digest": "sha256:b40d4eb07b0e820aa43e7e4ae887f56e7651077daf539afdd7f541d1c76deede"
     },
     "versions": [
+      {
+        "tag": "1.14.10",
+        "digest": "sha256:b40d4eb07b0e820aa43e7e4ae887f56e7651077daf539afdd7f541d1c76deede"
+      },
       {
         "tag": "1.14.9",
         "digest": "sha256:4a1e8285baa61c45eb9fc7d53bcfd5bb73c5cfe5a99c8f27a45d826923caff78"
@@ -14795,12 +14951,12 @@
       "service": "app",
       "repository": "monica",
       "tag": "4.1.2",
-      "digest": "sha256:4cf9b4d1bcc187adea94351310d04a0b714b1063be1b4300ce918472bff54dc6"
+      "digest": "sha256:65095821c17843a0af17ddc9d6594084b15d824ca5bc1409037c9ccccb8e8318"
     },
     "versions": [
       {
         "tag": "4.1.2",
-        "digest": "sha256:4cf9b4d1bcc187adea94351310d04a0b714b1063be1b4300ce918472bff54dc6"
+        "digest": "sha256:65095821c17843a0af17ddc9d6594084b15d824ca5bc1409037c9ccccb8e8318"
       }
     ],
     "githubArchived": false,
@@ -15313,7 +15469,7 @@
   {
     "id": "navi-music",
     "name": "NaviMusic",
-    "version": "4.3.0",
+    "version": "4.3.1",
     "description": "A Discord music bot that plays YouTube and Spotify tracks and playlists in voice channels.",
     "logo": "navi-music.png",
     "links": {
@@ -15329,10 +15485,14 @@
     "appImage": {
       "service": "navi-music",
       "repository": "ghcr.io/andre-carbajal/navimusic",
-      "tag": "4.3.0",
-      "digest": "sha256:27000cceb2eb9491c4be70d99458ecdfa856c030fcf6b70c0002bdd83380ecfe"
+      "tag": "4.3.1",
+      "digest": "sha256:c4d4d8240889b3eb06b82f214cdfb63c0f54d19806fb4dc7249f64fc94ae29b3"
     },
     "versions": [
+      {
+        "tag": "4.3.1",
+        "digest": "sha256:c4d4d8240889b3eb06b82f214cdfb63c0f54d19806fb4dc7249f64fc94ae29b3"
+      },
       {
         "tag": "4.3.0",
         "digest": "sha256:27000cceb2eb9491c4be70d99458ecdfa856c030fcf6b70c0002bdd83380ecfe"
@@ -15679,12 +15839,12 @@
       "service": "nextcloud",
       "repository": "nextcloud",
       "tag": "35.0.4",
-      "digest": "sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc"
+      "digest": "sha256:8c1f902eaa3790823facb734357a6697d606ef483a19a9db2b4999635085cfe1"
     },
     "versions": [
       {
         "tag": "35.0.4",
-        "digest": "sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc"
+        "digest": "sha256:8c1f902eaa3790823facb734357a6697d606ef483a19a9db2b4999635085cfe1"
       }
     ],
     "githubArchived": false,
@@ -15694,7 +15854,7 @@
   {
     "id": "nezha",
     "name": "Nezha",
-    "version": "v2.13.0",
+    "version": "v2.14.0",
     "description": "Nezha is a lightweight server monitoring and operations tool - a self-hosted dashboard for real-time status, alerts and remote management of all your servers from one place.",
     "logo": "nezha.png",
     "links": {
@@ -15710,10 +15870,14 @@
     "appImage": {
       "service": "nezha",
       "repository": "ghcr.io/nezhahq/nezha",
-      "tag": "v2.13.0",
-      "digest": "sha256:a4406bdc52c9cf778dd481a2de30ddc2c011e47d157df71b7bfcc7623e1ffcb5"
+      "tag": "v2.14.0",
+      "digest": "sha256:f80ce22eb6f51f9c6d4d4fc26ee2756066b76932b845368f73c0665140799b15"
     },
     "versions": [
+      {
+        "tag": "v2.14.0",
+        "digest": "sha256:f80ce22eb6f51f9c6d4d4fc26ee2756066b76932b845368f73c0665140799b15"
+      },
       {
         "tag": "v2.13.0",
         "digest": "sha256:a4406bdc52c9cf778dd481a2de30ddc2c011e47d157df71b7bfcc7623e1ffcb5"
@@ -15949,7 +16113,7 @@
   {
     "id": "nodebb",
     "name": "NodeBB",
-    "version": "4.17.2",
+    "version": "4.17.3",
     "description": "NodeBB is a modern forum platform built on Node.js: real-time posting and notifications, categories, tags, chats, plugins and themes — designed as a successor to classic forum software.",
     "logo": "nodebb.svg",
     "links": {
@@ -15965,10 +16129,14 @@
     "appImage": {
       "service": "nodebb",
       "repository": "ghcr.io/nodebb/nodebb",
-      "tag": "4.17.2",
-      "digest": "sha256:404ed118545a79b292c0ba3c76932061807781cb654487838eec17bc380e65c8"
+      "tag": "4.17.3",
+      "digest": "sha256:f52347638050196093bdbcfec7ad576b2b1813a481da5b0808fe22fbb06bea13"
     },
     "versions": [
+      {
+        "tag": "4.17.3",
+        "digest": "sha256:f52347638050196093bdbcfec7ad576b2b1813a481da5b0808fe22fbb06bea13"
+      },
       {
         "tag": "4.17.2",
         "digest": "sha256:404ed118545a79b292c0ba3c76932061807781cb654487838eec17bc380e65c8"
@@ -16189,7 +16357,7 @@
   {
     "id": "obscreen",
     "name": "Obscreen",
-    "version": "v2026.12.52",
+    "version": "v2026.12.57",
     "description": "A self-hosted digital signage platform to manage playlists and display images, videos, and web pages on TVs, computers, tablets, or any browser.",
     "logo": "obscreen.png",
     "links": {
@@ -16205,10 +16373,14 @@
     "appImage": {
       "service": "obscreen",
       "repository": "obscreen/obscreen",
-      "tag": "v2026.12.52",
-      "digest": "sha256:44b0ffb39f8995d6e13c4a56edfd9640cc9d579803bc814d6d1c26516769b747"
+      "tag": "v2026.12.57",
+      "digest": "sha256:c6de5d7449838058ee55e16e49980a168c22081475cf3d1142119dbbc33ce0ad"
     },
     "versions": [
+      {
+        "tag": "v2026.12.57",
+        "digest": "sha256:c6de5d7449838058ee55e16e49980a168c22081475cf3d1142119dbbc33ce0ad"
+      },
       {
         "tag": "v2026.12.52",
         "digest": "sha256:44b0ffb39f8995d6e13c4a56edfd9640cc9d579803bc814d6d1c26516769b747"
@@ -16662,7 +16834,7 @@
   {
     "id": "onetimesecret",
     "name": "One Time Secret",
-    "version": "v0.27.0",
+    "version": "v0.27.1",
     "description": "Share sensitive information securely with self-destructing links that are only viewable once.",
     "logo": "onetimesecret.svg",
     "links": {
@@ -16679,10 +16851,14 @@
     "appImage": {
       "service": "onetimesecret",
       "repository": "onetimesecret/onetimesecret",
-      "tag": "v0.27.0",
-      "digest": "sha256:7f9b6b6d968ad86e1f58f81d08dba3ca81d0e88f1d015befd4615a1cdc3aaa87"
+      "tag": "v0.27.1",
+      "digest": "sha256:798c4e302e142ced459b762c7e04a79c0781b7564a2cf7830d5cefbfe27652f5"
     },
     "versions": [
+      {
+        "tag": "v0.27.1",
+        "digest": "sha256:798c4e302e142ced459b762c7e04a79c0781b7564a2cf7830d5cefbfe27652f5"
+      },
       {
         "tag": "v0.27.0",
         "digest": "sha256:7f9b6b6d968ad86e1f58f81d08dba3ca81d0e88f1d015befd4615a1cdc3aaa87"
@@ -16981,7 +17157,7 @@
   {
     "id": "openbot",
     "name": "OpenBot",
-    "version": "v0.96.2",
+    "version": "v0.96.5",
     "description": "OpenBot is a self-hosted server for your AI agents: run Codex, Claude, Gemini, Grok and other provider agents as a persistent team on your own hardware, each with its own workspace, conversation and memory, and use them from the OpenBot desktop app, phone app or web app. This template runs the official OpenBot container image and serves its sign-in setup page on the domain.",
     "logo": "openbot.png",
     "links": {
@@ -16998,10 +17174,14 @@
     "appImage": {
       "service": "openbot",
       "repository": "ghcr.io/nightly-labs/openbot",
-      "tag": "v0.96.2",
-      "digest": "sha256:6950c140abbf584ccd9837c143f6bfb7fbdaf2dd0be91e4f414ff4fef6361a91"
+      "tag": "v0.96.5",
+      "digest": "sha256:430510d9e6d54c486528ad20423ddd99d201c17d7965e7876dd435a42632d043"
     },
     "versions": [
+      {
+        "tag": "v0.96.5",
+        "digest": "sha256:430510d9e6d54c486528ad20423ddd99d201c17d7965e7876dd435a42632d043"
+      },
       {
         "tag": "v0.96.2",
         "digest": "sha256:6950c140abbf584ccd9837c143f6bfb7fbdaf2dd0be91e4f414ff4fef6361a91"
@@ -17018,7 +17198,7 @@
   {
     "id": "openclaw",
     "name": "Openclaw",
-    "version": "2026.12.20",
+    "version": "2026.12.21",
     "description": "WhatsApp gateway CLI with Pi RPC agent - self-hosted AI-powered messaging platform",
     "logo": "openclaw.svg",
     "links": {
@@ -17038,10 +17218,14 @@
     "appImage": {
       "service": "openclaw",
       "repository": "coollabsio/openclaw",
-      "tag": "2026.12.20",
-      "digest": "sha256:466fac5b002f3cd82b86b1648b80d2b284919d5a088b825995c6c4e1a277e384"
+      "tag": "2026.12.21",
+      "digest": "sha256:940833bf7ec087613dd7d10f3689146bc6aab280c4b4c4a666ca2f1390461a0a"
     },
     "versions": [
+      {
+        "tag": "2026.12.21",
+        "digest": "sha256:940833bf7ec087613dd7d10f3689146bc6aab280c4b4c4a666ca2f1390461a0a"
+      },
       {
         "tag": "2026.12.20",
         "digest": "sha256:466fac5b002f3cd82b86b1648b80d2b284919d5a088b825995c6c4e1a277e384"
@@ -17058,7 +17242,7 @@
   {
     "id": "openclaw-qwen",
     "name": "Openclaw Qwen",
-    "version": "2026.12.20",
+    "version": "2026.12.21",
     "description": "Self-hosted AI assistant powered by Qwen model with Gemini integration. Supports WhatsApp, Telegram, and web automation. Based on coollabsio/openclaw image.",
     "logo": "openclaw.svg",
     "links": {
@@ -17077,10 +17261,14 @@
     "appImage": {
       "service": "openclaw-qwen",
       "repository": "coollabsio/openclaw",
-      "tag": "2026.12.20",
-      "digest": "sha256:466fac5b002f3cd82b86b1648b80d2b284919d5a088b825995c6c4e1a277e384"
+      "tag": "2026.12.21",
+      "digest": "sha256:940833bf7ec087613dd7d10f3689146bc6aab280c4b4c4a666ca2f1390461a0a"
     },
     "versions": [
+      {
+        "tag": "2026.12.21",
+        "digest": "sha256:940833bf7ec087613dd7d10f3689146bc6aab280c4b4c4a666ca2f1390461a0a"
+      },
       {
         "tag": "2026.12.20",
         "digest": "sha256:466fac5b002f3cd82b86b1648b80d2b284919d5a088b825995c6c4e1a277e384"
@@ -17609,7 +17797,7 @@
   {
     "id": "openseo",
     "name": "OpenSEO",
-    "version": "v0.1.37",
+    "version": "v0.1.38",
     "description": "OpenSEO is an open source, self-hosted alternative to Semrush and Ahrefs for keyword research, rank tracking, backlinks, and site audits.",
     "logo": "openseo.png",
     "links": {
@@ -17625,10 +17813,14 @@
     "appImage": {
       "service": "openseo",
       "repository": "ghcr.io/every-app/open-seo",
-      "tag": "v0.1.37",
-      "digest": "sha256:83030618f942fd740b963a2c8a5abfab9c119b1cf49427d293b9d7a90bdcdeea"
+      "tag": "v0.1.38",
+      "digest": "sha256:b88d9306a9ef63bb879742e07c5f7e8d1f158afabb6be479ff2ba1bf8ebd8bd4"
     },
     "versions": [
+      {
+        "tag": "v0.1.38",
+        "digest": "sha256:b88d9306a9ef63bb879742e07c5f7e8d1f158afabb6be479ff2ba1bf8ebd8bd4"
+      },
       {
         "tag": "v0.1.37",
         "digest": "sha256:83030618f942fd740b963a2c8a5abfab9c119b1cf49427d293b9d7a90bdcdeea"
@@ -17749,7 +17941,7 @@
   {
     "id": "opentodo",
     "name": "OpenTodo",
-    "version": "1.28.0",
+    "version": "1.29.0",
     "description": "Open-source, local-first task manager. Works offline and syncs every device from one small container.",
     "logo": "opentodo.svg",
     "links": {
@@ -17766,10 +17958,14 @@
     "appImage": {
       "service": "opentodo",
       "repository": "ghcr.io/opentodoapp/opentodo",
-      "tag": "1.28.0",
-      "digest": "sha256:1e29abd76f32826b165c61853f3ae07bf1b19ec1107115a88816758c09e35362"
+      "tag": "1.29.0",
+      "digest": "sha256:9babf04661cee6382b7836eff9ade470ca57e3852a4d17c028e450698d776420"
     },
     "versions": [
+      {
+        "tag": "1.29.0",
+        "digest": "sha256:9babf04661cee6382b7836eff9ade470ca57e3852a4d17c028e450698d776420"
+      },
       {
         "tag": "1.28.0",
         "digest": "sha256:1e29abd76f32826b165c61853f3ae07bf1b19ec1107115a88816758c09e35362"
@@ -17782,7 +17978,7 @@
   {
     "id": "openwa",
     "name": "OpenWA",
-    "version": "0.41.5",
+    "version": "0.42.0",
     "description": "OpenWA is a free, self-hosted WhatsApp API gateway with a REST API, webhooks, multi-session support, and a bundled web dashboard.",
     "logo": "openwa.svg",
     "links": {
@@ -17800,10 +17996,14 @@
     "appImage": {
       "service": "openwa",
       "repository": "ghcr.io/rmyndharis/openwa",
-      "tag": "0.41.5",
-      "digest": "sha256:1366b26607d3efcb3a2aeb9c342c919fa97e689e272368035e84912dd3811407"
+      "tag": "0.42.0",
+      "digest": "sha256:68e2550c0af219fc8c097a22aab410f4ee818fec375561e05e3cbde91e7bf513"
     },
     "versions": [
+      {
+        "tag": "0.42.0",
+        "digest": "sha256:68e2550c0af219fc8c097a22aab410f4ee818fec375561e05e3cbde91e7bf513"
+      },
       {
         "tag": "0.41.5",
         "digest": "sha256:1366b26607d3efcb3a2aeb9c342c919fa97e689e272368035e84912dd3811407"
@@ -18641,12 +18841,12 @@
       "service": "peertube",
       "repository": "chocobozzz/peertube",
       "tag": "v9.0.1",
-      "digest": "sha256:a2d9fae39711a24ea8a6448e348e6e1606cc204a5284e54331e0e910ee99eb75"
+      "digest": "sha256:df206639739d8259311293504de7952332b1b8f122b7f902fd3cd17a4c016a21"
     },
     "versions": [
       {
         "tag": "v9.0.1",
-        "digest": "sha256:a2d9fae39711a24ea8a6448e348e6e1606cc204a5284e54331e0e910ee99eb75"
+        "digest": "sha256:df206639739d8259311293504de7952332b1b8f122b7f902fd3cd17a4c016a21"
       }
     ],
     "githubArchived": false,
@@ -19408,12 +19608,12 @@
       "service": "podfetch",
       "repository": "samuel19982/podfetch",
       "tag": "v6.1.1",
-      "digest": "sha256:f8b06bfcff49e35ea050a7ad8fc1b5101084ca026dbb3d40b81e8ff8b878986a"
+      "digest": "sha256:e5c7abc9cde453af2b372cc557929ba070294bbf473854ea347ef962451741d4"
     },
     "versions": [
       {
         "tag": "v6.1.1",
-        "digest": "sha256:f8b06bfcff49e35ea050a7ad8fc1b5101084ca026dbb3d40b81e8ff8b878986a"
+        "digest": "sha256:e5c7abc9cde453af2b372cc557929ba070294bbf473854ea347ef962451741d4"
       }
     ],
     "githubArchived": false,
@@ -20563,7 +20763,7 @@
   {
     "id": "quireink",
     "name": "Quire Ink",
-    "version": "2.2.23",
+    "version": "2.2.24",
     "description": "A self-hosted blog in one container: a real editor over Markdown with tables, footnotes and mathematics, scheduled publishing, newsletters over your own SMTP, comments with a built-in spam gate, cookie-free analytics, full-text search and a book reading mode. Importers bring a WordPress, Ghost, Substack or Medium blog across with its redirects and images. There is no database service to run and nothing is fetched from a third party: two SQLite files and an uploads folder are the whole of it. After the first start, open the container logs for the one-time link that claims the blog and creates your account.",
     "logo": "quireink.png",
     "links": {
@@ -20579,10 +20779,14 @@
     "appImage": {
       "service": "quireink",
       "repository": "quireink/quireink",
-      "tag": "2.2.23",
-      "digest": "sha256:e9380cab58063f4309e056d0cbe9ae219fca0e132ac6cd2096e081dfa9ecce7c"
+      "tag": "2.2.24",
+      "digest": "sha256:43e78f15c554932fe565eec2551ef230b3c867dbb2a770b58e42f53b64e1012b"
     },
     "versions": [
+      {
+        "tag": "2.2.24",
+        "digest": "sha256:43e78f15c554932fe565eec2551ef230b3c867dbb2a770b58e42f53b64e1012b"
+      },
       {
         "tag": "2.2.23",
         "digest": "sha256:e9380cab58063f4309e056d0cbe9ae219fca0e132ac6cd2096e081dfa9ecce7c"
@@ -20659,7 +20863,7 @@
   {
     "id": "rakazo",
     "name": "Rakazo",
-    "version": "v0.42.0",
+    "version": "v0.44.1",
     "description": "Rakazo runs a team of persistent AI teammates, each with its own memory, routines, apps and computer. Self-host it with the model of your choice.",
     "logo": "rakazo.png",
     "links": {
@@ -20675,10 +20879,14 @@
     "appImage": {
       "service": "web",
       "repository": "ghcr.io/elie222/rakazo/app",
-      "tag": "v0.42.0",
-      "digest": "sha256:e4a433173a050c1fad8f9393c08968ce21e2ded4ccd87d0396ae3affe77fb4ab"
+      "tag": "v0.44.1",
+      "digest": "sha256:959bd573f90f2dd0abd31211e30fd331ee2b3c9b57dbcea5ace9cb806e5cf8a5"
     },
     "versions": [
+      {
+        "tag": "v0.44.1",
+        "digest": "sha256:959bd573f90f2dd0abd31211e30fd331ee2b3c9b57dbcea5ace9cb806e5cf8a5"
+      },
       {
         "tag": "v0.42.0",
         "digest": "sha256:e4a433173a050c1fad8f9393c08968ce21e2ded4ccd87d0396ae3affe77fb4ab"
@@ -20886,7 +21094,7 @@
   {
     "id": "reelsaw",
     "name": "Reelsaw",
-    "version": "0.60.9",
+    "version": "0.60.10",
     "description": "Reelsaw is a self-hosted, AI-powered video clipper: paste a YouTube link or upload a video and it transcribes it, asks a language model for the most clippable moments, reframes the speaker into vertical 9:16 with face tracking, cuts fillers and burns in word-highlight captions. Open source (AGPL-3.0), any model provider (OpenAI, Anthropic, Google, Groq, Deepgram, or a local Ollama and Whisper), and an MCP server so agents can drive it. Deploy it on Dokploy with Docker Compose and a Postgres database in a few clicks.",
     "logo": "reelsaw.png",
     "links": {
@@ -20902,10 +21110,14 @@
     "appImage": {
       "service": "reelsaw",
       "repository": "ghcr.io/osbytes/reelsaw",
-      "tag": "0.60.9",
-      "digest": "sha256:a68d981b8787a42a79f0d9a5c6847cbc934e238b042c3c0b479f91d6132e5e13"
+      "tag": "0.60.10",
+      "digest": "sha256:ff9c136a953af8d186e4450711df201b7ad087674d6d2c8369f40b90aa60e847"
     },
     "versions": [
+      {
+        "tag": "0.60.10",
+        "digest": "sha256:ff9c136a953af8d186e4450711df201b7ad087674d6d2c8369f40b90aa60e847"
+      },
       {
         "tag": "0.60.9",
         "digest": "sha256:a68d981b8787a42a79f0d9a5c6847cbc934e238b042c3c0b479f91d6132e5e13"
@@ -21250,12 +21462,12 @@
       "service": "rsshub",
       "repository": "diygod/rsshub",
       "tag": "2026-12-24",
-      "digest": "sha256:a2f4d9d58cdd0ca003243055be3565685aa4c427970c5fcc0b696a94e11c1517"
+      "digest": "sha256:b328909c597d48ebeeb5a86e5b38f6cdbdedcaa3853aa76ac5f1a1502919137d"
     },
     "versions": [
       {
         "tag": "2026-12-24",
-        "digest": "sha256:a2f4d9d58cdd0ca003243055be3565685aa4c427970c5fcc0b696a94e11c1517"
+        "digest": "sha256:b328909c597d48ebeeb5a86e5b38f6cdbdedcaa3853aa76ac5f1a1502919137d"
       }
     ],
     "githubArchived": false,
@@ -21497,7 +21709,7 @@
   {
     "id": "ryot",
     "name": "Ryot",
-    "version": "v10.7.1",
+    "version": "v10.7.2",
     "description": "A self-hosted platform for tracking various media types including movies, TV shows, video games, books, audiobooks, and more.",
     "logo": "ryot.png",
     "links": {
@@ -21513,10 +21725,14 @@
     "appImage": {
       "service": "ryot-app",
       "repository": "ignisda/ryot",
-      "tag": "v10.7.1",
-      "digest": "sha256:9c3fd6f34fe395671d9f2a8156213ff52ba91e8ab0642ccf56775c2bf654b143"
+      "tag": "v10.7.2",
+      "digest": "sha256:bcca45573ddd67e236b4910a8e8bbfc652198d03a209779b0d148cdd972146d4"
     },
     "versions": [
+      {
+        "tag": "v10.7.2",
+        "digest": "sha256:bcca45573ddd67e236b4910a8e8bbfc652198d03a209779b0d148cdd972146d4"
+      },
       {
         "tag": "v10.7.1",
         "digest": "sha256:9c3fd6f34fe395671d9f2a8156213ff52ba91e8ab0642ccf56775c2bf654b143"
@@ -22226,12 +22442,12 @@
       "service": "shopware",
       "repository": "shopware/docker-base",
       "tag": "8.5.14-nginx",
-      "digest": "sha256:16d06420d03f26517ccbec81a99cdef2408b8661e359ea090e78084d448041ed"
+      "digest": "sha256:dc92a0803878b89cbdadf833fa12c385f8f87388e7122c257405b524c837ea17"
     },
     "versions": [
       {
         "tag": "8.5.14-nginx",
-        "digest": "sha256:16d06420d03f26517ccbec81a99cdef2408b8661e359ea090e78084d448041ed"
+        "digest": "sha256:dc92a0803878b89cbdadf833fa12c385f8f87388e7122c257405b524c837ea17"
       }
     ],
     "githubArchived": false,
@@ -22582,7 +22798,7 @@
   {
     "id": "smtp4dev",
     "name": "smtp4dev",
-    "version": "3.20.1",
+    "version": "3.21.0",
     "description": "Fake SMTP email server for development and testing, with a web UI to inspect received mail.",
     "logo": "smtp4dev.svg",
     "links": {
@@ -22598,10 +22814,14 @@
     "appImage": {
       "service": "smtp4dev",
       "repository": "rnwood/smtp4dev",
-      "tag": "3.20.1",
-      "digest": "sha256:985fa60515e75e57f528879cb88030fddcaee2feb9e21346f7b5501780146c5c"
+      "tag": "3.21.0",
+      "digest": "sha256:d5a9bbbab36dde9f8e838378fd06ad4c244d83adafaeb37c27270b15aed31b83"
     },
     "versions": [
+      {
+        "tag": "3.21.0",
+        "digest": "sha256:d5a9bbbab36dde9f8e838378fd06ad4c244d83adafaeb37c27270b15aed31b83"
+      },
       {
         "tag": "3.20.1",
         "digest": "sha256:985fa60515e75e57f528879cb88030fddcaee2feb9e21346f7b5501780146c5c"
@@ -22744,7 +22964,7 @@
   {
     "id": "solidping",
     "name": "SolidPing",
-    "version": "0.78.0",
+    "version": "0.78.1",
     "description": "Distributed, self-hostable uptime monitoring: 40+ check types, multi-region workers, private agents, status pages, incidents and on-call escalation, in a single Go binary.",
     "logo": "solidping.svg",
     "links": {
@@ -22762,10 +22982,14 @@
     "appImage": {
       "service": "solidping",
       "repository": "ghcr.io/fclairamb/solidping",
-      "tag": "0.78.0",
-      "digest": "sha256:83e5e97a8b1acdda7a34b517e020a33b61dce737f4defb64746811c7cbf41c72"
+      "tag": "0.78.1",
+      "digest": "sha256:3b677e9b6f9963a866e60ed48159da1f29fcb6ea8b669c8be8bde2516a80b9b3"
     },
     "versions": [
+      {
+        "tag": "0.78.1",
+        "digest": "sha256:3b677e9b6f9963a866e60ed48159da1f29fcb6ea8b669c8be8bde2516a80b9b3"
+      },
       {
         "tag": "0.78.0",
         "digest": "sha256:83e5e97a8b1acdda7a34b517e020a33b61dce737f4defb64746811c7cbf41c72"
@@ -22971,7 +23195,7 @@
   {
     "id": "sparkyfitness",
     "name": "SparkyFitness",
-    "version": "v1.13.2",
+    "version": "v1.14.1",
     "description": "SparkyFitness is a self-hosted fitness and nutrition tracker: log food, exercise, body measurements and water, set goals, and view reports and trends — a privacy-respecting alternative to MyFitnessPal.",
     "logo": "logo.png",
     "links": {
@@ -22988,10 +23212,14 @@
     "appImage": {
       "service": "sparkyfitness",
       "repository": "codewithcj/sparkyfitness",
-      "tag": "v1.13.2",
-      "digest": "sha256:155cb6ad2cc0de06007199f5ba7628c37bdeedbe10068527d855e6f2fc961837"
+      "tag": "v1.14.1",
+      "digest": "sha256:5678987c437a6b4eee5b1a129072f2d83c19df026b33d4d14f9c938c32e39291"
     },
     "versions": [
+      {
+        "tag": "v1.14.1",
+        "digest": "sha256:5678987c437a6b4eee5b1a129072f2d83c19df026b33d4d14f9c938c32e39291"
+      },
       {
         "tag": "v1.13.2",
         "digest": "sha256:155cb6ad2cc0de06007199f5ba7628c37bdeedbe10068527d855e6f2fc961837"
@@ -23004,7 +23232,7 @@
   {
     "id": "speedtest-tracker",
     "name": "Speedtest Tracker",
-    "version": "1.15.3",
+    "version": "1.16.0",
     "description": "Speedtest Tracker runs scheduled internet speed tests and stores the results in a self-hosted dashboard.",
     "logo": "speedtest-tracker.svg",
     "links": {
@@ -23020,10 +23248,14 @@
     "appImage": {
       "service": "speedtest-tracker",
       "repository": "lscr.io/linuxserver/speedtest-tracker",
-      "tag": "1.15.3",
-      "digest": "sha256:60bc15f1b022a47571999bc139d0bf2c842ea98b60f227f274ba3cc6c21adc23"
+      "tag": "1.16.0",
+      "digest": "sha256:0d89bd1c513f1ead8d926135c086fd46cc2b0f7e928922223c124498727d6cbf"
     },
     "versions": [
+      {
+        "tag": "1.16.0",
+        "digest": "sha256:0d89bd1c513f1ead8d926135c086fd46cc2b0f7e928922223c124498727d6cbf"
+      },
       {
         "tag": "1.15.3",
         "digest": "sha256:60bc15f1b022a47571999bc139d0bf2c842ea98b60f227f274ba3cc6c21adc23"
@@ -23744,12 +23976,12 @@
       "service": "syncthing",
       "repository": "lscr.io/linuxserver/syncthing",
       "tag": "2.2.0",
-      "digest": "sha256:f48292008d25ac2322d009866166d26ef0fcd3ae9a469ddb6c3b19f9bedd51dc"
+      "digest": "sha256:1c9a0bc82dcbdde972fa092718673f507c4bb9a23a584d14329333674b9f58a9"
     },
     "versions": [
       {
         "tag": "2.2.0",
-        "digest": "sha256:f48292008d25ac2322d009866166d26ef0fcd3ae9a469ddb6c3b19f9bedd51dc"
+        "digest": "sha256:1c9a0bc82dcbdde972fa092718673f507c4bb9a23a584d14329333674b9f58a9"
       }
     ],
     "githubArchived": false,
@@ -24378,7 +24610,7 @@
   {
     "id": "trackhop",
     "name": "Trackhop",
-    "version": "2.4.6",
+    "version": "2.5.0",
     "description": "Trackhop keeps your playlists in sync between music services (Spotify, YouTube Music, TIDAL, Navidrome, Jellyfin, Plex, Last.fm and more), one way or both ways, on a schedule, from a web page on your server. Open source, in beta.",
     "logo": "trackhop.png",
     "links": {
@@ -24394,10 +24626,14 @@
     "appImage": {
       "service": "trackhop",
       "repository": "ghcr.io/xlollx/trackhop",
-      "tag": "2.4.6",
-      "digest": "sha256:15b5ff87dceda72c90be01fb04ad416c8fa349f2dad87c9be005590041fdba7d"
+      "tag": "2.5.0",
+      "digest": "sha256:97b1696101fcc17581492b60e824f5702c01320de744dc7da2b91926a1896fb6"
     },
     "versions": [
+      {
+        "tag": "2.5.0",
+        "digest": "sha256:97b1696101fcc17581492b60e824f5702c01320de744dc7da2b91926a1896fb6"
+      },
       {
         "tag": "2.4.6",
         "digest": "sha256:15b5ff87dceda72c90be01fb04ad416c8fa349f2dad87c9be005590041fdba7d"
@@ -24619,7 +24855,7 @@
   {
     "id": "trilium-next",
     "name": "TriliumNext",
-    "version": "v0.108.1",
+    "version": "v0.109.0",
     "description": "Is a free and open-source, cross-platform hierarchical note taking application with focus on building large personal knowledge bases.",
     "logo": "trilium-next-logo.svg",
     "links": {
@@ -24635,10 +24871,14 @@
     "appImage": {
       "service": "trilium_next",
       "repository": "triliumnext/trilium",
-      "tag": "v0.108.1",
-      "digest": "sha256:a023f1a6ffec527b0c4bff509f2f9a910aabeed7ec9be7858067646b99487bce"
+      "tag": "v0.109.0",
+      "digest": "sha256:c7552787839c7a4971d11680f414934115b352275dc4731822502fb88e0bdcbd"
     },
     "versions": [
+      {
+        "tag": "v0.109.0",
+        "digest": "sha256:c7552787839c7a4971d11680f414934115b352275dc4731822502fb88e0bdcbd"
+      },
       {
         "tag": "v0.108.1",
         "digest": "sha256:a023f1a6ffec527b0c4bff509f2f9a910aabeed7ec9be7858067646b99487bce"
@@ -24767,7 +25007,7 @@
   {
     "id": "tududi",
     "name": "Tududi",
-    "version": "2.1.8",
+    "version": "2.1.9",
     "description": "A self-hosted task manager with boards, lists and team collaboration.",
     "logo": "tududi.svg",
     "links": {
@@ -24783,10 +25023,14 @@
     "appImage": {
       "service": "tududi",
       "repository": "chrisvel/tududi",
-      "tag": "2.1.8",
-      "digest": "sha256:d165e61db5b5cc6abf0e04954b8b71396fe2b49fd34caf03b9e0482dd3e17b57"
+      "tag": "2.1.9",
+      "digest": "sha256:6f0fe7def8ae4676a5de93ea822f65383d29be894162c6c8efc78ed6effaf58e"
     },
     "versions": [
+      {
+        "tag": "2.1.9",
+        "digest": "sha256:6f0fe7def8ae4676a5de93ea822f65383d29be894162c6c8efc78ed6effaf58e"
+      },
       {
         "tag": "2.1.8",
         "digest": "sha256:d165e61db5b5cc6abf0e04954b8b71396fe2b49fd34caf03b9e0482dd3e17b57"
@@ -24832,7 +25076,7 @@
   {
     "id": "twenty",
     "name": "Twenty CRM",
-    "version": "v2.75.0",
+    "version": "v2.75.2",
     "description": "Twenty is a modern CRM and an open-source alternative to Salesforce. Self-host it on your own server with Dokploy, which deploys Twenty as a Docker Compose service in a few clicks.",
     "logo": "twenty.svg",
     "links": {
@@ -24848,10 +25092,14 @@
     "appImage": {
       "service": "twenty-server",
       "repository": "twentycrm/twenty",
-      "tag": "v2.75.0",
-      "digest": "sha256:9f3ee89cc9c002ac83a2d71e08dd7b2574b26ca5fed6fe197a02e665c4180653"
+      "tag": "v2.75.2",
+      "digest": "sha256:22bf95ef7e3205107913689073e5da8a8a60f8376c70488172d5395085a1e28a"
     },
     "versions": [
+      {
+        "tag": "v2.75.2",
+        "digest": "sha256:22bf95ef7e3205107913689073e5da8a8a60f8376c70488172d5395085a1e28a"
+      },
       {
         "tag": "v2.75.0",
         "digest": "sha256:9f3ee89cc9c002ac83a2d71e08dd7b2574b26ca5fed6fe197a02e665c4180653"
@@ -24864,7 +25112,7 @@
   {
     "id": "typebot",
     "name": "Typebot",
-    "version": "3.21.0",
+    "version": "3.21.1",
     "description": "Typebot is an open-source chatbot builder platform.",
     "logo": "typebot.svg",
     "links": {
@@ -24880,10 +25128,14 @@
     "appImage": {
       "service": "typebot-builder",
       "repository": "baptistearno/typebot-builder",
-      "tag": "3.21.0",
-      "digest": "sha256:70b95f6c502a37a69199712eb5e7c8ded96c1fe3213a55588a0b2c479002c5d7"
+      "tag": "3.21.1",
+      "digest": "sha256:45ec28a38b6fc625b3aef1bfd200ce37c90b5282c2d7194c73a199f4d270ced3"
     },
     "versions": [
+      {
+        "tag": "3.21.1",
+        "digest": "sha256:45ec28a38b6fc625b3aef1bfd200ce37c90b5282c2d7194c73a199f4d270ced3"
+      },
       {
         "tag": "3.21.0",
         "digest": "sha256:70b95f6c502a37a69199712eb5e7c8ded96c1fe3213a55588a0b2c479002c5d7"
@@ -25589,7 +25841,7 @@
   {
     "id": "wallos",
     "name": "Wallos",
-    "version": "6.2.0",
+    "version": "6.2.1",
     "description": "Wallos is a self-hosted subscription tracking application that helps you manage and monitor your subscriptions, providing insights into your spending habits.",
     "logo": "wallos.png",
     "links": {
@@ -25607,10 +25859,14 @@
     "appImage": {
       "service": "wallos",
       "repository": "bellamy/wallos",
-      "tag": "6.2.0",
-      "digest": "sha256:2bafb54e0068af7a7841a4d88769c485ae6d155c4b7fcfcf3f1086dfb6621842"
+      "tag": "6.2.1",
+      "digest": "sha256:4a1307d062877f39b741844dcd9b2ea33aaf7a9abf33590ecc0c72a186377225"
     },
     "versions": [
+      {
+        "tag": "6.2.1",
+        "digest": "sha256:4a1307d062877f39b741844dcd9b2ea33aaf7a9abf33590ecc0c72a186377225"
+      },
       {
         "tag": "6.2.0",
         "digest": "sha256:2bafb54e0068af7a7841a4d88769c485ae6d155c4b7fcfcf3f1086dfb6621842"
@@ -25721,7 +25977,7 @@
   {
     "id": "wbo",
     "name": "WBO",
-    "version": "v2.18.64",
+    "version": "v2.18.67",
     "description": "WBO (Whitebophir) is a collaborative online whiteboard where many users draw together in real time. Boards are persisted in a volume.",
     "logo": "wbo.svg",
     "links": {
@@ -25737,10 +25993,14 @@
     "appImage": {
       "service": "wbo",
       "repository": "lovasoa/wbo",
-      "tag": "v2.18.64",
-      "digest": "sha256:b9bcc1804810de16ba325f4e7b14032a58cdd2fffdff72034aabefa953e47151"
+      "tag": "v2.18.67",
+      "digest": "sha256:636212f5ffa8adf188907daaf7e40d191fb01ab1163417343eaf59f5f6380aaa"
     },
     "versions": [
+      {
+        "tag": "v2.18.67",
+        "digest": "sha256:636212f5ffa8adf188907daaf7e40d191fb01ab1163417343eaf59f5f6380aaa"
+      },
       {
         "tag": "v2.18.64",
         "digest": "sha256:b9bcc1804810de16ba325f4e7b14032a58cdd2fffdff72034aabefa953e47151"
@@ -26036,7 +26296,7 @@
   {
     "id": "windmill",
     "name": "Windmill",
-    "version": "1.919.1",
+    "version": "1.921.2",
     "description": "A developer platform to build production-grade workflows and internal apps. Open-source alternative to Airplane, Retool, and GitHub Actions.",
     "logo": "windmill.svg",
     "links": {
@@ -26052,10 +26312,14 @@
     "appImage": {
       "service": "windmill-server",
       "repository": "ghcr.io/windmill-labs/windmill",
-      "tag": "1.919.1",
-      "digest": "sha256:840e9cbc6efb79aeed31d6094e1e30a9cda027b51efb203c3db50bd5a0fe9306"
+      "tag": "1.921.2",
+      "digest": "sha256:8e5f7d515353679478129acd030b3f883890948c7d6241304a8953e750976440"
     },
     "versions": [
+      {
+        "tag": "1.921.2",
+        "digest": "sha256:8e5f7d515353679478129acd030b3f883890948c7d6241304a8953e750976440"
+      },
       {
         "tag": "1.919.1",
         "digest": "sha256:840e9cbc6efb79aeed31d6094e1e30a9cda027b51efb203c3db50bd5a0fe9306"
@@ -26560,7 +26824,7 @@
   {
     "id": "zabbix-mcp-server",
     "name": "Zabbix MCP Server",
-    "version": "1.51",
+    "version": "1.51.2",
     "description": "MCP server that gives AI assistants (Claude, ChatGPT, VS Code, Cursor and others) the complete Zabbix API: hosts, triggers, problems, graphs, capacity forecasts and PDF reports. Self-hosted, read-only by default, with an admin portal.",
     "logo": "zabbix-mcp-server.svg",
     "links": {
@@ -26578,10 +26842,14 @@
     "appImage": {
       "service": "zabbix-mcp-server",
       "repository": "ghcr.io/initmax/zabbix-mcp-server",
-      "tag": "1.51",
-      "digest": "sha256:8af8285f6ba346981dc082e7ead0c74802e96c042e9a9a0962578709aaea1267"
+      "tag": "1.51.2",
+      "digest": "sha256:6f2a076523e8d4d639bd42c5669d008bc586b2a19b280df423a8b4fabe402563"
     },
     "versions": [
+      {
+        "tag": "1.51.2",
+        "digest": "sha256:6f2a076523e8d4d639bd42c5669d008bc586b2a19b280df423a8b4fabe402563"
+      },
       {
         "tag": "1.51",
         "digest": "sha256:8af8285f6ba346981dc082e7ead0c74802e96c042e9a9a0962578709aaea1267"
@@ -26594,7 +26862,7 @@
   {
     "id": "zeqqat",
     "name": "Zeqqat",
-    "version": "0.16.2",
+    "version": "0.19.1",
     "description": "Give AI agents access to your Dokploy without handing them your API key. Per-tool permissions, team roles and a full log of every call.",
     "logo": "zeqqat.svg",
     "links": {
@@ -26611,10 +26879,14 @@
     "appImage": {
       "service": "zeqqat",
       "repository": "ghcr.io/zeqqat/zeqqat",
-      "tag": "0.16.2",
-      "digest": "sha256:6a5d12b56073552be295a588262c564f474a07f8cf8a228984476dcdfa3900a3"
+      "tag": "0.19.1",
+      "digest": "sha256:4fbc7406b7b3836e23bef3c762831fd7f965d2772eb7d538087fa0b8fcdb1756"
     },
     "versions": [
+      {
+        "tag": "0.19.1",
+        "digest": "sha256:4fbc7406b7b3836e23bef3c762831fd7f965d2772eb7d538087fa0b8fcdb1756"
+      },
       {
         "tag": "0.16.2",
         "digest": "sha256:6a5d12b56073552be295a588262c564f474a07f8cf8a228984476dcdfa3900a3"

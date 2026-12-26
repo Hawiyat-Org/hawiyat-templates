@@ -275,7 +275,7 @@ services:
     command: sh -c "celery -A apps.api.tasks.celery_app beat --loglevel=INFO -s /tmp/celerybeat-schedule"
 
   freeframe:
-    image: ghcr.io/techiebutler/freeframe-web:v1.24.1@sha256:7b25cc273f4952b2d127ceb09a1c55c9e7450ce8bb1d2a87e4fa18ecc8cc3f97
+    image: ghcr.io/techiebutler/freeframe-web:v1.25.0@sha256:7d053c7652fca310f42da0a5ca9757848428832055d8b08cf19bd40eaa7d841c
     restart: unless-stopped
     environment:
       # Server-to-server, for the branding Next renders into the first byte. It
