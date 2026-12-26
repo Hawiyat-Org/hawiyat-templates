@@ -14951,12 +14951,12 @@
       "service": "app",
       "repository": "monica",
       "tag": "4.1.2",
-      "digest": "sha256:4cf9b4d1bcc187adea94351310d04a0b714b1063be1b4300ce918472bff54dc6"
+      "digest": "sha256:65095821c17843a0af17ddc9d6594084b15d824ca5bc1409037c9ccccb8e8318"
     },
     "versions": [
       {
         "tag": "4.1.2",
-        "digest": "sha256:4cf9b4d1bcc187adea94351310d04a0b714b1063be1b4300ce918472bff54dc6"
+        "digest": "sha256:65095821c17843a0af17ddc9d6594084b15d824ca5bc1409037c9ccccb8e8318"
       }
     ],
     "githubArchived": false,
@@ -15469,7 +15469,7 @@
   {
     "id": "navi-music",
     "name": "NaviMusic",
-    "version": "4.3.0",
+    "version": "4.3.1",
     "description": "A Discord music bot that plays YouTube and Spotify tracks and playlists in voice channels.",
     "logo": "navi-music.png",
     "links": {
@@ -15485,10 +15485,14 @@
     "appImage": {
       "service": "navi-music",
       "repository": "ghcr.io/andre-carbajal/navimusic",
-      "tag": "4.3.0",
-      "digest": "sha256:27000cceb2eb9491c4be70d99458ecdfa856c030fcf6b70c0002bdd83380ecfe"
+      "tag": "4.3.1",
+      "digest": "sha256:c4d4d8240889b3eb06b82f214cdfb63c0f54d19806fb4dc7249f64fc94ae29b3"
     },
     "versions": [
+      {
+        "tag": "4.3.1",
+        "digest": "sha256:c4d4d8240889b3eb06b82f214cdfb63c0f54d19806fb4dc7249f64fc94ae29b3"
+      },
       {
         "tag": "4.3.0",
         "digest": "sha256:27000cceb2eb9491c4be70d99458ecdfa856c030fcf6b70c0002bdd83380ecfe"
