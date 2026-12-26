@@ -331,12 +331,12 @@
       "service": "agent-zero",
       "repository": "agent0ai/agent-zero",
       "tag": "v3",
-      "digest": "sha256:9ba31a8a13a1075c212d85c22949f3b3ad84c06d8b06a63b6bcabbbeef791a76"
+      "digest": "sha256:28e51a2fa5199c13ac174e594754e705fe5ab1ea130c4e7cb73fc68d5625f9c2"
     },
     "versions": [
       {
         "tag": "v3",
-        "digest": "sha256:9ba31a8a13a1075c212d85c22949f3b3ad84c06d8b06a63b6bcabbbeef791a76"
+        "digest": "sha256:28e51a2fa5199c13ac174e594754e705fe5ab1ea130c4e7cb73fc68d5625f9c2"
       }
     ],
     "githubArchived": false,
@@ -619,7 +619,7 @@
   {
     "id": "almyty",
     "name": "almyty",
-    "version": "0.2.74",
+    "version": "0.2.76",
     "description": "Open platform for building, deploying, and running AI agents. Build your team's AI assistant with the models and tools you choose, then use it in Slack, web chat or your application.",
     "logo": "almyty.svg",
     "links": {
@@ -636,10 +636,14 @@
     "appImage": {
       "service": "almyty",
       "repository": "almyty/almyty",
-      "tag": "0.2.74",
-      "digest": "sha256:2133320c64d2e742ef9938a30cdc16a8a3b34db2e71aa84830505b2b8014b307"
+      "tag": "0.2.76",
+      "digest": "sha256:5b4f62aa8cc472aa0f8d6dd8bc19da83b1fa2db67d7e84f0ec9cade51385b1d2"
     },
     "versions": [
+      {
+        "tag": "0.2.76",
+        "digest": "sha256:5b4f62aa8cc472aa0f8d6dd8bc19da83b1fa2db67d7e84f0ec9cade51385b1d2"
+      },
       {
         "tag": "0.2.74",
         "digest": "sha256:2133320c64d2e742ef9938a30cdc16a8a3b34db2e71aa84830505b2b8014b307"
