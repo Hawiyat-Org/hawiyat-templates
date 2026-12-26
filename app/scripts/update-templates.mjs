@@ -236,6 +236,39 @@ export const selectLatestStableTag = (tags, currentTag) => {
 	};
 };
 
+const preferAliasTag = (tags, currentTag) => {
+	const currentParsed =
+		typeof currentTag === "string" && currentTag.length > 0
+			? parseVersionTag(currentTag)
+			: null;
+	const currentHasV =
+		typeof currentTag === "string" && /^[vV]/.test(currentTag);
+	const candidates = tags.map(parseVersionTag).filter(Boolean);
+	if (candidates.length === 0) return null;
+	const rank = (candidate) => [
+		currentParsed &&
+		(/^[vV]/.test(candidate.tag) ? 1 : 0) !== (currentHasV ? 1 : 0)
+			? 1
+			: 0,
+		currentParsed &&
+		candidate.declaredComponents !== currentParsed.declaredComponents
+			? 1
+			: 0,
+		candidate.tag.length,
+		candidate.tag,
+	];
+	candidates.sort((a, b) => {
+		const left = rank(a);
+		const right = rank(b);
+		for (let index = 0; index < left.length; index += 1) {
+			if (left[index] === right[index]) continue;
+			return left[index] < right[index] ? -1 : 1;
+		}
+		return 0;
+	});
+	return candidates[0]?.tag ?? null;
+};
+
 export const buildVersionHistory = (
 	existingVersions,
 	previousCurrent,
@@ -1174,7 +1207,46 @@ export const createRegistryClient = ({
 	const resolveLatestStable = async (repository, currentTag) => {
 		const ref = parseRegistryReference(repository);
 		const tags = await listTags(ref);
-		const selected = selectLatestStableTag(tags, currentTag);
+		let selected;
+		try {
+			selected = selectLatestStableTag(tags, currentTag);
+		} catch (error) {
+			if (
+				!(error instanceof TemplateUpdateError) ||
+				error.code !== "ambiguous-tags"
+			) {
+				throw error;
+			}
+			const tied = Array.isArray(error.details?.tags)
+				? error.details.tags.filter(isSafeTag)
+				: [];
+			if (tied.length < 2) throw error;
+			const digests = await Promise.all(
+				tied.map((tag) => resolveDigest(ref, tag)),
+			);
+			if (new Set(digests).size !== 1) throw error;
+			const preferredTag = preferAliasTag(tied, currentTag);
+			const preferred = preferredTag
+				? parseVersionTag(preferredTag)
+				: null;
+			if (!preferred) throw error;
+			const currentParsed =
+				typeof currentTag === "string" && currentTag.length > 0
+					? parseVersionTag(currentTag)
+					: null;
+			if (
+				currentParsed &&
+				compareVersionTuples(preferred.version, currentParsed.version) <= 0
+			) {
+				throw error;
+			}
+			selected = {
+				tag: preferred.tag,
+				version: preferred.version,
+				variant: preferred.variant,
+				isCurrent: false,
+			};
+		}
 		const digest = await resolveDigest(ref, selected.tag);
 		return {
 			tag: selected.tag,

@@ -361,6 +361,59 @@ test("registry client handles bearer auth, retries and digest resolution", async
 	assert.equal(fallback.digest, expected);
 });
 
+test("registry client resolves equal-digest alias tags and rejects conflicting ones", async () => {
+	const fetchImpl = async (url, init = {}) => {
+		const target = String(url);
+		const tagsByRepo = {
+			aliased: ["v1.2.3", "1.2.3", "v1.2.4", "1.2.4", "latest"],
+			zeropad: ["9.16.0", "9.17", "9.17.0"],
+			conflict: ["v1.2.3", "1.2.3", "v1.2.4", "1.2.4"],
+		};
+		const listMatch = /\/v2\/acme\/([^/]+)\/tags\/list/.exec(target);
+		if (listMatch) {
+			return jsonResponse({ tags: tagsByRepo[listMatch[1]] ?? [] });
+		}
+		const manifestMatch = /\/v2\/acme\/([^/]+)\/manifests\/(.+)$/.exec(
+			target,
+		);
+		if (manifestMatch) {
+			const repo = manifestMatch[1];
+			const tag = decodeURIComponent(manifestMatch[2]);
+			const digest =
+				repo === "conflict" && tag === "1.2.4" ? DIGEST_B : DIGEST_C;
+			return new Response("{}", {
+				status: 200,
+				headers: { "docker-content-digest": digest },
+			});
+		}
+		throw new Error(`unexpected fetch ${target}`);
+	};
+	const client = createRegistryClient({
+		fetchImpl,
+		retries: 0,
+		sleep: async () => {},
+	});
+
+	const styled = await client.resolveLatestStable(
+		"ghcr.io/acme/aliased",
+		"1.2.3",
+	);
+	assert.equal(styled.tag, "1.2.4");
+	assert.equal(styled.digest, DIGEST_C);
+
+	const zeroPadded = await client.resolveLatestStable(
+		"ghcr.io/acme/zeropad",
+		"9.16.0",
+	);
+	assert.equal(zeroPadded.tag, "9.17.0");
+	assert.equal(zeroPadded.digest, DIGEST_C);
+
+	await assert.rejects(
+		() => client.resolveLatestStable("ghcr.io/acme/conflict", "1.2.3"),
+		(error) => error.code === "ambiguous-tags",
+	);
+});
+
 test("GitHub client parses URLs and reports archived state without leaking tokens", async () => {
 	assert.deepEqual(parseGitHubRepoUrl("https://github.com/acme/demo.git"), {
 		owner: "acme",
