@@ -12597,7 +12597,7 @@
   {
     "id": "legejo",
     "name": "Legejo",
-    "version": "1.53.1",
+    "version": "1.54.0",
     "description": "Legejo is a self-hosted library for your EPUB books, with a web reader, Kobo sync, OPDS for reading apps, KOReader progress sync, shared shelves and audiobooks. Runs on SQLite with no other services needed.",
     "logo": "legejo.svg",
     "links": {
@@ -12615,10 +12615,14 @@
     "appImage": {
       "service": "legejo",
       "repository": "slurvdjur/legejo",
-      "tag": "1.53.1",
-      "digest": "sha256:7a7083bb7cda10cb852043acb3cb044b74f147f6a80123527c2ba4ea63139df1"
+      "tag": "1.54.0",
+      "digest": "sha256:bffda98ff084066f254c81c158c29b1cda985a91c3895452637eb5630e05d21c"
     },
     "versions": [
+      {
+        "tag": "1.54.0",
+        "digest": "sha256:bffda98ff084066f254c81c158c29b1cda985a91c3895452637eb5630e05d21c"
+      },
       {
         "tag": "1.53.1",
         "digest": "sha256:7a7083bb7cda10cb852043acb3cb044b74f147f6a80123527c2ba4ea63139df1"
@@ -12719,7 +12723,7 @@
   {
     "id": "libredb-studio",
     "name": "LibreDB Studio",
-    "version": "2.6.0",
+    "version": "2.7.0",
     "description": "The open-source SQL IDE you host yourself. Query PostgreSQL, MySQL, Oracle, SQL Server, MongoDB, Redis, ClickHouse, Cassandra and more from your browser, forty-two drivers reaching sixty-nine named engines.",
     "logo": "libredb-studio.svg",
     "links": {
@@ -12734,10 +12738,14 @@
     "appImage": {
       "service": "libredb-studio",
       "repository": "ghcr.io/libredb/libredb-studio",
-      "tag": "2.6.0",
-      "digest": "sha256:5beeedd5e45ca34deb6b217167c2ef53b5c486e0d46e72429e0bedcd8a3ae90a"
+      "tag": "2.7.0",
+      "digest": "sha256:e65e4e08d9c74f9a9355c5c8da68849ef4630fdbc97bd83e4afe5d44821fee3e"
     },
     "versions": [
+      {
+        "tag": "2.7.0",
+        "digest": "sha256:e65e4e08d9c74f9a9355c5c8da68849ef4630fdbc97bd83e4afe5d44821fee3e"
+      },
       {
         "tag": "2.6.0",
         "digest": "sha256:5beeedd5e45ca34deb6b217167c2ef53b5c486e0d46e72429e0bedcd8a3ae90a"
@@ -13170,7 +13178,7 @@
   {
     "id": "litellm",
     "name": "LiteLLM",
-    "version": "v1.115.0",
+    "version": "v1.115.1",
     "description": "LiteLLM is a lightweight OpenAI API-compatible proxy for managing multiple LLM providers with a single endpoint.",
     "logo": "image.png",
     "links": {
@@ -13188,10 +13196,14 @@
     "appImage": {
       "service": "litellm",
       "repository": "ghcr.io/berriai/litellm",
-      "tag": "v1.115.0",
-      "digest": "sha256:985c86adab944dc7d8dc88ff8a1b8d325c221b196c965ab1747f29eb5a33fc07"
+      "tag": "v1.115.1",
+      "digest": "sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110"
     },
     "versions": [
+      {
+        "tag": "v1.115.1",
+        "digest": "sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110"
+      },
       {
         "tag": "v1.115.0",
         "digest": "sha256:985c86adab944dc7d8dc88ff8a1b8d325c221b196c965ab1747f29eb5a33fc07"

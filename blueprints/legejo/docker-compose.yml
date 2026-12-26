@@ -1,6 +1,6 @@
 services:
   legejo:
-    image: slurvdjur/legejo:1.53.1@sha256:7a7083bb7cda10cb852043acb3cb044b74f147f6a80123527c2ba4ea63139df1
+    image: slurvdjur/legejo:1.54.0@sha256:bffda98ff084066f254c81c158c29b1cda985a91c3895452637eb5630e05d21c
     restart: unless-stopped
     expose:
       - "3000"
