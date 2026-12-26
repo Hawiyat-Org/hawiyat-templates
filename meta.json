@@ -11242,12 +11242,12 @@
       "service": "joomla",
       "repository": "joomla",
       "tag": "6.2.2-apache",
-      "digest": "sha256:3cf32db257d49ed3927a11964468022c1a2a6107c1a22cd404bd409895a82e7b"
+      "digest": "sha256:c02ed43cf567752a7d61d1f1f4e449a0065d0ff776e05afbedefb0e86b2c0620"
     },
     "versions": [
       {
         "tag": "6.2.2-apache",
-        "digest": "sha256:3cf32db257d49ed3927a11964468022c1a2a6107c1a22cd404bd409895a82e7b"
+        "digest": "sha256:c02ed43cf567752a7d61d1f1f4e449a0065d0ff776e05afbedefb0e86b2c0620"
       }
     ],
     "githubArchived": false,
