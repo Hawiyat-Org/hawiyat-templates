@@ -1,6 +1,6 @@
 services:
   nezha:
-    image: ghcr.io/nezhahq/nezha:v2.13.0@sha256:a4406bdc52c9cf778dd481a2de30ddc2c011e47d157df71b7bfcc7623e1ffcb5
+    image: ghcr.io/nezhahq/nezha:v2.14.0@sha256:f80ce22eb6f51f9c6d4d4fc26ee2756066b76932b845368f73c0665140799b15
     restart: unless-stopped
     expose:
       - "8008"

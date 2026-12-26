@@ -15839,12 +15839,12 @@
       "service": "nextcloud",
       "repository": "nextcloud",
       "tag": "35.0.4",
-      "digest": "sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc"
+      "digest": "sha256:8c1f902eaa3790823facb734357a6697d606ef483a19a9db2b4999635085cfe1"
     },
     "versions": [
       {
         "tag": "35.0.4",
-        "digest": "sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc"
+        "digest": "sha256:8c1f902eaa3790823facb734357a6697d606ef483a19a9db2b4999635085cfe1"
       }
     ],
     "githubArchived": false,
@@ -15854,7 +15854,7 @@
   {
     "id": "nezha",
     "name": "Nezha",
-    "version": "v2.13.0",
+    "version": "v2.14.0",
     "description": "Nezha is a lightweight server monitoring and operations tool - a self-hosted dashboard for real-time status, alerts and remote management of all your servers from one place.",
     "logo": "nezha.png",
     "links": {
@@ -15870,10 +15870,14 @@
     "appImage": {
       "service": "nezha",
       "repository": "ghcr.io/nezhahq/nezha",
-      "tag": "v2.13.0",
-      "digest": "sha256:a4406bdc52c9cf778dd481a2de30ddc2c011e47d157df71b7bfcc7623e1ffcb5"
+      "tag": "v2.14.0",
+      "digest": "sha256:f80ce22eb6f51f9c6d4d4fc26ee2756066b76932b845368f73c0665140799b15"
     },
     "versions": [
+      {
+        "tag": "v2.14.0",
+        "digest": "sha256:f80ce22eb6f51f9c6d4d4fc26ee2756066b76932b845368f73c0665140799b15"
+      },
       {
         "tag": "v2.13.0",
         "digest": "sha256:a4406bdc52c9cf778dd481a2de30ddc2c011e47d157df71b7bfcc7623e1ffcb5"
@@ -16109,7 +16113,7 @@
   {
     "id": "nodebb",
     "name": "NodeBB",
-    "version": "4.17.2",
+    "version": "4.17.3",
     "description": "NodeBB is a modern forum platform built on Node.js: real-time posting and notifications, categories, tags, chats, plugins and themes — designed as a successor to classic forum software.",
     "logo": "nodebb.svg",
     "links": {
@@ -16125,10 +16129,14 @@
     "appImage": {
       "service": "nodebb",
       "repository": "ghcr.io/nodebb/nodebb",
-      "tag": "4.17.2",
-      "digest": "sha256:404ed118545a79b292c0ba3c76932061807781cb654487838eec17bc380e65c8"
+      "tag": "4.17.3",
+      "digest": "sha256:f52347638050196093bdbcfec7ad576b2b1813a481da5b0808fe22fbb06bea13"
     },
     "versions": [
+      {
+        "tag": "4.17.3",
+        "digest": "sha256:f52347638050196093bdbcfec7ad576b2b1813a481da5b0808fe22fbb06bea13"
+      },
       {
         "tag": "4.17.2",
         "digest": "sha256:404ed118545a79b292c0ba3c76932061807781cb654487838eec17bc380e65c8"
@@ -16349,7 +16357,7 @@
   {
     "id": "obscreen",
     "name": "Obscreen",
-    "version": "v2026.12.52",
+    "version": "v2026.12.57",
     "description": "A self-hosted digital signage platform to manage playlists and display images, videos, and web pages on TVs, computers, tablets, or any browser.",
     "logo": "obscreen.png",
     "links": {
@@ -16365,10 +16373,14 @@
     "appImage": {
       "service": "obscreen",
       "repository": "obscreen/obscreen",
-      "tag": "v2026.12.52",
-      "digest": "sha256:44b0ffb39f8995d6e13c4a56edfd9640cc9d579803bc814d6d1c26516769b747"
+      "tag": "v2026.12.57",
+      "digest": "sha256:c6de5d7449838058ee55e16e49980a168c22081475cf3d1142119dbbc33ce0ad"
     },
     "versions": [
+      {
+        "tag": "v2026.12.57",
+        "digest": "sha256:c6de5d7449838058ee55e16e49980a168c22081475cf3d1142119dbbc33ce0ad"
+      },
       {
         "tag": "v2026.12.52",
         "digest": "sha256:44b0ffb39f8995d6e13c4a56edfd9640cc9d579803bc814d6d1c26516769b747"

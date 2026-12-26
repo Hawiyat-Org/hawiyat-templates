@@ -1,6 +1,6 @@
 services:
   nodebb:
-    image: ghcr.io/nodebb/nodebb:4.17.2@sha256:404ed118545a79b292c0ba3c76932061807781cb654487838eec17bc380e65c8
+    image: ghcr.io/nodebb/nodebb:4.17.3@sha256:f52347638050196093bdbcfec7ad576b2b1813a481da5b0808fe22fbb06bea13
     restart: unless-stopped
     depends_on:
       - mongo
