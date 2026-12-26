@@ -8593,7 +8593,7 @@
   {
     "id": "ghostfolio",
     "name": "Ghostfolio",
-    "version": "3.108.0",
+    "version": "3.109.0",
     "description": "Ghostfolio is an open-source wealth management software that helps you track your assets — stocks, ETFs, cryptocurrencies and bank accounts — with performance, allocation and dividend analytics.",
     "logo": "ghostfolio.png",
     "links": {
@@ -8609,10 +8609,14 @@
     "appImage": {
       "service": "ghostfolio",
       "repository": "ghostfolio/ghostfolio",
-      "tag": "3.108.0",
-      "digest": "sha256:00693f77fe5490b73242bf02db8ef12ef8afa13fafe9b72053f0445238afc46e"
+      "tag": "3.109.0",
+      "digest": "sha256:e760ae17f055ccf09810a922edd6d82b0b9a33c0876b0010361c027846d1967e"
     },
     "versions": [
+      {
+        "tag": "3.109.0",
+        "digest": "sha256:e760ae17f055ccf09810a922edd6d82b0b9a33c0876b0010361c027846d1967e"
+      },
       {
         "tag": "3.108.0",
         "digest": "sha256:00693f77fe5490b73242bf02db8ef12ef8afa13fafe9b72053f0445238afc46e"
@@ -8655,7 +8659,7 @@
   {
     "id": "gitea-mirror",
     "name": "Gitea Mirror",
-    "version": "v3.98.1",
+    "version": "v3.99.4",
     "description": "Gitea Mirror is a modern web app for automatically mirroring repositories from GitHub to your self-hosted Gitea instance. It features a user-friendly interface to sync public, private, or starred GitHub repos, mirror entire organizations with structure preservation, and optionally mirror issues and labels. The application includes smart filtering, detailed logs, and scheduled automatic mirroring.",
     "logo": "gitea-mirror.png",
     "links": {
@@ -8674,10 +8678,14 @@
     "appImage": {
       "service": "gitea-mirror",
       "repository": "ghcr.io/raylabshq/gitea-mirror",
-      "tag": "v3.98.1",
-      "digest": "sha256:436f3e353fc5872b0977fa9352b057d63a2f22d3cf19dae75e3c852ff3bb1871"
+      "tag": "v3.99.4",
+      "digest": "sha256:f91398610b3bd63d6f46fbf90b824118be7fdc1c78321efc984d48e73edfcdd3"
     },
     "versions": [
+      {
+        "tag": "v3.99.4",
+        "digest": "sha256:f91398610b3bd63d6f46fbf90b824118be7fdc1c78321efc984d48e73edfcdd3"
+      },
       {
         "tag": "v3.98.1",
         "digest": "sha256:436f3e353fc5872b0977fa9352b057d63a2f22d3cf19dae75e3c852ff3bb1871"
@@ -8855,7 +8863,7 @@
   {
     "id": "glance",
     "name": "Glance",
-    "version": "v0.8.8",
+    "version": "v0.8.9",
     "description": "A self-hosted dashboard that puts all your feeds in one place. Features RSS feeds, weather, bookmarks, site monitoring, and more in a minimal, fast interface.",
     "logo": "glance.png",
     "links": {
@@ -8872,10 +8880,14 @@
     "appImage": {
       "service": "glance",
       "repository": "glanceapp/glance",
-      "tag": "v0.8.8",
-      "digest": "sha256:4d7445bc7971836858ffddee5d7501f1efbabb6e694a45b1dde1a789bb1943bb"
+      "tag": "v0.8.9",
+      "digest": "sha256:fc61df09f3fcd996df2a860687af6103556bcf88477c9b6a58b2754ef295a24a"
     },
     "versions": [
+      {
+        "tag": "v0.8.9",
+        "digest": "sha256:fc61df09f3fcd996df2a860687af6103556bcf88477c9b6a58b2754ef295a24a"
+      },
       {
         "tag": "v0.8.8",
         "digest": "sha256:4d7445bc7971836858ffddee5d7501f1efbabb6e694a45b1dde1a789bb1943bb"
@@ -9125,7 +9137,7 @@
   {
     "id": "gotenberg",
     "name": "Gotenberg",
-    "version": "9.16.0",
+    "version": "9.17.0",
     "description": "Gotenberg is a Docker-powered stateless API for PDF files.",
     "logo": "gotenberg.png",
     "links": {
@@ -9142,10 +9154,14 @@
     "appImage": {
       "service": "gotenberg",
       "repository": "gotenberg/gotenberg",
-      "tag": "9.16.0",
-      "digest": "sha256:bb1516dc41ef6cfdea4a38101db56613d21238c6e7bd4cc0066c054a83634c1d"
+      "tag": "9.17.0",
+      "digest": "sha256:eac714ad0bcbf9d89bc714ad25798ee2518eea819f2774034d2ac9531bad64f3"
     },
     "versions": [
+      {
+        "tag": "9.17.0",
+        "digest": "sha256:eac714ad0bcbf9d89bc714ad25798ee2518eea819f2774034d2ac9531bad64f3"
+      },
       {
         "tag": "9.16.0",
         "digest": "sha256:bb1516dc41ef6cfdea4a38101db56613d21238c6e7bd4cc0066c054a83634c1d"
