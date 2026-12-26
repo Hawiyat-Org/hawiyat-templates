@@ -127,7 +127,9 @@ may update minor/patch within the same major. Variants such as `-alpine` are
 preserved; date/build suffixes like `2026.1.24-1` are parsed as build revisions
 (not variants) and compared with the same major year. Prerelease, `latest`,
 dynamic, ambiguous tied tags, and shared YAML anchors are rejected/reported
-instead of guessed.
+instead of guessed. Tied stable tags that resolve to the same digest are accepted
+and the current tag's leading-`v` and component-count style is preserved; tied
+tags with differing digests remain `ambiguous-tags` errors.
 
 Local scanner usage (Node 24+):
 
