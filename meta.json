@@ -22964,7 +22964,7 @@
   {
     "id": "solidping",
     "name": "SolidPing",
-    "version": "0.78.0",
+    "version": "0.78.1",
     "description": "Distributed, self-hostable uptime monitoring: 40+ check types, multi-region workers, private agents, status pages, incidents and on-call escalation, in a single Go binary.",
     "logo": "solidping.svg",
     "links": {
@@ -22982,10 +22982,14 @@
     "appImage": {
       "service": "solidping",
       "repository": "ghcr.io/fclairamb/solidping",
-      "tag": "0.78.0",
-      "digest": "sha256:83e5e97a8b1acdda7a34b517e020a33b61dce737f4defb64746811c7cbf41c72"
+      "tag": "0.78.1",
+      "digest": "sha256:3b677e9b6f9963a866e60ed48159da1f29fcb6ea8b669c8be8bde2516a80b9b3"
     },
     "versions": [
+      {
+        "tag": "0.78.1",
+        "digest": "sha256:3b677e9b6f9963a866e60ed48159da1f29fcb6ea8b669c8be8bde2516a80b9b3"
+      },
       {
         "tag": "0.78.0",
         "digest": "sha256:83e5e97a8b1acdda7a34b517e020a33b61dce737f4defb64746811c7cbf41c72"
@@ -23191,7 +23195,7 @@
   {
     "id": "sparkyfitness",
     "name": "SparkyFitness",
-    "version": "v1.13.2",
+    "version": "v1.14.1",
     "description": "SparkyFitness is a self-hosted fitness and nutrition tracker: log food, exercise, body measurements and water, set goals, and view reports and trends — a privacy-respecting alternative to MyFitnessPal.",
     "logo": "logo.png",
     "links": {
@@ -23208,10 +23212,14 @@
     "appImage": {
       "service": "sparkyfitness",
       "repository": "codewithcj/sparkyfitness",
-      "tag": "v1.13.2",
-      "digest": "sha256:155cb6ad2cc0de06007199f5ba7628c37bdeedbe10068527d855e6f2fc961837"
+      "tag": "v1.14.1",
+      "digest": "sha256:5678987c437a6b4eee5b1a129072f2d83c19df026b33d4d14f9c938c32e39291"
     },
     "versions": [
+      {
+        "tag": "v1.14.1",
+        "digest": "sha256:5678987c437a6b4eee5b1a129072f2d83c19df026b33d4d14f9c938c32e39291"
+      },
       {
         "tag": "v1.13.2",
         "digest": "sha256:155cb6ad2cc0de06007199f5ba7628c37bdeedbe10068527d855e6f2fc961837"
@@ -23224,7 +23232,7 @@
   {
     "id": "speedtest-tracker",
     "name": "Speedtest Tracker",
-    "version": "1.15.3",
+    "version": "1.16.0",
     "description": "Speedtest Tracker runs scheduled internet speed tests and stores the results in a self-hosted dashboard.",
     "logo": "speedtest-tracker.svg",
     "links": {
@@ -23240,10 +23248,14 @@
     "appImage": {
       "service": "speedtest-tracker",
       "repository": "lscr.io/linuxserver/speedtest-tracker",
-      "tag": "1.15.3",
-      "digest": "sha256:60bc15f1b022a47571999bc139d0bf2c842ea98b60f227f274ba3cc6c21adc23"
+      "tag": "1.16.0",
+      "digest": "sha256:0d89bd1c513f1ead8d926135c086fd46cc2b0f7e928922223c124498727d6cbf"
     },
     "versions": [
+      {
+        "tag": "1.16.0",
+        "digest": "sha256:0d89bd1c513f1ead8d926135c086fd46cc2b0f7e928922223c124498727d6cbf"
+      },
       {
         "tag": "1.15.3",
         "digest": "sha256:60bc15f1b022a47571999bc139d0bf2c842ea98b60f227f274ba3cc6c21adc23"
