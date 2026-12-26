@@ -1,6 +1,6 @@
 services:
   server:
-    image: ghcr.io/bluewave-labs/checkmate-backend-mono:v4.4.0@sha256:38891a648e065e87e8230c5401f0739ec1e720e6f16bf0e3dccd5337324c6808
+    image: ghcr.io/bluewave-labs/checkmate-backend-mono:v4.4.0@sha256:de55a2836efb55879c3011e1d6e8a28f14c43615b8d0cf72f8a3bb1fa685e198
     restart: always
     expose:
       - 52345

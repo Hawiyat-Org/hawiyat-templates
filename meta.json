@@ -3131,12 +3131,12 @@
       "service": "server",
       "repository": "ghcr.io/bluewave-labs/checkmate-backend-mono",
       "tag": "v4.4.0",
-      "digest": "sha256:38891a648e065e87e8230c5401f0739ec1e720e6f16bf0e3dccd5337324c6808"
+      "digest": "sha256:de55a2836efb55879c3011e1d6e8a28f14c43615b8d0cf72f8a3bb1fa685e198"
     },
     "versions": [
       {
         "tag": "v4.4.0",
-        "digest": "sha256:38891a648e065e87e8230c5401f0739ec1e720e6f16bf0e3dccd5337324c6808"
+        "digest": "sha256:de55a2836efb55879c3011e1d6e8a28f14c43615b8d0cf72f8a3bb1fa685e198"
       },
       {
         "tag": "v4.3.0",
@@ -3370,7 +3370,7 @@
   {
     "id": "clickhouse",
     "name": "ClickHouse",
-    "version": "26.12.6.9",
+    "version": "26.12.8.12",
     "description": "ClickHouse is a fast, open-source columnar database built for real-time analytics. Self-host it on your own server with Dokploy, which deploys ClickHouse as a Docker Compose service in a few clicks.",
     "logo": "clickhouse_logo.png",
     "links": {
@@ -3388,10 +3388,14 @@
     "appImage": {
       "service": "clickhouse",
       "repository": "clickhouse/clickhouse-server",
-      "tag": "26.12.6.9",
-      "digest": "sha256:f6cfd40b6becef3de88dd7e678409711d76f63baa4756b541e49ee50f64896c2"
+      "tag": "26.12.8.12",
+      "digest": "sha256:a5b738bf011047fd0ffa6f3bc404741babb3a54329dd9e908ea87e4b8034c773"
     },
     "versions": [
+      {
+        "tag": "26.12.8.12",
+        "digest": "sha256:a5b738bf011047fd0ffa6f3bc404741babb3a54329dd9e908ea87e4b8034c773"
+      },
       {
         "tag": "26.12.6.9",
         "digest": "sha256:f6cfd40b6becef3de88dd7e678409711d76f63baa4756b541e49ee50f64896c2"
