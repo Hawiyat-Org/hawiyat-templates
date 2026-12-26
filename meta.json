@@ -7163,7 +7163,7 @@
   {
     "id": "ferret",
     "name": "Ferret",
-    "version": "2026.12.9",
+    "version": "2026.12.10",
     "description": "Self-hosted home inventory: find anything you own. Photos, barcodes, QR labels, warranties, maintenance and an insurance report, with a REST API, an MCP server and optional AI on your own models.",
     "logo": "ferret.svg",
     "links": {
@@ -7180,10 +7180,14 @@
     "appImage": {
       "service": "ferret",
       "repository": "ghcr.io/ferret-project/ferret",
-      "tag": "2026.12.9",
-      "digest": "sha256:62a336b732f155363984d56a289ffbeb0667afad0ced8c9b1157da4bae20d16e"
+      "tag": "2026.12.10",
+      "digest": "sha256:0d12558a4704e8bc3db6914c1b5f8771d6535f0909750632d6f12367b2b06293"
     },
     "versions": [
+      {
+        "tag": "2026.12.10",
+        "digest": "sha256:0d12558a4704e8bc3db6914c1b5f8771d6535f0909750632d6f12367b2b06293"
+      },
       {
         "tag": "2026.12.9",
         "digest": "sha256:62a336b732f155363984d56a289ffbeb0667afad0ced8c9b1157da4bae20d16e"
