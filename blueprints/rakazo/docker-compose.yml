@@ -947,7 +947,7 @@ services:
       - /run/rakazo-secrets/start
       - docker-entrypoint.sh
   web:
-    image: ghcr.io/elie222/rakazo/app:v0.42.0@sha256:e4a433173a050c1fad8f9393c08968ce21e2ded4ccd87d0396ae3affe77fb4ab
+    image: ghcr.io/elie222/rakazo/app:v0.44.1@sha256:959bd573f90f2dd0abd31211e30fd331ee2b3c9b57dbcea5ace9cb806e5cf8a5
     restart: unless-stopped
     working_dir: /app/apps/web
     command:

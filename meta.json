@@ -20763,7 +20763,7 @@
   {
     "id": "quireink",
     "name": "Quire Ink",
-    "version": "2.2.23",
+    "version": "2.2.24",
     "description": "A self-hosted blog in one container: a real editor over Markdown with tables, footnotes and mathematics, scheduled publishing, newsletters over your own SMTP, comments with a built-in spam gate, cookie-free analytics, full-text search and a book reading mode. Importers bring a WordPress, Ghost, Substack or Medium blog across with its redirects and images. There is no database service to run and nothing is fetched from a third party: two SQLite files and an uploads folder are the whole of it. After the first start, open the container logs for the one-time link that claims the blog and creates your account.",
     "logo": "quireink.png",
     "links": {
@@ -20779,10 +20779,14 @@
     "appImage": {
       "service": "quireink",
       "repository": "quireink/quireink",
-      "tag": "2.2.23",
-      "digest": "sha256:e9380cab58063f4309e056d0cbe9ae219fca0e132ac6cd2096e081dfa9ecce7c"
+      "tag": "2.2.24",
+      "digest": "sha256:43e78f15c554932fe565eec2551ef230b3c867dbb2a770b58e42f53b64e1012b"
     },
     "versions": [
+      {
+        "tag": "2.2.24",
+        "digest": "sha256:43e78f15c554932fe565eec2551ef230b3c867dbb2a770b58e42f53b64e1012b"
+      },
       {
         "tag": "2.2.23",
         "digest": "sha256:e9380cab58063f4309e056d0cbe9ae219fca0e132ac6cd2096e081dfa9ecce7c"
@@ -20859,7 +20863,7 @@
   {
     "id": "rakazo",
     "name": "Rakazo",
-    "version": "v0.42.0",
+    "version": "v0.44.1",
     "description": "Rakazo runs a team of persistent AI teammates, each with its own memory, routines, apps and computer. Self-host it with the model of your choice.",
     "logo": "rakazo.png",
     "links": {
@@ -20875,10 +20879,14 @@
     "appImage": {
       "service": "web",
       "repository": "ghcr.io/elie222/rakazo/app",
-      "tag": "v0.42.0",
-      "digest": "sha256:e4a433173a050c1fad8f9393c08968ce21e2ded4ccd87d0396ae3affe77fb4ab"
+      "tag": "v0.44.1",
+      "digest": "sha256:959bd573f90f2dd0abd31211e30fd331ee2b3c9b57dbcea5ace9cb806e5cf8a5"
     },
     "versions": [
+      {
+        "tag": "v0.44.1",
+        "digest": "sha256:959bd573f90f2dd0abd31211e30fd331ee2b3c9b57dbcea5ace9cb806e5cf8a5"
+      },
       {
         "tag": "v0.42.0",
         "digest": "sha256:e4a433173a050c1fad8f9393c08968ce21e2ded4ccd87d0396ae3affe77fb4ab"
@@ -21086,7 +21094,7 @@
   {
     "id": "reelsaw",
     "name": "Reelsaw",
-    "version": "0.60.9",
+    "version": "0.60.10",
     "description": "Reelsaw is a self-hosted, AI-powered video clipper: paste a YouTube link or upload a video and it transcribes it, asks a language model for the most clippable moments, reframes the speaker into vertical 9:16 with face tracking, cuts fillers and burns in word-highlight captions. Open source (AGPL-3.0), any model provider (OpenAI, Anthropic, Google, Groq, Deepgram, or a local Ollama and Whisper), and an MCP server so agents can drive it. Deploy it on Dokploy with Docker Compose and a Postgres database in a few clicks.",
     "logo": "reelsaw.png",
     "links": {
@@ -21102,10 +21110,14 @@
     "appImage": {
       "service": "reelsaw",
       "repository": "ghcr.io/osbytes/reelsaw",
-      "tag": "0.60.9",
-      "digest": "sha256:a68d981b8787a42a79f0d9a5c6847cbc934e238b042c3c0b479f91d6132e5e13"
+      "tag": "0.60.10",
+      "digest": "sha256:ff9c136a953af8d186e4450711df201b7ad087674d6d2c8369f40b90aa60e847"
     },
     "versions": [
+      {
+        "tag": "0.60.10",
+        "digest": "sha256:ff9c136a953af8d186e4450711df201b7ad087674d6d2c8369f40b90aa60e847"
+      },
       {
         "tag": "0.60.9",
         "digest": "sha256:a68d981b8787a42a79f0d9a5c6847cbc934e238b042c3c0b479f91d6132e5e13"
