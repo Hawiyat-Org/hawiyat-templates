@@ -1,6 +1,6 @@
 services:
   autogpt:
-    image: significantgravitas/autogpt:v0.12.18@sha256:d6f16a1dabc528ccb4dad5b04f1a29a20e15e895d671765ea0f17a4999f921cc
+    image: significantgravitas/autogpt:v0.12.24@sha256:dcb024dcdbb4b446e53c4f16d7fe1ce3f193aa7566bb27809bf5d8c2938caddd
     restart: unless-stopped
     expose:
       - 3000
