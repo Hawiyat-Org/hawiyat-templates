@@ -4763,7 +4763,7 @@
   {
     "id": "databasus",
     "name": "Databasus",
-    "version": "v3.85.0",
+    "version": "v3.86.0",
     "description": "Free, open source and self-hosted tool to backup PostgreSQL, MySQL, MariaDB and MongoDB. Multiple storages (S3, Google Drive, FTP, etc.), notifications and Point-in-Time Recovery. Successor of Postgresus",
     "logo": "databasus.svg",
     "links": {
@@ -4779,10 +4779,14 @@
     "appImage": {
       "service": "databasus",
       "repository": "databasus/databasus",
-      "tag": "v3.85.0",
-      "digest": "sha256:a187f79ffdfa97e4c5bdffb22b26ef7e8f5a3addc3d78d655d8f88717e026425"
+      "tag": "v3.86.0",
+      "digest": "sha256:79d99dca0e8a74e3ea341f5e97bcb0806eaf8853c6efdf82ec62d656a4a9590b"
     },
     "versions": [
+      {
+        "tag": "v3.86.0",
+        "digest": "sha256:79d99dca0e8a74e3ea341f5e97bcb0806eaf8853c6efdf82ec62d656a4a9590b"
+      },
       {
         "tag": "v3.85.0",
         "digest": "sha256:a187f79ffdfa97e4c5bdffb22b26ef7e8f5a3addc3d78d655d8f88717e026425"
@@ -5079,7 +5083,7 @@
   {
     "id": "dify",
     "name": "Dify",
-    "version": "1.21.0",
+    "version": "1.21.1",
     "description": "Dify is an open-source LLM app development platform. Build AI workflows, RAG pipelines, agents and chatbots with a visual interface and publish them as APIs or web apps.",
     "logo": "logo.svg",
     "links": {
@@ -5095,10 +5099,14 @@
     "appImage": {
       "service": "api",
       "repository": "langgenius/dify-api",
-      "tag": "1.21.0",
-      "digest": "sha256:9b695216a19781423c88a1498d9e8350139d510e7ec47e74ffc234d242c6300a"
+      "tag": "1.21.1",
+      "digest": "sha256:e7d9b9d287abba816d9cbfe070194af7d0c59d291d667f11ed8485363b262942"
     },
     "versions": [
+      {
+        "tag": "1.21.1",
+        "digest": "sha256:e7d9b9d287abba816d9cbfe070194af7d0c59d291d667f11ed8485363b262942"
+      },
       {
         "tag": "1.21.0",
         "digest": "sha256:9b695216a19781423c88a1498d9e8350139d510e7ec47e74ffc234d242c6300a"
@@ -5222,12 +5230,12 @@
       "service": "discourse-app",
       "repository": "discourse/discourse",
       "tag": "2026.7.8",
-      "digest": "sha256:278b0f3ebfa394217bf529dcd8b733256510b60ecfa3d066f2d5ca894e5da220"
+      "digest": "sha256:fcb6bcce2125131aa3922c844f76be13c11116ba260dc5c1054ca6dfea388a61"
     },
     "versions": [
       {
         "tag": "2026.7.8",
-        "digest": "sha256:278b0f3ebfa394217bf529dcd8b733256510b60ecfa3d066f2d5ca894e5da220"
+        "digest": "sha256:fcb6bcce2125131aa3922c844f76be13c11116ba260dc5c1054ca6dfea388a61"
       }
     ],
     "githubArchived": false,

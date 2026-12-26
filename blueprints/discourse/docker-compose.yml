@@ -27,7 +27,7 @@ services:
     restart: unless-stopped
 
   discourse-app:
-    image: discourse/discourse:2026.7.8@sha256:278b0f3ebfa394217bf529dcd8b733256510b60ecfa3d066f2d5ca894e5da220
+    image: discourse/discourse:2026.7.8@sha256:fcb6bcce2125131aa3922c844f76be13c11116ba260dc5c1054ca6dfea388a61
     volumes:
       - discourse-data:/shared
     depends_on:
