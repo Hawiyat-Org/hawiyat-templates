@@ -1,6 +1,6 @@
 services:
   louez:
-    image: synapsr/louez:3.2.0@sha256:0dc0f3e89e018be88d97d12cbb086b51880940069c00041cbf2d44fe38ddc4dc
+    image: synapsr/louez:3.2.1@sha256:cfbc2e87c4f71d18b958f2ffdc0c43a5c8fb9ff130293da8ada76d7f6489762a
     restart: unless-stopped
     environment:
       LOUEZ_MODE: standalone
