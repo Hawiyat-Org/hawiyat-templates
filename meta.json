@@ -17797,7 +17797,7 @@
   {
     "id": "openseo",
     "name": "OpenSEO",
-    "version": "v0.1.37",
+    "version": "v0.1.38",
     "description": "OpenSEO is an open source, self-hosted alternative to Semrush and Ahrefs for keyword research, rank tracking, backlinks, and site audits.",
     "logo": "openseo.png",
     "links": {
@@ -17813,10 +17813,14 @@
     "appImage": {
       "service": "openseo",
       "repository": "ghcr.io/every-app/open-seo",
-      "tag": "v0.1.37",
-      "digest": "sha256:83030618f942fd740b963a2c8a5abfab9c119b1cf49427d293b9d7a90bdcdeea"
+      "tag": "v0.1.38",
+      "digest": "sha256:b88d9306a9ef63bb879742e07c5f7e8d1f158afabb6be479ff2ba1bf8ebd8bd4"
     },
     "versions": [
+      {
+        "tag": "v0.1.38",
+        "digest": "sha256:b88d9306a9ef63bb879742e07c5f7e8d1f158afabb6be479ff2ba1bf8ebd8bd4"
+      },
       {
         "tag": "v0.1.37",
         "digest": "sha256:83030618f942fd740b963a2c8a5abfab9c119b1cf49427d293b9d7a90bdcdeea"
@@ -17937,7 +17941,7 @@
   {
     "id": "opentodo",
     "name": "OpenTodo",
-    "version": "1.28.0",
+    "version": "1.29.0",
     "description": "Open-source, local-first task manager. Works offline and syncs every device from one small container.",
     "logo": "opentodo.svg",
     "links": {
@@ -17954,10 +17958,14 @@
     "appImage": {
       "service": "opentodo",
       "repository": "ghcr.io/opentodoapp/opentodo",
-      "tag": "1.28.0",
-      "digest": "sha256:1e29abd76f32826b165c61853f3ae07bf1b19ec1107115a88816758c09e35362"
+      "tag": "1.29.0",
+      "digest": "sha256:9babf04661cee6382b7836eff9ade470ca57e3852a4d17c028e450698d776420"
     },
     "versions": [
+      {
+        "tag": "1.29.0",
+        "digest": "sha256:9babf04661cee6382b7836eff9ade470ca57e3852a4d17c028e450698d776420"
+      },
       {
         "tag": "1.28.0",
         "digest": "sha256:1e29abd76f32826b165c61853f3ae07bf1b19ec1107115a88816758c09e35362"
@@ -17970,7 +17978,7 @@
   {
     "id": "openwa",
     "name": "OpenWA",
-    "version": "0.41.5",
+    "version": "0.42.0",
     "description": "OpenWA is a free, self-hosted WhatsApp API gateway with a REST API, webhooks, multi-session support, and a bundled web dashboard.",
     "logo": "openwa.svg",
     "links": {
@@ -17988,10 +17996,14 @@
     "appImage": {
       "service": "openwa",
       "repository": "ghcr.io/rmyndharis/openwa",
-      "tag": "0.41.5",
-      "digest": "sha256:1366b26607d3efcb3a2aeb9c342c919fa97e689e272368035e84912dd3811407"
+      "tag": "0.42.0",
+      "digest": "sha256:68e2550c0af219fc8c097a22aab410f4ee818fec375561e05e3cbde91e7bf513"
     },
     "versions": [
+      {
+        "tag": "0.42.0",
+        "digest": "sha256:68e2550c0af219fc8c097a22aab410f4ee818fec375561e05e3cbde91e7bf513"
+      },
       {
         "tag": "0.41.5",
         "digest": "sha256:1366b26607d3efcb3a2aeb9c342c919fa97e689e272368035e84912dd3811407"
