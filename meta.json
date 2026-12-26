@@ -16834,7 +16834,7 @@
   {
     "id": "onetimesecret",
     "name": "One Time Secret",
-    "version": "v0.27.0",
+    "version": "v0.27.1",
     "description": "Share sensitive information securely with self-destructing links that are only viewable once.",
     "logo": "onetimesecret.svg",
     "links": {
@@ -16851,10 +16851,14 @@
     "appImage": {
       "service": "onetimesecret",
       "repository": "onetimesecret/onetimesecret",
-      "tag": "v0.27.0",
-      "digest": "sha256:7f9b6b6d968ad86e1f58f81d08dba3ca81d0e88f1d015befd4615a1cdc3aaa87"
+      "tag": "v0.27.1",
+      "digest": "sha256:798c4e302e142ced459b762c7e04a79c0781b7564a2cf7830d5cefbfe27652f5"
     },
     "versions": [
+      {
+        "tag": "v0.27.1",
+        "digest": "sha256:798c4e302e142ced459b762c7e04a79c0781b7564a2cf7830d5cefbfe27652f5"
+      },
       {
         "tag": "v0.27.0",
         "digest": "sha256:7f9b6b6d968ad86e1f58f81d08dba3ca81d0e88f1d015befd4615a1cdc3aaa87"
@@ -17153,7 +17157,7 @@
   {
     "id": "openbot",
     "name": "OpenBot",
-    "version": "v0.96.2",
+    "version": "v0.96.5",
     "description": "OpenBot is a self-hosted server for your AI agents: run Codex, Claude, Gemini, Grok and other provider agents as a persistent team on your own hardware, each with its own workspace, conversation and memory, and use them from the OpenBot desktop app, phone app or web app. This template runs the official OpenBot container image and serves its sign-in setup page on the domain.",
     "logo": "openbot.png",
     "links": {
@@ -17170,10 +17174,14 @@
     "appImage": {
       "service": "openbot",
       "repository": "ghcr.io/nightly-labs/openbot",
-      "tag": "v0.96.2",
-      "digest": "sha256:6950c140abbf584ccd9837c143f6bfb7fbdaf2dd0be91e4f414ff4fef6361a91"
+      "tag": "v0.96.5",
+      "digest": "sha256:430510d9e6d54c486528ad20423ddd99d201c17d7965e7876dd435a42632d043"
     },
     "versions": [
+      {
+        "tag": "v0.96.5",
+        "digest": "sha256:430510d9e6d54c486528ad20423ddd99d201c17d7965e7876dd435a42632d043"
+      },
       {
         "tag": "v0.96.2",
         "digest": "sha256:6950c140abbf584ccd9837c143f6bfb7fbdaf2dd0be91e4f414ff4fef6361a91"
@@ -17190,7 +17198,7 @@
   {
     "id": "openclaw",
     "name": "Openclaw",
-    "version": "2026.12.20",
+    "version": "2026.12.21",
     "description": "WhatsApp gateway CLI with Pi RPC agent - self-hosted AI-powered messaging platform",
     "logo": "openclaw.svg",
     "links": {
@@ -17210,10 +17218,14 @@
     "appImage": {
       "service": "openclaw",
       "repository": "coollabsio/openclaw",
-      "tag": "2026.12.20",
-      "digest": "sha256:466fac5b002f3cd82b86b1648b80d2b284919d5a088b825995c6c4e1a277e384"
+      "tag": "2026.12.21",
+      "digest": "sha256:940833bf7ec087613dd7d10f3689146bc6aab280c4b4c4a666ca2f1390461a0a"
     },
     "versions": [
+      {
+        "tag": "2026.12.21",
+        "digest": "sha256:940833bf7ec087613dd7d10f3689146bc6aab280c4b4c4a666ca2f1390461a0a"
+      },
       {
         "tag": "2026.12.20",
         "digest": "sha256:466fac5b002f3cd82b86b1648b80d2b284919d5a088b825995c6c4e1a277e384"
@@ -17230,7 +17242,7 @@
   {
     "id": "openclaw-qwen",
     "name": "Openclaw Qwen",
-    "version": "2026.12.20",
+    "version": "2026.12.21",
     "description": "Self-hosted AI assistant powered by Qwen model with Gemini integration. Supports WhatsApp, Telegram, and web automation. Based on coollabsio/openclaw image.",
     "logo": "openclaw.svg",
     "links": {
@@ -17249,10 +17261,14 @@
     "appImage": {
       "service": "openclaw-qwen",
       "repository": "coollabsio/openclaw",
-      "tag": "2026.12.20",
-      "digest": "sha256:466fac5b002f3cd82b86b1648b80d2b284919d5a088b825995c6c4e1a277e384"
+      "tag": "2026.12.21",
+      "digest": "sha256:940833bf7ec087613dd7d10f3689146bc6aab280c4b4c4a666ca2f1390461a0a"
     },
     "versions": [
+      {
+        "tag": "2026.12.21",
+        "digest": "sha256:940833bf7ec087613dd7d10f3689146bc6aab280c4b4c4a666ca2f1390461a0a"
+      },
       {
         "tag": "2026.12.20",
         "digest": "sha256:466fac5b002f3cd82b86b1648b80d2b284919d5a088b825995c6c4e1a277e384"

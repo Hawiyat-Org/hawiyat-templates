@@ -13,7 +13,7 @@ services:
       retries: 3
 
   onetimesecret:
-    image: 'onetimesecret/onetimesecret:v0.27.0@sha256:7f9b6b6d968ad86e1f58f81d08dba3ca81d0e88f1d015befd4615a1cdc3aaa87'
+    image: 'onetimesecret/onetimesecret:v0.27.1@sha256:798c4e302e142ced459b762c7e04a79c0781b7564a2cf7830d5cefbfe27652f5'
     restart: unless-stopped
     environment:
       # To see all available environment variables, visit:
